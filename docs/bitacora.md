@@ -1951,8 +1951,45 @@ La misma máquina (Xeon a 2,1 GHz con AMX; el disco se conservó): precarga en 6
 - Entregado: 34 s, −13,9 LUFS, −1,1 dBTP, ningún silencio; render en 95 s. Medido y mirado fotograma a fotograma, no
   escuchado. Si cambian el precio o la oferta, se cambian en el montaje y se renderiza otra vez.
 
+## Sesión 16 — 21 de diciembre de 2026
+
+Máquina nueva (Xeon a 2,1 GHz con AMX). Mi rama (`claude/serene-dirac-35vd10`) estaba en la sesión 1, igual que `main`; el
+trabajo de las sesiones 2 a 15 (`claude/eloquent-newton-4i4ynf`, que contiene todas las demás ramas) se trajo por avance rápido.
+
+### 1. La instalación, probada pieza a pieza
+
+- **Pedido del usuario:** «Quiero que instales las herramientas para crear otro video para el canal de supervivencia».
+- **Instalación: 3 min 45 s** (`./instalar.sh` completo; en la sesión 12 fueron 13 min 50 s). Todo `ok` menos los tres
+  opcionales (FLUX.2 klein, stable-diffusion.cpp y ACE-Step). Quedan 46 GB libres.
+- **La prueba, con el corto 22:** la voz M2 sale en 68 s y dura 77,04 s (los 77,0 anotados); el montaje, 21 escenas y 77,8 s;
+  `check`, 0 errores y un aviso de contraste en 33 s, y `revisar_mezcla.py`, 0 avisos (con imágenes y música provisionales,
+  ya borradas); FLUX.3 a 720 × 1280, 209 s con la carga y compartiendo la CPU; MusicGen, 5 s de audio en 17 s; un render de 5,6 s, en 24 s, y su
+  entrega a −14,3 LUFS. También la profundidad (4 s), el recorte (16 s), la segunda voz (3 s) y el rastreador.
+- **La clave de YouTube ya responde** (`www.googleapis.com/youtube/v3/`): por primera vez desde la sesión 11 se puede medir.
+  La API de Wikipedia dio 429 las tres veces que se le preguntó.
+
+### 2. Las candidatas del próximo corto, medidas
+
+`rastreador/youtube.py buscar`, 10 años, una página por búsqueda (16 búsquedas). La mejor cifra de un Short en cada idioma:
+
+| Historia | En español | En inglés | Nota |
+| --- | --- | --- | --- |
+| **Tsutomu Yamaguchi** (Hiroshima y Nagasaki) | 717.000 (24,6× su canal) | 21,7 M y 11,3 M | solo 25 de los 50 resultados son en español; escenario nuevo |
+| Hiroo Onoda (29 años en la selva) | 173.000 (11,7×) | 59,9 M | creciendo en español; la selva ya salió tres veces |
+| Ewa Wiśnierska (parapente, la nube de tormenta) | 755.000 (12,7×) y 554.000 (462×) | 1,2 M | en español, vídeos de 6–7 s |
+| Vesna Vulović (la azafata) | 277.000 (103×) | 159.000 | se parece a Juliane |
+| Louis Zamperini (47 días en una balsa) | 265.000 (8,3×) | 39.000 | el mar a la deriva, otra vez |
+| Los buzos de Chernóbil | 57.000 (7,3×) | 43.000 | lo más visto de esa búsqueda es de otros temas o clips de la serie |
+| Bethany Hamilton (el tiburón) | 16.000 | 49.000, sin contar el tráiler | poca demanda |
+| Ada Blackjack (isla Wrangel) | ninguno pasa de 10.000 | 11.000 | sin demanda |
+
+- **Recomendada: Tsutomu Yamaguchi.** Tiene a la vez la demanda en español y el hueco con el inglés, y es una historia conocida
+  en todo el mundo, en un escenario que el canal no ha tocado. La segunda, Onoda (su grupo mató a civiles filipinos: habría que
+  contarlo). Falta que el usuario lo confirme y contrastar los datos en dos fuentes.
+
 ## Siguiente paso
 
+- **Supervivencia, el corto 23:** Tsutomu Yamaguchi, si el usuario lo confirma (medido en la sesión 16, con las demás candidatas).
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
 0. **Incidentes:** que el usuario vea «No es un avión» (`salidas/incidentes/cortos/01-valentich/entrega/valentich.mp4`),
@@ -1966,12 +2003,12 @@ La misma máquina (Xeon a 2,1 GHz con AMX; el disco se conservó): precarga en 6
    elija los nombres y cree los dos canales de YouTube y las dos páginas de Facebook. Supervivencia: los dos colombianos no
    funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–22 (historias conocidas en todo el mundo, una con hueco
    y otra con demanda probada en español, medidas en inglés y en español). **Antes de medir, la clave de YouTube en el
-   entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): en las sesiones 12 a 14 no estaba; el 17 y
-   el 18 salieron de las candidatas ya medidas, y del 19 al 22, del dataset de TikTok por tema (el Titanic, «The
-   Impossible», el tsunami: para una historia concreta, el dataset da 0 vídeos o casi). Quedan: Beck Weathers (770.000 con
+   entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): en las sesiones 12 a 14 no
+   estaba y en la 16 ya responde; el 17 y el 18 salieron de las candidatas ya medidas, y del 19 al 22, del dataset de
+   TikTok por tema (el Titanic, «The Impossible», el tsunami: para una historia concreta, el dataset da 0 vídeos o casi). Quedan: Beck Weathers (770.000 con
    solo 7 Shorts; el Everest ya lo contó Lincoln Hall); Hugh Glass, solo contándolo como leyenda; Pedro Serrano, el
-   náufrago español (383.000 vistas en un Short, 18× su canal), salió al medir a Selkirk. Ideas sin medir (el dataset de
-   TikTok da de 0 a 4 vídeos de cada una; con la clave): Ada Blackjack (isla Wrangel, 1921–1923), Louis Zamperini (47 días
+   náufrago español (383.000 vistas en un Short, 18× su canal), salió al medir a Selkirk. Medidas en la 16 y con poca
+   demanda, o parecidas a una ya contada: Ada Blackjack (isla Wrangel, 1921–1923), Louis Zamperini (47 días
    en una balsa en el Pacífico, 1943; la película «Invencible») y Bethany Hamilton (el tiburón, 2003; «Soul Surfer»). Publicar y
    medir a las 48 h y a los 7 días (en YouTube, «visto frente a deslizado» y el porcentaje medio visto; las vistas,
    también con `rastreador/youtube.py canal`). Mientras, producir la semana con el mismo kit, y en cada corto
