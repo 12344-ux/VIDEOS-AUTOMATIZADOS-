@@ -126,7 +126,7 @@ con respeto por quienes murieron. Las imágenes son ilustraciones y la descripci
 
 La música elegida (tras medir las candidatas con `audio/graves.py`) se apunta en `recursos/musica.json` como `lecho`
 (`pieza`, `duracion`, `entrada` 0 para el bucle y, si la pieza tiene valles muy hondos que dejan huecos bajo la voz,
-`comprimir` 3) y `preparar-corto.sh` la alarga a la duración del vídeo; si una tanda se descarta, se sustituye en ese
+`comprimir` 3; si la pieza entera suena baja, con `umbral` −38 en vez de los −26 dBFS de siempre) y `preparar-corto.sh` la alarga a la duración del vídeo; si una tanda se descarta, se sustituye en ese
 archivo y se anota en `_descartada`. Al mirar las imágenes: una sola persona cuando la voz dice «solo» (FLUX añade
 gente: pedir «only one person in the whole image, no other people») y nadie de cara («his back to the camera, no face
 visible»; «seen from behind» no basta). Los efectos de BigSoundBank que pida el montaje los baja
@@ -134,9 +134,12 @@ visible»; «seen from behind» no basta). Los efectos de BigSoundBank que pida 
 de Okene (`bajoagua`, `golpecasco`, `gemido`) no tienen guardado cómo se hicieron.
 
 ```bash
-canales/preparar-corto.sh supervivencia cortos/01-juliane
+canales/preparar-corto.sh supervivencia cortos/01-juliane voz                  # y escuchar lo que se entiende, antes de seguir:
+~/herramientas-videos/fastsdcpu/env/bin/python voz/oir.py salidas/supervivencia/cortos/01-juliane/voz
+canales/preparar-corto.sh supervivencia cortos/01-juliane                      # el resto: música e imágenes
 python3 canales/supervivencia/cortos/01-juliane/mapa.py
 python3 canales/businessformen/kit/montar.py --canal canales/supervivencia cortos/01-juliane
-cd canales/supervivencia/cortos/01-juliane/proyecto && ../../../../../video/hf.sh check --json
-../../../../../video/hf.sh render -o salida.mp4 --quality high --crf 20 --quiet
+python3 audio/revisar_mezcla.py canales/supervivencia/cortos/01-juliane/proyecto   # 0 avisos
+(cd canales/supervivencia/cortos/01-juliane/proyecto && ../../../../../video/hf.sh check --json)
+canales/entregar-corto.sh supervivencia cortos/01-juliane juliane              # render, entrega y comprobaciones
 ```

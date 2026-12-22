@@ -1,0 +1,87 @@
+"""
+Comprueba el MP4 de un corto ya entregado (no la composición): formato, sonoridad, pico real, silencios, el bucle (el último fotograma frente al
+primero y el volumen de los dos extremos) y una hoja con 40 fotogramas para mirarlo entero.
+
+  python3 video/revisar_entrega.py entrega.mp4 [--hoja hoja.jpg] [--lufs -14]
+
+Avisa de lo que se sale: el pico por encima de −1 dBTP, más de 1 LU del volumen pedido, silencios de más de 0,25 s, o un bucle que salta. En el
+bucle cuenta la mediana de la diferencia entre fotogramas: si solo cambia el texto (una pregunta al final y el gancho al principio), no se mueve.
+"""
+import argparse
+import json
+import re
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+COLUMNAS, FILAS, ANCHO, ALTO = 10, 4, 216, 384
+
+
+def ffmpeg(*a, bruto=False):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', *a], capture_output=True)
+    return r.stdout if bruto else r.stderr.decode('utf-8', 'ignore')
+
+
+def main():
+    p = argparse.ArgumentParser(description='Comprueba el MP4 entregado de un corto.')
+    p.add_argument('mp4')
+    p.add_argument('--hoja', help='dónde guardar la hoja de fotogramas')
+    p.add_argument('--lufs', type=float, default=-14.0)
+    a = p.parse_args()
+    d = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', a.mp4],
+                                  capture_output=True, text=True, check=True).stdout)
+    v, s = (next(x for x in d['streams'] if x['codec_type'] == t) for t in ('video', 'audio'))
+    dur, W, H = float(d['format']['duration']), v['width'], v['height']
+    avisos = []
+
+    def foto(*desde):
+        """El último fotograma que sale leyendo desde ahí (con -frames:v 1, el primero)."""
+        b = ffmpeg(*desde, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-', bruto=True)
+        return np.frombuffer(b[-W * H * 3:], np.uint8).reshape(H, W, 3)
+
+    def en(t):
+        return foto('-ss', f'{t:.3f}', '-i', a.mp4, '-frames:v', '1')
+
+    with ThreadPoolExecutor(4) as ex:
+        ebu = ex.submit(ffmpeg, '-i', a.mp4, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-')
+        mudo = ex.submit(ffmpeg, '-i', a.mp4, '-vn', '-af', 'silencedetect=noise=-50dB:d=0.25', '-f', 'null', '-')
+        primero, ultimo = ex.submit(en, 0.0), ex.submit(foto, '-sseof', '-0.2', '-i', a.mp4)
+        onda = ex.submit(ffmpeg, '-i', a.mp4, '-vn', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-', bruto=True)
+        cuadros = list(ex.map(en, [dur * (i + .5) / (COLUMNAS * FILAS) for i in range(COLUMNAS * FILAS)])) if a.hoja else []
+    print(f"{W} × {H} · {v['codec_name']} {v['pix_fmt']} · {v['r_frame_rate']} fps · {v.get('nb_frames')} fotogramas · {s['codec_name']} "
+          f"{s['sample_rate']} Hz · {dur:.2f} s · {int(d['format']['size']) / 1e6:.0f} MB")
+    resumen = ebu.result()[ebu.result().rindex('Summary'):]
+    lufs, lra, pico = (float(re.search(q, resumen).group(1)) for q in (r'I:\s+(-?[\d.]+) LUFS', r'LRA:\s+([\d.]+)', r'Peak:\s+(-?[\d.]+)'))
+    print(f'Sonido: {lufs} LUFS · LRA {lra} · pico real {pico} dBTP')
+    if abs(lufs - a.lufs) > 1:
+        avisos.append(f'el volumen queda a {lufs - a.lufs:+.1f} LU de lo pedido ({a.lufs:g})')
+    if pico > -1:
+        avisos.append(f'el pico real llega a {pico} dBTP (entregar con PICO=-2)')
+    huecos = re.findall(r'silence_start: (-?[\d.]+)', mudo.result())
+    if huecos:
+        avisos.append('silencios de más de 0,25 s en ' + ', '.join(f'{float(h):.1f} s' for h in huecos))
+    dif = np.abs(primero.result().astype(int) - ultimo.result())
+    x = np.frombuffer(onda.result(), np.float32)
+    ini, fin = (20 * np.log10(np.sqrt((y ** 2).mean()) + 1e-9) for y in (x[:72000], x[-72000:]))
+    print(f'Bucle: del último fotograma al primero, {dif.mean():.1f} de 255 de media y {np.median(dif):.0f} de mediana · '
+          f'primer 1,5 s, {ini:.1f} dB; último, {fin:.1f} dB')
+    if np.median(dif) > 6:
+        avisos.append('el último fotograma no es el primero: el bucle salta')
+    if fin > ini + 1:
+        avisos.append(f'el final suena {fin - ini:.1f} dB por encima del principio (entregar con BUCLE=1)')
+    if cuadros:
+        hoja = Image.new('RGB', (ANCHO * COLUMNAS, (ALTO + 18) * FILAS), 'black')
+        g = ImageDraw.Draw(hoja)
+        for i, q in enumerate(cuadros):
+            X, Y = (i % COLUMNAS) * ANCHO, (i // COLUMNAS) * (ALTO + 18)
+            hoja.paste(Image.fromarray(q).resize((ANCHO, ALTO), Image.LANCZOS), (X, Y + 18))
+            g.text((X + 4, Y + 3), f'{dur * (i + .5) / (COLUMNAS * FILAS):.1f} s', fill='white')
+        hoja.save(a.hoja, quality=88)
+        print('Hoja:', a.hoja)
+    print('\n'.join(f'AVISO: {q}' for q in avisos) or 'Sin avisos.')
+
+
+if __name__ == '__main__':
+    main()

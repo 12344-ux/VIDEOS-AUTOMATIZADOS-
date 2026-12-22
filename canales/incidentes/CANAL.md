@@ -87,6 +87,6 @@ su sello).
 canales/preparar-corto.sh incidentes cortos/01-valentich
 python3 canales/incidentes/cortos/01-valentich/mapa.py
 python3 canales/businessformen/kit/montar.py --canal canales/incidentes cortos/01-valentich
-cd canales/incidentes/cortos/01-valentich/proyecto && ../../../../../video/hf.sh check --json
-../../../../../video/hf.sh render -o salida.mp4 --quality high --crf 20 --quiet
+(cd canales/incidentes/cortos/01-valentich/proyecto && ../../../../../video/hf.sh check --json)
+canales/entregar-corto.sh incidentes cortos/01-valentich valentich             # render, entrega y comprobaciones
 ```

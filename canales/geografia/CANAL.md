@@ -25,6 +25,6 @@ Por qué este nicho: `rastreador/informes/2026-10-30-hueco.md`. Cómo se escribe
 canales/preparar-corto.sh geografia cortos/01-chile                         # voz, música e imágenes
 python3 canales/geografia/cortos/01-chile/mapa.py                           # los mapas del vídeo
 python3 canales/businessformen/kit/montar.py --canal canales/geografia cortos/01-chile
-cd canales/geografia/cortos/01-chile/proyecto && ../../../../../video/hf.sh check --json
-../../../../../video/hf.sh render -o salida.mp4 --quality high --crf 20 --quiet
+(cd canales/geografia/cortos/01-chile/proyecto && ../../../../../video/hf.sh check --json)
+canales/entregar-corto.sh geografia cortos/01-chile chile                   # render, entrega y comprobaciones
 ```

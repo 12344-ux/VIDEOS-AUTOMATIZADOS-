@@ -288,6 +288,10 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   salía 5–6 dB más alto que el principio (el bucle saltaba) y el gancho, 2–4 dB más bajo que el resto. Los cortos se
   entregan con `BUCLE=1` (trata el sonido tres veces seguido y se queda el del medio). Un limitador con ganancia fija
   arreglaba el bucle, pero tenía que recortar unos 5 dB de los picos de la voz y el AAC acababa a −0,4 dBTP.
+- **Un corto se renderiza y se entrega con `canales/entregar-corto.sh <canal> cortos/<corto> <nombre>`**, que pone siempre `BUCLE=1 GRAVES=-20
+  PICO=-2`, comprueba el MP4 y transcribe lo que se oye. A mano, en el corto 24 se olvidaron dos de los tres.
+- **La voz se transcribe a ciegas antes de generar las imágenes** (`voz/oir.py`): «Caza. Lee.» se oía «casa» y «ley» (corto 25). Dos palabras
+  sueltas que en Colombia suenan igual, en una frase con contexto.
 
 ## Cómo decidir
 

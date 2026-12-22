@@ -67,6 +67,7 @@ idea difícil (engranajes, órbita, espirales, mapa, línea de tiempo). Todo se 
 | Motor de edición y motion | HyperFrames 0.8.216 + GSAP; WebGL con llvmpipe de Mesa | ✅ instalado y medido, `video/hf.sh` |
 | 2.5D y recortes | Depth Anything V2 Small, capas con OpenCV, BiRefNet lite | ✅ `imagen/profundidad.py`, `capas25d.py`, `recortar.py` |
 | Volumen de entrega | loudnorm en dos pasadas a −15 LUFS (los cortos, a −14 y con `BUCLE=1`: el bucle no salta) | ✅ `video/entregar.sh` |
+| Entrega de un corto | Render, entrega y comprobaciones del MP4 (formato, volumen, pico, silencios, bucle, hoja de fotogramas y lo que se oye, transcrito a ciegas) | ✅ `canales/entregar-corto.sh` |
 | Montaje de un vídeo largo | Kit del estilo A: capítulos desde una descripción anclada a la voz | ✅ `videos/anticitera/kit/montar.py` |
 | Lecho de música | Una pieza de MusicGen extendida a la duración de un tramo | ✅ `audio/lecho.py` |
 | Estilo de animación | A, editorial cinematográfico, elegido tras probar tres ([estilos/](estilos/README.md)) | ✅ elegido |
@@ -178,6 +179,7 @@ imagen/pruebas/             banco de pruebas: comparar modelos y montar hojas co
 voz/narrar.py               texto o guion → WAV + JSON con los tiempos de cada frase y palabra
 voz/alinear.py              tiempo de cada palabra de cualquier voz (alineación forzada)
 voz/supertonic_frases.py    síntesis con Supertonic-3 (la usa narrar.py)
+voz/oir.py                  transcribe a ciegas la voz (o la mezcla final) y avisa de las frases que no se entienden
 audio/musica_ia.py          música de fondo con MusicGen
 audio/efectos.py            busca y baja efectos de sonido CC0 (BigSoundBank)
 audio/tecleo.py             pista de máquina de escribir con teclas reales
@@ -187,6 +189,7 @@ audio/revisar_mezcla.py     cuánto suena cada efecto de un proyecto frente a la
 video/hf.sh                 HyperFrames con la configuración del entorno (WebGL con llvmpipe, 2 Chromium)
 video/chrome-llvmpipe.sh    Chrome para HyperFrames: WebGL en llvmpipe y la página en la CPU
 video/entregar.sh           versión de entrega: −15 LUFS y archivo más ligero
+video/revisar_entrega.py    comprueba el MP4 entregado (volumen, pico, silencios, bucle) y saca una hoja de fotogramas
 video/renderizar_canvas.mjs escena HTML animada → MP4
 video/plantilla_titulo.html plantilla de título animado
 video/relieve/              vuelos en 3D sobre el relieve real de cualquier sitio (Copernicus DEM), dibujados en la CPU
@@ -198,6 +201,7 @@ canales/supervivencia/      canal de prueba de historias reales de supervivencia
                             (con sus plantillas comunes en cortos/comun/)
 canales/RETENCION.md        cómo se escribe y se monta un corto para que se vea entero
 canales/preparar-corto.sh   fuentes, texturas, voz, música e imágenes de un corto de cualquier canal
+canales/entregar-corto.sh   render, entrega con los ajustes de los cortos y todas las comprobaciones, en un comando
 rastreador/                 nichos y vídeos que funcionan: tiktok.py (dataset), youtube.py (Shorts), desmontar.py; informes/
 docs/                       bitácora, investigaciones (imagen, edición y rastreador de nichos), estilo, entorno y resultados
 CLAUDE.md                   contexto e instrucciones para Claude en cada sesión
