@@ -1,0 +1,103 @@
+{
+ "_nota": "FLUX.3 Image Klein a 720 × 1280, ampliadas con EDSR a 1080 × 1920. Philippe Petit, sus amigos y los policías son personas reales: nunca de cara. Las torres, el cable, la flecha y el paseo son una maqueta en 3D a escala (recursos/torres.json), y lo de la revista y las naranjas se dibuja encima de sus planchas. El sujeto va por encima del subtítulo (del 61 al 69 % del alto).",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted cold colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "paris",
+   "semilla": 2701,
+   "prompt": "A narrow old street in Paris on a grey rainy morning in 1968: small vintage French cars parked along the sidewalk, a café with a red awning, grey zinc roofs, the Eiffel Tower pale in the mist far behind, two people with black umbrellas seen from behind in the middle distance, eye-level view, a wide empty foreground of wet shiny cobblestones, vertical composition"
+  },
+  {
+   "nombre": "dentista",
+   "semilla": 2702,
+   "prompt": "An old dentist's waiting room in Paris in 1968: one thin young man with messy reddish blond hair and a black turtleneck sweater, seen from behind, sits on a wooden chair in the middle distance, he presses his left hand against his swollen cheek and holds an open magazine in his right hand, dark green wallpaper, two empty chairs, a closed door with frosted glass, only one person, his back to the camera, no face visible, a wide empty foreground of worn wooden floor, vertical composition"
+  },
+  {
+   "nombre": "revista",
+   "semilla": 2703,
+   "prompt": "Top-down view of an old magazine lying open on a dark wooden table, two completely blank empty yellowed paper pages, nothing printed on the pages, soft window light from the left, slightly curled paper corners, the open magazine is very large, in the upper part of the picture, the plain dark wood of the table fills the bottom, nobody, no letters, vertical composition"
+  },
+  {
+   "nombre": "huida",
+   "semilla": 2704,
+   "prompt": "A thin young man with messy reddish blond hair, a black turtleneck sweater and brown trousers, seen from behind, full body in the middle distance, runs away down the middle of a sunny old Paris street in 1968, a torn magazine page flutters in his raised right hand, small vintage French cars, pigeons flying up, only one person, his back to the camera, no face visible, a wide empty foreground of sunny cobblestones, vertical composition"
+  },
+  {
+   "nombre": "prado",
+   "semilla": 2705,
+   "prompt": "A thin young man in black clothes, seen from behind, walks on a steel cable stretched between two wooden masts above a green meadow in the French countryside, he holds one long thin horizontal balancing pole with both hands, full body, high above the ground, old trees and morning mist behind, only one person, his back to the camera, no face visible, a wide green meadow far below him, vertical composition"
+  },
+  {
+   "nombre": "notredame",
+   "semilla": 2706,
+   "prompt": "Low angle view of the front of Notre-Dame cathedral in Paris in 1971 with its two square stone bell towers, one thin steel cable is stretched between the tops of the two towers, one tiny man in black walks on the cable holding one long thin horizontal pole, pale morning sky behind him, the tall stone facade with its rose window in shadow below, vertical composition"
+  },
+  {
+   "nombre": "sidney",
+   "semilla": 2707,
+   "prompt": "One of the big granite double towers of the Sydney Harbour Bridge in 1973 with the steel arch behind it, one thin steel cable is stretched between the tops of the two granite pylons, one tiny man in black walks on the cable holding one long thin horizontal pole, bright blue morning sky behind him, the blue water of the harbour far below, vertical composition"
+  },
+  {
+   "nombre": "obrero",
+   "semilla": 2708,
+   "prompt": "New York in 1974: a thin man in a white hard hat, a plaid work shirt and jeans, seen from behind, full body in the middle distance, carries a long cardboard tube on his shoulder and walks away into the entrance of a huge skyscraper under construction with very narrow vertical silver columns, other construction workers far away, only one person in the foreground, his back to the camera, no face visible, a wide empty foreground of dusty concrete floor, vertical composition"
+  },
+  {
+   "nombre": "periodista",
+   "semilla": 2709,
+   "prompt": "New York in 1974: a thin man in a beige trench coat and a hat, seen from behind, a camera hanging from his shoulder and a notebook in his left hand, full body in the middle distance, stands on the unfinished roof of a skyscraper between steel beams and looks over the hazy city far below, only one person, his back to the camera, no face visible, a wide empty foreground of bare concrete roof, vertical composition"
+  },
+  {
+   "nombre": "montacargas",
+   "semilla": 2710,
+   "prompt": "Inside a dark freight elevator of a skyscraper under construction at night in 1974: exactly three men in work clothes and white hard hats, seen from behind, stand around one huge heavy coil of thick grey steel cable on a wooden cart, one bare light bulb above them, metal mesh door, their backs to the camera, no faces visible, full bodies in the middle distance, a dark steel floor fills the foreground at the bottom, vertical composition"
+  },
+  {
+   "nombre": "lona",
+   "semilla": 2711,
+   "prompt": "The dark unfinished top floor of a skyscraper at night: a big grey canvas tarp covers two people who hide crouched on a steel beam, only the two shapes under the tarp can be seen, far behind them the small silhouette of a night guard with a bright flashlight, steel columns, city lights, dark concrete floor fills the foreground at the bottom, vertical composition"
+  },
+  {
+   "nombre": "arco",
+   "semilla": 2712,
+   "prompt": "Night on the edge of the roof of a very tall skyscraper: one man in black clothes, seen from behind, draws a long wooden bow and aims an arrow at the roof of another identical tall grey tower across the empty gap, thousands of small city lights far below, deep blue sky, only one person, his back to the camera, no face visible, full body in the middle distance, a dark flat gravel roof fills the foreground at the bottom, vertical composition"
+  },
+  {
+   "nombre": "pie",
+   "semilla": 3713,
+   "prompt": "First-person view looking straight down at one foot in a soft closed black leather ballet shoe and the hem of black trousers, the shoe covers the whole foot, it steps along one single thick taut steel cable that runs in a straight line from the bottom center to the top center of the picture, extremely high above the streets of Manhattan at dawn, tiny yellow taxis hundreds of meters below, soft morning haze, vertigo, only one cable, the shoe in the upper half of the picture, vertical composition"
+  },
+  {
+   "nombre": "multitud",
+   "semilla": 2714,
+   "prompt": "A crowded street in New York in the morning in 1974: many people in 1970s suits and dresses, all seen from behind, look up and point with their arms at the sky between two enormous silver skyscrapers with narrow vertical lines, yellow taxis stopped, their backs to the camera, no faces visible, the towers rise to the top of the picture, the dark backs of the people fill the foreground at the bottom, vertical composition"
+  },
+  {
+   "nombre": "esposado",
+   "semilla": 2716,
+   "prompt": "New York in 1974: a thin man in black clothes with his hands handcuffed behind his back, seen from behind, walks between two policemen in dark blue uniforms, in front of them a cheering crowd with raised arms and photographers with flashes, out of focus, their backs to the camera, no faces visible, medium shot, the handcuffs just above the middle of the picture, vertical composition"
+  },
+  {
+   "nombre": "microfonos",
+   "semilla": 2717,
+   "prompt": "New York in 1974: a thin man in black clothes with reddish blond hair, seen from behind, stands in front of a tight group of reporters who hold old microphones and tape recorders towards him, camera flashes, the reporters are blurred, his back to the camera, no faces visible, medium shot from the waist up, dark coats out of focus fill the foreground at the bottom, vertical composition"
+  },
+  {
+   "nombre": "parque",
+   "semilla": 2718,
+   "prompt": "Central Park in New York in summer 1974: a group of small children in colorful 1970s clothes sit on the grass, all seen from behind, and look up at a man in black who walks on a cable above a lake holding one long horizontal pole, green trees, skyscrapers behind the trees, warm afternoon light, their backs to the camera, no faces visible, the children in the middle distance, a wide empty foreground of green grass, vertical composition"
+  },
+  {
+   "nombre": "naranja",
+   "semilla": 2719,
+   "prompt": "One single whole ripe orange fruit with a small green leaf, perfectly round, floating in the exact center of the frame, pure solid black background, hard studio light from the upper left, detailed orange peel texture, nothing else, vertical composition"
+  },
+  {
+   "nombre": "catedral",
+   "semilla": 2720,
+   "prompt": "Night inside a huge dark gothic cathedral in 2024: one thin elderly man with short white hair and white clothes, seen from behind, walks on a steel cable high above the audience holding one long thin horizontal balancing pole, tall stone columns, a big round stained glass window glows blue and red behind him, warm spotlights, only one person on the cable, his back to the camera, no face visible, the man high in the picture, the dark blurred audience fills the foreground at the bottom, vertical composition"
+  }
+ ],
+ "cercas": [{"nombre": "prado_cerca", "de": "prado", "zoom": 1.2, "ox": 0.41, "oy": 1.0}, {"nombre": "obrero_cerca", "de": "obrero", "zoom": 1.2, "ox": 0.42, "oy": 1.0},
+  {"nombre": "montacargas_cerca", "de": "montacargas", "zoom": 1.25, "ox": 0.52, "oy": 1.0}, {"nombre": "multitud_cerca", "de": "multitud", "zoom": 1.15, "ox": 0.5, "oy": 1.0}]
+}

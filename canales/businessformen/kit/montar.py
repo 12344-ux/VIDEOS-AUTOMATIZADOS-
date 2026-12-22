@@ -411,6 +411,7 @@ def escribir(v):
     marca_css = open(propio('marca.css')).read()
     ayuda_js = open(os.path.join(AQUI, 'ayuda.js')).read()
     avisos, anfitriones = [], []
+    encima = max(30, len(v.escenas) + 1)   # los subtítulos (y sobre ellos, el grano): con la capa 30 fija, desde la escena 31 los tapaba la foto
     for i, e in enumerate(v.escenas):
         open(os.path.join(p, 'compositions', e['id'] + '.html'), 'w').write(comp_escena(v, e, marca_css, ayuda_js))
         # Cada escena, encima de la anterior (las transiciones las solapan) y en pistas alternas del Studio.
@@ -420,7 +421,7 @@ def escribir(v):
     if v.subs is not None:
         open(os.path.join(p, 'compositions', 'subs.html'), 'w').write(comp_subtitulos(v))
         anfitriones.append(f'<div id="h-subs" data-composition-id="subs" data-composition-src="compositions/subs.html" '
-                           f'data-start="0" data-duration="{v.dur}" data-track-index="2" data-track-kind="captions" style="z-index: 30"></div>')
+                           f'data-start="0" data-duration="{v.dur}" data-track-index="2" data-track-kind="captions" style="z-index: {encima}"></div>')
     frames = round(v.dur * 30)
     A, B = v.ancho, v.alto
     indice = f'''<!doctype html>
@@ -435,7 +436,7 @@ def escribir(v):
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ width: {A}px; height: {B}px; overflow: hidden; background: {CONF['fondo']}; }}
       #root {{ position: relative; width: {A}px; height: {B}px; overflow: hidden; background: {CONF['fondo']}; }}
-      #grano {{ position: absolute; inset: 0; background: url("assets/img/grano.png"); opacity: 0.05; mix-blend-mode: overlay; z-index: 50; pointer-events: none; }}
+      #grano {{ position: absolute; inset: 0; background: url("assets/img/grano.png"); opacity: 0.05; mix-blend-mode: overlay; z-index: {encima + 20}; pointer-events: none; }}
     </style>
   </head>
   <body>
@@ -494,6 +495,19 @@ def escribir(v):
     faltan = sorted(f for f in pedidas if not os.path.exists(os.path.join(a, f)))
     if faltan:
         avisos.append('faltan imágenes o vídeos (saldrían en negro): ' + ', '.join(f.split('/')[1] for f in faltan))
+    # Un vídeo que acaba antes que su escena la deja sin imagen los últimos fotogramas, y el check tampoco lo dice.
+    for e in v.escenas:
+        html = open(os.path.join(p, 'compositions', e['id'] + '.html')).read()
+        for f in sorted(set(re.findall(r'src="assets/video/([\w.-]+\.mp4)"', html))):
+            ruta, escena = os.path.join(a, 'video', f), e['hasta'] - e['desde']
+            if os.path.exists(ruta):
+                clip = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ruta],
+                                      capture_output=True, text=True).stdout.strip()
+                if not clip:
+                    avisos.append(f'{e["id"]}: el vídeo {f} no se puede leer (¿se está renderizando todavía?)')
+                elif float(clip) < escena - 0.01:
+                    clip = float(clip)
+                    avisos.append(f'{e["id"]}: el vídeo {f} dura {clip:.2f} s y la escena, {escena:.2f}: el final saldría en negro')
     return avisos
 
 

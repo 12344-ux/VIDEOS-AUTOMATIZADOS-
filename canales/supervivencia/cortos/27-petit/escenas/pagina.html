@@ -1,0 +1,57 @@
+<template>
+  <!-- La página de la revista (la plancha «revista», con las hojas en blanco): el dibujo de las dos torres que se van a construir en
+       Nueva York se traza a tinta, como en la noticia de 1968, y un lápiz une las dos azoteas. conf: modo (dibuja | cruza: ya está dibujado
+       y la línea del lápiz se vuelve el cable naranja, con él encima), x, y, ang, esc (dónde cae la hoja) y camara [e0, e1, x1, y1]. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .vista { transform-origin: 50% 38%; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.55) 0%, rgba(11, 10, 9, 0) 16%, rgba(11, 10, 9, 0) 54%, rgba(11, 10, 9, 0.36) 61%, rgba(11, 10, 9, 0.36) 69%, rgba(11, 10, 9, 0) 78%); }
+    #{{ID}} .tinta { fill: none; stroke: #2b2622; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+    #{{ID}} .fina { stroke-width: 2; opacity: 0.75; }
+    #{{ID}} .texto { fill: none; stroke: #4a423a; stroke-width: 5; opacity: 0.34; }
+    #{{ID}} .titular { font: 800 66px/1 "Barlow Condensed", sans-serif; fill: #2b2622; letter-spacing: 0.01em; }
+    #{{ID}} .lapiz { fill: none; stroke: #3b3b42; stroke-width: 6; stroke-linecap: round; }
+    #{{ID}} .acero { fill: none; stroke: #ff5e1a; stroke-width: 11; stroke-linecap: round; }
+    #{{ID}} .el { fill: #14110f; stroke: #14110f; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa vista">
+        <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+        <svg class="mapa" viewBox="0 0 1080 1920"><g class="hoja" style="mix-blend-mode: multiply"></g><g class="encima"></g></svg>
+      </div>
+      <div class="capa velo"></div>
+      <div class="capa techo"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const C = {{p:conf}}, NS = "http://www.w3.org/2000/svg", sitio = `translate(${C.x} ${C.y}) rotate(${C.ang}) scale(${C.esc})`;
+      const pon = (g, h) => { const e = document.createElementNS(NS, "g"); e.innerHTML = h; $(g).appendChild(e); return e; };
+      ["hoja", "encima"].forEach((k) => $("." + k).setAttribute("transform", sitio));
+      const cam = C.camara || [1, 1.08, 0, 0]; tl.fromTo($(".vista"), { scale: cam[0], x: 0, y: 0 }, { scale: cam[1], x: cam[2], y: cam[3], duration: DUR, ease: "none" }, 0);
+      // La hoja mide 600 × 800: titular, columnas de texto y las dos torres (de 100 de ancho, separadas 66: la proporción de verdad).
+      const trazo = (d, cl) => `<path class="${cl}" pathLength="100" stroke-dasharray="100 100" d="${d}" />`;
+      const torre = (x, y, an) => { let h = trazo(`M${x},700V${y}L${x + an * 0.62},${y - 13}L${x + an},${y + 4}V700M${x + an * 0.62},${y - 13}V700M${x},${y}L${x + an * 0.38},${y + 15}L${x + an},${y + 4}`, "tinta");
+        for (let i = 1; i < 12; i++) h += trazo(`M${x + an * i / 12},${y + 10 + (i % 3) * 3}V696`, "tinta fina"); return h; };
+      let casas = "M30,700", q = 30, r = 7; while (q < 570) { r = (r * 73 + 41) % 101; const a = 22 + r % 26, h = 24 + (r * 7) % 88; casas += `V${700 - h}H${q + a}V700`; q += a + 3; }
+      const texto = []; for (let i = 0; i < 5; i++) texto.push(`M40,${116 + i * 20}H${i === 4 ? 420 : 560}`);
+      const t0 = C.modo === "dibuja" ? w("dibujo") : -9, t1 = C.modo === "dibuja" ? w("torres", 2) - 0.35 : -9;
+      pon(".hoja", `<text class="titular" x="40" y="74">Nueva York: dos torres</text><path class="texto" d="${texto.join("")}" />`);
+      const g1 = pon(".hoja", torre(180, 262, 100)), g2 = pon(".hoja", torre(346, 252, 100)), g3 = pon(".hoja", trazo(casas, "tinta fina"));
+      if (C.modo === "dibuja") {
+        [[g1, t1], [g2, t1 + 0.3]].forEach(([g, t]) => g.querySelectorAll("path").forEach((p, i) => traza(p, t + (i ? 0.35 + 0.05 * i : 0), i ? 0.4 : 0.75)));
+        traza(g3.firstChild, t0 - 0.2, 0.9);
+        const l = pon(".encima", trazo("M280,258Q313,263 346,254", "lapiz")); traza(l.firstChild, w("York", 1) + 0.12, 0.35, "power1.inOut");
+      } else {
+        // El lápiz de 1968 se vuelve el cable, y él lo cruza.
+        pon(".encima", '<path class="lapiz" d="M280,258Q313,263 346,254" />'); const a = pon(".encima", trazo("M280,258Q313,263 346,254", "acero")), t = w("cruzarlas") - 0.35; traza(a.firstChild, t, 0.3, "power2.out");
+        const e = pon(".encima", '<path class="el" d="M0,-3L-4,-15L0,-27L5,-15L3,-3M0,-27V-41M-34,-29Q0,-37 34,-29" fill="none" /><circle class="el" cx="0" cy="-48" r="5" />');
+        alBuscar((x) => { const k = paso(x, t + 0.25, DUR - t - 0.3, "none"), X = 346 - 66 * k, u = (X - 280) / 66; e.setAttribute("transform", `translate(${X} ${258 * (1 - u) * (1 - u) + 526 * u * (1 - u) + 254 * u * u - 5}) scale(0.78)`); }); aparece(e, t + 0.2, 0.12);
+      }
+      fin();
+    })();
+  </script>
+</template>

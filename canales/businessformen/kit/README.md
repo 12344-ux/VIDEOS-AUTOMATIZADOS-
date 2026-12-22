@@ -19,7 +19,13 @@ cd canales/businessformen/videos/<vídeo>/proyecto && ../../../../../video/hf.sh
 - `videos/<vídeo>/escenas/*.html`: una plantilla por escena. Dentro, `{{ID}}`, `{{DUR}}`, `/*MARCA*/` (el CSS común,
   `marca.css`) y `/*AYUDA*/` (el JS común, `ayuda.js`): `w()`, `f()` y `serie()` dan los tiempos de las palabras en el
   tiempo de la escena; `sube()`, `entra()`, `aparece()`, `cuenta()`, `traza()`, `trocea()`, `cortina()` y `alBuscar()`
-  son las animaciones de la marca.
+  son las animaciones de la marca. Si un `w("palabra", n)` cae fuera de su escena (casi siempre, porque coge otra aparición de
+  la palabra), lo avisa en la consola del navegador y el `check` lo enseña como `console_warning`: con un tiempo negativo, GSAP corre todas
+  las animaciones de la escena y no se ve nada de lo que lleva encima.
+- `/*INCLUYE:x.js*/` mete un trozo común (`escenas/x.js` o `cortos/comun/x.js`). `comun/maqueta.js` (supervivencia) es lo que va encima de un
+  plano en 3D de `video/maqueta/`: rótulos, reglas y puntos que siguen a la maqueta con las posiciones que da `maqueta.py`.
+- Un vídeo dentro de una escena tiene que durar, como mínimo, lo que la escena: `montar.py` avisa si se queda corto (los últimos fotogramas
+  saldrían en negro) o si todavía se está renderizando.
 - `marca.css` y `ayuda.js`: lo que comparten todas las escenas.
 
 ## Cortos verticales, transiciones y 2.5D (sesión 4)
@@ -28,7 +34,7 @@ cd canales/businessformen/videos/<vídeo>/proyecto && ../../../../../video/hf.sh
   vertical y los subtítulos quemados (ver `../cortos/README.md`). `/*CORTO*/` mete `corto.css` en una plantilla.
 - `escena(…, entrada="cortina" | "barrido" | "subida" | {"tipo": "iris", "x": …, "y": …})`: la escena entra sobre la
   anterior, que sigue debajo mientras dura la transición (0,4–0,5 s; el anfitrión de la anterior se alarga). Cada escena
-  va encima de la anterior (`z-index`) y en pistas alternas del Studio. La entrada es un `clip-path` sobre la raíz de la
+  va encima de la anterior (`z-index`) y en pistas alternas del Studio; los subtítulos y el grano, por encima de todas, sean las que sean. La entrada es un `clip-path` sobre la raíz de la
   escena, así que no choca con los temblores (que mueven la raíz con `x`/`y`).
 - `profundidad(t0, d, {f1, s1, sx, sy, …})` en `ayuda.js`: el 2.5D por capas. La plantilla pone dos capas
   (`.fondo25` con `<n>_fondo.jpg` y `.frente25` con `<n>_frente.png`, de `imagen/capas25d.py`) y el frente se mueve más

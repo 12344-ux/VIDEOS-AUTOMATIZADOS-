@@ -6,7 +6,10 @@
       const w = (p, n = 1, fin = false) => {
         const l = W[limpia(p)];
         if (!l || !l[n - 1]) throw new Error(`{{ID}}: no está «${p}» (${n})`);
-        return l[n - 1][fin ? 1 : 0] - T0;
+        // Fuera de la escena casi siempre es otra aparición de la palabra. Y un tween en tiempo negativo corre los demás: GSAP retrasa lo ya puesto.
+        const t = l[n - 1][fin ? 1 : 0] - T0;
+        if (t < -1 || t > DUR + 1) console.warn(`{{ID}}: w("${p}", ${n}) cae a ${t.toFixed(1)} s de una escena de ${DUR} s`);
+        return t;
       };
       const f = (p, n = 1) => w(p, n, true);
       // serie("palabra", k, n): el comienzo de las k palabras seguidas desde la aparición n de esa palabra.

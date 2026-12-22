@@ -18,7 +18,7 @@ más»; la llevan también las versiones m2 de Coca-Cola y Kodak (`montar.py --v
 
 **Dos canales nuevos en prueba, elegidos con el rastreador:** geografía con mapas animados y historias reales de
 supervivencia, cada uno con su marca y su voz, para Shorts y Reels. Su primer corto de cada uno está hecho:
-«¿Por qué Chile es tan largo?» (60 s, `canales/geografia/cortos/01-chile/`) y, en supervivencia, veinticinco: «La chica que
+«¿Por qué Chile es tan largo?» (60 s, `canales/geografia/cortos/01-chile/`) y, en supervivencia, veintisiete: «La chica que
 cayó del cielo» (69 s), «60 horas bajo el mar» (69 s), «438 días a la deriva» (67 s), «Dado por muerto en el Everest»
 (Lincoln Hall, 78 s), «69 días bajo tierra» (los 33 de Chile, 80 s), «9 días en el Sahara» (Mauro Prosperi, 73 s),
 «80 minutos bajo el hielo» (Anna Bågenholm, 66 s), «Cortó la cuerda» (Joe Simpson, 72 s) y, para la audiencia
@@ -33,7 +33,9 @@ bombas atómicas» (Tsutomu Yamaguchi, Hiroshima y Nagasaki, 1945, 84 s), en `ca
 con la estrategia de retención de [canales/RETENCION.md](canales/RETENCION.md) y el sonido medido antes de renderizar.
 Desde el 22-dic el canal cuenta también las de quienes se arriesgaron y no volvieron (dan el doble de comentarios, medido en
 YouTube): «75 años perdido en el Everest» (George Mallory, 1924, 82 s), con el Everest en 3D dibujado desde su relieve real
-(`video/relieve/`), y «113 días solo en Alaska» (Chris McCandless, 1992, 81 s), con el mapa de verdad que él no llevaba.
+(`video/relieve/`); «113 días solo en Alaska» (Chris McCandless, 1992, 81 s), con el mapa de verdad que él no llevaba; «27 horas cabeza
+abajo» (John Jones, la cueva Nutty Putty, 2009, 86 s), y, de los que se arriesgaron y volvieron, «410 metros, sin red» (Philippe Petit entre las
+Torres Gemelas, 1974, 85 s), los dos con maquetas en 3D a escala (`video/maqueta/`).
 
 **Un tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`): casos reales que nadie ha explicado, como
 expedientes numerados, con su marca (negro, blanco frío y el verde de una pantalla de radar), la voz M5 y el visor en cada
@@ -179,6 +181,7 @@ imagen/pruebas/             banco de pruebas: comparar modelos y montar hojas co
 voz/narrar.py               texto o guion → WAV + JSON con los tiempos de cada frase y palabra
 voz/alinear.py              tiempo de cada palabra de cualquier voz (alineación forzada)
 voz/supertonic_frases.py    síntesis con Supertonic-3 (la usa narrar.py)
+voz/pausas.py               alarga o acorta las pausas de una voz ya generada, sin volver a generarla ni a alinearla
 voz/oir.py                  transcribe a ciegas la voz (o la mezcla final) y avisa de las frases que no se entienden
 audio/musica_ia.py          música de fondo con MusicGen
 audio/efectos.py            busca y baja efectos de sonido CC0 (BigSoundBank)
@@ -193,6 +196,7 @@ video/revisar_entrega.py    comprueba el MP4 entregado (volumen, pico, silencios
 video/renderizar_canvas.mjs escena HTML animada → MP4
 video/plantilla_titulo.html plantilla de título animado
 video/relieve/              vuelos en 3D sobre el relieve real de cualquier sitio (Copernicus DEM), dibujados en la CPU
+video/maqueta/              maquetas en 3D a escala, dibujadas en la CPU: una cueva por dentro (cueva.c) y las Torres Gemelas (torres.c)
 estilos/                    las tres pruebas de estilo en HyperFrames y su preparar.sh
 videos/anticitera/          el primer vídeo: guion, prompts, preparar-apertura.sh y la apertura en HyperFrames
 canales/businessformen/     el primer canal: marca, kit de montaje (montar.py, también para los demás canales), vídeos y cortos

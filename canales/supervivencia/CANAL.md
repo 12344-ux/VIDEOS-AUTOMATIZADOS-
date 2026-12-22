@@ -35,7 +35,8 @@ español en el mes, de 1.100 vistas). El 23 (21-dic), otra vez con la clave de Y
 Yamaguchi, el ingeniero que sobrevivió a las bombas de Hiroshima y de Nagasaki. Junta las dos cosas, la demanda en español
 (717.000 vistas en un Short, 24,6 veces su canal) y el hueco con el inglés (21,7 M y 11,3 M), y estrena escenario. El 24 (22-dic)
 abre la línea de los que no volvieron (más abajo): George Mallory en el Everest, el hueco; el 25, del mismo día, es el de demanda
-probada: Chris McCandless en Alaska.
+probada: Chris McCandless en Alaska. El 26 y el 27, también del 22-dic, enseñan los dos finales de la línea nueva con la misma receta: John Jones en la
+cueva Nutty Putty (no vuelve) y Philippe Petit sobre un cable entre las Torres Gemelas (vuelve). Al publicarlos, comparar sus comentarios.
 
 ## Línea nueva: los que se arriesgaron, y los que no volvieron (22-dic-2026)
 
@@ -56,13 +57,15 @@ Por historia, en comentarios por 1.000 vistas:
 | Historia | Comentarios | Lo más visto | Para qué |
 | --- | --- | --- | --- |
 | Chris McCandless («Hacia rutas salvajes») | 1,08 en español | 1,43 M en español; 14 de 24 pasan de 3 veces su canal | demanda (corto 25) |
-| Nutty Putty (la cueva, John Jones) | 0,77 en español | 1,40 M en español | demanda |
+| Nutty Putty (la cueva, John Jones) | 0,77 en español | 1,40 M en español; 35,0 M en inglés | demanda (corto 26) |
+| Alex Honnold (El Capitán, sin cuerda) | 0,76 en español | 15,85 M en español; 17 de 32 pasan de 20.000 vistas | demanda: la candidata más fuerte |
 | John Allen Chau (Sentinel del Norte) | 0,66 en español | 441.000 en español | demanda |
 | George Mallory (Everest, 1924) | 0,53 en inglés | 2,79 M en inglés; en español, un solo Short de 1.000 vistas | **hueco** (corto 24) |
 | Timothy Treadwell (el hombre de los osos) | 0,43 en español | 1,5 M | demanda |
+| Philippe Petit (las Torres Gemelas, 1974) | 0,43 en inglés, 0,27 en español | 19,6 M en inglés; 726.000 en español, 42 veces su canal | **hueco** (corto 27; este vuelve) |
 | Los muertos del Everest | 0,34 en español | 772.000 en 93 días, en un canal de 1.100 suscriptores | tema en alza |
 
-Flojas o gastadas: Maurice Wilson, Toni Kurz, Franz Reichelt, el barril del Niágara, el Titan. Descartada por reciente y
+Flojas o gastadas: Evel Knievel, el globo de Andrée, Percy Fawcett, Joshua Slocum, Maurice Wilson, Toni Kurz, Franz Reichelt, el barril del Niágara, el Titan. Descartada por reciente y
 privada: la escaladora de los selfies.
 
 **Cómo se cuentan** (además de las reglas de siempre):

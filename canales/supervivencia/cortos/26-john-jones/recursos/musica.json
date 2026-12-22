@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Las dos piezas salieron en un lote de cuatro con las del corto 27 (la 1 y la 2 de esa semilla).",
+ "semilla": 261,
+ "candidatas": [
+  "documentary music, solo piano and high strings, slow, tense and hushed, a held breath deep underground, sorrow and quiet hope, steady and continuous, no drums, 60 bpm",
+  "documentary music, solo piano and high strings, slow, dark and intimate, waiting through a long night, fragile hope, steady and continuous, no drums, 66 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 86.5,
+  "entrada": 0,
+  "recorte": 1.42,
+  "comprimir": 3,
+  "umbral": -34,
+  "inicio": 0,
+  "_por_que": "La 1 es turbia en un móvil (el 94 % de la energía por debajo de 500 Hz); la 2, un piano en re menor pareja y con el 38 % entre 500 y 2.000 Hz. A 66 por minuto, su compás dura 3,64 s: con 1,42 s de recorte y 3 de cruce, cada vuelta son siete compases (25,48 s)."
+ }
+}

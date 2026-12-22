@@ -1,0 +1,92 @@
+{
+ "_nota": "FLUX.3 Image Klein a 720 × 1280, ampliadas con EDSR a 1080 × 1920. John Jones, su familia, los rescatistas y los dos jóvenes de 2004 son personas reales: nunca de cara. Nada de su cuerpo ni de la agonía: los que lo intentan, la cuerda, la polea, la entrada sellada. La cueva por dentro es una maqueta en 3D (recursos/cueva.json). El sujeto va por encima del subtítulo (del 61 al 69 % del alto).",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted cold colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "rescate",
+   "semilla": 2602,
+   "prompt": "Night on a bare rocky desert hill: dozens of cave rescuers in orange and red jackets and white helmets with headlamps, all seen from behind, gathered around a small dark hole in the ground, bright portable floodlights on tripods, ambulances and police cars with blue and red lights far behind, thin patches of snow, cold breath in the air, dark night sky in the upper third of the frame, the people in the middle of the frame, the lower third is only dark rocky ground, no faces visible, vertical composition"
+  },
+  {
+   "nombre": "cuerda",
+   "semilla": 2603,
+   "prompt": "Close-up inside a tight cave tunnel: two gloved hands of a rescuer pulling hard on a taut orange climbing rope that goes down into a dark hole in the rock, dust floating in the beam of a headlamp, the hands and the rope in the upper half of the frame, the whole lower half of the frame is only dark rough rock, no face visible, vertical composition"
+  },
+  {
+   "nombre": "colina",
+   "semilla": 2604,
+   "prompt": "Wide view of a bare low rocky hill in the Utah desert at dusk in late November, dry yellow grass and thin patches of snow, two pickup trucks parked at the foot of the hill with their headlights on, a short line of small people with headlamps walking up the hill, seen from far away, a big purple and orange sky in the upper half of the frame, vertical composition"
+  },
+  {
+   "nombre": "medico",
+   "semilla": 2605,
+   "prompt": "A young man in a white medical coat seen from behind, standing in front of a hospital window at sunrise, holding up a red anatomical model of a human heart in his raised right hand and looking at it, colorful children's drawings pinned on the wall at the left, only one person, his back to the camera, no face visible, the man and the heart in the upper half of the frame, the lower third is only dark floor, vertical composition"
+  },
+  {
+   "nombre": "familia",
+   "semilla": 2606,
+   "prompt": "A young family seen from behind walking away on a quiet suburban street in autumn at golden hour: exactly three people, one tall man in a dark jacket with a very small girl sitting on his shoulders, and next to him one pregnant woman with long brown hair in a long beige coat holding his arm, orange fallen leaves on the ground, their backs to the camera, no faces visible, the family in the upper half of the frame, the lower third is only wet asphalt with leaves, vertical composition"
+  },
+  {
+   "nombre": "entrada",
+   "semilla": 2607,
+   "prompt": "Night on a rocky hilltop: two young men in jeans, jackets and white helmets with headlamps kneel at the edge of a narrow dark hole in the rocky ground, seen from behind, one of them shines a flashlight down into the hole, a few friends with headlamps wait standing behind them in the dark, stars in the sky, the people in the upper half of the frame, the hole in the middle of the frame, the lower third is only dark rock, no faces visible, vertical composition"
+  },
+  {
+   "nombre": "ninos",
+   "semilla": 2608,
+   "prompt": "Two small boys with flashlights and their father, exactly three people, seen from behind, standing hand in hand in the tall mouth of a cave in the 1990s, warm sunlight behind them, their long shadows going into the dark cave, nostalgic faded warm colors, their backs to the camera, no faces visible, the three figures in the upper half of the frame, the lower third is only sandy cave floor, vertical composition"
+  },
+  {
+   "nombre": "agujero",
+   "semilla": 2609,
+   "prompt": "Inside a cave: a man in jeans, a brown jacket and a white helmet with a headlamp, on his hands and knees, seen from behind, looks into a small round dark hole at the bottom of a rough limestone wall, the hole is barely wider than his shoulders, his lamp lights the first meter of the narrow tunnel, only one person, no face visible, the man and the hole in the upper half of the frame, the lower third is only dusty rock floor, vertical composition"
+  },
+  {
+   "nombre": "hermano",
+   "semilla": 2610,
+   "prompt": "Inside an extremely tight cave tunnel: a man in a grey jacket and a white helmet with a headlamp lies flat on his stomach, seen from behind, and stretches one arm forward and down into a dark narrow crack in the rock, his lamp lights the rough brown walls that almost touch his back, dust in the light, only one person, no face visible, the man in the upper half of the frame, the lower third is only dark rock, vertical composition"
+  },
+  {
+   "nombre": "atasco",
+   "semilla": 2601,
+   "prompt": "Inside a cave: the legs of a teenage boy in dusty blue jeans and dirty white sneakers stick out of a very narrow dark crack in a rough brown limestone wall, the rest of his body is hidden inside the rock, the beam of a headlamp from the left lights the sneakers and the dust in the air, nobody else, the crack and the sneakers in the upper half of the frame, the lower third is only dusty rock floor, vertical composition"
+  },
+  {
+   "nombre": "jovenes",
+   "semilla": 2611,
+   "prompt": "Exactly two teenage boys wrapped in grey wool blankets sit side by side on a rock on a desert hilltop at sunrise, seen from behind, messy dusty hair, two white caving helmets on the ground beside them, a warm golden sun rising over far away mountains, a feeling of relief, their backs to the camera, no faces visible, the two boys in the upper half of the frame, the lower third is only dry ground, vertical composition"
+  },
+  {
+   "nombre": "polea",
+   "semilla": 2612,
+   "prompt": "Close-up of one steel climbing pulley hanging from a bolt drilled into the rough limestone ceiling of a cave, a taut orange rope running through the pulley and going down into the dark, rock dust floating in the beam of a headlamp, the pulley in the upper half of the frame, the whole lower half of the frame is only dark empty cave, nobody, vertical composition"
+  },
+  {
+   "nombre": "radio",
+   "semilla": 2613,
+   "prompt": "Night on a cold desert hill: a young woman with long brown hair and a grey blanket over her shoulders, seen from behind, holds a black police radio next to her ear, in front of her the blurred warm lights of rescuers and ambulances, only one person in the foreground, her back to the camera, no face visible, the woman in the upper half of the frame, the lower third is only dark blanket and night, vertical composition"
+  },
+  {
+   "nombre": "vencidos",
+   "semilla": 2614,
+   "prompt": "Late at night on a bare rocky desert hill: five exhausted cave rescuers in dusty orange jackets sit on the ground in one row with their heads down, seen from behind, their white helmets off and resting on the ground beside them, muddy ropes, the pale light of a floodlight from the right, cold breath in the air, a feeling of grief, their backs to the camera, no faces visible, the rescuers in the upper half of the frame, the lower third is only dark rocky ground, vertical composition"
+  },
+  {
+   "nombre": "despedida",
+   "semilla": 2625,
+   "prompt": "Wide shot from behind at dawn: six adults in dark winter coats stand close together with their arms around each other on the crest of a bare desert hill, in the middle distance, in front of them a pale cold sunrise over far blue mountains, their backs to the camera, no faces visible, a wide empty foreground of thin snow and dry grass leads up to them, one single scene, vertical composition"
+  },
+  {
+   "nombre": "sellada",
+   "semilla": 2626,
+   "prompt": "Dusk on a rocky desert hilltop: a flat solid slab of smooth grey concrete is set into the ground between the rocks like a closed lid, a small bunch of white flowers lies in the middle of the concrete, eye-level view from a few steps away, behind it the wide dark desert and far blue mountains under a pale sky, thin snow between the rocks, nobody, a wide foreground of dry grass and stones, one single scene, vertical composition"
+  },
+  {
+   "nombre": "bebe",
+   "semilla": 2617,
+   "prompt": "Close-up of the tiny hand of a newborn baby holding one finger of an adult woman's hand, soft warm morning light, white cotton blanket, the two hands in the upper half of the frame, the whole lower half of the frame is only white blanket out of focus, no faces visible, vertical composition"
+  }
+ ],
+ "cercas": [{"nombre": "colina_cerca", "de": "colina", "zoom": 1.5, "ox": 0.5, "oy": 0.75}, {"nombre": "radio_cerca", "de": "radio", "zoom": 1.55, "ox": 0.59, "oy": 0.0}]
+}

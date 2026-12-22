@@ -1,0 +1,40 @@
+<template>
+  <!-- Tres naranjas en el aire (la plancha «naranja», recortada en naranja_frente.png por recortes.py), en la cascada de tres de un malabarista: cada una vuela de
+       una mano a la otra y espera su turno. conf: textos [[html, "palabra", n], …], que se teclean arriba (las naranjas, más abajo y más
+       pequeñas); una (n): la primera ya vuela al empezar, y las otras dos entran con el «tres» de la voz. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .noche { background: radial-gradient(circle at 50% 40%, #2a2420 0%, #14110f 45%, #0b0a09 80%); }
+    #{{ID}} .bola { position: absolute; left: 0; top: 0; width: 390px; height: 390px; margin: -195px 0 0 -195px; visibility: hidden; }   /* la fruta, 300: en la imagen queda sitio para la hoja */
+    #{{ID}} .bola img { width: 100%; height: 100%; display: block; }
+    #{{ID}} .dicho { position: absolute; left: 80px; width: 920px; font: 400 57px/1.24 "Special Elite", monospace; letter-spacing: 0; white-space: nowrap; text-shadow: 0 3px 22px rgba(0, 0, 0, 0.9); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa noche"></div>
+      <div class="bola"><img src="assets/img/naranja_frente.png" alt="" /></div>
+      <div class="bola"><img src="assets/img/naranja_frente.png" alt="" /></div>
+      <div class="bola"><img src="assets/img/naranja_frente.png" alt="" /></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const C = {{p:conf}}, VU = 0.62, ES = 0.20, X = 262, Y = C.textos ? 950 : 890, ALTURA = C.alto || 560, TA = C.textos ? 0.78 : 1;   // vuelo y espera en la mano, en segundos
+      // La bola i en el segundo t: en cada medio ciclo vuela de una mano a la otra y luego se queda en ella, bajando un poco.
+      const bolas = $$(".bola"), va = (i, t) => {
+        const c = VU + ES, p = t / c + i * 2 / 3 + 20, m = Math.floor(p), f = (p - m) * c, s = m % 2 ? 1 : -1;
+        if (f < VU) { const k = f / VU; return [540 + s * (X - 2 * X * k), Y - 4 * ALTURA * k * (1 - k), k]; }
+        const k = (f - VU) / ES; return [540 - s * (X - 46 * Math.sin(Math.PI * k)), Y + 34 * Math.sin(Math.PI * k), 1];
+      };
+      alBuscar((t) => bolas.forEach((b, i) => { const [x, y] = va(i, t); b.style.transform = `translate(${x}px, ${y}px) rotate(${(t * 150 * (i % 2 ? -1 : 1) + i * 120).toFixed(1)}deg) scale(${TA})`; }));
+      bolas.forEach((b, i) => { const t = C.una && i ? w("tres", C.una) - 0.25 + 0.16 * i : -1; if (t < 0.02) gsap.set(b, { autoAlpha: 1 }); else tl.fromTo(b, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08 }, t); });
+      (C.textos || []).forEach(([html, p, n], i) => {
+        const e = document.createElement("div"); e.className = "dicho"; e.style.top = 214 + 92 * i + "px"; RAIZ.appendChild(e); const t = w(p, n) - 0.05, d = html.length * 0.036;
+        alBuscar((x) => { e.innerHTML = html.slice(0, Math.round(html.length * Math.min(1, Math.max(0, (x - t) / d)))); });
+      });
+      fin();
+    })();
+  </script>
+</template>

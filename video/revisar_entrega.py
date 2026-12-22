@@ -6,6 +6,9 @@ primero y el volumen de los dos extremos) y una hoja con 40 fotogramas para mira
 
 Avisa de lo que se sale: el pico por encima de −1 dBTP, más de 1 LU del volumen pedido, silencios de más de 0,25 s, o un bucle que salta. En el
 bucle cuenta la mediana de la diferencia entre fotogramas: si solo cambia el texto (una pregunta al final y el gancho al principio), no se mueve.
+Si se mueve, dice cuántos píxeles se ha corrido el encuadre: con 0, la cámara empalma y lo que cambia es la escena (una lámpara que se enciende).
+
+También dice los tramos muy oscuros (menos de 32 de 255 de media y nada que destaque): en el monitor se ven y en un móvil a medio brillo, no.
 """
 import argparse
 import json
@@ -22,6 +25,35 @@ COLUMNAS, FILAS, ANCHO, ALTO = 10, 4, 216, 384
 def ffmpeg(*a, bruto=False):
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', *a], capture_output=True)
     return r.stdout if bruto else r.stderr.decode('utf-8', 'ignore')
+
+
+def corrido(a, b):
+    """Cuántos píxeles se corre el encuadre de un fotograma al otro: correlación de fase en seis trozos por debajo del titular (la mediana)."""
+    H, W = a.shape[:2]
+    largo = []
+    for y in (0.36, 0.68):
+        for x in (0.02, 0.34, 0.66):
+            p, q = (np.asarray(m[int(H * y):int(H * y) + H * 3 // 10, int(W * x):int(W * x) + W // 3].mean(2), np.float32) for m in (a, b))
+            v = np.outer(np.hanning(p.shape[0]), np.hanning(p.shape[1]))
+            f = np.fft.rfft2((p - p.mean()) * v) * np.conj(np.fft.rfft2((q - q.mean()) * v))
+            r = np.fft.irfft2(f / (np.abs(f) + 1e-6), p.shape)
+            d = [k - n if k > n // 2 else k for k, n in zip(np.unravel_index(r.argmax(), r.shape), r.shape)]
+            largo.append(float(np.hypot(*d)))
+    return float(np.median(largo))
+
+
+def oscuros(mp4):
+    """Los tramos en que la imagen es casi negra, como [(desde, hasta, media)], mirando dos fotogramas por segundo."""
+    b = ffmpeg('-i', mp4, '-an', '-vf', 'fps=2,scale=108:192:flags=area', '-f', 'rawvideo', '-pix_fmt', 'gray', '-', bruto=True)
+    q = np.frombuffer(b, np.uint8).reshape(-1, 108 * 192).astype(float)
+    tramos = []
+    for i, (m, p) in enumerate(zip(q.mean(1), np.percentile(q, 90, axis=1))):
+        if m < 32 and p < 60:
+            if tramos and tramos[-1][1] == i / 2:
+                tramos[-1] = (tramos[-1][0], i / 2 + .5, min(tramos[-1][2], m))
+            else:
+                tramos.append((i / 2, i / 2 + .5, m))
+    return tramos
 
 
 def main():
@@ -45,6 +77,7 @@ def main():
         return foto('-ss', f'{t:.3f}', '-i', a.mp4, '-frames:v', '1')
 
     with ThreadPoolExecutor(4) as ex:
+        negro = ex.submit(oscuros, a.mp4)
         ebu = ex.submit(ffmpeg, '-i', a.mp4, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-')
         mudo = ex.submit(ffmpeg, '-i', a.mp4, '-vn', '-af', 'silencedetect=noise=-50dB:d=0.25', '-f', 'null', '-')
         primero, ultimo = ex.submit(en, 0.0), ex.submit(foto, '-sseof', '-0.2', '-i', a.mp4)
@@ -68,9 +101,15 @@ def main():
     print(f'Bucle: del último fotograma al primero, {dif.mean():.1f} de 255 de media y {np.median(dif):.0f} de mediana · '
           f'primer 1,5 s, {ini:.1f} dB; último, {fin:.1f} dB')
     if np.median(dif) > 6:
-        avisos.append('el último fotograma no es el primero: el bucle salta')
+        px = corrido(ultimo.result(), primero.result())
+        if px <= 1.5:
+            print('Bucle: el encuadre es el mismo; cambia la escena. Mirar que sea a propósito.')
+        else:
+            avisos.append(f'el último fotograma no es el primero: el bucle salta (el encuadre se corre unos {px:.0f} px)')
     if fin > ini + 1:
         avisos.append(f'el final suena {fin - ini:.1f} dB por encima del principio (entregar con BUCLE=1)')
+    if negro.result():
+        print('Muy oscuro (mirarlo en pequeño y ver que sea a propósito): ' + ', '.join(f'{d:.1f}–{h:.1f} s ({m:.0f})' for d, h, m in negro.result()))
     if cuadros:
         hoja = Image.new('RGB', (ANCHO * COLUMNAS, (ALTO + 18) * FILAS), 'black')
         g = ImageDraw.Draw(hoja)

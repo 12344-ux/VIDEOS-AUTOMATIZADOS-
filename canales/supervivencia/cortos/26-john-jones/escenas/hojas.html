@@ -1,0 +1,49 @@
+<template>
+  <!-- El hueco de 46 × 25 cm con John dentro, de cabeza hacia la cámara (la maqueta: maqueta.sh, img/hueco.jpg), y dos hojas de papel
+       carta (21,6 × 27,9 cm) que, juntas, lo tapan. Todo a la misma escala: K píxeles por centímetro, con el centro en CX, CY. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .vista { transform-origin: 50% 33%; }
+    #{{ID}} .medida { fill: none; stroke: #f2ede4; stroke-width: 7; stroke-linecap: square; }
+    #{{ID}} .cota { font: 800 110px/1 "Barlow Condensed", sans-serif; fill: #f2ede4; paint-order: stroke; stroke: rgba(11, 10, 9, 0.9); stroke-width: 14px; }
+    #{{ID}} .hoja { fill: #f4f0e6; }
+    #{{ID}} .renglones { fill: none; stroke: #b9c4d6; stroke-width: 3; }
+    #{{ID}} .margen { fill: none; stroke: #e2a39a; stroke-width: 3; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa vista">
+        <img class="foto" src="assets/img/hueco.jpg" alt="" />
+        <div class="capa velo"></div>
+        <svg class="mapa" viewBox="0 0 1080 1920">
+          <defs><filter id="{{ID}}-sombra" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000" flood-opacity="0.65" /></filter></defs>
+          <g class="papel"></g>
+          <g class="cotas"></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const K = 17.42, CX = 540, CY = 640, AN = 46 * K, AL = 25 * K, NS = "http://www.w3.org/2000/svg";
+      const pon = (g, h) => { const e = document.createElementNS(NS, "g"); e.innerHTML = h; $(g).appendChild(e); return e; };
+      tl.fromTo($(".vista"), { scale: 1.0 }, { scale: 1.06, duration: DUR, ease: "none" }, 0);
+      const x0 = CX - AN / 2, x1 = CX + AN / 2, y0 = CY - AL / 2 - 56, yb = CY + AL / 2;
+      const an = pon(".cotas", `<path class="medida" d="M${x0},${y0 - 20}v40M${x0},${y0}H${x1}M${x1},${y0 - 20}v40" /><text class="cota num" x="${CX}" y="${y0 - 34}" text-anchor="middle">46 cm</text>`);
+      const al = pon(".cotas", `<text class="cota num" x="${CX}" y="${yb + 176}" text-anchor="middle">25 cm de alto</text>`);
+      aparece(an, 0.05, 0.12); aparece(al, w("encajado") - 0.05, 0.15);   // se quedan: las hojas caben entre las dos medidas
+      // Las dos hojas, una de cada lado, hasta juntarse en el centro. («dos» es el segundo de la voz: el primero es el de 2009.)
+      const HA = 21.6 * K, HL = 27.9 * K, t2 = w("dos", 2);
+      [[-1, t2 - 0.12], [1, w("hojas") - 0.1]].forEach(([lado, t]) => {
+        const x = lado < 0 ? CX - HA : CX, y = CY - HL / 2; let r = "";
+        for (let i = 1; i < 13; i++) r += `M${x},${(y + 44 + i * 34).toFixed(1)}h${HA}`;
+        const h = pon(".papel", `<g filter="url(#{{ID}}-sombra)"><rect class="hoja" x="${x}" y="${y}" width="${HA}" height="${HL}" /></g><path class="renglones" d="${r}" /><path class="margen" d="M${x + 62},${y}v${HL}" />`);
+        tl.fromTo(h, { x: lado * 900, rotation: lado * 9, svgOrigin: `${CX} ${CY}`, autoAlpha: 1 }, { x: lado * 50, rotation: lado * 2.4, duration: 0.5, ease: "power3.out" }, t);
+        tl.to(h, { x: lado * 1.5, rotation: 0, duration: 0.24, ease: "power2.in" }, w("juntas") - 0.1);
+      });
+      fin();
+    })();
+  </script>
+</template>

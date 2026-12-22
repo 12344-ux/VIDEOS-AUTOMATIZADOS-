@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Salieron en un lote de cuatro con las del corto 26, con su semilla: son la 3 y la 4.",
+ "semilla": 261,
+ "candidatas": [
+  "documentary music, solo piano and high strings, slow French waltz, wonder and vertigo, a man walking in the sky at dawn, light and dreamy, steady and continuous, no drums, 84 bpm",
+  "documentary music, solo piano and high strings, elegant impressionist piano, floating and curious, quiet daring, steady and continuous, no drums, 76 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 86,
+  "entrada": 0,
+  "recorte": 7.86,
+  "comprimir": 3,
+  "umbral": -26,
+  "inicio": 0,
+  "_por_que": "La 1 lleva el 43 % de la energía bajo 150 Hz y se queda casi callada del segundo 22 al 28; la 2, un vals de piano sin graves y con el 20 % entre 500 y 2.000 Hz, que se apaga desde el 22: ahí se corta. Su compás de tres dura 2,38 s: con 7,86 s de recorte y 3 de cruce, cada vuelta son ocho (19,04 s)."
+ }
+}

@@ -2,7 +2,7 @@
   <!-- Plantilla común del canal: una imagen a sangre con su cámara y lo que pasa encima, anclado a las palabras de la voz.
        Todo va en el parámetro conf (JSON) de montaje.py:
          foto, camara [escala0, escala1, x1, y1], origen, brillo, techo (oscurece el cielo), lluvia, destellos [ancla…],
-         temblores [ancla…], nieve {n, vx, vy, alfa} (ventisca.js), agua {en, hasta, y} (el agua sube hasta y), haz {en} (una linterna que entra),
+         fogonazos [[ancla, x, y]…] (el flash de una cámara de la foto, en ese punto de la plancha), temblores [ancla…], nieve {n, vx, vy, alfa} (ventisca.js), agua {en, hasta, y} (el agua sube hasta y), haz {en} (una linterna que entra),
          cuenta {etiqueta, x, y, pasos [[valor, ancla]…]} y textos [{html, clase, x, y, ancho, tam, centro, en, modo, sale}…]
        Un ancla es un número (segundos desde que empieza la escena) o ["palabra", n, desfase] (["palabra", n, d, "fin"]:
        desde que acaba). La palabra, una sola (el w() de JavaScript no acepta dos).
@@ -21,6 +21,8 @@
     #{{ID}} .haz { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; visibility: hidden; mix-blend-mode: screen;
       background: radial-gradient(ellipse 420px 560px at 50% 45%, rgba(235, 245, 255, 0.42) 0%, rgba(200, 225, 240, 0.16) 45%, rgba(0, 0, 0, 0) 75%); }
     #{{ID}} .flash { background: #f4f6ff; opacity: 0; }
+    #{{ID}} .fogonazo { position: absolute; left: -600px; top: -600px; width: 1200px; height: 1200px; opacity: 0; mix-blend-mode: screen; pointer-events: none;
+      background: radial-gradient(circle, #fffdf6 0%, rgba(255, 246, 226, 0.75) 7%, rgba(255, 228, 188, 0.3) 20%, rgba(255, 214, 160, 0.09) 40%, rgba(0, 0, 0, 0) 60%); }
     #{{ID}} .t { position: absolute; visibility: hidden; }
     #{{ID}} .t.diario { font: 400 54px/1.28 "Special Elite", monospace; letter-spacing: 0.03em; text-shadow: 0 3px 22px rgba(0, 0, 0, 0.95); }
     #{{ID}} .t.golpe { font: 800 128px/0.94 "Barlow Condensed", sans-serif; text-transform: uppercase; text-shadow: 0 4px 34px rgba(0, 0, 0, 0.8); }
@@ -64,6 +66,14 @@
       }
       if (C.nieve) ventisca(C.nieve);
       (C.destellos || []).forEach((a) => tl.fromTo($(".flash"), { opacity: 0 }, { keyframes: [{ opacity: 0.85, duration: 0.04 }, { opacity: 0.1, duration: 0.08 }, { opacity: 0.6, duration: 0.04 }, { opacity: 0, duration: 0.3 }] }, A(a)));
+      (C.fogonazos || []).forEach(([a, x, y]) => {
+        const el = document.createElement("div"), t = A(a), k = t / DUR, z = cam[0] + (cam[1] - cam[0]) * k;
+        el.className = "fogonazo";
+        el.style.transform = `translate(${540 + (x - 540) * z + cam[2] * k}px, ${960 + (y - 960) * z + cam[3] * k}px)`;
+        $(".textos").appendChild(el);
+        tl.fromTo(el, { opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.03 }, { opacity: 0.9, duration: 0.04 }, { opacity: 0, duration: 0.2 }] }, t);
+        tl.fromTo($(".flash"), { opacity: 0 }, { keyframes: [{ opacity: 0.16, duration: 0.03 }, { opacity: 0, duration: 0.18 }], immediateRender: false }, t);
+      });
       (C.temblores || []).forEach((a) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -9, y: 5, duration: 0.05 }, { x: 7, y: -4, duration: 0.05 }, { x: -3, y: 2, duration: 0.05 }, { x: 0, y: 0, duration: 0.07 }] }, A(a)));
       if (C.agua) {
         const g = C.agua, t0 = A(g.en), t1 = g.hasta != null ? A(g.hasta) : t0 + 1.5;

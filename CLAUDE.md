@@ -42,8 +42,9 @@ Los dos cortos colombianos (9 y 10) **no funcionaron** (2-nov): se vuelve a la f
 en todo el mundo medidas en inglés y en español, una con hueco y otra con demanda probada (ver `canales/supervivencia/CANAL.md`).
 **Línea nueva** (22-dic, la pidió el usuario): además de los que sobreviven, los que se arriesgaron sin necesidad y los que no
 volvieron. Medido: en español dan más del doble de comentarios (0,57 por 1.000 vistas frente a 0,26). Mismo estilo; nunca el
-cuerpo ni burla, y se cierra con una pregunta («¿Valió la pena?»). Hechos: George Mallory (corto 24, el hueco) y Chris
-McCandless (corto 25, la demanda probada); reglas y candidatas, en su `CANAL.md`.
+cuerpo ni burla, y se cierra con una pregunta («¿Valió la pena?»). Hechos: George Mallory (corto 24, el hueco), Chris
+McCandless (corto 25, la demanda probada), John Jones en la cueva Nutty Putty (corto 26) y, de los que volvieron, Philippe Petit entre las Torres
+Gemelas (corto 27); reglas y candidatas, en su `CANAL.md`.
 
 **Tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`, voz M5): lo pidió el usuario para «atraer a más
 población»: casos reales y extraños que nadie ha explicado (un avistamiento, una desaparición), como expedientes numerados.
@@ -151,10 +152,16 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   pinta del cuerpo puede contradecir la historia: los pies vendados de quien se cortó nueve dedos salieron con los diez.
   Para que cuente bien a la gente, el total y uno a uno: «one woman and three small children» dio cuatro niños; «exactly four
   people standing in one horizontal row: one tall woman, two little girls and one very small boy», los tres.
+  Un funámbulo casi nunca le sale (falló en cinco planchas de seis): pone dos hombres, uno flotando, lo cuelga de unas cuerdas o le pasa el cable por encima del zapato. Con el
+  resto de la plancha bien, se retoca en 1 s (`recortes.py` del corto 27): lo que sobra se borra con el cielo o los árboles de al lado, y el cable y la vara se dibujan.
 - **En vertical, el sujeto de la plancha va por encima del subtítulo** (que ocupa del 61 al 69 % del alto): en el corto 25, cinco de 18 lo
   tenían justo detrás (el autobús, el arroz, las cabezas). FLUX hace caso de «all of them in the upper half of the frame … the whole lower half
-  of the frame is only empty dark wooden planks». Si la plancha ya está hecha: un plano cercano (bloque «cercas») o estirar el suelo por abajo
-  (`recortes.py` del corto 25). Y si lleva texto escrito encima, pedir el papel en blanco, de frente y grande.
+  of the frame is only empty dark wooden planks». Si la plancha ya está hecha: un plano cercano (bloque «cercas»), estirar el suelo por abajo
+  (`recortes.py` del corto 25) o subirla entera y seguir el suelo en espejo (`esposado()`, corto 27). Y si lleva texto escrito encima, pedir el papel en blanco, de frente y grande.
+  **Eso vale para objetos vistos desde arriba, no para paisajes**: «in the upper half of the frame, the lower third is only snow» sacó tres planchas de 17
+  partidas en dos escenas (la familia arriba y otro amanecer debajo; una mujer con la banda de abajo en otro tono; una losa con montañas al pie). Con
+  un paisaje se pide una composición natural: «full body in the middle distance… a wide empty foreground of wet cobblestones, one single scene».
+  Y lo que se tapa no se nombra: «closes a small hole» dibujó el agujero en la losa.
 - Mover un entorno virtual rompe sus ejecutables (las rutas van escritas dentro); usar `env/bin/python -m ...`.
 - La CPU tiene 4 núcleos: no medir tiempos mientras corre otra cosa pesada.
 - Cada comando va en su grupo de planificación (`sched_autogroup`): `nice` no le quita prioridad frente a otro comando, y una prueba
@@ -202,7 +209,9 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   desde el 1-nov, y con frases: `w('Su familia')` cogía «una despedida a su familia» y la escena entraba 13 s antes
   (`n=1` explícito calla el aviso). También avisa de las anclas de los rótulos (`["palabra", n, …]`) que caen fuera de
   su escena: «Años después» cogía «29 años» y se montaba encima de otro rótulo. De los `w()` escritos dentro de una plantilla no
-  avisa nadie: con una palabra repetida, la escena entera sale a destiempo (`tres_km.html`, corto 23). Las etiquetas en versalitas
+  avisaba nadie: con una palabra repetida, la escena entera sale a destiempo (`tres_km.html`, corto 23). Y si cae **antes** de la escena, el tiempo es
+  negativo y GSAP corre todas las animaciones ya puestas: no se ve ninguna (el «6» del corto 26). Desde el 22-dic, `ayuda.js` lo avisa y el
+  `check` lo enseña (`console_warning`). Las etiquetas en versalitas
   ocupan unos 46 px por letra: junto a un dibujo, de 16 letras como mucho.
 - HyperFrames toma cada HTML con `data-composition-id` de la raíz de un proyecto por otra composición
   (`multiple_root_compositions`): las plantillas, fuera (ver `canales/businessformen/marca/plantillas/`).
@@ -295,6 +304,10 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   arreglaba el bucle, pero tenía que recortar unos 5 dB de los picos de la voz y el AAC acababa a −0,4 dBTP.
 - **Un corto se renderiza y se entrega con `canales/entregar-corto.sh <canal> cortos/<corto> <nombre>`**, que pone siempre `BUCLE=1 GRAVES=-20
   PICO=-2`, comprueba el MP4 y transcribe lo que se oye. A mano, en el corto 24 se olvidaron dos de los tres.
+- **Las maquetas en 3D** (`video/maqueta/`): un plano de noche visto de lejos no se lee en un móvil aunque en la prueba suelta se vea bien (los
+  degradados de la plantilla lo oscurecen más). Mirarlo ya montado, en pequeño, y medirlo: con 30 de 255 de brillo medio no se veía el túnel del corto 26;
+  «revelado», en el JSON de la maqueta, aclara solo la luminancia. Y en el plano que cierra el bucle, la última clave de la cámara va antes del final de
+  **la escena**, no del clip (se quedó a 36 px del primer encuadre; ahora lo mide `video/revisar_entrega.py`).
 - **La voz se transcribe a ciegas antes de generar las imágenes** (`voz/oir.py`): «Caza. Lee.» se oía «casa» y «ley» (corto 25). Dos palabras
   sueltas que en Colombia suenan igual, en una frase con contexto.
 

@@ -2126,12 +2126,85 @@ el kit (`montar.py`) lo quita donde empieza un tramo sin subtítulos.
 ciegas: 39 frases, parecido medio 0,99 y una sola por debajo de 0,93 («Él dice que no» se oye «Él dice no»). Mirados los 40 fotogramas de la hoja, ocho a
 tamaño mayor y el antes y el después de cada uno de los 29 cortes: bien. Entregado al usuario el 22-dic.
 
+### 7. Dos más para la línea nueva: la elección, medida
+
+- **Pedido del usuario:** «Buen trabajo Haz dos videos más para el de supervivencia». Uno de los que no vuelven y otro de los que se arriesgan sin
+  necesidad y vuelven, para comparar los dos finales con la misma receta.
+- **Medido** (YouTube, Shorts de los últimos diez años; comentarios por cada 1.000 vistas, mediana de los que pasan de 20.000):
+
+| Historia | En español | En inglés | Decisión |
+| --- | --- | --- | --- |
+| John Jones, la cueva Nutty Putty | 5 Shorts, los 5 por encima de 20.000; hasta 1,40 M; 0,77 | 46 Shorts, hasta 35,0 M; 0,59; 10 de 11 pasan de 3 veces su canal | **corto 26** (no vuelve) |
+| Philippe Petit, las Torres Gemelas | 25 Shorts, 9 por encima de 20.000; hasta 726.000 (42 veces su canal); 0,27 | 47 Shorts, hasta 19,6 M; 0,43; 9 de 12 pasan de 3 veces | **corto 27** (vuelve) |
+| Alex Honnold, El Capitán sin cuerda | 32 Shorts, 17 por encima de 20.000; hasta 15,85 M; 0,76 | — | la siguiente: es la más fuerte, pero otra escalada tan pegada a Mallory |
+| Evel Knievel, el Caesars Palace | 10 Shorts, 2 por encima de 20.000; 0,46 | — | floja en español |
+| El globo de Andrée, Percy Fawcett, Joshua Slocum | menos de 7.000 vistas el mejor | — | descartadas |
+
+### 8. El corto 26: «27 horas cabeza abajo» (John Jones, cueva Nutty Putty, 2009)
+
+- 86 s, 30 escenas, voz M2, 32 frases. Datos contrastados en una docena de páginas (Salt Lake Tribune, KSL, Deseret News, AP); lo que cambia de una a
+  otra, en su `PUBLICACION.md`.
+- **El secreto:** «Solo falló una pieza», tachada en el segundo 7 y leída al 78 % (EL ANCLAJE DEL TECHO). El cierre, «¿Tú entrarías?», baja por la cueva
+  ya sellada hasta el encuadre del primer fotograma.
+- **La cueva, en 3D y a escala** (`video/maqueta/`, nuevo): un trazador de rayos en C que corta la montaña como una casa de muñecas y enseña los túneles, la
+  profundidad (38 m), el hueco (25 × 46 cm) y a las personas del tamaño que tienen. Ni FLUX ni un mapa podían contarlo: dónde está, por qué no puede darse
+  la vuelta y qué se rompe. Nueve planos, 35 s. El recorrido es un esquema, y así se dice en pantalla y en la descripción.
+- **El tamaño del hueco se compara con algo que todos han tenido en la mano:** dos hojas de papel, que se cierran sobre él (`escenas/hojas.html`).
+- **Nada de su cuerpo ni de la agonía:** en la maqueta, una lámpara que se apaga; después, los rescatistas sentados, la familia y la losa con flores. Acaba
+  con su hijo, que nació en junio y se llama John, como él.
+- **Los tres golpes suenan en silencio** (`voz/pausas.py`, nuevo): alarga una pausa de la voz ya generada sin volver a generarla ni a alinearla (comprobado:
+  las 32 frases, idénticas muestra a muestra). El atasco, el anclaje que salta y dos latidos.
+- **Sonido:** seis golpes y ninguno de relleno (el atasco, la roca que cede y el anclaje que salta, dos latidos y la losa). Música, 17 LU bajo la voz (21 y 24 en
+  el anclaje y los latidos); los efectos, 0 avisos y ningún hueco.
+
+**Lo que encontró la revisión:** los planos lejanos de la cueva se leían en la prueba suelta y no en el vídeo: los degradados de la plantilla los dejaban en 30 de 255 de brillo
+medio y el túnel se confundía con la roca. «Revelado», un ajuste nuevo de la maqueta, aclara solo la luminancia (con una curva por canal, el naranja se iba al amarillo). El
+bucle se quedaba a 36 px: la cámara llegaba al primer encuadre en 2,40 s y la escena acaba en 2,33; ahora empalma, y `video/revisar_entrega.py` mide ese desplazamiento. Tres planchas de 17 salieron
+partidas en dos escenas o con un corte recto: el prompt pedía «solo suelo en el tercio de abajo»; con una composición natural salen enteras. El «6» de los rescatistas no aparecía (una palabra
+repetida daba un tiempo negativo y GSAP corría la escena entera): `ayuda.js` lo avisa. Y seis de los siete primeros efectos sonaban por encima de lo permitido junto a una palabra: pausas más largas.
+
+**Render y entrega:** 7 min 40 s de render (con las imágenes y las torres del 27 a la vez) y 2 min 40 s de entrega. MP4 de 1080 × 1920, h264, 30 fps, 2.582 fotogramas,
+86,08 s y 117 MB (la roca, con tanta textura, pesa más); −14,6 LUFS, LRA 2,2, pico −1,0 dBTP (dos picos de la voz; el resto, por debajo de −1,7), sin silencios; el bucle, 5 de mediana y el
+encuadre idéntico. Transcrito a ciegas: 34 frases, parecido medio 0,99 (la peor, 0,90, solo por cómo se escribe «John Jones»). Mirados los 40 fotogramas de la hoja y el antes y el después de los
+29 cortes. Entregado el 22-dic. Tiempos: 17 planchas en 59 min, dos repetidas en 9 más, y los nueve planos de la cueva (1.104 fotogramas), a 1 s por
+fotograma con la CPU libre.
+
+### 9. El corto 27: «410 metros, sin red» (Philippe Petit, 1974)
+
+- 85 s, 35 escenas, voz M2, 39 frases. Datos de once páginas (History, PBS, Biography, Time, el museo del 11-S…); lo que cambia, en su `PUBLICACION.md`.
+- **El secreto:** por qué lo hizo. «Habló de tres naranjas» en el segundo 6, y se resuelve al 83 % con su propia frase. La pregunta final, «¿Arte? ¿O locura?», vuelve
+  a su espalda, en el cable, donde empieza.
+- **Las torres, en 3D y a escala** (`video/maqueta/torres.c`, con el mismo motor que la cueva): 63 m de lado, la azotea a 411 m, 42 m entre esquinas, la fachada
+  de columnas estrechas y el sur de Manhattan en esquema. Trece planos: el vacío desde su espalda, la flecha que cruza con el hilo, el amanecer con la regla de 410 m, los ocho cruces y
+  las poses. En los planos lejanos la figura va agrandada (si no, medía 4 px).
+- **El hilo del vídeo es una línea:** la del lápiz que une las dos torres en la revista de 1968, el hilo de la flecha, el cable naranja y, cuando las torres ya no están, la
+  que queda en el aire entre dos haces de luz. Del 11 de septiembre no se dice nada más.
+- **La revista, a su tamaño:** la plancha salió de frente, en blanco y con el pliegue en medio, como un periódico desplegado; el dibujo de las torres (`escenas/pagina.html`) la
+  llena entera y se traza a tinta mientras la voz lo cuenta. Al final, la línea del lápiz se vuelve cable y él la cruza.
+- **Las planchas del funámbulo, retocadas** (`recortes.py`): a FLUX casi nunca le sale un hombre sobre un cable (falló en cinco de seis). En Notre-Dame y Sídney puso dos, uno flotando; en el parque lo dejó de pie en una
+  barra y de cara; en la catedral, agarrado a una cuerda y con los pies en el aire; y en su propio pie, el cable pasaba por encima del zapato. El resto de cada imagen era muy bueno, así que se borró solo
+  eso (con el cielo, los árboles o el vitral de al lado) y se le puso el cable naranja bajo los pies y la vara en las manos: 1 s por plancha, en vez de otros 4 min de FLUX sin garantía.
+- **El pie sobre el cable:** la primera versión, de lado, no daba vértigo. La buena es lo que ve él: su zapato, el cable que sale por debajo y los taxis a 400 m.
+- **Los flashes de los periodistas** nacen en su cámara (`fogonazos`, nuevo en `cortos/comun/foto.html`): los `destellos` que había son de relámpago y blanqueaban toda la pantalla.
+- **Sonido:** cinco golpes (el vacío, una cámara, la flecha que sale, la flecha que se clava y las esposas), 0 avisos; música, 17 LU bajo la voz.
+
+**Lo que encontró la revisión:** los subtítulos desaparecían desde la escena 31. El kit los ponía en la capa 30 y cada escena en la suya: este es el primer corto con más de 30 y la foto
+los tapaba; ni el `check` ni los avisos lo decían (ahora van siempre por encima de la última). Los planos de noche de las torres salían a 40 de 255 de brillo medio, como los de la cueva: «revelado» también
+(y `video/revisar_entrega.py` dice ya qué tramos quedan muy oscuros). Tres planos de la maqueta duraban menos que su escena y habrían acabado en negro: `montar.py` lo avisa. Seis planchas tenían lo importante
+detrás del subtítulo (las esposas, los niños, los pies): plano cercano o la plancha entera más arriba. Y dos rótulos se quedaban menos de un segundo: entran con la palabra anterior.
+
+**Render y entrega:** 5 min 16 s de render y 1 min 16 s de entrega, con la CPU libre. MP4 de 1080 × 1920, h264, 30 fps, 2.547 fotogramas, 84,91 s y 78 MB; −14,6 LUFS, LRA 2,6, pico
+−1,5 dBTP, sin avisos; el bucle vuelve al mismo encuadre (2 de 255 de mediana, y lo que cambia es el rótulo). Transcritas a ciegas, las 39 frases, con un parecido medio de 1,00. Mirados los 34 cortes,
+fotograma de antes y de después. Los tres tramos oscuros que marca la comprobación son a propósito: las naranjas sobre negro y el montacargas, que se lee bien. Tiempos: 19 planchas de FLUX.3, de 3 min 9 s a 22 min 53 s
+cada una (mediana, 3 min 55 s; las más lentas, con los planos de las torres a la vez); EDSR, 11 s por plancha; los 13 planos de las torres (985 cuadros), 48 min con la CPU que sobraba.
+
 ## Siguiente paso
 
-- **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24, George Mallory
-  (`salidas/supervivencia/cortos/24-mallory/entrega/mallory.mp4`), y 25, Chris McCandless (`salidas/supervivencia/cortos/25-mccandless/entrega/mccandless.mp4`),
-  entregados, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare sus comentarios por cada 1.000 vistas con los de los de siempre. Las siguientes, ya medidas: Nutty Putty (John Jones), John Allen Chau y Timothy
-  Treadwell. Se alternan con las de supervivencia: Hiroo Onoda y Ewa Wiśnierska, también medidas. El corto 23 (Tsutomu Yamaguchi) está
+- **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24 (George Mallory) y 25 (Chris McCandless) le gustaron
+  («Buen trabajo»); el 26, John Jones (`salidas/supervivencia/cortos/26-john-jones/entrega/john-jones.mp4`), y el 27, Philippe Petit
+  (`salidas/supervivencia/cortos/27-petit/entrega/petit.mp4`), entregados, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare los
+  comentarios por cada 1.000 vistas de los cuatro con los de los de siempre, y los del que no vuelve (26) con los del que vuelve (27). Las siguientes, ya
+  medidas: Alex Honnold en El Capitán (la más fuerte en español), John Allen Chau y Timothy Treadwell. Se alternan con las de supervivencia: Hiroo Onoda y Ewa Wiśnierska, también medidas. El corto 23 (Tsutomu Yamaguchi) está
   entregado y le gustó («Buen trabajo»).
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
@@ -2142,9 +2215,9 @@ tamaño mayor y el antes y el después de cada uno de los 29 cortes: bien. Entre
    Canales nuevos: que el usuario vea los cortos (Chile en geografía; Juliane, Okene, Alvarenga, Lincoln Hall, los 33,
    Prosperi, Bågenholm, Simpson, los niños de la selva, el náufrago, la cueva de Tailandia, Apolo 13, Aron Ralston,
    Alexander Selkirk, los Andes, Yossi Ghinsberg, Poon Lim, Shackleton, Violet Jessop, el vuelo 5390, la familia Belón, Jan
-   Baalsrud, Tsutomu Yamaguchi, George Mallory y Chris McCandless en supervivencia),
+   Baalsrud, Tsutomu Yamaguchi, George Mallory, Chris McCandless, John Jones y Philippe Petit en supervivencia),
    elija los nombres y cree los dos canales de YouTube y las dos páginas de Facebook. Supervivencia: los dos colombianos no
-   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–25 (historias conocidas en todo el mundo, una con hueco
+   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–27 (historias conocidas en todo el mundo, una con hueco
    y otra con demanda probada en español, medidas en inglés y en español). **Antes de medir, la clave de YouTube en el
    entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): en las sesiones 12 a 14 no
    estaba y en la 16 ya responde; el 17 y el 18 salieron de las candidatas ya medidas, y del 19 al 22, del dataset de
