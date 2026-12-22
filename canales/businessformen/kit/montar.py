@@ -282,6 +282,8 @@ def grupos_subtitulos(v):
         if i + 1 < len(grupos):
             sig = v.voz0 + grupos[i + 1][0]['inicio'] - 0.04
             b = sig if sig - (v.voz0 + g[-1]['fin']) < 0.6 else b
+        # Dicho entero, no se queda encima de una zona sin subtítulos (el último plano, una cifra en grande).
+        b = min([b] + [d for d, _ in v.sin_subs if v.voz0 + g[-1]['fin'] <= d < b])
         tapado = sum(max(0, min(b, h) - max(a, d)) for d, h in v.sin_subs)
         if tapado > 0.5 * (b - a):
             continue

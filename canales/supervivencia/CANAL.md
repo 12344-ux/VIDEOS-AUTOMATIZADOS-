@@ -34,7 +34,8 @@ demanda), y Jan Baalsrud, el comando noruego que escapó de los nazis por la nie
 español en el mes, de 1.100 vistas). El 23 (21-dic), otra vez con la clave de YouTube y ocho historias medidas: Tsutomu
 Yamaguchi, el ingeniero que sobrevivió a las bombas de Hiroshima y de Nagasaki. Junta las dos cosas, la demanda en español
 (717.000 vistas en un Short, 24,6 veces su canal) y el hueco con el inglés (21,7 M y 11,3 M), y estrena escenario. El 24 (22-dic)
-abre la línea de los que no volvieron (más abajo): George Mallory en el Everest, el hueco.
+abre la línea de los que no volvieron (más abajo): George Mallory en el Everest, el hueco; el 25, del mismo día, es el de demanda
+probada: Chris McCandless en Alaska.
 
 ## Línea nueva: los que se arriesgaron, y los que no volvieron (22-dic-2026)
 
@@ -54,7 +55,7 @@ Por historia, en comentarios por 1.000 vistas:
 
 | Historia | Comentarios | Lo más visto | Para qué |
 | --- | --- | --- | --- |
-| Chris McCandless («Hacia rutas salvajes») | 1,08 en español | 1,43 M en español; 14 de 24 pasan de 3 veces su canal | demanda |
+| Chris McCandless («Hacia rutas salvajes») | 1,08 en español | 1,43 M en español; 14 de 24 pasan de 3 veces su canal | demanda (corto 25) |
 | Nutty Putty (la cueva, John Jones) | 0,77 en español | 1,40 M en español | demanda |
 | John Allen Chau (Sentinel del Norte) | 0,66 en español | 441.000 en español | demanda |
 | George Mallory (Everest, 1924) | 0,53 en inglés | 2,79 M en inglés; en español, un solo Short de 1.000 vistas | **hueco** (corto 24) |

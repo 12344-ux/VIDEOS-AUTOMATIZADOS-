@@ -42,7 +42,8 @@ Los dos cortos colombianos (9 y 10) **no funcionaron** (2-nov): se vuelve a la f
 en todo el mundo medidas en inglés y en español, una con hueco y otra con demanda probada (ver `canales/supervivencia/CANAL.md`).
 **Línea nueva** (22-dic, la pidió el usuario): además de los que sobreviven, los que se arriesgaron sin necesidad y los que no
 volvieron. Medido: en español dan más del doble de comentarios (0,57 por 1.000 vistas frente a 0,26). Mismo estilo; nunca el
-cuerpo ni burla, y se cierra con una pregunta («¿Valió la pena?»). El primero, George Mallory (corto 24); reglas y candidatas, en su `CANAL.md`.
+cuerpo ni burla, y se cierra con una pregunta («¿Valió la pena?»). Hechos: George Mallory (corto 24, el hueco) y Chris
+McCandless (corto 25, la demanda probada); reglas y candidatas, en su `CANAL.md`.
 
 **Tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`, voz M5): lo pidió el usuario para «atraer a más
 población»: casos reales y extraños que nadie ha explicado (un avistamiento, una desaparición), como expedientes numerados.
@@ -150,6 +151,10 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   pinta del cuerpo puede contradecir la historia: los pies vendados de quien se cortó nueve dedos salieron con los diez.
   Para que cuente bien a la gente, el total y uno a uno: «one woman and three small children» dio cuatro niños; «exactly four
   people standing in one horizontal row: one tall woman, two little girls and one very small boy», los tres.
+- **En vertical, el sujeto de la plancha va por encima del subtítulo** (que ocupa del 61 al 69 % del alto): en el corto 25, cinco de 18 lo
+  tenían justo detrás (el autobús, el arroz, las cabezas). FLUX hace caso de «all of them in the upper half of the frame … the whole lower half
+  of the frame is only empty dark wooden planks». Si la plancha ya está hecha: un plano cercano (bloque «cercas») o estirar el suelo por abajo
+  (`recortes.py` del corto 25). Y si lleva texto escrito encima, pedir el papel en blanco, de frente y grande.
 - Mover un entorno virtual rompe sus ejecutables (las rutas van escritas dentro); usar `env/bin/python -m ...`.
 - La CPU tiene 4 núcleos: no medir tiempos mientras corre otra cosa pesada.
 - Cada comando va en su grupo de planificación (`sched_autogroup`): `nice` no le quita prioridad frente a otro comando, y una prueba

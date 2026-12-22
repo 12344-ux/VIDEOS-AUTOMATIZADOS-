@@ -1,0 +1,154 @@
+<template>
+  <!-- El mapa del corto (mapa.py: relieve de Copernicus; ríos, lagos y senda de OpenStreetMap), con el oeste arriba para que el
+       camino suba por la pantalla. Modos: viaje (la hoja oscura: de donde lo dejan, por el río, al autobús), vuelta (del autobús
+       al río, crecido) y cable (la hoja impresa, la que él no llevaba: se despliega, y el cable está a menos de 2 km de donde se
+       dio la vuelta). Todo se dibuja en píxeles de pantalla a partir de metros (px), así los trazos no engordan con la cámara. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .hoja { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.85) 0%, rgba(11, 10, 9, 0.5) 17%, rgba(11, 10, 9, 0) 32%); }
+    #{{ID}} .viejo { fill: none; stroke: rgba(242, 237, 228, 0.6); stroke-width: 4; stroke-dasharray: 3 11; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .camino { fill: none; stroke: #ff5e1a; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .filo { fill: none; stroke: rgba(11, 10, 9, 0.75); stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .brazo { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .aro { fill: none; stroke: #ff5e1a; stroke-width: 6; }
+    #{{ID}} .yo { fill: #ff5e1a; stroke: #0b0a09; stroke-width: 5; }
+    #{{ID}} .punto { fill: #f2ede4; stroke: #0b0a09; stroke-width: 4; }
+    #{{ID}} .cruz { fill: none; stroke: #ff5e1a; stroke-width: 15; stroke-linecap: square; }
+    #{{ID}} .lapiz { fill: none; stroke: #d3380a; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .maquina { position: absolute; left: 80px; font: 400 76px/1.2 "Special Elite", monospace; letter-spacing: 0.03em; text-shadow: 0 3px 22px rgba(0, 0, 0, 0.9); }
+    #{{ID}} .sitio { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #{{ID}} .sitio > div { position: absolute; visibility: hidden; white-space: nowrap; font: 800 50px/1 "Barlow Condensed", sans-serif; text-transform: uppercase;
+      letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.9); color: #f2ede4; padding: 0.12em 0.32em 0.06em; border-left: 6px solid #ff5e1a; }
+    #{{ID}} .sitio > div.agua { border-left-color: #7fb9da; }
+    #{{ID}} .sitio > div.medida { font-size: 92px; text-transform: none; }
+    #{{ID}} .pliegues { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2600px; perspective-origin: 50% 40%; }
+    #{{ID}} .pliegue { position: absolute; left: 0; transform-style: preserve-3d; transform-origin: 50% 0; }
+    #{{ID}} .cara { position: absolute; left: 0; top: 0; width: 100%; height: 100%; backface-visibility: hidden; }
+    #{{ID}} .dorso { background: #e9e0cd; transform: rotateX(180deg); }
+    #{{ID}} .luz { background: #0b0a09; opacity: 0; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <img class="hoja fondo" src="assets/img/mapa_noche.jpg" alt="" />
+      <div class="pliegues"></div>
+      <img class="hoja papel" src="assets/img/{{p:lamina}}.jpg" alt="" />
+      <div class="capa techo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const M = {{p:mapa}}, MODO = "{{p:modo}}", svg = $("svg.mapa"), CY = 860;
+      // La cámara: qué punto del terreno (metros al norte y al este del vado) cae en (540, CY) y cuántos píxeles mide un metro.
+      let cam = { n: 0, e: 0, k: 0.1 };
+      const px = ([n, e]) => [540 + (n - cam.n) * cam.k, CY + (e - cam.e) * cam.k];
+      const pinta = (el, H, c) => { el.style.transform = `translate(${540 + (H.caja[0] - c.n) * c.k}px, ${CY + (H.caja[2] - c.e) * c.k}px) scale(${c.k * H.res})`; };
+      const entre = (a, b, u) => ({ n: a.n + (b.n - a.n) * u, e: a.e + (b.e - a.e) * u, k: a.k * Math.pow(b.k / a.k, u) });
+      const camino = (p) => {
+        const s = [0]; p.slice(1).forEach((q, i) => s.push(s[i] + Math.hypot(q[0] - p[i][0], q[1] - p[i][1])));
+        const L = s[s.length - 1], en = (u) => {
+          const d = L * Math.min(1, Math.max(0, u)); let i = 1; while (i < p.length - 1 && s[i] < d) i++;
+          const k = (d - s[i - 1]) / (s[i] - s[i - 1] || 1); return [i, [0, 1].map((q) => p[i - 1][q] + (p[i][q] - p[i - 1][q]) * k)];
+        };
+        return { L, punta: (u) => en(u)[1], tramo: (a, b) => { const [i, A] = en(a), [j, B] = en(b); return [A, ...p.slice(i, j), B]; } };
+      };
+      const linea = (l) => "M" + l.map((q) => px(q).map((v) => v.toFixed(1)).join(",")).join("L");
+      const dibuja = (nombre, clase, attrs = {}) => {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", nombre);
+        el.setAttribute("class", clase); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); svg.appendChild(el); return el;
+      };
+      const html = (h) => { const d = document.createElement("div"); d.innerHTML = h.trim(); const el = d.firstChild; RAIZ.appendChild(el); return el; };
+      const cuadros = [];   // lo que se redibuja en cada cuadro, después de mover la cámara
+      const rotulo = (p, clase, h, dx, dy, derecha) => {
+        const s = html('<div class="sitio"></div>'), e = document.createElement("div");
+        e.className = clase; e.innerHTML = h; e.style.top = dy + "px"; e.style[derecha ? "right" : "left"] = dx + "px"; s.appendChild(e);
+        cuadros.push(() => { const [x, y] = px(p); s.style.transform = `translate(${x}px, ${y}px)`; }); return e;
+      };
+      const circulo = (clase, p, r) => { const c = dibuja("circle", clase, { r }); c.style.visibility = "hidden";
+        cuadros.push((t) => { const [x, y] = px(typeof p === "function" ? p(t) : p); c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); }); return c; };
+      const aro = (p, t, r = 26) => { const c = circulo("aro", p, r);
+        tl.fromTo(c, { autoAlpha: 0, attr: { r: r * 3.4 } }, { autoAlpha: 1, attr: { r }, duration: 0.35, ease: "expo.out" }, t); return c; };
+      const teclea = (el, txt, t, d) => { el.textContent = ""; cuadros.push((x) => { el.textContent = txt.slice(0, Math.round(txt.length * Math.min(1, Math.max(0, (x - t) / d)))); }); };
+      const VADO = M.vado, BUS = M.autobus, ida = camino(M.ida.concat(M.vuelta)), uv = camino(M.ida).L / ida.L;
+
+      if (MODO === "viaje") {
+        $(".papel").style.display = "none";
+        const tr = w("río", 1) + 0.08, tb = w("autobús", 1) + 0.1, u = (t) => Math.min(1, Math.max(0, uv + (1 - uv) * (t - tr) / (tb - tr)));
+        const A = { n: -300, e: 5200, k: 0.082 }, B = { n: BUS[0] + 900, e: BUS[1] + 1700, k: 0.118 };
+        const f1 = dibuja("path", "filo"), c1 = dibuja("path", "camino");
+        circulo("punto", M.ida[0], 10).style.visibility = "visible"; circulo("yo", (t) => ida.punta(u(t)), 15).style.visibility = "visible";
+        cuadros.push((t) => { const d = linea(ida.tramo(0, u(t))); f1.setAttribute("d", d); c1.setAttribute("d", d); });
+        entra(rotulo(M.ida[0], "", "Aquí lo dejan", 30, -26), 0.02, 0.3);
+        entra(rotulo([VADO[0] - 700, VADO[1]], "agua", "Río Teklanika", 0, 26, true), tr - 0.12, 0.3);
+        aro(BUS, tb); entra(rotulo(BUS, "", "Autobús 142", 44, -30), tb + 0.05, 0.3);
+        cuadros.unshift((t) => { cam = entre(A, B, paso(t, 0.55, tb - 0.3, "sine.inOut")); cam.k *= 1 + 0.05 * Math.max(0, t - tb) / Math.max(0.1, DUR - tb); pinta($(".fondo"), M.noche, cam); });
+      } else if (MODO === "vuelta") {
+        $(".papel").style.display = "none";
+        const tp = w("Pero", 1), tc = w("crecido", 1), llega = tp + 0.05, u = (t) => 1 - (1 - uv) * paso(t, 0.1, llega - 0.1, "sine.inOut");
+        const A = { n: BUS[0] + 900, e: BUS[1] + 1700, k: 0.124 }, B = { n: VADO[0], e: VADO[1] - 500, k: 0.2 };
+        // El río: cinco brazos que se agitan y se ensanchan con «crecido».
+        const r = camino(M.rio), pts = Array.from({ length: 260 }, (_, i) => r.punta(i / 259)), normal = pts.map((p, i) => {
+          const a = pts[Math.max(0, i - 1)], b = pts[Math.min(259, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
+        const brazos = ["#3f7ea6", "#5fa3cb", "#87bedd", "#4b8fb8", "#a9d3ea"].map((c) => { const b = dibuja("path", "brazo"); b.style.stroke = c; return b; });
+        const viejo = dibuja("path", "viejo"), f1 = dibuja("path", "filo"), c1 = dibuja("path", "camino");
+        const yo = circulo("yo", (t) => ida.punta(u(t)), 15); yo.style.visibility = "visible";
+        cuadros.push((t) => {
+          viejo.setAttribute("d", linea(ida.tramo(0, 1)));
+          const d = linea(ida.tramo(u(t), 1)); f1.setAttribute("d", d); c1.setAttribute("d", d);
+          const g = 7 + 62 * paso(t, tc - 0.25, 0.9, "power2.out");   // el ancho del cauce, en píxeles de pantalla
+          brazos.forEach((b, i) => {
+            const o = (j) => (g / 2) * (0.72 * Math.sin(j * (0.17 + 0.03 * i) + i * 1.9 - t * (4 + i * 0.7)) + 0.3 * Math.sin(j * 0.43 + i * 4.1 - t * 8));
+            b.setAttribute("d", "M" + pts.map((p, j) => { const [x, y] = px(p), v = i ? o(j) : 0; return (x + normal[j][0] * v).toFixed(1) + "," + (y + normal[j][1] * v).toFixed(1); }).join("L"));
+            b.style.strokeWidth = (i ? 2.5 + g * 0.13 : g * 0.95).toFixed(1) + "px";
+          });
+        });
+        teclea(html('<div class="maquina" style="top:230px;left:auto;right:80px;text-align:right"></div>'), "3 JUL 1992", w("julio", 1) - 0.05, 0.5);
+        const x = dibuja("path", "cruz"); x.style.visibility = "hidden";
+        cuadros.push(() => { const [a, b] = px(VADO); x.setAttribute("d", `M${a - 30},${b - 30}l60,60M${a + 30},${b - 30}l-60,60`); });
+        aparece(x, tc - 0.05, 0.08); entra(rotulo([VADO[0], VADO[1] + 330], "agua", "Deshielo y lluvia", 0, 40), llega, 0.3);
+        cuadros.unshift((t) => { cam = entre(A, B, paso(t, 0.15, llega + 0.1, "power2.inOut")); cam.k *= 1 + 0.06 * Math.max(0, t - llega) / Math.max(0.1, DUR - llega); pinta($(".fondo"), M.noche, cam); });
+      } else {
+        // La hoja impresa: cuelga del borde de arriba y se abre por sus dobleces; abierta, la cámara baja al río.
+        const P = M.papel, W0 = P.ancho, H0 = P.alto, k0 = 984 / (W0 * P.res), T1 = 0.72, papel = $(".papel"), n0 = P.caja[0] + (W0 * P.res) / 2;
+        const LEJOS = { n: n0, e: P.caja[2] + (CY - 60) / k0, k: k0 }, CERCA = { n: 640, e: 60, k: 0.43 }, FIN = { n: 640, e: -40, k: 0.40 };
+        const pw = 984, ph = (H0 * P.res * k0) / 4; let padre = $(".pliegues");
+        for (let i = 0; i < 4; i++) {
+          const d = document.createElement("div"); d.className = "pliegue";
+          d.style.cssText = `width:${pw}px;height:${ph}px;` + (i ? `top:${ph}px` : `left:48px;top:60px`);
+          d.innerHTML = `<div class="cara" style="background:url(assets/img/{{p:lamina}}.jpg) 0 ${-i * ph}px / ${pw}px ${ph * 4}px"></div><div class="cara dorso"></div><div class="cara luz"></div>`;
+          padre.appendChild(d); padre = d;
+          if (i) {
+            const lado = i % 2 ? 1 : -1, t0 = 0.06 * i, dur = T1 - 0.1 - t0;
+            tl.fromTo(d, { rotationX: 178 * lado }, { rotationX: 0, duration: dur, ease: "power2.inOut" }, t0);
+            tl.fromTo(d.querySelector(":scope > .luz"), { opacity: 0.55 }, { opacity: 0, duration: dur, ease: "power2.in" }, t0);
+          }
+        }
+        tl.fromTo($(".pliegues"), { y: -520, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: "power3.out" }, 0);
+        tl.set($(".pliegues"), { autoAlpha: 0 }, T1); papel.style.visibility = "hidden"; tl.set(papel, { visibility: "visible" }, T1);
+        $(".fondo").style.filter = "brightness(0.45)"; $(".techo").style.opacity = 0;
+        const tk = Math.max(w("aquí", 1), 1.3), ta = w("río", 3), tc = w("cable", 1), ts = w("Salía", 1), baja = camino(M.tramo), g = dibuja("path", "lapiz");
+        g.style.visibility = "hidden"; aparece(g, ta, 0.05);
+        cuadros.push((t) => g.setAttribute("d", linea(baja.tramo(0, Math.max(0.001, paso(t, ta, tc - ta, "power1.inOut"))))));
+        const lazo = (p, t, rx, ry, giro) => {   // un círculo a lápiz, trazado a mano: no cierra del todo
+          const c = dibuja("path", "lapiz"); c.style.visibility = "hidden"; aparece(c, t, 0.03);
+          cuadros.push((s) => { const [x, y] = px(p), u = paso(s, t, 0.42, "power2.inOut"), l = [];
+            for (let i = 0; i <= 60 * u; i++) { const a = giro + (i / 60) * 6.75, q = 1 + 0.07 * Math.sin(a * 1.7 + giro) + 0.05 * (i / 60); l.push(`${(x + rx * q * Math.cos(a)).toFixed(1)},${(y + ry * q * Math.sin(a)).toFixed(1)}`); }
+            c.setAttribute("d", "M" + (l.length > 1 ? l.join("L") : l[0] + "l0.1,0")); });
+        };
+        lazo(VADO, tk - 0.15, 62, 56, -2.2); entra(rotulo(VADO, "", "Se dio la vuelta", -178, 96), tk - 0.05, 0.3);
+        const cable = M.cable[0].map((v, i) => (v + M.cable[1][i]) / 2);
+        entra(rotulo([cable[0] / 2, cable[1]], "medida", "Menos de 2 km", -250, -260), w("kilómetros", 1) - 0.05, 0.3);
+        lazo(cable, tc - 0.08, 92, 84, 2.6); entra(rotulo(cable, "", "Un cable para cruzar", -177, 186, true), tc + 0.05, 0.3);
+        cuadros.unshift((t) => {
+          cam = entre(LEJOS, CERCA, paso(t, T1 - 0.08, 0.95, "power3.inOut")); if (t > ts - 0.2) cam = entre(CERCA, FIN, paso(t, ts - 0.2, Math.max(0.8, DUR - ts), "power2.inOut"));
+          pinta(papel, P, cam); pinta($(".fondo"), M.noche, { n: 0, e: -1500 + 160 * t, k: 0.09 });
+        });
+      }
+      alBuscar((t) => cuadros.forEach((c) => c(t)));
+      fin();
+    })();
+  </script>
+</template>

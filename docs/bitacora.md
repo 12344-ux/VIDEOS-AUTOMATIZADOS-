@@ -2088,11 +2088,49 @@ fotograma igual que el primero, salvo el texto. Transcrita a ciegas la mezcla fi
 hasta «George Mallory». Entregado: `salidas/supervivencia/cortos/24-mallory/entrega/mallory.mp4` (74 MB). Tiempos: 17 planchas en 71 min y los
 cuatro vuelos (627 fotogramas), unos 55 min de CPU: 14 con los cuatro núcleos libres.
 
+### 6. El corto 25: «113 días solo en Alaska» (Chris McCandless)
+
+- 81 s, 30 escenas, voz M2, 25 frases. El de demanda probada de la línea nueva («Hacia rutas salvajes»). Los datos, contrastados
+  en ocho páginas; lo que cambia de una a otra, en su `PUBLICACION.md`.
+- **El secreto:** lo que no llevaba, tachado en el segundo 4 y leído casi al final (UN MAPA). El cierre, «¿Valiente o imprudente?», es la
+  pregunta que la gente ya discute en los comentarios. Nada de su cuerpo: el autobús, la nota, el libro y el río.
+- **El mapa es el de verdad** (`mapa.py` y `escenas/mapa.html`): el relieve, de Copernicus; el río Teklanika, la senda Stampede, el autobús y el
+  cable, de OpenStreetMap (una sola consulta, guardada en `recursos/osm.json`). Dos hojas: la de noche, para la ida y la vuelta, y una
+  topográfica impresa, con sus dobleces, que se despliega en 3D cuando la voz cuenta que el cable estaba a menos de dos kilómetros. Medido
+  en el mapa: 1,28 km en línea recta y 1,40 por el río.
+- **La nota y la frase del libro se escriben a mano** encima del papel (`escenas/papel.html`, fuente Caveat, OFL), palabra a palabra con la voz:
+  las planchas se piden con el papel en blanco, porque FLUX no sabe escribir.
+- **El relieve por encima de los 50° de latitud** (`video/relieve/terreno.py`): las hojas de Copernicus tienen allí menos columnas.
+- **La voz, transcrita a ciegas antes de seguir:** «Caza. Lee.» se oía «casa» y «ley»: ahora es «Come lo que caza, lee y escribe un
+  diario». Y «a menos de dos kilómetros» podía entenderse desde donde lo encontraron: se añadió «Se dio la vuelta aquí. Río abajo…».
+- **Música:** de las dos piezas de MusicGen, una era casi una sola nota (un fa, el 88 % de la energía) y la otra, un piano en re menor con 17 dB
+  entre sus acordes y sus colas. `audio/lecho.py` tiene ahora `--umbral` (y `musica.json`, «umbral»): con 4:1 desde −38 dBFS se quedan en 5
+  y no deja huecos. La vuelta del lecho cae a compás: seis acordes de 3,74 s.
+- **Sonido:** cuatro efectos, cada uno con su golpe en pantalla: el dinero que arde, el río crecido, el mapa que se abre (en la pausa) y el
+  helicóptero. Medidos: la música, 17,5 LU bajo la voz; los efectos, 12; ninguno de los cuatro por encima de su límite y sin huecos.
+- **Imágenes:** 18 planchas de FLUX.3 y siete planos cercanos sacados de ellas (bloque «cercas»), para que casi nada dure más de 4 s. Tres se
+  repitieron: el saco de arroz seguía lleno cuando «la comida se acaba» (ahora, un cuenco casi vacío), el del equipaje quedaba bajo el
+  subtítulo y el libro salía en diagonal. `recortes.py` retoca otras tres (la mesa del equipaje, los cazadores y el helicóptero).
+- **Entrega con un solo comando** (`canales/entregar-corto.sh`, nuevo): render, sonido, comprobación del archivo (`video/revisar_entrega.py`) y
+  transcripción a ciegas de lo que se oye en el MP4 (`voz/oir.py`). Los tres ajustes del sonido van dentro: en el 24 se olvidaron dos.
+
+**Lo que encontró la revisión:** lo importante de cinco planchas caía justo detrás del subtítulo (el autobús en la inmensidad, los granos del cuenco, el arroz del equipaje, las
+cabezas de los cazadores y el autobús colgado del helicóptero): se subió el encuadre o se estiró la imagen por abajo. Tres rótulos duraban menos de lo que se
+tarda en leerlos (`line_unread` del `check`, y el público tiene de 50 a 60 años): el del arroz entra antes, la cámara del mapa espera medio segundo y
+«Deshielo y lluvia» llega antes que la crecida. Un cazador llevaba un cañón de más y el helicóptero, una pieza inventada en la cola: borrados. La frase
+del libro no cabía en una página fotografiada en diagonal: otra plancha, desde arriba. Y un subtítulo ya dicho se quedaba encima del último plano: ahora
+el kit (`montar.py`) lo quita donde empieza un tramo sin subtítulos.
+
+**Render y entrega:** render en 3 min 56 s y todo lo demás en uno más (`entregar-corto.sh`). MP4 de 1080 × 1920, h264, 30 fps, 2.437 fotogramas, 81,24 s y 77 MB;
+−14,6 LUFS, LRA 2,0, pico −1,7 dBTP, sin silencios; el bucle, 19,3 de 255 de media y 3 de mediana (solo cambia el texto). La voz del MP4, transcrita a
+ciegas: 39 frases, parecido medio 0,99 y una sola por debajo de 0,93 («Él dice que no» se oye «Él dice no»). Mirados los 40 fotogramas de la hoja, ocho a
+tamaño mayor y el antes y el después de cada uno de los 29 cortes: bien. Entregado al usuario el 22-dic.
+
 ## Siguiente paso
 
-- **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): el corto 24, George Mallory
-  (`salidas/supervivencia/cortos/24-mallory/entrega/mallory.mp4`, con su `PUBLICACION.md`), entregado: que el usuario lo vea, lo publique y compare sus
-  comentarios por cada 1.000 vistas con los de los de siempre. Las siguientes, ya medidas: Nutty Putty (John Jones), John Allen Chau y Timothy
+- **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24, George Mallory
+  (`salidas/supervivencia/cortos/24-mallory/entrega/mallory.mp4`), y 25, Chris McCandless (`salidas/supervivencia/cortos/25-mccandless/entrega/mccandless.mp4`),
+  entregados, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare sus comentarios por cada 1.000 vistas con los de los de siempre. Las siguientes, ya medidas: Nutty Putty (John Jones), John Allen Chau y Timothy
   Treadwell. Se alternan con las de supervivencia: Hiroo Onoda y Ewa Wiśnierska, también medidas. El corto 23 (Tsutomu Yamaguchi) está
   entregado y le gustó («Buen trabajo»).
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
@@ -2104,9 +2142,9 @@ cuatro vuelos (627 fotogramas), unos 55 min de CPU: 14 con los cuatro núcleos l
    Canales nuevos: que el usuario vea los cortos (Chile en geografía; Juliane, Okene, Alvarenga, Lincoln Hall, los 33,
    Prosperi, Bågenholm, Simpson, los niños de la selva, el náufrago, la cueva de Tailandia, Apolo 13, Aron Ralston,
    Alexander Selkirk, los Andes, Yossi Ghinsberg, Poon Lim, Shackleton, Violet Jessop, el vuelo 5390, la familia Belón, Jan
-   Baalsrud, Tsutomu Yamaguchi y George Mallory en supervivencia),
+   Baalsrud, Tsutomu Yamaguchi, George Mallory y Chris McCandless en supervivencia),
    elija los nombres y cree los dos canales de YouTube y las dos páginas de Facebook. Supervivencia: los dos colombianos no
-   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–24 (historias conocidas en todo el mundo, una con hueco
+   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–25 (historias conocidas en todo el mundo, una con hueco
    y otra con demanda probada en español, medidas en inglés y en español). **Antes de medir, la clave de YouTube en el
    entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): en las sesiones 12 a 14 no
    estaba y en la 16 ya responde; el 17 y el 18 salieron de las candidatas ya medidas, y del 19 al 22, del dataset de

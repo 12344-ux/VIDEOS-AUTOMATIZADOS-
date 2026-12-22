@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md).",
+ "semilla": 251,
+ "candidatas": [
+  "documentary music, solo piano and high strings, slow, wide and lonely, one man walking alone into the wilderness, hopeful and melancholic, steady and continuous, no drums, 70 bpm",
+  "documentary music, solo piano and high strings, slow, intimate and sorrowful, solitude in a cold forest, quiet regret, steady and continuous, no drums, 64 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 84,
+  "entrada": 0,
+  "recorte": 2.91,
+  "comprimir": 4,
+  "umbral": -38,
+  "inicio": 1.55,
+  "_por_que": "Las dos salen sin graves (1 y 2 % bajo 150 Hz), pero la 1 es casi una sola nota (un fa, el 88 % de la energía), turbia en un móvil (el 95 % entre 150 y 400 Hz) y sube 15 dB hacia el final; la 2 es un piano en re menor, con la mitad de la energía entre 400 y 1.000 Hz y un acorde cada 3,74 s. Empieza justo antes del primer acorde y cada vuelta dura seis (22,44 s), a compás. Entre acorde y cola había 17 dB: con la compresión de siempre dejaba huecos, y con 4:1 desde −38 dBFS se quedan en 5."
+ }
+}

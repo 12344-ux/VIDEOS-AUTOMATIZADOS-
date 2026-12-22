@@ -18,7 +18,7 @@ más»; la llevan también las versiones m2 de Coca-Cola y Kodak (`montar.py --v
 
 **Dos canales nuevos en prueba, elegidos con el rastreador:** geografía con mapas animados y historias reales de
 supervivencia, cada uno con su marca y su voz, para Shorts y Reels. Su primer corto de cada uno está hecho:
-«¿Por qué Chile es tan largo?» (60 s, `canales/geografia/cortos/01-chile/`) y, en supervivencia, veinticuatro: «La chica que
+«¿Por qué Chile es tan largo?» (60 s, `canales/geografia/cortos/01-chile/`) y, en supervivencia, veinticinco: «La chica que
 cayó del cielo» (69 s), «60 horas bajo el mar» (69 s), «438 días a la deriva» (67 s), «Dado por muerto en el Everest»
 (Lincoln Hall, 78 s), «69 días bajo tierra» (los 33 de Chile, 80 s), «9 días en el Sahara» (Mauro Prosperi, 73 s),
 «80 minutos bajo el hielo» (Anna Bågenholm, 66 s), «Cortó la cuerda» (Joe Simpson, 72 s) y, para la audiencia
@@ -32,8 +32,8 @@ camarera de los tres gemelos del Titanic, 78 s), «Fuera del avión» (el vuelo 
 bombas atómicas» (Tsutomu Yamaguchi, Hiroshima y Nagasaki, 1945, 84 s), en `canales/supervivencia/cortos/`,
 con la estrategia de retención de [canales/RETENCION.md](canales/RETENCION.md) y el sonido medido antes de renderizar.
 Desde el 22-dic el canal cuenta también las de quienes se arriesgaron y no volvieron (dan el doble de comentarios, medido en
-YouTube): la primera, «75 años perdido en el Everest» (George Mallory, 1924, 82 s), con el Everest en 3D dibujado desde su
-relieve real (`video/relieve/`).
+YouTube): «75 años perdido en el Everest» (George Mallory, 1924, 82 s), con el Everest en 3D dibujado desde su relieve real
+(`video/relieve/`), y «113 días solo en Alaska» (Chris McCandless, 1992, 81 s), con el mapa de verdad que él no llevaba.
 
 **Un tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`): casos reales que nadie ha explicado, como
 expedientes numerados, con su marca (negro, blanco frío y el verde de una pantalla de radar), la voz M5 y el visor en cada
