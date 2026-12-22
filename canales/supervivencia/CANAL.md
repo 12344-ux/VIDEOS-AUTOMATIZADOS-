@@ -31,7 +31,9 @@ parabrisas (el hueco, y un escenario nuevo: el aire). El 21 y el 22 (7-nov, tard
 Impossible» en inglés pasa de 100.000 vistas en el 29 % de sus vídeos (el idioma, en el 2,4 %), y el tsunami en español se
 comparte más que la media; de ahí la familia de María Belón en el tsunami de 2004, la historia de «Lo imposible» (la
 demanda), y Jan Baalsrud, el comando noruego que escapó de los nazis por la nieve en 1943 (el hueco: un solo vídeo en
-español en el mes, de 1.100 vistas).
+español en el mes, de 1.100 vistas). El 23 (21-dic), otra vez con la clave de YouTube y ocho historias medidas: Tsutomu
+Yamaguchi, el ingeniero que sobrevivió a las bombas de Hiroshima y de Nagasaki. Junta las dos cosas, la demanda en español
+(717.000 vistas en un Short, 24,6 veces su canal) y el hueco con el inglés (21,7 M y 11,3 M), y estrena escenario.
 
 ## Nombre (a elegir; comprobar que está libre en YouTube y Facebook)
 

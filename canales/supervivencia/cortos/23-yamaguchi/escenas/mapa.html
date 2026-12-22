@@ -1,0 +1,114 @@
+<template>
+  <!-- El mapa del corto (mapa.py, Natural Earth): Japón, con la cámara en escala logarítmica y svgOrigin; los nombres, los
+       puntos y el tren guardan su tamaño en pantalla. El trazado del tren va en esquema. Modos:
+         lugar  Japón entero se enciende y la cámara baja a Hiroshima mientras la fecha se escribe a máquina
+         viaje  el tren, de Hiroshima a «Su casa»; con la palabra, el nombre: NAGASAKI -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .mar { fill: url(#mar-{{ID}}); }
+    #{{ID}} .pais { fill: #26241f; stroke: #5d584b; stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .resto { fill: #1b1916; stroke: #3b3731; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .ruta { fill: none; stroke: rgba(242, 237, 228, 0.45); stroke-width: 2.5px; stroke-dasharray: 8 8; vector-effect: non-scaling-stroke; }
+    #{{ID}} .hecho { fill: none; stroke: #ff5e1a; stroke-width: 5px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+      visibility: hidden; }
+    #{{ID}} .punto { fill: #f2ede4; }
+    #{{ID}} .onda { fill: none; stroke: #ff5e1a; stroke-width: 4px; vector-effect: non-scaling-stroke; visibility: hidden; }
+    #{{ID}} .icono path, #{{ID}} .icono circle { fill: #f2ede4; stroke: #0b0a09; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .nom { font-family: "Special Elite", monospace; fill: #f2ede4; paint-order: stroke; stroke: rgba(11, 10, 9, 0.85);
+      stroke-width: 3px; stroke-linejoin: round; }
+    #{{ID}} .grande { font-family: "Barlow Condensed", sans-serif; font-weight: 800; letter-spacing: 0.14em; fill: #8f8a80; paint-order: stroke;
+      stroke: rgba(11, 10, 9, 0.6); stroke-width: 2px; }
+    #{{ID}} .fecha { position: absolute; left: 80px; top: 230px; font: 400 76px/1 "Special Elite", monospace; letter-spacing: 0.04em; white-space: nowrap;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.95); }
+    #{{ID}} .titulo { position: absolute; left: 76px; top: 240px; font: 800 226px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.01em; text-transform: uppercase;
+      white-space: nowrap; color: #ff5e1a; text-shadow: 0 6px 44px rgba(0, 0, 0, 0.8); visibility: hidden; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc" data-modo="{{p:modo}}">
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="mar-{{ID}}" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#15222b" /><stop offset="1" stop-color="#0b0a09" /></radialGradient>
+        </defs>
+        <rect class="mar" x="0" y="0" width="1080" height="1920" />
+        <g class="mundo">
+          <path class="resto" d="{{p:resto}}" />
+          <path class="pais jap" d="{{p:japon}}" />
+          <text class="grande g-jap fijo" text-anchor="middle" data-px="58">JAPÓN</text>
+          <path class="ruta" d="{{p:tren}}" /><path class="hecho" d="{{p:tren}}" />
+          <circle class="onda o0" r="0" /><circle class="onda o1" r="0" /><circle class="onda o2" r="0" />
+          <circle class="punto fijo p-hir" data-r="10" /><circle class="punto fijo p-nag" data-r="10" />
+          <g class="icono tren" style="visibility: hidden"><path d="M-15,5 L-15,-4 L-12,-4 L-12,-11 L-8,-11 L-8,-4 L3,-4 L3,-12 L15,-12 L15,5 Z" />
+            <circle cx="-9" cy="6" r="3.4" /><circle cx="-1" cy="6" r="3.4" /><circle cx="9" cy="6" r="4" /></g>
+          <text class="nom fijo n-hir" data-px="44">Hiroshima</text>
+          <text class="nom fijo n-nag" data-px="44" style="visibility: hidden">Su casa</text>
+        </g>
+      </svg>
+      <div class="fecha"></div>
+      <div class="titulo">Nagasaki</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const modo = RAIZ.dataset.modo;
+      const HIR = {{p:hiroshima}}, NAG = {{p:nagasaki}}, CEN = {{p:centro}}, EJ = {{p:et_japon}};
+      const at = (sel, o) => Object.entries(o).forEach(([k, v]) => $(sel).setAttribute(k, v));
+      [[".p-hir", HIR], [".p-nag", NAG]].forEach(([s, p]) => at(s, { cx: p[0], cy: p[1] }));
+      const mundo = $(".mundo"); gsap.set(mundo, { svgOrigin: "0 0" });
+      // Nombres y puntos con su tamaño en pantalla, sea cual sea el acercamiento (k).
+      const nombres = [], fijos = $$(".fijo");
+      const nombre = (sel, p, dx, dy) => nombres.push([$(sel), p, dx, dy]);
+      const fija = (k) => {
+        fijos.forEach((e) => { if (e.dataset.px) e.setAttribute("font-size", (e.dataset.px / k).toFixed(3)); else e.setAttribute("r", (e.dataset.r / k).toFixed(3)); });
+        nombres.forEach(([e, p, dx, dy]) => { e.setAttribute("x", (p[0] + dx / k).toFixed(2)); e.setAttribute("y", (p[1] + dy / k).toFixed(2)); });
+      };
+      const pon = (fx, fy, k) => { gsap.set(mundo, { x: 540 - k * fx, y: 760 - k * fy, scale: k }); fija(k); return k; };
+      const vuelo = (a, b, u) => {
+        const k = Math.exp(Math.log(a[2]) + (Math.log(b[2]) - Math.log(a[2])) * u), v = (k - a[2]) / (b[2] - a[2]);
+        return pon(a[0] + (b[0] - a[0]) * v, a[1] + (b[1] - a[1]) * v, k);
+      };
+      // Con vector-effect: non-scaling-stroke, Chrome mide el guion en píxeles de pantalla: el largo, por la escala (k).
+      const trazo = (sel, t0, d, ease) => { const e = $(sel), largo = e.getTotalLength();
+        return (x, k) => { const u = paso(x, t0, d, ease), s = largo * k;
+          e.setAttribute("stroke-dasharray", `${s.toFixed(2)} ${s.toFixed(2)}`); e.setAttribute("stroke-dashoffset", (s * (1 - u)).toFixed(2)); return u; }; };
+      const ondas = (p, t, r1, n) => { for (let i = 0; i < n; i++) { const e = $(".o" + i); at(".o" + i, { cx: p[0], cy: p[1] });
+        tl.set(e, { visibility: "visible" }, t + 0.22 * i);
+        tl.fromTo(e, { attr: { r: 0.5 }, opacity: 1 }, { attr: { r: r1 }, opacity: 0, duration: 1.1, ease: "power2.out", immediateRender: false }, t + 0.22 * i); } };
+      if (modo === "lugar") {
+        gsap.set([$(".ruta"), $(".p-nag"), $(".titulo")], { autoAlpha: 0 });
+        nombre(".g-jap", EJ, 0, 0); nombre(".n-hir", HIR, 24, 14);
+        const LEJOS = [CEN[0] - 60, CEN[1] - 40, 0.5], CERCA = [HIR[0] + 40, HIR[1] + 10, 2.6], tz = 0.35, dz = 1.9;
+        tl.to($(".jap"), { fill: "#3a352c", stroke: "#ff5e1a", duration: 0.4 }, 0.05);
+        tl.to($(".g-jap"), { autoAlpha: 0, duration: 0.35 }, tz + 0.75);
+        const fe = $(".fecha"), txt = "6 AGO 1945", t0 = w("seis") - 0.05;
+        alBuscar((x) => {
+          fe.textContent = txt.slice(0, Math.round(txt.length * Math.min(1, Math.max(0, (x - t0) / 1.1))));
+          if (x < tz + dz) vuelo(LEJOS, CERCA, paso(x, tz, dz, "power2.inOut")); else pon(CERCA[0], CERCA[1], CERCA[2] * (1 + 0.05 * paso(x, tz + dz, DUR - tz - dz, "none")));
+        });
+        ondas(HIR, tz + dz - 0.35, 34, 3);
+        tl.to($(".p-hir"), { fill: "#ff5e1a", duration: 0.2 }, tz + dz - 0.35);
+      } else {
+        // viaje: el destino se llama «Su casa» hasta que la voz dice su nombre.
+        gsap.set([$(".fecha"), $(".g-jap")], { autoAlpha: 0 });
+        gsap.set($(".jap"), { fill: "#302c25", stroke: "#8c8174" });
+        const nh = $(".n-hir"); nh.setAttribute("text-anchor", "end"); nombre(".n-hir", HIR, -20, -20); nombre(".n-nag", NAG, 48, 14);
+        const tn = w("Nagasaki"), CAM = [(HIR[0] + NAG[0]) / 2, (HIR[1] + NAG[1]) / 2 - 6, 2.7], FIN = [NAG[0] + 66, NAG[1] - 34, 4.3];
+        const ti = 0.12, dibuja = trazo(".hecho", ti, tn - 0.45 - ti, "sine.inOut"), tren = $(".tren"), via = $(".hecho"), largo = via.getTotalLength();
+        tl.set([$(".hecho"), tren], { visibility: "visible" }, ti);
+        tl.fromTo($(".n-nag"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, ease: "power2.out" }, w("casa", 2) - 0.05);
+        tl.to([$(".n-nag"), $(".n-hir")], { autoAlpha: 0, duration: 0.12 }, tn - 0.14);   // el nombre grande ocupa su sitio
+        alBuscar((x) => {
+          const k = x < tn - 0.1 ? pon(CAM[0], CAM[1], CAM[2] * (1 + 0.03 * paso(x, 0, tn, "none"))) : vuelo([CAM[0], CAM[1], CAM[2] * 1.03], FIN, paso(x, tn - 0.1, 0.9, "power3.out"));
+          const u = dibuja(x, k), p = via.getPointAtLength(largo * u);
+          tren.setAttribute("transform", `translate(${p.x.toFixed(2)},${(p.y - 12 / k).toFixed(2)}) scale(${(2.3 / k).toFixed(4)})`);
+        });
+        tl.fromTo($(".titulo"), { autoAlpha: 0, scale: 1.16, transformOrigin: "0% 60%" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "expo.out" }, tn - 0.06);
+        tl.fromTo(RAIZ, { x: 0 }, { keyframes: [{ x: -8, duration: 0.05 }, { x: 6, duration: 0.05 }, { x: -2, duration: 0.05 }, { x: 0, duration: 0.06 }] }, tn + 0.04);
+        tl.to($(".p-nag"), { fill: "#ff5e1a", duration: 0.12 }, tn - 0.06);
+        ondas(NAG, tn - 0.02, 60, 3);
+      }
+      fin();
+    })();
+  </script>
+</template>

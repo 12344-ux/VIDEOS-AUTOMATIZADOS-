@@ -24,7 +24,7 @@ import urllib.parse
 import urllib.request
 
 WEB = 'https://bigsoundbank.com'
-AGENTE = 'Mozilla/5.0 (X11; Linux x86_64) VideosAutomatizados/0.1'
+AGENTE = 'descarga-efectos/1.0'   # un nombre genérico: ni se hace pasar por un navegador ni lleva el del proyecto
 
 
 def pedir(url, binario=False):

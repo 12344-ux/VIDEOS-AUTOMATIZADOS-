@@ -1987,9 +1987,62 @@ trabajo de las sesiones 2 a 15 (`claude/eloquent-newton-4i4ynf`, que contiene to
   en todo el mundo, en un escenario que el canal no ha tocado. La segunda, Onoda (su grupo mató a civiles filipinos: habría que
   contarlo). Falta que el usuario lo confirme y contrastar los datos en dos fuentes.
 
+### 3. El corto 23: «Dos bombas atómicas» (Tsutomu Yamaguchi)
+
+- **Pedido del usuario:** «Sí, haz el corto de Tsutomu Yamaguchi». 83,9 s, 30 escenas, voz M2, 32 frases.
+- **Datos.** La API de Wikipedia volvió a dar 429: búsquedas y siete páginas leídas (History, Mental Floss, Biography, RNZ con
+  ABC, Tokyo Weekender, All That's Interesting y LADbible), más el Bulletin of the Atomic Scientists y un documento del
+  National Security Archive para los 140.000 muertos. Lo que cambia de una a otra está en su `PUBLICACION.md`. Dos cuidados: lo que
+  él vio caer en paracaídas eran los instrumentos de medida, no la bomba (la voz dice «algo»), y que la primera bomba «salvó» a su
+  familia es la conclusión de la historia (las fuentes: «podrían haber muerto»).
+- **El secreto:** qué salvó a su esposa y a su bebé, tachado en el segundo 4 y leído al 86 % (LA PRIMERA BOMBA: habían salido a
+  buscar pomada para sus quemaduras). El final, «que nunca haya una tercera», empalma con el principio, «sobrevivió a dos».
+- **Escenas propias:** `luz.html` y `tres_km.html` (la pantalla entera en blanco con las palabras en negro, LUZ BLANCA y, tres
+  días después, LA MISMA LUZ BLANCA, que se queman; el blanco se encoge hasta la explosión, y la onda cruza los 3 km dibujados
+  a escala; la segunda vez, debajo de la primera, con las dos distancias alineadas), `mapa.html` con `mapa.py` (de Hiroshima a «Su
+  casa», que con la palabra es NAGASAKI) y `reconocido.html` (la ficha de 2009, con dos sellos SOBREVIVIÓ).
+- **El avión, dibujado** (`avion.html`): FLUX no conoce el B-29 (salió un bimotor moderno y, pidiéndolo diminuto, un destello
+  irreconocible). Va en SVG a escala de sus planos (43 m de ala, 30 de largo), sobre el cielo de la plancha. Los dos paracaídas que
+  él contó son una capa sacada de esa misma imagen (`recortes.py cielo`), con las cuerdas redibujadas: caen y se mecen.
+- **Planos cercanos, nuevos** (`recortes.py`): cada uno se recorta de su plancha de 720 × 1280 y se amplía con EDSR una o dos veces.
+  Acercar la cámara sobre la imagen ya ampliada los dejaba blandos.
+- **Sonido:** cuatro efectos (el avión que él oye, 3008; la onda de cada bomba, 1023; y la ventana que revienta, 2681 desde el
+  segundo 11,77). La luz llega sin ruido y el trueno 0,4 s después de la frase, en una pausa de un segundo: a 3 km fue así.
+  Música a −20 LU de la voz (`pieza_1`: el 11 % bajo 150 Hz; la 2, el 1 %, pero crecía 14 dB y saltaba al repetirse).
+
+**Lo que encontró la revisión:**
+
+- **`revisar_mezcla.py` medía mal tras una pausa larga.** En una ventana de silencio total ffmpeg escribe `nan`, el script se la
+  saltaba y la voz quedaba desplazada frente a los efectos (aquí, 2 s al final). Con pausas de 1 s se notó: decía que había voz
+  en plena pausa. Corregido: cuenta como −120. Solo pasa con pausas largas: en la voz del corto 22 no se
+  perdía ninguna ventana; en esta, 22.
+- **`audio/efectos.py` se presentaba como un navegador** y con el nombre del proyecto: ahora, `descarga-efectos/1.0` (la web
+  responde igual).
+- **FLUX y EDSR a la vez:** la segunda pasada de EDSR sobre 1014 × 1802 px acabó con la memoria y el sistema cerró el servidor de
+  imágenes a mitad del lote (se perdió una imagen a medias). `recortes.py` hace la segunda pasada solo si hace falta, y va con
+  el servidor apagado.
+- **Tilde en la portada:** con el interlineado de `gancho.html` (0,84), la tilde de ATÓMICAS se montaba en la B y la O de
+  BOMBAS. Parámetro nuevo `interlinea` (0,98 aquí), y también `y` en `gancho.html` y `tam` en los textos de `foto.html`.
+- **Palabras repetidas en las plantillas:** `montar.py` avisa de las repetidas del montaje, no de las de `w()` dentro de una
+  plantilla. En `tres_km.html`, `w("tres")` cogía «Con tres días»: un tiempo negativo desplaza toda la línea de tiempo de GSAP y
+  la escena entera salía a destiempo.
+- **Textos:** dos rótulos no daban tiempo a leerse («muertos antes de acabar el año», 1,1 s, y «En un túnel», 0,8 s; los señaló el
+  `check`), el 3 km de Hiroshima pisaba NAGASAKI y el subtítulo blanco caía sobre la venda blanca (el plano del jefe, más abajo).
+- **Cuatro imágenes rehechas:** un hombre con tres brazos en la oficina, un avión moderno, tres cúpulas iguales en las ruinas y la
+  camisa del campo, rota y con la piel roja debajo: heridas, que este canal no enseña.
+
+**Render y entrega:** 237 s de render (83,9 s, 30 fps) y 34 s de entrega. En el MP4: 1080 × 1920, −14,4 LUFS, pico −1,6 dBTP, ningún
+silencio y el último fotograma igual al primero (2,2 de diferencia media sobre 255, el grano). `check`, 0 errores;
+`revisar_mezcla.py`, 0 avisos de 4; la voz, transcrita a ciegas sobre el MP4 (con música y efectos), se
+entiende en las 32 frases: coincide el 99 % de las letras. Veintiuna imágenes de FLUX.3 (las 16
+que se usan y 5 descartadas), de 122 a 197 s cada una; los repuestos se intercalan en el lote. El corto entero, 1 h 23 min desde que
+se pidió. Medido y mirado en hojas de fotogramas; escuchado, no: eso le toca al usuario.
+
 ## Siguiente paso
 
-- **Supervivencia, el corto 23:** Tsutomu Yamaguchi, si el usuario lo confirma (medido en la sesión 16, con las demás candidatas).
+- **Supervivencia, el corto 23:** «Dos bombas atómicas» (Tsutomu Yamaguchi), entregado en la sesión 16: que el usuario lo vea y lo
+  publique (`salidas/supervivencia/cortos/23-yamaguchi/entrega/yamaguchi.mp4`, con su `PUBLICACION.md`). Las siguientes candidatas,
+  ya medidas: Hiroo Onoda y Ewa Wiśnierska.
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
 0. **Incidentes:** que el usuario vea «No es un avión» (`salidas/incidentes/cortos/01-valentich/entrega/valentich.mp4`),
@@ -1998,10 +2051,10 @@ trabajo de las sesiones 2 a 15 (`claude/eloquent-newton-4i4ynf`, que contiene to
    español) y otro con hueco (las luces de Phoenix: 2,4 M en inglés y 18.000 en español).
    Canales nuevos: que el usuario vea los cortos (Chile en geografía; Juliane, Okene, Alvarenga, Lincoln Hall, los 33,
    Prosperi, Bågenholm, Simpson, los niños de la selva, el náufrago, la cueva de Tailandia, Apolo 13, Aron Ralston,
-   Alexander Selkirk, los Andes, Yossi Ghinsberg, Poon Lim, Shackleton, Violet Jessop, el vuelo 5390, la familia Belón y Jan
-   Baalsrud en supervivencia),
+   Alexander Selkirk, los Andes, Yossi Ghinsberg, Poon Lim, Shackleton, Violet Jessop, el vuelo 5390, la familia Belón, Jan
+   Baalsrud y Tsutomu Yamaguchi en supervivencia),
    elija los nombres y cree los dos canales de YouTube y las dos páginas de Facebook. Supervivencia: los dos colombianos no
-   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–22 (historias conocidas en todo el mundo, una con hueco
+   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–23 (historias conocidas en todo el mundo, una con hueco
    y otra con demanda probada en español, medidas en inglés y en español). **Antes de medir, la clave de YouTube en el
    entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): en las sesiones 12 a 14 no
    estaba y en la 16 ya responde; el 17 y el 18 salieron de las candidatas ya medidas, y del 19 al 22, del dataset de

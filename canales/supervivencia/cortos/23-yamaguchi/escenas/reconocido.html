@@ -1,0 +1,46 @@
+<template>
+  <!-- El único reconocido por Japón como sobreviviente de las dos bombas (marzo de 2009): una ficha del canal, no una copia del
+       documento real. El nombre se escribe a máquina y cae un sello por ciudad, con sus palabras. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .fondo { background: radial-gradient(circle at 50% 38%, #241d16 0%, #0b0a09 72%); }
+    #{{ID}} .unico { position: absolute; left: 76px; top: 214px; font: 800 196px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.01em; text-transform: uppercase;
+      white-space: nowrap; }
+    #{{ID}} .ficha { position: absolute; left: 60px; top: 452px; width: 960px; height: 640px; padding: 50px 60px 0; background: #ebe4d6; color: #141210;
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6); }
+    #{{ID}} .ficha::after { content: ""; position: absolute; inset: 0; background: url("assets/img/grano.png"); opacity: 0.18; mix-blend-mode: multiply; }
+    #{{ID}} .cab { font: 400 40px/1.2 "Special Elite", monospace; letter-spacing: 0.08em; color: #8a3b14; }
+    #{{ID}} .nombre { font: 400 66px/1.2 "Special Elite", monospace; margin-top: 22px; height: 80px; white-space: nowrap; }
+    #{{ID}} .fila { position: absolute; left: 60px; right: 60px; height: 170px; border-top: 3px solid rgba(20, 18, 16, 0.35); font: 400 60px/170px "Special Elite", monospace; }
+    #{{ID}} .f1 { top: 246px; } #{{ID}} .f2 { top: 422px; }
+    #{{ID}} .sello { position: absolute; right: 0; top: 34px; padding: 6px 22px 0; border: 8px solid #c2410c; color: #c2410c; font: 800 82px/1 "Barlow Condensed", sans-serif;
+      text-transform: uppercase; visibility: hidden; mask-image: url("assets/img/desgaste.png"); -webkit-mask-image: url("assets/img/desgaste.png"); mask-size: 380px; -webkit-mask-size: 380px; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa fondo"></div>
+      <div class="unico">El único</div>
+      <div class="ficha">
+        <div class="cab">Japón, marzo de 2009</div>
+        <div class="nombre"></div>
+        <div class="fila f1">Hiroshima<div class="sello s1">Sobrevivió</div></div>
+        <div class="fila f2">Nagasaki<div class="sello s2">Sobrevivió</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      tl.fromTo($(".ficha"), { y: 90, rotation: 1.6, autoAlpha: 0 }, { y: 0, rotation: -0.8, autoAlpha: 1, duration: 0.45, ease: "expo.out" }, 0.02);
+      tl.fromTo($(".unico"), { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "expo.out" }, w("único") - 0.08);
+      const txt = "Tsutomu Yamaguchi", t0 = w("reconocido") - 0.05, n = $(".nombre");
+      alBuscar((x) => { n.textContent = txt.slice(0, Math.round(txt.length * Math.min(1, Math.max(0, (x - t0) / 0.8)))); });
+      [[".s1", w("sobreviviente"), -5], [".s2", w("dos", 2), -3]].forEach(([s, t, r]) => {
+        tl.fromTo($(s), { autoAlpha: 0, scale: 1.7, rotation: r - 5 }, { autoAlpha: 1, scale: 1, rotation: r, duration: 0.16, ease: "power3.in" }, t - 0.02);
+        tl.fromTo(RAIZ, { y: 0 }, { keyframes: [{ y: 7, duration: 0.04 }, { y: -3, duration: 0.05 }, { y: 0, duration: 0.06 }] }, t + 0.14);
+      });
+      fin();
+    })();
+  </script>
+</template>

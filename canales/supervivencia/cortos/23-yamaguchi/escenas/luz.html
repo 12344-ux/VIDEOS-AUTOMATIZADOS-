@@ -1,0 +1,40 @@
+<template>
+  <!-- La misma luz blanca de Hiroshima, ahora sobre una imagen: la pantalla en blanco con sus palabras en negro; el blanco se
+       quema y deja ver lo que pasa debajo, que tiembla cuando llega la onda. Parámetros: foto y conf (JSON):
+         camara [escala0, escala1, x1, y1], origen, renglones [[texto, ancla, px]…], quema (el blanco se va), tiembla (ancla)
+       Un ancla es un número (segundos desde que empieza la escena) o ["palabra", n, desfase, "fin"?]. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .foto { transform-origin: 50% 50%; }
+    #{{ID}} .blanco { background: #fffdf6; color: #0b0a09; }
+    #{{ID}} .q { position: absolute; left: 76px; top: 330px; font: 800 316px/0.86 "Barlow Condensed", sans-serif; letter-spacing: -0.015em; text-transform: uppercase;
+      white-space: nowrap; }
+    #{{ID}} .q div { visibility: hidden; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+      <div class="capa velo"></div>
+      <div class="capa blanco"><div class="q"></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const C = {{p:conf}};
+      const A = (a) => (typeof a === "number" ? a : (a[3] === "fin" ? f(a[0], a[1] || 1) : w(a[0], a[1] || 1)) + (a[2] || 0));
+      const cam = C.camara, foto = $(".foto"), tq = A(C.quema), tt = A(C.tiembla);
+      if (C.origen) foto.style.transformOrigin = C.origen;
+      tl.fromTo(foto, { scale: cam[0], x: 0, y: 0 }, { scale: cam[1], x: cam[2], y: cam[3], duration: DUR - tq, ease: "power1.out" }, tq);
+      C.renglones.forEach(([txt, a, px]) => { const d = document.createElement("div"); d.textContent = txt; if (px) d.style.fontSize = px + "px"; $(".q").appendChild(d);
+        tl.fromTo(d, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08 }, A(a) - 0.03); });
+      tl.to($(".q"), { opacity: 0, filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, tq - 0.22);
+      // De blanco a la imagen quemada de luz, y de ahí a la imagen: el deslumbramiento se retira poco a poco.
+      tl.to($(".blanco"), { autoAlpha: 0, duration: 0.7, ease: "power2.out" }, tq);
+      tl.fromTo(foto, { filter: "brightness(2.4) contrast(0.8)" }, { filter: "brightness(1) contrast(1)", duration: 0.9, ease: "power2.out", immediateRender: false }, tq);
+      tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 8, duration: 0.05 }, { x: 11, y: -7, duration: 0.05 }, { x: -8, y: 5, duration: 0.05 }, { x: 5, y: -3, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }] }, tt);
+      fin();
+    })();
+  </script>
+</template>

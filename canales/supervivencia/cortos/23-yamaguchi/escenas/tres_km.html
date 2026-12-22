@@ -1,0 +1,134 @@
+<template>
+  <!-- Los 3 km de las dos bombas, en esquema: la distancia y la altura de la explosión (unos 550 m) van a la misma escala; la
+       nube, las casas y él, no. Los tiempos salen de las palabras. Modos:
+         uno  la luz blanca lo llena todo con sus palabras en negro, que se queman; se encoge hasta la explosión, y la onda
+              cruza la ciudad y llega hasta él: 3 km
+         dos  Hiroshima, ya pasada, sube y se apaga; debajo, el mismo dibujo en Nagasaki: otra vez, 3 km -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .cielo { background: linear-gradient(180deg, #0b0a09 0%, #15110d 40%, #1f1812 60%, #0f0d0b 78%, #0b0a09 100%); }
+    #{{ID}} .suelo { stroke: #8c8174; stroke-width: 4; }
+    #{{ID}} .monte { fill: #1a1612; }
+    #{{ID}} .casa { fill: #6a6154; }
+    #{{ID}} .humo { fill: url(#humo-{{ID}}); }
+    #{{ID}} .onda { fill: none; stroke: #f2ede4; stroke-width: 9; }
+    #{{ID}} .onda.eco { stroke: #ff5e1a; stroke-width: 26; opacity: 0.35; }
+    #{{ID}} .figura { fill: #f2ede4; }
+    #{{ID}} .cota { stroke: #ff5e1a; stroke-width: 6; }
+    #{{ID}} .km { font: 800 168px "Barlow Condensed", sans-serif; fill: #ff5e1a; }
+    #{{ID}}[data-modo="dos"] .km { font-size: 150px; }
+    #{{ID}} .ciudad { font: 800 92px "Barlow Condensed", sans-serif; letter-spacing: 0.01em; fill: #f2ede4; }
+    #{{ID}} .hora { font: 400 66px "Special Elite", monospace; letter-spacing: 0.03em; fill: #f2ede4; }
+    #{{ID}} .nombre { font: 400 38px "Special Elite", monospace; fill: #f2ede4; }
+    #{{ID}} .guia { stroke: rgba(255, 94, 26, 0.75); stroke-width: 4; stroke-dasharray: 5 13; stroke-linecap: round; }
+    #{{ID}} .blanco { background: #fffdf6; color: #0b0a09; visibility: hidden; }
+    #{{ID}} .q { position: absolute; left: 76px; top: 440px; font: 800 316px/0.86 "Barlow Condensed", sans-serif; letter-spacing: -0.015em; text-transform: uppercase;
+      white-space: nowrap; }
+    #{{ID}} .q div { visibility: hidden; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc" data-modo="{{p:modo}}">
+      <div class="capa cielo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="luz-{{ID}}"><stop offset="0" stop-color="#fff3dc" stop-opacity="1" /><stop offset="0.16" stop-color="#ffb36b" stop-opacity="0.85" />
+            <stop offset="0.45" stop-color="#ff5e1a" stop-opacity="0.3" /><stop offset="1" stop-color="#ff5e1a" stop-opacity="0" /></radialGradient>
+          <linearGradient id="humo-{{ID}}" gradientUnits="userSpaceOnUse" x1="0" y1="-290" x2="0" y2="0"><stop offset="0" stop-color="#d8c2a8" />
+            <stop offset="0.5" stop-color="#8d6c52" /><stop offset="1" stop-color="#4a3626" /></linearGradient>
+          <linearGradient id="vuelo-{{ID}}" gradientUnits="userSpaceOnUse" x1="0" y1="-470" x2="0" y2="-330"><stop offset="0" stop-color="#000" /><stop offset="1" stop-color="#fff" /></linearGradient>
+          <mask id="carril-{{ID}}" maskUnits="userSpaceOnUse" x="-600" y="-480" width="2300" height="478"><rect x="-600" y="-480" width="2300" height="478" fill="url(#vuelo-{{ID}})" /></mask>
+          <clipPath id="aire-{{ID}}"><rect x="-600" y="-1700" width="2300" height="1698" /></clipPath>
+        </defs>
+        <g class="guias"></g>
+        <g class="c1"></g>
+        <g class="c2"></g>
+      </svg>
+      <div class="capa blanco"><div class="q"><div class="q1">Luz</div><div class="q2">blanca</div></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const modo = RAIZ.dataset.modo, NS = "http://www.w3.org/2000/svg";
+      const KM = 560 / 3, X0 = 236, X1 = X0 + 3 * KM, ALT = -0.55 * KM, R1 = Math.hypot(X1 - X0, ALT);   // la misma escala en x y en y
+      const el = (padre, tipo, o, txt) => { const e = document.createElementNS(NS, tipo); Object.entries(o).forEach(([k, v]) => e.setAttribute(k, v));
+        if (txt) e.textContent = txt; padre.appendChild(e); return e; };
+      let semilla = 23;
+      const azar = () => { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; };
+      // Una ciudad: t = { explota, llega, cota } en segundos de la escena; sin t, ya ha pasado todo (sale con el final puesto).
+      const ciudad = (g, o) => {
+        const t = o.t, v = t ? R1 / (t.llega - t.explota) : 0;
+        const pon = (e, de, a, cuando) => { if (t) return tl.fromTo(e, de, a, cuando); const { duration, ease, ...z } = a; gsap.set(e, z); };
+        el(g, "path", { class: "monte", d: o.monte });
+        const luz = el(g, "circle", { cx: X0, cy: ALT, r: 640, fill: "url(#luz-{{ID}})", "clip-path": "url(#aire-{{ID}})" });
+        const nube = el(el(g, "g", { "clip-path": "url(#aire-{{ID}})" }), "g", {}), h = (tipo, x) => el(nube, tipo, Object.assign({ class: "humo" }, x));
+        h("path", { d: "M-34,0 C-15,-60 -17,-125 -26,-190 L26,-190 C17,-125 15,-60 34,0 Z" });
+        [[-62, -205, 46], [-26, -236, 56], [28, -240, 58], [66, -208, 44], [0, -196, 54], [-42, -4, 26], [44, -4, 24], [0, -8, 30]].forEach(([cx, cy, r]) => h("circle", { cx, cy, r }));
+        h("ellipse", { cx: 0, cy: -132, rx: 52, ry: 12 });
+        el(nube, "circle", { cx: 0, cy: -204, r: 74, fill: "url(#luz-{{ID}})", opacity: 0.8 });
+        const caja = el(g, "g", modo === "uno" ? { "clip-path": "url(#aire-{{ID}})" } : { mask: "url(#carril-{{ID}})" });
+        for (let x = 88; x < 700; x += 26 + azar() * 12) {
+          const a = 20 + azar() * 12, alto = 20 + azar() * 30, d = Math.abs(x + a / 2 - X0);
+          const c = el(caja, "path", { class: "casa", d: `M${x},0 V${-alto} L${x + a / 2},${-alto - 12} L${x + a},${-alto} V0 Z` });
+          gsap.set(c, { svgOrigin: `${x + a / 2} 0` });
+          pon(c, { scaleY: 1, skewX: 0, fill: "#6a6154" }, { scaleY: d < 370 ? 0.16 : 0.5, skewX: 14 + azar() * 14, fill: d < 370 ? "#3a332b" : "#4a4238", duration: 0.22, ease: "power2.out" }, t && t.explota + d / v);
+        }
+        const eco = el(caja, "circle", { class: "onda eco", cx: X0, cy: ALT, r: 0 }), onda = el(caja, "circle", { class: "onda", cx: X0, cy: ALT, r: 0 });
+        el(g, "line", { class: "suelo", x1: o.x0, x2: o.x1, y1: 0, y2: 0 });
+        const quien = el(g, "g", { class: "figura" });
+        el(quien, "circle", { cx: X1, cy: -86, r: 12 });
+        el(quien, "path", { d: `M${X1 - 15},-70 h30 v34 h-6 v36 h-8 v-32 h-2 v32 h-8 v-36 h-6 Z` });
+        gsap.set(quien, { svgOrigin: `${X1} 0` });
+        const nombre = el(g, "text", { class: "nombre", x: X1 + 30, y: -122, "text-anchor": "middle" }, "Yamaguchi");
+        const cota = el(g, "g", {}), linea = el(cota, "line", { class: "cota", x1: X0, x2: X1, y1: 46, y2: 46 });
+        const topes = [X0, X1].map((x) => el(cota, "line", { class: "cota", x1: x, x2: x, y1: 28, y2: 64 }));
+        const km = el(g, "text", { class: "km", x: (X0 + X1) / 2, y: modo === "uno" ? 200 : 184, "text-anchor": "middle" }, "3 km");
+        const rotulo = el(g, "text", { class: "ciudad", x: 80, y: -340 }, o.nombre), hora = el(g, "text", { class: "hora", x: 940, y: -344, "text-anchor": "end" }, o.hora);
+        gsap.set(nube, { x: X0, y: 0 });
+        gsap.set(linea, { svgOrigin: `${X0} 46` });
+        if (t) {
+          tl.fromTo(luz, { opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.08 }, { opacity: 0.62, duration: 1.4 }] }, t.explota);
+          tl.fromTo(nube, { autoAlpha: 0, scale: 0.12, transformOrigin: "50% 100%" }, { autoAlpha: 1, scale: 1, duration: 1.7, ease: "power2.out" }, t.explota + 0.05);
+          tl.fromTo(quien, { rotation: 0, x: 0, fill: "#f2ede4" }, { rotation: 24, x: 10, fill: "#ff5e1a", duration: 0.25, ease: "power3.out" }, t.llega);
+          tl.fromTo(topes[0], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, t.cota);
+          tl.fromTo(linea, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, t.cota);
+          tl.fromTo(topes[1], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, t.cota + 0.42);
+          tl.fromTo(km, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18, ease: "power2.out" }, t.cota + 0.12);
+        } else { gsap.set(luz, { opacity: 0.45 }); gsap.set(quien, { fill: "#ff5e1a", rotation: 0 }); }
+        return { rotulos: [rotulo, hora, nombre], cota: [cota, km], dibuja: (x) => { const r = t ? Math.max(0, (x - t.explota) * v) : 0, u = Math.min(1, Math.max(0, 1.7 - r / R1));
+          onda.setAttribute("r", r.toFixed(1)); eco.setAttribute("r", Math.max(0, r - 16).toFixed(1)); onda.style.opacity = r ? u.toFixed(3) : 0; eco.style.opacity = r ? (0.35 * u).toFixed(3) : 0; } };
+      };
+      const tiembla = (t) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -12, y: 7, duration: 0.05 }, { x: 9, y: -6, duration: 0.05 }, { x: -6, y: 4, duration: 0.05 }, { x: 4, y: -2, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }] }, t);
+      const LLANO = "M-60,0 L-60,-34 C120,-60 260,-44 420,-50 C640,-62 820,-40 1140,-58 L1140,0 Z";
+      const VALLE = "M-60,0 L-60,-120 C20,-150 70,-96 130,-60 C200,-34 300,-40 380,-66 C470,-128 540,-140 620,-96 C700,-64 760,-54 860,-84 C960,-120 1060,-104 1140,-130 L1140,0 Z";
+      const c1 = $(".c1"), c2 = $(".c2");
+      if (modo === "uno") {
+        const SUELO = 830, tb = w("bomba", 1), tx = w("estalla") - 0.02, t1 = f("él", 1) + 0.42;
+        gsap.set(c1, { x: 0, y: SUELO });
+        const h = ciudad(c1, { nombre: "HIROSHIMA", hora: "8:15", monte: LLANO, x0: -60, x1: 1140, t: { explota: tx, llega: t1, cota: w("tres", 3) - 0.05 } });
+        const b = $(".blanco"), en = (r) => `circle(${r}px at ${X0}px ${SUELO + ALT}px)`;
+        gsap.set(b, { visibility: "visible" });
+        tl.fromTo(b, { clipPath: en(1700) }, { clipPath: en(30), duration: 0.6, ease: "power3.inOut" }, tb - 0.72);
+        tl.to(b, { autoAlpha: 0, duration: 0.25, ease: "power2.out" }, tx + 0.1);
+        [[".q1", "luz"], [".q2", "blanca"]].forEach(([s, p]) => tl.fromTo($(s), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08 }, w(p) - 0.03));
+        tl.to($(".q"), { opacity: 0, filter: "blur(14px)", duration: 0.55, ease: "power2.in" }, w("ciega") - 0.02);   // se queman: lo ciega
+        alBuscar(h.dibuja);
+        tiembla(t1);
+      } else {
+        const E = 0.74, Y1 = 500, Y2 = 994, dentro = (y) => ({ x: 540 * (1 - E), y, scale: E });
+        gsap.set([c1, c2], { svgOrigin: "0 0" });
+        ciudad(c1, { nombre: "HIROSHIMA", hora: "8:15", monte: LLANO, x0: 40, x1: 1000 });
+        const n = ciudad(c2, { nombre: "NAGASAKI", hora: "11:02", monte: VALLE, x0: 40, x1: 1000, t: { explota: w("bomba", 4) - 0.02, llega: w("kilómetros", 2) + 0.12, cota: w("tres", 4) - 0.05 } });
+        tl.fromTo(c1, { x: 0, y: 830, scale: 1, opacity: 1 }, { ...dentro(Y1), opacity: 0.62, duration: 0.44, ease: "power3.inOut" }, 0);
+        tl.fromTo(c2, { ...dentro(Y2 + 60), autoAlpha: 0 }, { ...dentro(Y2), autoAlpha: 1, duration: 0.28, ease: "power3.out" }, 0.28);
+        // Las dos distancias, una encima de la otra: iguales.
+        [X0, X1].forEach((x) => { const px = 540 * (1 - E) + x * E, e = el($(".guias"), "line", { class: "guia", x1: px, x2: px, y1: Y1 + 70 * E, y2: Y2 + 26 * E });
+          tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power2.out" }, w("Otra") - 0.03); });
+        tl.to(c1, { opacity: 1, duration: 0.2 }, w("Otra") - 0.05);
+        alBuscar(n.dibuja);
+      }
+      fin();
+    })();
+  </script>
+</template>

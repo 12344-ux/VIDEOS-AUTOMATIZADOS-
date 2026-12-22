@@ -1,0 +1,86 @@
+{
+  "_nota": "FLUX.3 Image Klein a 720 × 1280, ampliadas con EDSR a 1080 × 1920. Tsutomu Yamaguchi, su familia y su jefe son personas reales: nunca de cara. Japón, agosto de 1945: ropa de trabajo clara, gorra de tela, casas de madera. Sin heridas a la vista ni víctimas: vendas limpias, ruinas vacías. Arriba queda sitio para los rótulos.",
+  "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+  "planchas": [
+    {
+      "nombre": "hongo",
+      "semilla": 2301,
+      "prompt": "A lone man seen from behind and from far away, standing small on a dirt road between green rice fields in 1945 Japan, light shirt, dark trousers and a cloth cap, a small suitcase in his hand, his back to the camera, no face visible; in front of him on the horizon a gigantic mushroom cloud of smoke with a glowing orange heart rises over a distant city by the sea; very dark stormy sky in the upper third of the frame, the cloud in the middle, the man in the lower third, only one person in the whole image, vertical composition"
+    },
+    {
+      "nombre": "jefe",
+      "semilla": 2302,
+      "prompt": "Inside a 1940s Japanese shipyard office: in the foreground, seen from behind, a man with his head wrapped in white bandages stands in front of a wooden desk covered with blueprints; behind the desk, another man in a dark suit stands with his back turned to him, looking out of a tall window, a dark silhouette against the light; exactly two people, no faces visible, no lettering, vertical composition"
+    },
+    {
+      "nombre": "luz",
+      "semilla": 2331,
+      "prompt": "Inside a 1940s shipyard office at the instant a blinding white light bursts through a tall window, the glass shattering inward, blueprints and papers flying through the air; in the middle of the room the dark silhouette of a single man standing with his back to the camera, his head wrapped in white bandages, one arm raised in front of his eyes against the glare, the other arm hanging down, no face visible, only one person in the whole image, no lettering, vertical composition"
+    },
+    {
+      "nombre": "tunel",
+      "semilla": 2304,
+      "prompt": "Seen from deep inside a long dark tunnel dug into a hillside: far away at the bright round exit, the tiny dark silhouette of a woman in 1940s Japanese clothes standing with a baby tied on her back, turned toward the light outside, golden dust in the air, no face visible, vertical composition"
+    },
+    {
+      "nombre": "viaje",
+      "semilla": 2305,
+      "prompt": "A Japanese engineer in 1945, light short-sleeved shirt, dark trousers and a cloth cap, seen from behind and from a distance, walking along a dirt road toward a huge shipyard with tall steel cranes and the hull of a ship under construction by the sea, clear early summer morning, his back to the camera, no face visible, only one person in the whole image, vertical composition"
+    },
+    {
+      "nombre": "avion",
+      "semilla": 2334,
+      "prompt": "Looking up into a clear bright blue summer morning sky: in the middle of the frame a single white open parachute slowly descending, a slim dark metal cylinder hanging under it from thin cords; far above it, extremely high and extremely small, one tiny silver airplane like a bright speck glinting in the sun; the dark tiled roof edges of wooden Japanese houses at the bottom of the frame, no people, vertical composition"
+    },
+    {
+      "nombre": "campo",
+      "semilla": 2307,
+      "prompt": "A man in 1945 Japanese work clothes, a dusty clean light shirt with long sleeves and dark trousers, kneeling in a green vegetable field, seen from behind and from a distance, both hands pressed over his ears, his back to the camera, no face visible, a huge wall of brown dust and smoke rolling toward him over the field, dim reddish sun in a darkened sky, only one person in the whole image, vertical composition"
+    },
+    {
+      "nombre": "ruinas",
+      "semilla": 2335,
+      "prompt": "A vast flat plain of grey ash and rubble where a Japanese city stood in 1945, burned to the ground all the way to the distant hills; in the center, in the middle distance, one single lonely ruined concrete building topped by a bare round metal dome skeleton, the only building left standing; thin columns of smoke, a very wide dark gloomy evening sky filling the upper half of the frame, no people, vertical composition"
+    },
+    {
+      "nombre": "tren",
+      "semilla": 2309,
+      "prompt": "An old black 1940s steam locomotive with wooden passenger cars leaving a damaged railway station at dawn in 1945 Japan, thick white steam, broken roof beams over the platform, a few tiny people with bundles seen from behind and from far away, no faces visible, no lettering, no numbers, vertical composition"
+    },
+    {
+      "nombre": "vendas",
+      "semilla": 2310,
+      "prompt": "A man whose head and both forearms are wrapped in clean white bandages, seen from behind, wearing a light shirt and dark trousers, walking through the open iron gate of a large 1940s shipyard office building, steel cranes and a narrow harbor with green hills in the background, bright summer morning, his back to the camera, no face visible, no lettering, only one person in the whole image, vertical composition"
+    },
+    {
+      "nombre": "casa",
+      "semilla": 2311,
+      "prompt": "A traditional wooden Japanese house in 1945 half collapsed, the tiled roof fallen in, broken beams and torn paper doors, dust in the air, a man with his head wrapped in white bandages seen from behind and from a distance standing in front of the wreckage, his back to the camera, no face visible, only one person in the whole image, vertical composition"
+    },
+    {
+      "nombre": "nube",
+      "semilla": 2312,
+      "prompt": "A gigantic mushroom cloud of smoke rising behind dark green hills above a long narrow harbor with shipyard cranes, seen from inside a wrecked room through a broken window frame with jagged pieces of glass, papers scattered on the floor, no people, no lettering, vertical composition"
+    },
+    {
+      "nombre": "pomada",
+      "semilla": 2313,
+      "prompt": "Close-up of a small round metal tin of white ointment, open, beside a roll of clean white bandage and a folded cloth on a dark wooden table, soft window light, 1940s Japan, no people, no lettering, vertical composition"
+    },
+    {
+      "nombre": "farolillos",
+      "semilla": 2314,
+      "prompt": "An old man in a dark suit and hat seen from behind, standing at the edge of a calm river at dusk, hundreds of glowing paper lanterns floating on the water, dark hills and a few city lights far away, his back to the camera, no face visible, only one person in the whole image, vertical composition"
+    },
+    {
+      "nombre": "refugio",
+      "semilla": 2315,
+      "prompt": "Inside a dark earthen air-raid shelter at night in 1945 Japan, a few people sitting on the ground wrapped in blankets, seen from behind as dark silhouettes facing the doorway, one small oil lamp on the floor, through the open doorway the distant red glow of a burning city, no faces visible, vertical composition"
+    },
+    {
+      "nombre": "maleta",
+      "semilla": 2316,
+      "prompt": "An old 1940s brown leather suitcase standing closed on a tatami mat floor with a folded white shirt and a straw hat on top of it, beside an open paper sliding door, bright summer morning light and a small green garden outside, no people, vertical composition"
+    }
+  ]
+}

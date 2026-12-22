@@ -79,7 +79,8 @@ def momentanea(x, tmp):
     guardar(tmp, x)
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-v', 'verbose', '-i', tmp, '-af', 'ebur128=metadata=1', '-f', 'null', '-'],
                        capture_output=True, text=True).stderr
-    m = np.array([float(v) for v in re.findall(r'\bM:\s*(-?[\d.]+|-inf)', r.replace('-inf', '-120'))])
+    # Una ventana de silencio total sale como «nan» (o «-inf»): cuenta como −120. Saltársela desplazaba todas las siguientes.
+    m = np.array([float(v) for v in re.findall(r'\bM:\s*(-?[\d.]+)', re.sub(r'\bM:\s*(nan|-inf)', 'M: -120', r))])
     i = re.findall(r'I:\s+(-?[\d.]+) LUFS', r)
     return m, (float(i[-1]) if i else -70.0)
 

@@ -135,6 +135,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   prenda a prenda: «early 1700s uniforms» dio soldados de la Primera Guerra Mundial; «black tricorn hats, long blue coats»,
   los de 1705. Tampoco cuenta bien ni conoce los modelos: «four bright lights» salieron seis en dos columnas, y «Cessna 182»,
   un biplano o un ala baja (hay que decir «exactly four… in one horizontal row» y «high-wing, the wing on top of the cabin»).
+  Un avión concreto se dibuja en SVG a escala de sus planos, encima del cielo (el B-29 del corto 23, `escenas/avion.html`).
   «Exactly four… in single file» volvió a dar cinco o seis; en una fila horizontal, cuatro. Y no hace caso del «without»:
   «turboprop airliner without wings» dibujó las alas y las hélices bajo el rótulo «Sin alas». Se describe lo que se ve («a
   bare smooth tube with only short jagged stubs where the wings were torn off»).
@@ -148,8 +149,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
 - La CPU tiene 4 núcleos: no medir tiempos mientras corre otra cosa pesada.
 - Para esperar a procesos largos, usar tareas en segundo plano y Monitor, no `sleep`. Una tarea en segundo plano sin
   plazo se corta a los 30 min (cortó un lote de FLUX en la sesión 11): para lotes y renders largos, plazo de 2 h.
-- No cargar otro modelo (BiRefNet, MusicGen) con el servidor de imágenes encendido: se acaba la RAM y el
-  sistema lo mata. Apagarlo antes.
+- No cargar otro modelo (BiRefNet, MusicGen, dos pasadas seguidas de EDSR) con el servidor de imágenes encendido: se acaba
+  la RAM y el sistema lo mata, con el lote a medias. Apagarlo antes.
 - FLUX escribe letras inventadas si el prompt habla de «espacio para un título»: describir solo la zona
   vacía y añadir «no text».
 - HyperFrames: el desenfoque de movimiento se sale de las máscaras (`overflow: hidden`); `check` da falsos
@@ -187,7 +188,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   palabra sale más de una vez, `montar.py` lo avisa y hay que elegir la aparición. El de los cortos (`canales/businessformen/kit/montar.py`) también,
   desde el 1-nov, y con frases: `w('Su familia')` cogía «una despedida a su familia» y la escena entraba 13 s antes
   (`n=1` explícito calla el aviso). También avisa de las anclas de los rótulos (`["palabra", n, …]`) que caen fuera de
-  su escena: «Años después» cogía «29 años» y se montaba encima de otro rótulo. Las etiquetas en versalitas
+  su escena: «Años después» cogía «29 años» y se montaba encima de otro rótulo. De los `w()` escritos dentro de una plantilla no
+  avisa nadie: con una palabra repetida, la escena entera sale a destiempo (`tres_km.html`, corto 23). Las etiquetas en versalitas
   ocupan unos 46 px por letra: junto a un dibujo, de 16 letras como mucho.
 - HyperFrames toma cada HTML con `data-composition-id` de la raíz de un proyecto por otra composición
   (`multiple_root_compositions`): las plantillas, fuera (ver `canales/businessformen/marca/plantillas/`).

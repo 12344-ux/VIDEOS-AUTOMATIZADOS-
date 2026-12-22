@@ -1,6 +1,6 @@
 <template>
   <!-- Plantilla común del canal: el gancho (el final contado en el fotograma 0) y la vuelta al principio para el bucle.
-       Parámetros (conf): foto, camara [escala1, x1, y1] (desde escala 1), cifra (admite <br>), tam (px de la cifra),
+       Parámetros (conf): foto, camara [escala1, x1, y1] (desde escala 1), cifra (admite <br>), tam (px de la cifra), interlinea, y,
        unidad, linea, modo y:
          inicio  todo a la vista en el fotograma 0; sonda {en, prof} (opcional: la profundidad baja de 0 a prof metros)
          vuelta  la imagen y los textos vuelven (en_cifra, en_linea) y el último fotograma es el primero del vídeo
@@ -49,6 +49,8 @@
       const A = (a) => (typeof a === "number" ? a : (a[3] === "fin" ? f(a[0], a[1] || 1) : w(a[0], a[1] || 1)) + (a[2] || 0));
       // cifra admite <br> (unas palabras en dos renglones, «Dado por<br>muerto») y tam, su tamaño en px (300 por defecto).
       if (C.tam) $(".cifra").style.fontSize = C.tam + "px";
+      if (C.interlinea) $(".cifra").style.lineHeight = C.interlinea;   // 0,84 por defecto; con una tilde en el segundo renglón, 0,98
+      if (C.y) $(".bloque-g").style.top = C.y + "px";   // más arriba (290 por defecto) si la imagen deja ahí el sitio
       $(".cifra .g")[String(C.cifra).includes("<br>") ? "innerHTML" : "textContent"] = C.cifra;
       $(".cifra .u").textContent = C.unidad || "";
       $(".linea span").textContent = C.linea;

@@ -1,0 +1,82 @@
+<template>
+  <!-- El cielo de Hiroshima a las 8:15, en capas (recortes.py cielo): el cielo con los tejados, el B-29 dibujado a escala de sus
+       planos (43 m de ala por 30 de largo; 1 unidad = 10 cm) y los dos paracaídas que vio Yamaguchi, que caen y se mecen.
+       Parámetros (conf): modo
+         pasa  el avión cruza alto; hora {html, en} a máquina
+         cae   más cerca: el avión se aleja y los paracaídas caen
+       Un ancla es un número (segundos desde que empieza la escena) o ["palabra", n, desfase]. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .mundo { position: absolute; inset: 0; transform-origin: 50% 36%; }
+    #{{ID}} .cielo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .velo { opacity: 0.88; }   /* un cielo claro: la franja del subtítulo, más suave */
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.7) 0%, rgba(11, 10, 9, 0.35) 13%, rgba(11, 10, 9, 0) 25%); }
+    #{{ID}} .b29 { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; filter: blur(0.7px); }
+    #{{ID}} .cae { position: absolute; left: 0; top: 0; visibility: hidden; }
+    #{{ID}} .mece { transform-origin: 50% 6%; }
+    #{{ID}} .mece img { display: block; }
+    #{{ID}} .hora { position: absolute; left: 80px; top: 220px; font: 400 150px/1.28 "Special Elite", monospace; letter-spacing: 0.03em; text-shadow: 0 3px 22px rgba(0, 0, 0, 0.8); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="mundo">
+        <img class="cielo" src="assets/img/cielo.jpg" alt="" />
+        <svg class="b29" viewBox="0 0 1080 1920">
+          <defs>
+            <linearGradient id="{{ID}}-tubo" x1="0" x2="1"><stop offset="0" stop-color="#eef2f1" /><stop offset="0.4" stop-color="#9fb0b8" /><stop offset="1" stop-color="#4d606a" /></linearGradient>
+            <linearGradient id="{{ID}}-ala" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dfe6e7" /><stop offset="0.45" stop-color="#93a5ae" /><stop offset="1" stop-color="#637783" /></linearGradient>
+          </defs>
+          <g class="avion"><g class="planta">
+            <path fill="url(#{{ID}}-ala)" d="M0 88 L14 88 L208 113 Q216 116 215 126 Q214 136 206 137 L14 142 L-14 142 L-206 137 Q-214 136 -215 126 Q-216 116 -208 113 L-14 88 Z" />
+            <path fill="url(#{{ID}}-ala)" d="M0 249 L8 250 L60 262 Q66 264 66 272 Q66 280 60 281 L8 286 L-8 286 L-60 281 Q-66 280 -66 272 Q-66 264 -60 262 L-8 250 Z" />
+            <g fill="url(#{{ID}}-tubo)">
+              <path d="M44 72 Q52 60 60 72 L60 140 Q57 156 52 162 Q47 156 44 140 Z" /><path d="M-60 72 Q-52 60 -44 72 L-44 140 Q-47 156 -52 162 Q-57 156 -60 140 Z" />
+              <path d="M104 80 Q112 68 120 80 L120 132 Q117 146 112 150 Q107 146 104 132 Z" /><path d="M-120 80 Q-112 68 -104 80 L-104 132 Q-107 146 -112 150 Q-117 146 -120 132 Z" />
+              <path d="M0 0 Q12 2 14.5 22 L14.5 170 Q12 240 4 300 L0 304 L-4 300 Q-12 240 -14.5 170 L-14.5 22 Q-12 2 0 0 Z" />
+            </g>
+            <path fill="#34464f" opacity="0.75" d="M0 1 Q9 3 11.5 17 L-11.5 17 Q-9 3 0 1 Z" />
+            <g stroke="#e9eeec" stroke-width="2.4" opacity="0.5"><path d="M27 65 H77" /><path d="M-77 65 H-27" /><path d="M87 73 H137" /><path d="M-137 73 H-87" /></g>
+          </g></g>
+        </svg>
+        <div class="cae lejos"><div class="mece"><img src="assets/img/paracaidas_frente.png" width="250" height="304" alt="" /></div></div>
+        <div class="cae cerca"><div class="mece"><img src="assets/img/paracaidas_frente.png" width="620" height="754" alt="" /></div></div>
+      </div>
+      <div class="capa velo"></div>
+      <div class="capa techo"></div>
+      <div class="hora num"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const C = {{p:conf}};
+      const A = (a) => (typeof a === "number" ? a : w(a[0], a[1] || 1) + (a[2] || 0));
+      // El avión, por su centro: posición, rumbo y escala; el rumbo no cambia, va recto.
+      const vuela = (x0, y0, x1, y1, e0, e1) => {
+        $(".planta").setAttribute("transform", `rotate(${Math.atan2(x1 - x0, y0 - y1) * 180 / Math.PI}) translate(0 -130)`);
+        alBuscar((t) => { const k = t / DUR, e = e0 + (e1 - e0) * k;
+          $(".avion").setAttribute("transform", `translate(${x0 + (x1 - x0) * k} ${y0 + (y1 - y0) * k}) scale(${e})`); });
+      };
+      if (C.modo === "pasa") {
+        vuela(300, 900, 690, 560, 0.62, 0.56);
+        tl.fromTo($(".mundo"), { scale: 1 }, { scale: 1.05, duration: DUR, ease: "none" }, 0);
+        const txt = C.hora.html, t0 = A(C.hora.en);
+        alBuscar((t) => { $(".hora").textContent = txt.slice(0, Math.round(txt.length * Math.min(1, Math.max(0, (t - t0) / 0.4)))); });
+      } else {
+        $(".techo").style.display = "none";
+        vuela(745, 470, 905, 330, 0.32, 0.29);
+        tl.fromTo($(".mundo"), { scale: 1.1 }, { scale: 1.18, duration: DUR, ease: "none" }, 0);
+        const cae = (sel, x, y0, y1, fase, giro) => {
+          tl.set($(sel), { visibility: "visible" }, 0);
+          tl.fromTo($(sel), { x: x - 14, y: y0 }, { x: x + 14, y: y1, duration: DUR, ease: "none" }, 0);
+          const m = $(sel + " .mece");
+          alBuscar((t) => { m.style.transform = `rotate(${giro * Math.sin(2 * Math.PI * t / 2.8 + fase)}deg)`; });
+        };
+        cae(".lejos", 712, 590, 665, 2.2, 5);
+        cae(".cerca", 130, 165, 285, 0.4, 3.5);
+      }
+      fin();
+    })();
+  </script>
+</template>
