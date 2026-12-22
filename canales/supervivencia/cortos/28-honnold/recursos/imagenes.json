@@ -1,0 +1,133 @@
+{
+ "_nota": "FLUX.3 Image Klein a 720 × 1280, ampliadas con EDSR a 1080 × 1920. Alex Honnold, su madre y sus amigos son personas reales: nunca de cara; de sus hijas, solo unos zapatos. El Capitán entero, la noche y la subida son su relieve real en 3D (recursos/capitan.json); las texturas de esa pared, en recursos/texturas.json. El sujeto va por encima del subtítulo (del 61 al 69 % del alto).",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted cold colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "pared",
+   "semilla": 2801,
+   "prompt": "A rock climber seen from behind, clinging with both hands and both feet to an immense vertical pale grey granite wall, red t-shirt, black cut-off trousers that end below the knee, black climbing shoes, a small chalk bag on a thin cord around his waist, short dark hair, bare arms, only one person, his back to the camera, no face visible, full body, small in the center of the picture, the bare granite fills the whole picture from edge to edge, thin vertical cracks and dark water streaks, soft morning light from the left, vertical composition"
+  },
+  {
+   "nombre": "camioneta",
+   "semilla": 2802,
+   "prompt": "A white camper van parked alone on a dirt road under tall pine trees in the California mountains at blue dusk, its side sliding door is open and warm yellow light comes from inside, a young man with short dark hair and a grey hooded sweatshirt, seen from behind, stands at the open door and cooks on a small gas stove inside the van, full body in the middle distance, pale granite cliffs behind the trees, only one person, his back to the camera, no face visible, a wide empty foreground of dirt and dry grass, vertical composition"
+  },
+  {
+   "nombre": "escaner",
+   "semilla": 2803,
+   "prompt": "A dark hospital room with a big white round MRI scanner that glows with cold blue light, a man in a pale hospital gown lies inside the tunnel of the machine, only his legs and the soles of his bare feet stick out of the round opening towards the camera, eye-level view from the foot of the table, the scanner in the upper half of the picture, a wide empty foreground of dark shiny floor, one single scene, vertical composition"
+  },
+  {
+   "nombre": "bosque",
+   "semilla": 2804,
+   "prompt": "Deep night in a pine forest: one man with a headlamp, a red jacket and dark trousers, seen from behind, walks on a trail towards an enormous black granite wall that rises high above the trees and hides half of the starry sky, the white beam of his headlamp lights the trail in front of him, full body in the middle distance, only one person, his back to the camera, no face visible, a wide empty foreground of dark trail and ferns, vertical composition"
+  },
+  {
+   "nombre": "clavo",
+   "semilla": 2805,
+   "prompt": "Night on a vertical granite wall: extreme close-up of one bare hand with white chalk on the fingers that grabs tightly a small steel climbing bolt hanger fixed in the rock, the round cold light of a headlamp on the pale granite, black darkness around, the hand and the bolt in the upper half of the picture, only dark granite in the lower half, vertical composition"
+  },
+  {
+   "nombre": "ensayo",
+   "semilla": 2806,
+   "prompt": "A rock climber in a blue t-shirt with a harness, one taut orange climbing rope runs straight up from his waist to the top of the picture, seen from behind, on an immense vertical pale granite wall in bright sunlight, far below him the green pine forest and a small river in the valley, full body in the middle distance, only one person, his back to the camera, no face visible, the climber in the upper half of the picture, vertical composition"
+  },
+  {
+   "nombre": "agarre",
+   "semilla": 2807,
+   "prompt": "Extreme macro close-up from the side of four chalky white fingertips of one hand that press on a tiny thin edge of granite, the edge is as thin as a coin, the crystals of the rock are sharp and visible, strong side light, dark background out of focus, the fingertips in the upper half of the picture, a smooth wall of granite fills the lower half, vertical composition"
+  },
+  {
+   "nombre": "amanecer",
+   "semilla": 2851,
+   "prompt": "Dawn at the foot of an immense vertical granite wall in Yosemite: a young man with very short dark hair, a plain red t-shirt, black cut-off trousers that end below the knee and a small white chalk bag on his lower back, seen from behind, stands still on a narrow trail between tall pine trees and looks up at the wall that fills the sky, warm golden sunlight on the upper part of the wall and cold blue shade below, full body in the middle distance, only one person, his back to the camera, no face visible, a wide empty foreground of dry grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "camaras",
+   "semilla": 2809,
+   "prompt": "A cameraman with a white helmet and a harness hangs from two ropes on an immense vertical granite wall, seen from behind, he holds a professional video camera on his shoulder and points it down along the wall, the green valley and tiny trees far below him, morning light, only one person, his back to the camera, no face visible, the cameraman in the upper half of the picture, vertical composition"
+  },
+  {
+   "nombre": "no_mira",
+   "semilla": 2810,
+   "prompt": "A green meadow at sunrise in front of an immense granite wall: a professional video camera with a very long lens on a tall tripod points up at the wall, right next to it a man in a dark jacket and a cap sits on the grass, seen from behind, his head bowed down between his knees and both hands on the back of his head, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of green grass, vertical composition"
+  },
+  {
+   "nombre": "crux",
+   "semilla": 2861,
+   "prompt": "A rock climber in a red t-shirt and black cut-off trousers with black climbing shoes, seen from behind, on a smooth blank vertical granite wall, his body stretched like a star: both arms spread wide on the rock and both legs spread wide apart, his left foot presses on the left side of an open granite corner and his right foot stands on the smooth wall on the right, both feet and both legs clearly visible, hundreds of meters below him tiny trees in the morning haze, full body, only one person, his back to the camera, no face visible, the climber in the upper half of the picture, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cumbre",
+   "semilla": 2812,
+   "prompt": "The rounded granite summit of a huge cliff in the morning sun: a man in a red t-shirt and black cut-off trousers, seen from behind, stands barefoot near the edge with relaxed arms, his climbing shoes in his left hand, and looks at the deep green Yosemite valley with the Half Dome far away, full body in the middle distance, only one person, his back to the camera, no face visible, a wide empty foreground of pale granite, vertical composition"
+  },
+  {
+   "nombre": "mirador",
+   "semilla": 2813,
+   "prompt": "A woman of sixty with short grey hair and a blue cardigan, seen from behind, stands at a high mountain viewpoint and grips the metal railing tightly with both hands, her body leans back away from the edge, a very deep granite valley in front of her, windy grey morning, full body in the middle distance, only one person, her back to the camera, no face visible, a wide empty foreground of stone floor, vertical composition"
+  },
+  {
+   "nombre": "rocodromo",
+   "semilla": 2814,
+   "prompt": "An indoor climbing gym: a woman of sixty with grey hair in a short ponytail, a purple t-shirt and a harness, seen from behind, climbs a tall grey wall with colorful plastic holds, one taut orange rope runs straight up from her waist to the top of the picture, full body in the middle distance, only one person, her back to the camera, no face visible, a wide empty foreground of dark blue mats, vertical composition"
+  },
+  {
+   "nombre": "juntos",
+   "semilla": 2815,
+   "prompt": "Exactly two climbers on an immense vertical granite wall, tied together with one orange rope: above, a man in a red jacket and a white helmet, and a few meters below him, a woman with a grey ponytail, a blue jacket and a blue helmet, both with harnesses, seen from behind, the green valley far below in warm afternoon light, their backs to the camera, no faces visible, the two climbers in the upper half of the picture, vertical composition"
+  },
+  {
+   "nombre": "zapatos",
+   "semilla": 2816,
+   "prompt": "The wooden floor next to the front door of a family home: one pair of worn black climbing shoes, and next to them two pairs of very small colorful children's shoes, exactly three pairs of shoes in one horizontal row, warm morning light from the left, seen from slightly above, the shoes in the upper half of the picture, the lower half is only empty wooden floor, nobody, vertical composition"
+  },
+  {
+   "nombre": "taipei",
+   "semilla": 2817,
+   "prompt": "Low angle view of the Taipei 101 skyscraper in hazy morning light, its stacked green glass segments like a bamboo stalk rise to the top of the picture, one tiny man in a red t-shirt climbs with bare hands on the corner of the building high above the city, seen from behind, only one person, vertical composition"
+  },
+  {
+   "nombre": "tiza",
+   "semilla": 2818,
+   "prompt": "At the foot of a granite wall at dusk: an old worn chalk bag and one pair of used climbing shoes lie on a flat rock next to a small bunch of wild flowers, soft blue light, nobody, the objects in the middle distance, a wide foreground of bare rock and pine needles, one single scene, vertical composition"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "no_mira_cerca",
+   "de": "no_mira",
+   "zoom": 1.6,
+   "ox": 0.5,
+   "oy": 1.0
+  },
+  {
+   "nombre": "juntos_cerca",
+   "de": "juntos",
+   "zoom": 1.45,
+   "ox": 0.15,
+   "oy": 0.95
+  },
+  {
+   "nombre": "camioneta_cerca",
+   "de": "camioneta",
+   "zoom": 1.5,
+   "ox": 0.5,
+   "oy": 1.0
+  },
+  {
+   "nombre": "bosque_cerca",
+   "de": "bosque",
+   "zoom": 1.45,
+   "ox": 0.5,
+   "oy": 1.0
+  },
+  {
+   "nombre": "rocodromo_cerca",
+   "de": "rocodromo",
+   "zoom": 1.6,
+   "ox": 0.5,
+   "oy": 0.57
+  }
+ ]
+}

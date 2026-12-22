@@ -87,7 +87,7 @@ PY
   fi
   for f in "$T"/img/*.png; do
     [ -e "$f" ] || continue
-    case "$f" in *_1920.png) continue ;; esac
+    case "$f" in *_1920.png | *_frente.png) continue ;; esac   # las capas con transparencia (_frente) van tal cual
     j="${f%.png}.jpg"
     [ -s "$j" ] && continue
     "$PYF" "$REPO/imagen/ampliar.py" "$f" -o "${f%.png}_1920.png" --tamano 1080x1920

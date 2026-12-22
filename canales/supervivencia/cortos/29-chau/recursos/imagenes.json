@@ -1,0 +1,166 @@
+{
+ "_nota": "FLUX.3 Image Klein a 720 × 1280, ampliadas con EDSR a 1080 × 1920. John Chau, su familia y los pescadores son personas reales: nunca de cara; nada de su muerte. Los sentineleses, siempre como siluetas lejanas, nunca de cerca ni de cara. La isla vista desde el aire es su imagen real de satélite (recursos/isla.json). El sujeto va por encima del subtítulo (del 61 al 69 % del alto).",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted cold colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "orilla",
+   "semilla": 2901,
+   "prompt": "A young man with short black hair, a wet black t-shirt and black shorts, seen from behind, stands up to his knees in clear turquoise sea water at dawn and holds one small dark blue book in his raised left hand, in front of him a deserted white beach and a wall of dense dark green jungle, full body in the middle distance, only one person, his back to the camera, no face visible, a wide empty foreground of shallow clear water, vertical composition"
+  },
+  {
+   "nombre": "playa",
+   "semilla": 2902,
+   "prompt": "A tropical beach seen from the sea at first light: a line of white sand and behind it a wall of dense dark jungle, exactly five tiny black human silhouettes stand very far away at the edge of the trees and look towards the sea, morning mist, calm turquoise water fills the wide foreground, seen from very far away, one single scene, vertical composition"
+  },
+  {
+   "nombre": "siluetas",
+   "semilla": 2941,
+   "prompt": "A tropical beach seen from the shallow water at first light: exactly five dark human silhouettes stand in one horizontal row on the white sand and look towards the sea, each one stands still and is about one sixth of the picture height, behind them a wall of dense dark green jungle with morning mist between the trees, no faces visible, only dark shapes, calm turquoise water fills the wide foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "hogueras",
+   "semilla": 2903,
+   "prompt": "A wild tropical island at dusk seen from the sea: dense black jungle behind a thin line of beach, the orange glow of three small campfires between the trees and three thin columns of smoke, deep purple sky, dark calm sea fills the wide foreground, seen from very far away, nobody, one single scene, vertical composition"
+  },
+  {
+   "nombre": "joven",
+   "semilla": 2904,
+   "prompt": "A young man with short black hair and a checkered shirt, seen from behind, stands in his dark bedroom in front of a big old blank blue sea map on the wall and touches one tiny island on it with his finger, warm light of a desk lamp, books and a tent bag on a shelf, only one person, his back to the camera, no face visible, medium shot, the man and the map in the upper half of the picture, a dark wooden desk out of focus fills the foreground at the bottom, vertical composition"
+  },
+  {
+   "nombre": "mochila",
+   "semilla": 2905,
+   "prompt": "Top-down view of a bed with a plain grey blanket: one small dark blue book with a golden cross inside a transparent waterproof bag, a diving mask, a small black backpack and a coil of rope, all of them in the upper half of the picture, the lower half is only the empty grey blanket, cold morning light, nobody, vertical composition"
+  },
+  {
+   "nombre": "cuarto",
+   "semilla": 2906,
+   "prompt": "A dark small room with closed wooden shutters, thin lines of sunlight on the wall, a young man with short black hair and a white t-shirt, seen from behind, sits on the edge of a narrow bed with his head bowed and prays, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of dark tiled floor, vertical composition"
+  },
+  {
+   "nombre": "barco",
+   "semilla": 2907,
+   "prompt": "Night at sea: one small wooden Indian fishing boat with all its lights off, seen from behind, dark silhouettes of six men crouch on the deck, far away on the horizon the white searchlight of a navy patrol ship sweeps over the black water, moonlight on small waves, the boat in the middle distance, a wide empty foreground of dark sea, one single scene, vertical composition"
+  },
+  {
+   "nombre": "kayak",
+   "semilla": 2908,
+   "prompt": "First light on a calm turquoise sea: a young man with short black hair and a black t-shirt sits in a small orange kayak, seen from behind, and paddles with a double paddle towards a white beach and a wall of dense dark jungle, full body in the middle distance, only one person, his back to the camera, no face visible, a wide empty foreground of calm water, vertical composition"
+  },
+  {
+   "nombre": "arcos",
+   "semilla": 2942,
+   "prompt": "A tropical beach seen from the shallow water in the morning mist: exactly two dark human silhouettes stand side by side on the white sand, each one raises and draws a very long wooden bow aimed at the sea, each silhouette is about one quarter of the picture height, behind them the dark green wall of the jungle, tension, only dark shapes against the pale mist, no faces visible, a wide empty foreground of turquoise water, one single scene, vertical composition"
+  },
+  {
+   "nombre": "huye",
+   "prompt": "A young man with short black hair and a wet black t-shirt in a small orange kayak, seen from behind, paddles away as fast as he can towards the wide open empty sea, white splashes around his double paddle, no land in front of him, only waves and the grey morning horizon, full body in the middle distance, only one person, his back to the camera, no face visible, a wide empty foreground of turquoise water, one single scene, vertical composition",
+   "semilla": 2931
+  },
+  {
+   "nombre": "kayak_2",
+   "prompt": "Harsh midday light under a grey sky: a small orange kayak on shallow green water with two big fish and a rolled red cloth on its deck, a young man with short black hair and a black t-shirt sits in it, seen from behind, his paddle rests across his knees, in front of him a long white beach and a wall of dense dark jungle, full body in the middle distance, only one person, his back to the camera, no face visible, a wide empty foreground of green water, one single scene, vertical composition",
+   "semilla": 2932
+  },
+  {
+   "nombre": "nino",
+   "semilla": 2943,
+   "prompt": "A tropical beach seen from the shallow water under a grey sky: exactly one small dark silhouette of a boy draws a wooden bow at the edge of the water, the boy is about one fifth of the picture height, only a dark shape, behind him white sand and the dark green wall of the jungle, no face visible, a wide empty foreground of grey green water with small waves, one single scene, vertical composition"
+  },
+  {
+   "nombre": "biblia",
+   "semilla": 2951,
+   "prompt": "A young man in a wet black t-shirt stands in the sea, seen from the neck to the waist, and holds up exactly one small dark blue book with a golden cross on its cover in front of his chest with one hand, the book is upright and faces the camera, it is in the upper half of the picture, water drops on the cover, his other arm hangs down, his head is out of the picture, no face visible, below the book only his wet black t-shirt and the grey sea, one single scene, vertical composition"
+  },
+  {
+   "nombre": "nada_barco",
+   "semilla": 2912,
+   "prompt": "Late afternoon in the open sea: a man with short black hair swims, seen from behind, only his wet head and one arm out of the water, towards a small wooden fishing boat with a few dark silhouettes on deck in the distance, low golden sun, only one person, his back to the camera, no face visible, a wide empty foreground of dark blue waves, vertical composition"
+  },
+  {
+   "nombre": "diario",
+   "semilla": 2913,
+   "prompt": "Top-down view of one small open notebook with two completely blank empty damp pages on the dark wet wooden deck of a boat at night, lit by the warm light of a flashlight, a blue pen next to it, the open notebook is very large, in the upper part of the picture, the plain dark wet wood fills the bottom, nobody, no letters, vertical composition"
+  },
+  {
+   "nombre": "carta",
+   "semilla": 2914,
+   "prompt": "Top-down view of one single completely blank empty sheet of white paper on old wooden planks, lit by the warm light of a lantern from the left, the hand of a young man with a pen rests at the lower right corner of the sheet, the sheet is very large, in the upper part of the picture, plain dark wooden planks fill the bottom, no letters, vertical composition"
+  },
+  {
+   "nombre": "despide",
+   "semilla": 2915,
+   "prompt": "Night before dawn at sea: a young man with short black hair and a wet black t-shirt, seen from behind, floats up to his chest in the dark water and raises one arm to say goodbye to a small wooden fishing boat that sails away with a few dark silhouettes on deck, only one person, his back to the camera, no face visible, a wide empty foreground of dark water, vertical composition"
+  },
+  {
+   "nombre": "nado",
+   "semilla": 2916,
+   "prompt": "A man with short black hair and black shorts swims alone in clear turquoise water over a pale coral reef towards a white beach with a wall of dense dark jungle, seen from behind and from above, full body, small in the upper half of the picture, only one person, his back to the camera, no face visible, a wide empty foreground of clear turquoise water, vertical composition"
+  },
+  {
+   "nombre": "vacia",
+   "semilla": 2917,
+   "prompt": "A completely empty white tropical beach and a wall of dark jungle, seen from the sea at grey dawn, low clouds, one line of footprints goes from the water to the trees, nobody, a wide empty foreground of calm grey water, one single scene, vertical composition"
+  },
+  {
+   "nombre": "vapor",
+   "semilla": 2918,
+   "prompt": "The year 1880: a British steamship with a black hull, two masts and one tall black funnel lies at anchor in a turquoise bay in front of a flat island covered with jungle, one wooden rowing boat with sailors in white uniforms rows towards the beach, seen from far away, a wide foreground of calm sea, faded warm sepia colors, one single scene, vertical composition"
+  },
+  {
+   "nombre": "bote",
+   "semilla": 2919,
+   "prompt": "The year 1880: a long wooden rowing boat, seen from behind, moves away from a jungle beach towards a black steamship, British sailors in white uniforms at the oars, and in the middle of the boat six small dark silhouettes sit close together under a grey blanket, their backs to the camera, no faces visible, a wide empty foreground of calm sea, faded warm sepia colors, vertical composition"
+  },
+  {
+   "nombre": "esteras",
+   "semilla": 2920,
+   "prompt": "The bare room of a colonial wooden house in the year 1880: closed shutters with thin lines of light, exactly two empty straw mats with folded white sheets on the wooden floor side by side, a clay water jug, nobody, silence, a wide empty foreground of dark wooden floor, faded warm sepia colors, one single scene, vertical composition"
+  },
+  {
+   "nombre": "regalos",
+   "semilla": 2944,
+   "prompt": "A tropical beach in the year 1880: exactly four dark silhouettes of children stand in one horizontal row on the white sand, seen from behind, each one about one quarter of the picture height, and look at the dark jungle in front of them, next to them on the sand a small pile of wooden boxes and rolls of red cloth, their backs to the camera, no faces visible, a wide empty foreground of white sand, faded warm sepia colors, one single scene, vertical composition"
+  },
+  {
+   "nombre": "libro",
+   "semilla": 2922,
+   "prompt": "Top-down view of one old open book with two completely blank empty yellowed pages on a dark wooden desk, a brass compass and an ink pen next to it, warm candle light from the left, the open book is very large, in the upper part of the picture, the plain dark wood of the desk fills the bottom, nobody, no letters, vertical composition"
+  },
+  {
+   "nombre": "manos",
+   "semilla": 2923,
+   "prompt": "Close-up of the hands of an old couple resting together on top of one folded letter on a wooden kitchen table, soft window light from the left, the hands in the upper half of the picture, the lower half is only empty wooden table, no faces visible, vertical composition"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "joven_cerca",
+   "de": "joven",
+   "zoom": 1.7,
+   "ox": 0.5,
+   "oy": 0.25
+  },
+  {
+   "nombre": "kayak_cerca",
+   "de": "kayak",
+   "zoom": 1.45,
+   "ox": 0.5,
+   "oy": 0.4
+  },
+  {
+   "nombre": "diario_cerca",
+   "de": "diario",
+   "zoom": 1.6,
+   "ox": 0.52,
+   "oy": 1.0
+  },
+  {
+   "nombre": "libro_cerca",
+   "de": "libro",
+   "zoom": 1.53,
+   "ox": 0.557,
+   "oy": 1.0
+  }
+ ]
+}

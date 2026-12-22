@@ -1,0 +1,76 @@
+<template>
+  <!-- El escáner del cerebro (plancha «cerebro», un corte visto desde arriba). Lo que se enciende es un esquema: el centro del miedo (la
+       amígdala), una a cada lado. Modos: busca (la línea del escáner lo recorre, lo rodea y no aparece nada) y compara (el de otro
+       escalador, que se enciende con las fotos, y debajo el suyo, que no). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .negro { background: #050607; }
+    #{{ID}} .corte { position: absolute; left: 0; top: 0; transform-origin: 0 0; mix-blend-mode: screen; }
+    #{{ID}} .marco { position: absolute; overflow: hidden; border: 3px solid rgba(160, 200, 220, 0.35); background: #050607; visibility: hidden; }
+    #{{ID}} .brillo { position: absolute; width: 260px; height: 260px; margin: -130px 0 0 -130px; opacity: 0; mix-blend-mode: screen;
+      background: radial-gradient(circle, #fff3d6 0%, #ffb45c 14%, #ff5e1a 32%, rgba(255, 94, 26, 0.35) 52%, rgba(255, 94, 26, 0) 72%); }
+    #{{ID}} .linea-e { position: absolute; left: 0; top: 0; height: 190px; margin-top: -188px; opacity: 0;
+      background: linear-gradient(180deg, rgba(130, 220, 255, 0) 0%, rgba(130, 220, 255, 0.10) 70%, rgba(150, 228, 255, 0.34) 98%, #dff6ff 100%); }
+    #{{ID}} .aro { fill: none; stroke: #ff5e1a; stroke-width: 7; }
+    #{{ID}} .maq { position: absolute; left: 80px; font: 400 78px/1.15 "Special Elite", monospace; letter-spacing: 0.02em; white-space: nowrap; text-shadow: 0 3px 22px rgba(0, 0, 0, 0.95); }
+    #{{ID}} .sello-c { position: absolute; left: 80px; font: 800 132px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; visibility: hidden; }
+    #{{ID}} .sello-c span { display: inline-block; background: #ff5e1a; color: #0b0a09; padding: 0.04em 0.16em 0; }
+    #{{ID}} .et { position: absolute; font: 800 58px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; visibility: hidden; }
+    #{{ID}} .et span { display: inline-block; background: rgba(11, 10, 9, 0.88); padding: 0.1em 0.3em 0.04em; border-left: 6px solid #ff5e1a; }
+    #{{ID}} .nada { position: absolute; font: 800 210px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #f2ede4; visibility: hidden; text-shadow: 0 5px 34px rgba(0, 0, 0, 0.9); }
+    #{{ID}} .esq { position: absolute; right: 60px; font: 400 30px/1 "Special Elite", monospace; color: rgba(242, 237, 228, 0.72); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa negro"></div>
+      <div class="lienzo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"></svg>
+      <div class="textos"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const MODO = "{{p:modo}}", PUNTOS = [[417, 879], [678, 879]];   // las dos amígdalas, en la plancha de 1080 × 1920
+      const pon = (padre, html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); const el = d.firstChild; $(padre).appendChild(el); return el; };
+      const teclea = (el, txt, t, d) => { alBuscar((x) => { el.textContent = txt.slice(0, Math.round(txt.length * Math.min(1, Math.max(0, (x - t) / d)))); }); };
+      const sello = (el, t) => { tl.fromTo(el, { autoAlpha: 0, scale: 1.3, transformOrigin: "left center" }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: "power4.in" }, t - 0.1);
+        tl.fromTo(RAIZ, { x: 0 }, { keyframes: [{ x: -7, duration: 0.05 }, { x: 5, duration: 0.05 }, { x: 0, duration: 0.06 }] }, t + 0.12); };
+      if (MODO === "busca") {
+        const img = pon(".lienzo", '<img class="corte" src="assets/img/cerebro.jpg" alt="" />');
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0, opacity: 0.0 }, { opacity: 0.95, duration: 0.25, ease: "power2.out" }, 0);
+        tl.fromTo(img, { scale: 1.0, x: 0, y: 0 }, { scale: 1.12, x: -65, y: -105, duration: DUR, ease: "none", immediateRender: false }, 0);
+        const k = (t) => 1 + 0.12 * Math.min(1, Math.max(0, t / DUR)), donde = (p, t) => { const u = Math.min(1, Math.max(0, t / DUR)); return [p[0] * k(t) - 65 * u, p[1] * k(t) - 105 * u]; };
+        const l = pon(".lienzo", '<div class="linea-e" style="width:1080px"></div>');
+        tl.to(l, { opacity: 1, duration: 0.15 }, 0.1); tl.fromTo(l, { y: 340 }, { y: 1560, duration: 1.75, ease: "power1.inOut" }, 0.1); tl.to(l, { opacity: 0, duration: 0.2 }, 1.7);
+        PUNTOS.forEach((p, i) => {
+          const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("class", "aro"); c.setAttribute("r", 58); c.style.visibility = "hidden"; $("svg.mapa").appendChild(c);
+          alBuscar((t) => { const [x, y] = donde(p, t); c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); });
+          tl.fromTo(c, { autoAlpha: 0, attr: { r: 170 } }, { autoAlpha: 1, attr: { r: 58 }, duration: 0.4, ease: "expo.out" }, w("cerebro", 1) - 0.05 + 0.12 * i);
+        });
+        teclea(pon(".textos", '<div class="maq" style="top:230px"></div>'), "¿Dónde está el miedo?", w("buscaron", 1) - 0.05, 0.9);
+        sello(pon(".textos", '<div class="sello-c" style="top:334px"><span>No apareció</span></div>'), w("apareció", 1) - 0.02);
+      } else {
+        // Dos cortes iguales, uno sobre otro, con las fotos pasando: el de arriba se enciende; el de abajo, no.
+        const M = [[190, "Otro escalador", 590], [806, "Alex Honnold", 720]], AN = 940, CY = 300, E = 1.0;
+        M.forEach(([y, quien, AL], i) => {
+          const m = pon(".lienzo", `<div class="marco" style="left:70px;top:${y}px;width:${AN}px;height:${AL}px"><img class="corte" src="assets/img/cerebro.jpg" alt="" /></div>`);
+          const im = m.querySelector("img"); im.style.transform = `translate(${AN * 0.66 - 547 * E}px, ${CY - 879 * E}px) scale(${E})`;
+          aparece(m, 0, 0.2);
+          PUNTOS.forEach((p) => {
+            const b = document.createElement("div"); b.className = "brillo"; b.style.left = AN * 0.66 + (p[0] - 547) * E + "px"; b.style.top = CY + "px"; m.appendChild(b);
+            if (i === 0) { const t = w("enciende", 1) - 0.05; tl.fromTo(b, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1.0, duration: 0.35, ease: "expo.out" }, t); tl.to(b, { scale: 1.16, duration: 0.42, yoyo: true, repeat: 5, ease: "sine.inOut" }, t + 0.36); }
+          });
+          const e = pon(".textos", `<div class="et" style="left:98px;top:${y + 26}px"><span>${quien}</span></div>`);
+          entra(e, i ? w("él", 1) - 0.1 : w("otro", 1) - 0.05);
+        });
+        const c = pon(".textos", '<div class="et" style="left:98px;top:300px;font-size:54px"><span>El centro del miedo</span></div>'); entra(c, w("centro", 1) - 0.05);
+        const n = pon(".textos", '<div class="nada" style="left:98px;top:936px">Nada</div>');
+        tl.fromTo(n, { autoAlpha: 0, scale: 1.2, transformOrigin: "left center" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "expo.out" }, w("nada", 1) - 0.06);
+        $(".textos").appendChild(pon(".textos", '<div class="esq" style="top:738px;right:96px">Esquema</div>'));
+      }
+      fin();
+    })();
+  </script>
+</template>

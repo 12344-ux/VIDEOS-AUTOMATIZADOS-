@@ -2198,14 +2198,74 @@ detrás del subtítulo (las esposas, los niños, los pies): plano cercano o la p
 fotograma de antes y de después. Los tres tramos oscuros que marca la comprobación son a propósito: las naranjas sobre negro y el montacargas, que se lee bien. Tiempos: 19 planchas de FLUX.3, de 3 min 9 s a 22 min 53 s
 cada una (mediana, 3 min 55 s; las más lentas, con los planos de las torres a la vez); EDSR, 11 s por plancha; los 13 planos de las torres (985 cuadros), 48 min con la CPU que sobraba.
 
+### 10. Otros dos para la línea nueva: Alex Honnold y John Allen Chau
+
+- **Pedido del usuario:** «Exelente trabajo vamos con otros 2». Las dos historias con más comentarios en español que quedaban de lo ya medido (0,76 y 0,66 por
+  cada 1.000 vistas), y otra vez un final de cada: el que vuelve y el que no.
+- **Lo nuevo:** los lugares, de verdad. `video/maqueta/paisaje.c` dibuja un sitio real en 3D con el mismo trazador de rayos: su relieve, su color visto desde un
+  satélite y, encima, lo que esos datos no traen (la piel de la roca, el bosque árbol a árbol, el mar y las nubes). Todo con datos públicos y sin instalar nada.
+
+### 11. El corto 28: «900 metros, sin cuerda» (Alex Honnold, El Capitán, 2017)
+
+- 81 s, 32 escenas, voz M2. Datos de una docena de páginas (National Geographic, el American Alpine Journal, Nautilus, la Universidad Médica de Carolina del Sur…);
+  lo que cambia de una a otra, en su `PUBLICACION.md`.
+- **El hilo es el miedo:** «le buscaron el miedo en el cerebro y no apareció» en el segundo 3; en el 17, que sí estaba (una noche se agarró a un clavo y se bajó); y al 76 %,
+  quién lo pasaba de verdad: su madre, que empezó a escalar cerca de los 60 y a los 66 subió El Capitán con él, con cuerda. El cierre deja de ser «¿lo harías tú?», que
+  invita a imitarlo, y pasa a «Si fuera tu hijo, ¿qué le dirías?», que es la edad del público.
+- **El Capitán, con su relieve:** láser del USGS de 2019, a un metro por punto (dominio público), y lo lejano, con los 30 m de Copernicus. Ocho planos: del hombre pegado
+  a la roca a la pared entera en tres segundos y sin corte (el gancho y, al revés, el final en bucle), la noche con la lámpara y tres torres Eiffel a escala, el
+  altímetro hasta el piso 60, los 500 m bajo sus pies y la ruta que se dibuja con el reloj (5:32 → 9:28).
+- **El hombre de la roca es una plancha de FLUX pegada en la pared** (`capitan.py piel`), sin las anillas que le había puesto en la cintura (`recortes.py`): de cerca es una foto, de
+  lejos desaparece y lo señala un círculo.
+- **La técnica, contada con las manos:** los pasos aprendidos de memoria (mano, pie, mano…) como una coreografía que se enciende con la voz, y el agarre de 3 mm medido al
+  lado de unos dedos.
+- **Sonido:** cinco golpes (el vacío, la mano en el clavo, su corazón dos veces y el mosquetón que se cierra) y un segundo sin voz ni música antes de «Pasa».
+
+**Lo que encontró la revisión:** al despegarse la cámara, la roca de alrededor del hombre hacía un caleidoscopio durante medio segundo, justo en el gancho: la plancha se
+alargaba en espejo. Ahora sigue con la roca del otro lado, sin manchas grandes y con un borde ancho e irregular (`pegada()`, en `capitan.py`), y la cámara de la altura sale de donde solo se ve la plancha. Él llevaba pegado un cerco verdoso de la roca de FLUX y le faltaban
+los zapatos: se recorta por el color (piel, camiseta y pelo sobre una roca verdosa) y no a ojo. De noche, la plancha pegada brillaba como un cartel: fuera. Su madre, en «Con
+cuerda», quedaba detrás del subtítulo: otro encuadre. Y FLUX le había colgado cordinos y anillas a quien subió sin nada: borrados.
+
+**Render y entrega:** 4 min 9 s de render y 1 min 6 s de entrega, con la CPU libre. MP4 de 1080 × 1920, h264, 30 fps, 2.445 fotogramas, 81,51 s y 117 MB (el grano del granito pesa); −14,6 LUFS, LRA 1,9,
+pico −1,5 dBTP, sin avisos. Hubo que repetirlo: `revisar_entrega.py` avisó de que el bucle saltaba 5 px (la última clave de la cámara iba 1 centésima antes del final de la escena; ahora, 18). Transcritas a
+ciegas, las 37 frases, con un parecido medio de 0,99. Mirados los 31 cortes, fotograma de antes y de después; ningún tramo a oscuras.
+
+### 12. El corto 29: «Isla prohibida» (John Allen Chau, Sentinel del Norte, 2018)
+
+- 83 s, 36 escenas, voz M2. Datos de una docena de páginas (New York Times, AP, GQ, National Geographic, Survival International…); lo que cambia, en su `PUBLICACION.md`.
+- **El secreto es de ellos, no de él:** «¿Qué les habían hecho?», tachado en el segundo 7 y leído al 75 %: en 1880, un oficial británico se llevó a dos ancianos y cuatro
+  niños; los ancianos murieron. Sin eso, la isla parece hostil porque sí; con eso, se entiende. Después, su perdón («No se enojen con ellos») y el de su familia. La pregunta,
+  «¿Fe, o imprudencia?», la contesta el público.
+- **La isla, la de verdad:** el color es una imagen de Sentinel-2 del 30 de marzo de 2024, sin nubes, y la altura, la de Copernicus. Cinco planos: la llegada, los tres intentos
+  dibujados sobre el arrecife (un esquema, y así se rotula), el vuelo a ras de los árboles y la zona de 5 millas náuticas a escala, con la isla que se apaga al decir que
+  a todos los puede matar una gripe.
+- **El mapa acaba en la foto del satélite:** el contorno de Natural Earth no vale de cerca; el de la isla sale de la imagen y, al acercarse, la propia imagen lo sustituye.
+- **Los sentineleses viven hoy:** siempre lejos y en silueta, y ni «salvajes» ni «edad de piedra». Tampoco el cuerpo ni el entierro: una playa vacía con unas huellas.
+- **La flecha se clava de verdad** (`escenas/flecha.html`): la plancha es solo la mano con la Biblia; la flecha, dibujada con su madera, su cordel y el grano de la foto
+  (`recortes.py`), llega volando en la pausa que deja la voz, se clava con el golpe y se queda vibrando. A FLUX no le salía: dos Biblias y cuatro manos.
+- **Su letra, sin inventarla:** el diario, la carta y el libro del oficial se escriben palabra a palabra sobre papel en blanco (`cortos/comun/papel.html`, el del corto 25).
+- **Sonido:** tres golpes (la flecha que sale, la flecha que se clava en la Biblia y el vapor de 1880).
+
+**Lo que encontró la revisión:** diez planchas de 26 traían cosas que contradicen la historia, y se corrigieron sin repetirlas (`recortes.py`, 1–3 s cada una): un hombre esperando en la orilla
+cuando nadó solo, una lancha a motor y dos bolas de radar en un vapor de 1880, ropa de ahora en los niños (quedan en silueta), una barca de más, una punta de remo por el hombro, letras
+inventadas. Las siluetas «muy lejos» medían 36 px y no se veían: con su tamaño puesto en el prompt, bien. La ficha del secreto daba un parpadeo en negro cuando debajo seguía la misma imagen:
+`fondo_ya`, nuevo en `cortos/comun/ficha.html`. Y el subtítulo escribía «Yon…» delante de los puntos suspensivos (la voz lo lee así para que se oiga «John»): corregido en `subtitulos.py`.
+
+**Render y entrega:** 5 min 28 s de render y 1 min 18 s de entrega, con un plano de El Capitán a la vez. MP4 de 1080 × 1920, h264, 30 fps, 2.501 fotogramas, 83,37 s y 94 MB; −14,5 LUFS, LRA 2,1,
+pico −1,6 dBTP, sin avisos; el bucle vuelve al mismo encuadre (2 de 255 de mediana, y lo que cambia es el rótulo). Transcritas a ciegas, las 34 frases, con un parecido medio de 0,99. Mirados los 35 cortes,
+fotograma de antes y de después; ningún tramo a oscuras.
+
+**Tiempos de los dos:** 47 planchas de FLUX.3, de 2 min 4 s a 4 min 16 s cada una (mediana, 2 min 32 s); EDSR, de 8 a 21 s por plancha; los cinco planos de la isla (495 cuadros), 36 min; los ocho de El
+Capitán (809 cuadros), 56 min (los de lejos, con FLUX a la vez; con la CPU libre, entre 1 y 2 s por cuadro).
+
 ## Siguiente paso
 
-- **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24 (George Mallory) y 25 (Chris McCandless) le gustaron
-  («Buen trabajo»); el 26, John Jones (`salidas/supervivencia/cortos/26-john-jones/entrega/john-jones.mp4`), y el 27, Philippe Petit
-  (`salidas/supervivencia/cortos/27-petit/entrega/petit.mp4`), entregados, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare los
-  comentarios por cada 1.000 vistas de los cuatro con los de los de siempre, y los del que no vuelve (26) con los del que vuelve (27). Las siguientes, ya
-  medidas: Alex Honnold en El Capitán (la más fuerte en español), John Allen Chau y Timothy Treadwell. Se alternan con las de supervivencia: Hiroo Onoda y Ewa Wiśnierska, también medidas. El corto 23 (Tsutomu Yamaguchi) está
-  entregado y le gustó («Buen trabajo»).
+- **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24 (George Mallory), 25 (Chris McCandless), 26 (John Jones) y 27 (Philippe
+  Petit) le gustaron («Buen trabajo», «Exelente trabajo»); el 28, Alex Honnold (`salidas/supervivencia/cortos/28-honnold/entrega/honnold.mp4`), y el 29, John Allen Chau
+  (`salidas/supervivencia/cortos/29-chau/entrega/chau.mp4`), entregados, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare los comentarios por
+  cada 1.000 vistas de los seis con los de los de siempre, y los de los que no vuelven (24, 25, 26 y 29) con los de los que vuelven (27 y 28). La siguiente ya medida es Timothy
+  Treadwell, el hombre de los osos (0,43). Se alternan con las de supervivencia: Hiroo Onoda y Ewa Wiśnierska, también medidas. El corto 23 (Tsutomu Yamaguchi) está entregado y
+  le gustó («Buen trabajo»).
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
 0. **Incidentes:** que el usuario vea «No es un avión» (`salidas/incidentes/cortos/01-valentich/entrega/valentich.mp4`),
@@ -2215,9 +2275,9 @@ cada una (mediana, 3 min 55 s; las más lentas, con los planos de las torres a l
    Canales nuevos: que el usuario vea los cortos (Chile en geografía; Juliane, Okene, Alvarenga, Lincoln Hall, los 33,
    Prosperi, Bågenholm, Simpson, los niños de la selva, el náufrago, la cueva de Tailandia, Apolo 13, Aron Ralston,
    Alexander Selkirk, los Andes, Yossi Ghinsberg, Poon Lim, Shackleton, Violet Jessop, el vuelo 5390, la familia Belón, Jan
-   Baalsrud, Tsutomu Yamaguchi, George Mallory, Chris McCandless, John Jones y Philippe Petit en supervivencia),
+   Baalsrud, Tsutomu Yamaguchi, George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex Honnold y John Allen Chau en supervivencia),
    elija los nombres y cree los dos canales de YouTube y las dos páginas de Facebook. Supervivencia: los dos colombianos no
-   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–27 (historias conocidas en todo el mundo, una con hueco
+   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–29 (historias conocidas en todo el mundo, una con hueco
    y otra con demanda probada en español, medidas en inglés y en español). **Antes de medir, la clave de YouTube en el
    entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): en las sesiones 12 a 14 no
    estaba y en la 16 ya responde; el 17 y el 18 salieron de las candidatas ya medidas, y del 19 al 22, del dataset de

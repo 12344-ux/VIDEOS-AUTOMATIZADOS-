@@ -1,11 +1,11 @@
 """
-Maquetas en 3D dibujadas en la CPU con un trazador de rayos propio (cueva.c, torres.c): un MP4 por plano y, para cada cuadro, dónde
+Maquetas en 3D dibujadas en la CPU con un trazador de rayos propio (cueva.c, torres.c, paisaje.c): un MP4 por plano y, para cada cuadro, dónde
 cae en pantalla cada punto con nombre (así los rótulos de la composición siguen a la maqueta).
 
   python3 video/maqueta/maqueta.py planos.json --foto baja 0 1.4 --escala 0.35 -o pruebas/       (PNG sueltos)
   python3 video/maqueta/maqueta.py planos.json --video busca baja --escala 0.75 -o salidas/…     (un MP4 y un JSON por plano)
 
-planos.json: {"motor": "cueva", "puntos": {"boca": [x, y, z], …},
+planos.json: {"motor": "cueva", "datos": "carpeta (solo paisaje)", "puntos": {"boca": [x, y, z], …},
               "planos": {"baja": {"dur": 3, "camara": [{"t": 0, "c": [x, y, z], "d": 20, "az": -12, "el": 8, "fov": 30}, …],
                                   "pistas": {"u": [[0, 1.2], [2.5, 6, "entra"]], "lampara": 1}}}}
 La cámara mira a c desde d metros, girada az grados (positivo, desde la derecha) y levantada el grados; pasa por sus claves sin
@@ -119,6 +119,8 @@ def main():
     a = p.parse_args()
     J = json.load(open(a.planos))
     exe = compila(J['motor'])
+    if 'datos' in J:   # la carpeta del lugar (motor paisaje), desde la raíz del repositorio
+        os.environ['MAQUETA_DATOS'] = os.path.join(AQUI, '../..', J['datos'])
     campos = [ln.split() for ln in subprocess.run([exe, '--campos'], capture_output=True, text=True, check=True).stdout.splitlines()]
     os.makedirs(a.salida, exist_ok=True)
     W1, H1 = map(int, a.tamano.split('x'))

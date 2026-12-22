@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). En un lote de cuatro con las del corto 28.",
+ "semilla": 291,
+ "candidatas": [
+  "documentary music, solo piano and high strings, mysterious and mournful, a forbidden island in the middle of the ocean, distant and solemn, steady and continuous, no drums, 72 bpm",
+  "documentary music, solo piano and high strings, sad hymn-like melody, faith and foreboding, slow and sparse, steady and continuous, no drums, 66 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 84.4,
+  "entrada": 0,
+  "recorte": 1.49,
+  "comprimir": 3,
+  "umbral": -30,
+  "inicio": 0,
+  "_por_que": "La 1 lleva el 35 % de la energía bajo 150 Hz; la 2, el 1 %, y el 93 % entre 400 y 1.000 Hz: un piano lento, como un himno. Su compás dura 3,63 s: con 1,49 s de recorte y 3 de cruce, cada vuelta son siete (25,4 s)."
+ }
+}

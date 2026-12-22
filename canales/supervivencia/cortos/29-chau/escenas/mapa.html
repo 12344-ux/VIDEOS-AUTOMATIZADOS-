@@ -1,0 +1,57 @@
+<template>
+  <!-- Dónde está (mapa.py, Natural Earth): del Índico entero a la isla, en una sola bajada que acaba en el primer cuadro de la isla en 3D, que
+       viene detrás. El contorno de la isla sale de su imagen de satélite, y de cerca la propia imagen lo sustituye (isla.py foto). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .mar { fill: url(#mar-{{ID}}); }
+    #{{ID}} .pais { fill: #3a352c; stroke: #8d8571; stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .resto { fill: #26241f; stroke: #5d584b; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .isla { fill: #41552c; stroke: #ff5e1a; stroke-width: 6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    #{{ID}} .arrecife { fill: none; stroke: #3f9fae; stroke-linejoin: round; }
+    #{{ID}} .onda { fill: none; stroke: #ff5e1a; stroke-width: 6px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .nom { font-family: "Barlow Condensed", sans-serif; font-weight: 800; letter-spacing: 0.12em; fill: #cfc8ba; text-anchor: middle; paint-order: stroke; stroke: rgba(11, 10, 9, 0.8); stroke-width: 6px; stroke-linejoin: round; }
+    #{{ID}} .nom.agua { fill: #7fa3b8; }
+    #{{ID}} .rotulo { position: absolute; left: 80px; top: 226px; font: 800 76px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.88); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <defs><radialGradient id="mar-{{ID}}" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1b3546" /><stop offset="1" stop-color="#0e1a22" /></radialGradient></defs>
+        <rect class="mar" x="0" y="0" width="1080" height="1920" />
+        <g class="mundo">
+          <path class="resto" d="{{p:resto}}" />
+          <path class="pais" d="{{p:india}}" />
+          <circle class="onda" r="0" />
+          <path class="arrecife" d="{{p:contorno}}" />
+          <path class="isla" d="{{p:contorno}}" />
+          <image class="sat" href="assets/img/isla_sat_frente.png" width="4.2" height="4.2" />
+        </g>
+        <text class="nom ind" font-size="84">INDIA</text>
+        <text class="nom agua oce" font-size="58">OCÉANO ÍNDICO</text>
+      </svg>
+      <div class="rotulo">Sentinel del Norte</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const IS = {{p:isla}}, EI = {{p:et_india}}, EO = {{p:et_indico}}, mundo = $(".mundo"), onda = $(".onda");
+      onda.setAttribute("cx", IS[0]); onda.setAttribute("cy", IS[1]);
+      $(".sat").setAttribute("x", IS[0] - 2.1); $(".sat").setAttribute("y", IS[1] - 2.1);
+      gsap.set(mundo, { svgOrigin: "0 0" });
+      // De [x, y, escala] a [x, y, escala], con la escala en logaritmo, y girando: el plano en 3D mira la isla desde el oeste, con el este arriba.
+      const A = [470, 800, 1.02], B = [IS[0] + 0.1, IS[1] + 0.05, 400], t0 = 0.35, d = DUR - 0.4;
+      alBuscar((t) => {
+        const u = paso(t, t0, d, "power2.inOut"), k = Math.exp(Math.log(A[2]) + (Math.log(B[2]) - Math.log(A[2])) * u), v = (k - A[2]) / (B[2] - A[2]) * B[2] / k, g = -Math.PI / 2 * paso(t, t0 + 0.4 * d, 0.6 * d, "power2.inOut");
+        const x = A[0] + (B[0] - A[0]) * v, y = A[1] + (B[1] - A[1]) * v, co = Math.cos(g), se = Math.sin(g), en = (p) => [540 + k * (co * (p[0] - x) - se * (p[1] - y)), 900 + k * (se * (p[0] - x) + co * (p[1] - y))];
+        const o0 = en([0, 0]); gsap.set(mundo, { x: o0[0], y: o0[1], scale: k, rotation: g * 180 / Math.PI });
+        [[".ind", EI], [".oce", EO]].forEach(([s, p]) => { const q = en(p), e = $(s); e.setAttribute("x", q[0]); e.setAttribute("y", q[1]); e.style.opacity = Math.max(0, 1 - (k - 1.1) / 1.6); });
+        $(".sat").style.opacity = Math.max(0, Math.min(1, (k - 40) / 70)); $(".isla").style.opacity = $(".arrecife").style.opacity = 1 - Math.max(0, Math.min(1, (k - 90) / 60)); $(".arrecife").setAttribute("stroke-width", (Math.min(0.42, 26 / k)).toFixed(4));
+        const s = (Math.max(0, t) * 1.6) % 1; onda.setAttribute("r", (20 + 150 * s) / k); onda.style.opacity = (1 - s) * Math.max(0, 1 - (k - 40) / 120);
+      });
+      entra($(".rotulo"), w("Sentinel", 1) - 0.05);
+      fin();
+    })();
+  </script>
+</template>

@@ -43,8 +43,8 @@ en todo el mundo medidas en inglés y en español, una con hueco y otra con dema
 **Línea nueva** (22-dic, la pidió el usuario): además de los que sobreviven, los que se arriesgaron sin necesidad y los que no
 volvieron. Medido: en español dan más del doble de comentarios (0,57 por 1.000 vistas frente a 0,26). Mismo estilo; nunca el
 cuerpo ni burla, y se cierra con una pregunta («¿Valió la pena?»). Hechos: George Mallory (corto 24, el hueco), Chris
-McCandless (corto 25, la demanda probada), John Jones en la cueva Nutty Putty (corto 26) y, de los que volvieron, Philippe Petit entre las Torres
-Gemelas (corto 27); reglas y candidatas, en su `CANAL.md`.
+McCandless (corto 25, la demanda probada), John Jones en la cueva Nutty Putty (corto 26), John Allen Chau en Sentinel del Norte (corto 29) y, de los que
+volvieron, Philippe Petit entre las Torres Gemelas (corto 27) y Alex Honnold en El Capitán (corto 28); reglas y candidatas, en su `CANAL.md`.
 
 **Tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`, voz M5): lo pidió el usuario para «atraer a más
 población»: casos reales y extraños que nadie ha explicado (un avistamiento, una desaparición), como expedientes numerados.
@@ -154,6 +154,9 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   people standing in one horizontal row: one tall woman, two little girls and one very small boy», los tres.
   Un funámbulo casi nunca le sale (falló en cinco planchas de seis): pone dos hombres, uno flotando, lo cuelga de unas cuerdas o le pasa el cable por encima del zapato. Con el
   resto de la plancha bien, se retoca en 1 s (`recortes.py` del corto 27): lo que sobra se borra con el cielo o los árboles de al lado, y el cable y la vara se dibujan.
+  La gente lejana, con su tamaño puesto: «tiny silhouettes… very far away» salió de 36 px de 1.920 (en un móvil no se ve); «each one about one sixth of the picture height», bien. A
+  quien escala sin nada le cuelga un arnés, anillas o cordinos: se describe el cuerpo («stretched like a star… both feet and both legs clearly visible») y lo que sobre se borra.
+  Y en una escena antigua cuela cosas de ahora (en 1880, una lancha a motor, dos bolas de radar y niños en pantalón corto): se mira a tamaño real, esquina a esquina, antes de ampliar.
 - **En vertical, el sujeto de la plancha va por encima del subtítulo** (que ocupa del 61 al 69 % del alto): en el corto 25, cinco de 18 lo
   tenían justo detrás (el autobús, el arroz, las cabezas). FLUX hace caso de «all of them in the upper half of the frame … the whole lower half
   of the frame is only empty dark wooden planks». Si la plancha ya está hecha: un plano cercano (bloque «cercas»), estirar el suelo por abajo
@@ -308,6 +311,10 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   degradados de la plantilla lo oscurecen más). Mirarlo ya montado, en pequeño, y medirlo: con 30 de 255 de brillo medio no se veía el túnel del corto 26;
   «revelado», en el JSON de la maqueta, aclara solo la luminancia. Y en el plano que cierra el bucle, la última clave de la cámara va antes del final de
   **la escena**, no del clip (se quedó a 36 px del primer encuadre; ahora lo mide `video/revisar_entrega.py`).
+- **Un lugar real en 3D** (`video/maqueta/paisaje.c`; El Capitán y Sentinel del Norte, cortos 28 y 29): el relieve, del láser del USGS (1 m por punto, solo EE. UU.) o de Copernicus
+  (30 m, todo el mundo), y el color, de Sentinel-2 (10 m). La malla gruesa, siempre unos metros por debajo de la fina: si asoma, sale una segunda pared. Una plancha pegada en la roca
+  trae su propia luz: de noche, fuera (`pega: 0`). Si se queda corta, no se alarga en espejo (al alejarse la cámara hace un caleidoscopio): con la roca del otro lado y el borde irregular
+  (`sigue()`, `capitan.py` del corto 28). Y cada punto que use la plantilla se pasa en el montaje: con uno que falte se cae el dibujo entero (`maqueta.js` ya dice cuál).
 - **La voz se transcribe a ciegas antes de generar las imágenes** (`voz/oir.py`): «Caza. Lee.» se oía «casa» y «ley» (corto 25). Dos palabras
   sueltas que en Colombia suenan igual, en una frase con contexto.
 

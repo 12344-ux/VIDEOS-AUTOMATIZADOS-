@@ -1,0 +1,92 @@
+<template>
+  <!-- La isla de verdad en 3D (recursos/isla.json, video/maqueta/paisaje.c: imagen de Sentinel-2 y relieve de Copernicus) y, encima, lo que
+       cuenta la voz. Modos: gancho (isla prohibida: el cerco se cierra), intentos (dos veces lo echan; a la tercera no vuelve: un esquema),
+       vuelo (baja hacia la playa), circulo (5 millas náuticas a su alrededor; una gripe la apagaría) y final (la pregunta, y acaba en el
+       encuadre del gancho). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .maqueta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.58) 0%, rgba(11, 10, 9, 0.36) 20%, rgba(11, 10, 9, 0) 36%); }
+    #{{ID}} .techo.leve { background: linear-gradient(180deg, rgba(11, 10, 9, 0.45) 0%, rgba(11, 10, 9, 0.2) 16%, rgba(11, 10, 9, 0) 28%); }
+    #{{ID}} .suave { background: linear-gradient(180deg, rgba(11, 10, 9, 0) 56%, rgba(11, 10, 9, 0.4) 66%, rgba(11, 10, 9, 0.14) 80%, rgba(11, 10, 9, 0.34) 100%); }
+    #{{ID}} .bloque-g { position: absolute; left: 76px; }
+    #{{ID}} .cifra { font: 800 300px/0.84 "Barlow Condensed", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 44px rgba(0, 0, 0, 0.75); }
+    #{{ID}} .linea { margin-top: 16px; font: 800 226px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; }
+    #{{ID}} .final .linea { font-size: 142px; margin-top: 66px; }
+    #{{ID}} .linea span { display: inline-block; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; transform-origin: 0 50%; }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 200px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); visibility: hidden; }
+    #{{ID}} .sitio { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #{{ID}} .sitio > div { position: absolute; visibility: hidden; white-space: nowrap; }
+    #{{ID}} .rotulo { font: 800 66px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.88); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; }
+    #{{ID}} .suelto { position: absolute; left: 80px; visibility: hidden; }
+    #{{ID}} .nota { position: absolute; left: 80px; font: 400 38px/1.2 "Special Elite", monospace; letter-spacing: 0.02em; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95); white-space: nowrap; }
+    #{{ID}} .cerco { fill: none; stroke: #ff5e1a; stroke-width: 9; stroke-linejoin: round; }
+    #{{ID}} .zona { fill: rgba(255, 94, 26, 0.08); stroke: none; }
+    #{{ID}} .apaga { fill: #0b0a09; stroke: none; filter: blur(7px); }
+    #{{ID}} .estela { fill: none; stroke: #f2ede4; stroke-width: 8; stroke-dasharray: 2 20; stroke-linecap: round; }
+    #{{ID}} .estela.tres { stroke: #ff5e1a; }
+    #{{ID}} .bote { fill: #f2ede4; stroke: rgba(11, 10, 9, 0.8); stroke-width: 6; }
+    #{{ID}} .bote.tres { fill: #ff5e1a; }
+    #{{ID}} .equis { fill: none; stroke: #ff5e1a; stroke-width: 15; stroke-linecap: round; }
+    #{{ID}} .num { font-variant-numeric: tabular-nums; }
+    #{{ID}} .cuenta { font: 800 190px/1 "Barlow Condensed", sans-serif; color: #f2ede4; text-shadow: 0 3px 26px rgba(0, 0, 0, 0.95); transform: translate(-50%, 0); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <video id="{{ID}}-maqueta" class="maqueta clip" muted playsinline src="assets/video/{{p:clip}}.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video>
+      <div class="capa suave"></div>
+      <div class="capa techo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+/*INCLUYE:maqueta.js*/
+      if (!["gancho", "final", "vuelo"].includes(MODO)) $(".techo").classList.add("leve");
+      // El cerco de 48 puntos (k: pegado a la isla; z: a 5 millas), dibujado hasta «u» (0 a 1) desde arriba y en el sentido del reloj.
+      const cerca = (n, t, u) => {
+        const N = 48, x = Math.max(0, Math.min(1, u)) * N, p = []; for (let i = 0; i <= Math.floor(x); i++) p.push(donde(n + String((84 - i) % N).padStart(2, "0"), t));
+        const j = Math.floor(x), a = donde(n + String((84 - j) % N).padStart(2, "0"), t), b = donde(n + String((83 - j) % N).padStart(2, "0"), t), k = x - j; p.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]);
+        const xy = (c) => c[0].toFixed(1) + "," + c[1].toFixed(1);   // en curva: por el medio de cada tramo, con el punto como tirador
+        return p.reduce((s, c, i) => (!i ? "M" + xy(c) : i < p.length - 1 ? s + "Q" + xy(c) + " " + xy([(c[0] + p[i + 1][0]) / 2, (c[1] + p[i + 1][1]) / 2]) : s + "L" + xy(c)), "");
+      };
+
+      if (MODO === "gancho") {
+        const g = letrero(180, "Isla", 330, "prohibida"), s = g.querySelector(".linea span"), t = w("prohibida", 1) - 0.06, c = dibuja("path", "cerco");
+        tl.to(s, { keyframes: [{ scale: 1.1, duration: 0.09 }, { scale: 1, duration: 0.2 }] }, t);
+        alBuscar((x) => c.setAttribute("d", cerca("k", x, paso(x, t, 0.42, "power2.out")))); aparece(c, t, 0.05);
+      } else if (MODO === "intentos") {
+        pon('<div class="nota" style="top:236px">Esquema</div>');
+        // De la mar a la playa y vuelta: [número, ida, llegada, regreso (o nada)].
+        const v = [[1, 0.0, 0.42, 0.72], [2, w("dos", 1) - 0.12, w("dos", 1) + 0.3, w("veces", 1) + 0.42], [3, w("tercera", 1) - 0.1, w("volvió", 1) - 0.05, 0]];
+        v.forEach(([n, a, b, r]) => {
+          const e = dibuja("path", "estela" + (n === 3 ? " tres" : "")), m = dibuja("circle", "bote" + (n === 3 ? " tres" : ""), { r: 19 }), q = dibuja("path", "equis"), num = sitio(`n${n}`, "cuenta num", String(n), 0, -90);
+          const en = (u, t) => { const A = donde(`i${n}a`, t), B = donde(`i${n}b`, t), c = [(A[0] + B[0]) / 2 + 60, (A[1] + B[1]) / 2], z = 1 - u; return [0, 1].map((i) => z * z * A[i] + 2 * z * u * c[i] + u * u * B[i]); };
+          alBuscar((t) => {
+            const ida = paso(t, a, b - a, "power1.inOut"), u = r ? ida * (1 - paso(t, b + 0.04, r - b, "power1.inOut")) : ida, d = []; for (let i = 0; i <= 24; i++) d.push(en(ida * i / 24, t));
+            e.setAttribute("d", "M" + d.map((c) => c[0].toFixed(1) + "," + c[1].toFixed(1)).join("L")); const p = en(u, t), f1 = en(1, t); m.setAttribute("cx", p[0]); m.setAttribute("cy", p[1]);
+            q.setAttribute("d", `M${f1[0] - 26},${f1[1] - 26}l52,52m0,-52l-52,52`);
+          });
+          aparece([e, m, num], a, 0.08);
+          if (r) aparece(q, b, 0.05);
+          else { tl.to(m, { attr: { r: 60 }, autoAlpha: 0, duration: 0.7, ease: "power2.out" }, b + 0.2); tl.to(num, { color: "#ff5e1a", duration: 0.1 }, a); }
+        });
+      } else if (MODO === "vuelo") {
+        entra(pon('<div class="rotulo suelto" style="top:226px;font-size:76px">Sentinel del Norte</div>'), 0.05);
+        const g = pon('<div class="grande" style="top:352px;font-size:150px">Sin contacto</div>'), t = w("aislados", 1) - 0.08;
+        tl.fromTo(g, { autoAlpha: 0, scale: 1.4, transformOrigin: "0 60%" }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      } else if (MODO === "circulo") {
+        const z = dibuja("path", "zona"), c = dibuja("path", "cerco"), n = dibuja("path", "apaga"), t = w("nadie", 3) - 0.05, d = w("acercarse", 1) + 0.35 - t;
+        alBuscar((x) => { const p = cerca("z", x, paso(x, t, d, "power2.inOut")); c.setAttribute("d", p); z.setAttribute("d", cerca("z", x, 1)); n.setAttribute("d", cerca("k", x, 1)); });
+        aparece(c, t, 0.06); aparece(z, t + d, 0.3); tl.fromTo(n, { autoAlpha: 0 }, { autoAlpha: 0.86, duration: 0.7, ease: "power2.in" }, w("todos", 1) - 0.55);
+        entra(pon('<div class="rotulo suelto" style="top:226px;font-size:76px">Nadie a menos de 9 km</div>'), w("puede", 1) - 0.05);
+      } else if (MODO === "final") {
+        const g = letrero(190, "¿Fe", 280, "o imprudencia?"); g.classList.add("final"); const [a, b] = g.children;
+        [[a, w("fe", 1)], [b, w("imprudencia", 1) - 0.08]].forEach(([e, t]) => tl.fromTo(e, { autoAlpha: 0, scale: 1.4, transformOrigin: "0 60%" }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.14));
+      }
+      fin();
+    })();
+  </script>
+</template>

@@ -85,8 +85,8 @@ def nombres(tokens, pantalla):
         busca = dicho.split()
         i = 0
         while i <= len(tokens) - len(busca):
-            if all(re.sub(r'[.,:;?!]+$', '', tokens[i + k]['texto']) == b for k, b in enumerate(busca)):
-                cola = re.search(r'[.,:;?!]*$', tokens[i + len(busca) - 1]['texto']).group(0)
+            if all(re.sub(r'[.,:;?!…»]+$', '', tokens[i + k]['texto']) == b for k, b in enumerate(busca)):   # también «Yon…», con puntos suspensivos
+                cola = re.search(r'[.,:;?!…»]*$', tokens[i + len(busca) - 1]['texto']).group(0)
                 tokens[i:i + len(busca)] = [dict(texto=escrito + cola, inicio=tokens[i]['inicio'], fin=tokens[i + len(busca) - 1]['fin'])]
             i += 1
     return tokens

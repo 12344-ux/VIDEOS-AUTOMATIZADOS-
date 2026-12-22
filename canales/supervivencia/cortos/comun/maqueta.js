@@ -2,6 +2,7 @@
       // sitio, bloque-g, cifra, linea y maquina, y recibe «clip» y «puntos» (dónde cae cada punto con nombre en cada cuadro del MP4).
       const P = {{p:puntos}}, MODO = "{{p:clip}}", svg = $("svg.mapa");
       const donde = (n, t) => {   // dónde está el punto n en el segundo t (30 cuadros por segundo, interpolado)
+        if (!P[n]) throw new Error(`maqueta: el montaje no pasa el punto «${n}» al plano «${MODO}»`);   // sin él se cae todo el dibujo
         const l = P[n], i = Math.min(l.length - 1.001, Math.max(0, t * 30)), j = Math.floor(i), k = i - j;
         return [0, 1].map((q) => l[j][q] * (1 - k) + l[j + 1][q] * k);
       };

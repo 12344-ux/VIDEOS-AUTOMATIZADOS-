@@ -1,0 +1,26 @@
+{
+ "_nota": "Las texturas de la maqueta de El Capitán (video/maqueta/capitan.c) y el escáner: FLUX.3 a 720 × 1280 en estilo foto. La forma de la pared es la real (USGS); la piel, no.",
+ "sufijo": "sharp realistic photograph, even light, natural colors, very high detail, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "tex_so",
+   "semilla": 2851,
+   "prompt": "The whole southwest face of El Capitan in Yosemite, seen straight on from far away with a long telephoto lens: one sheer vertical granite wall 900 meters tall that fills the whole picture from edge to edge, pale grey and golden granite, very long thin vertical cracks and corners that run from the bottom to the top, black and brown vertical water streaks that come down from the rim, large smooth blank slabs, very small details that show its enormous size, soft even light, vertical composition"
+  },
+  {
+   "nombre": "tex_se",
+   "semilla": 2852,
+   "prompt": "The whole southeast face of El Capitan in Yosemite, seen straight on from far away with a long telephoto lens: one sheer vertical granite wall 900 meters tall that fills the whole picture from edge to edge, pale golden granite with one very large irregular patch of darker grey diorite in the middle, very long thin vertical cracks, roofs and corners, vertical water streaks that come down from the rim, very small details that show its enormous size, soft even light, vertical composition"
+  },
+  {
+   "nombre": "tex_cerca",
+   "semilla": 2853,
+   "prompt": "Flat frontal view of a sheer vertical granite cliff, photographed straight on, sixty meters of rock fill the whole picture from edge to edge: smooth pale grey granite slabs, a few long thin vertical cracks, faint dark vertical water streaks, tiny ledges and small flakes, soft even morning light from the left, vertical composition"
+  },
+  {
+   "nombre": "cerebro",
+   "semilla": 2854,
+   "prompt": "A medical MRI scan of a human head, one coronal slice through the middle of the brain seen from the front, greyscale image on a pure solid black background, the white and grey folds of the brain, sharp and symmetrical, exactly in the center of the picture, nothing else, vertical composition"
+  }
+ ]
+}

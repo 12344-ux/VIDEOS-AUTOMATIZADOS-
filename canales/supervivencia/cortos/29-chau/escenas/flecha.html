@@ -1,0 +1,62 @@
+<template>
+  <!-- Corto 29: la flecha que se clava en la Biblia, con el golpe. La foto es la mano con el libro; la flecha (img/flecha_frente.png) y el
+       roto de la tapa los dibuja recortes.py: entra volando, se clava y se queda vibrando. Él contó en su diario que la punta era de metal.
+       conf: foto, camara [escala0, escala1], origen, golpe (ancla del impacto), x, y (dónde se clava), ang (hacia dónde vuela, en grados). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .mundo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="mundo">
+        <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+        <svg viewBox="0 0 1080 1920">
+          <defs>
+            <filter id="{{ID}}-borroso" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="9" /></filter>
+          </defs>
+          <g class="sombra" filter="url(#{{ID}}-borroso)"><polygon points="" fill="#04060a" opacity="0.62" /></g>
+          <image class="roto" href="assets/img/roto_frente.png" x="-100" y="-100" width="200" height="200" />
+          <image class="flecha" href="assets/img/flecha_frente.png" x="-1400" y="-48" width="1400" height="96" />
+          <g class="trozos"></g>
+        </svg>
+      </div>
+      <div class="capa velo"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const C = {{p:conf}}, X = C.x, Y = C.y, ANG = C.ang, LADO = Math.cos(ANG * Math.PI / 180) < 0 ? -1 : 1;   // LADO: que la luz le dé siempre por arriba
+      const TG = typeof C.golpe === "number" ? C.golpe : w(C.golpe[0], C.golpe[1] || 1) + (C.golpe[2] || 0);
+      const VUELO = 0.1, cam = C.camara || [1.0, 1.08], mundo = $(".mundo"), flecha = $(".flecha"), sombra = $(".sombra"), roto = $(".roto");
+      mundo.style.transformOrigin = C.origen || `${X}px ${Y}px`;
+      $(".sombra polygon").setAttribute("points", "0,-7 -1400,-34 -1400,34 0,7");
+      // Papel y gotas que saltan con el golpe.
+      const TROZOS = Array.from({ length: 14 }, (_, i) => ({ a: (-170 + i * 24 + (i * 37) % 19) * Math.PI / 180, v: 620 + (i * 211) % 640, r: 4 + (i * 5) % 8, papel: i % 3 !== 0, g: (i * 53) % 90 }));
+      $(".trozos").innerHTML = TROZOS.map((q) => q.papel ? `<rect x="${-q.r}" y="${-q.r * 0.6}" width="${q.r * 2}" height="${q.r * 1.2}" style="fill:#cfc6ae" />` : `<circle r="${q.r * 0.7}" style="fill:#b9c6cc" />`).join("");
+      const trozos = $$(".trozos > *");
+      alBuscar((t) => {
+        const u = t - TG, e = u < 0 ? 0 : Math.exp(-9 * u), k = cam[0] + (cam[1] - cam[0]) * Math.min(1, Math.max(0, t / DUR));
+        const s = e * Math.cos(u * 40), r = ANG * Math.PI / 180;
+        mundo.style.transform = `translate(${(18 * s * Math.cos(r)).toFixed(2)}px, ${(18 * s * Math.sin(r)).toFixed(2)}px) scale(${(k + 0.025 * e).toFixed(4)})`;
+        const vibra = u < 0 ? 0 : 3.4 * Math.exp(-5.5 * u) * Math.sin(u * 62), lejos = u < 0 ? Math.max(-1, u / VUELO) * 1900 : 0;
+        flecha.style.visibility = u > -VUELO ? "visible" : "hidden";
+        flecha.style.opacity = u < 0 ? 0.8 : 1;
+        flecha.setAttribute("transform", `translate(${X} ${Y}) rotate(${(ANG + vibra).toFixed(3)}) translate(${lejos.toFixed(1)} 0) scale(${u < 0 ? 1.7 : 1} ${LADO})`);
+        sombra.style.visibility = u >= 0 ? "visible" : "hidden";
+        roto.style.visibility = u >= 0 ? "visible" : "hidden";
+        sombra.setAttribute("transform", `translate(${X} ${Y + 4}) rotate(${(ANG - 7 * LADO + vibra * 1.3).toFixed(3)})`);
+        roto.setAttribute("transform", `translate(${X} ${Y})`);
+        trozos.forEach((el, i) => {
+          const q = TROZOS[i], d = q.v / 5 * (1 - Math.exp(-5 * Math.max(0, u)));
+          el.style.visibility = u >= 0 && u < 0.6 ? "visible" : "hidden";
+          el.style.opacity = Math.max(0, 1 - u / 0.6);
+          el.setAttribute("transform", `translate(${(X + d * Math.cos(q.a)).toFixed(1)} ${(Y + d * Math.sin(q.a) + 520 * u * u).toFixed(1)}) rotate(${(q.g + u * 700).toFixed(0)})`);
+        });
+      });
+      fin();
+    })();
+  </script>
+</template>

@@ -4,6 +4,7 @@
          oculta  en (entra la ficha), escribe [desde, hasta] (la línea, a máquina), barra (la tapa), late (la barra late);
                  fondo_en (opcional): la imagen, oscura, detrás de la ficha
          revela  en (vuelve la ficha, ya escrita y tapada), quita (la barra se va), fondo_en (aparece la imagen)
+                 fondo_ya (en vez de fondo_en): la escena de antes era esa misma imagen, y aquí sigue con esa escala y se oscurece, sin pasar por negro
        Un ancla es un número (segundos desde que empieza la escena) o ["palabra", n, desfase]. -->
   <style>
 /*MARCA*/
@@ -38,6 +39,7 @@
       $(".tapada .txt").innerHTML = C.tapada;
       if (C.tam) $(".tapada").style.fontSize = C.tam + "px";   // tam: el secreto más grande (una palabra corta); 128 por defecto
       const linea = $(".linea .t");
+      if (C.fondo_ya) tl.fromTo($(".fondo"), { autoAlpha: 1, scale: C.fondo_ya, filter: "brightness(1)" }, { scale: C.fondo_ya * 1.03, filter: "brightness(0.45)", duration: 0.5, ease: "power2.out" }, 0);
       if (C.fondo_en != null) tl.fromTo($(".fondo"), { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1.0, duration: C.modo === "oculta" ? 0.4 : 1.2, ease: "power2.out" }, A(C.fondo_en));
       if (C.modo === "oculta") {
         tl.fromTo($(".ficha"), { autoAlpha: 0, y: 60, rotation: -2 }, { autoAlpha: 1, y: 0, rotation: -1, duration: 0.45, ease: "expo.out" }, A(C.en));

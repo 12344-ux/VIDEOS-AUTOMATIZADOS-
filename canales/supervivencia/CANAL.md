@@ -36,7 +36,9 @@ Yamaguchi, el ingeniero que sobrevivió a las bombas de Hiroshima y de Nagasaki.
 (717.000 vistas en un Short, 24,6 veces su canal) y el hueco con el inglés (21,7 M y 11,3 M), y estrena escenario. El 24 (22-dic)
 abre la línea de los que no volvieron (más abajo): George Mallory en el Everest, el hueco; el 25, del mismo día, es el de demanda
 probada: Chris McCandless en Alaska. El 26 y el 27, también del 22-dic, enseñan los dos finales de la línea nueva con la misma receta: John Jones en la
-cueva Nutty Putty (no vuelve) y Philippe Petit sobre un cable entre las Torres Gemelas (vuelve). Al publicarlos, comparar sus comentarios.
+cueva Nutty Putty (no vuelve) y Philippe Petit sobre un cable entre las Torres Gemelas (vuelve). El 28 y el 29, del mismo día, son las dos con más comentarios
+en español que quedaban, y otra vez un final de cada: Alex Honnold en El Capitán sin cuerda (vuelve) y John Allen Chau en Sentinel del Norte (no vuelve). Al
+publicarlos, comparar sus comentarios.
 
 ## Línea nueva: los que se arriesgaron, y los que no volvieron (22-dic-2026)
 
@@ -58,8 +60,8 @@ Por historia, en comentarios por 1.000 vistas:
 | --- | --- | --- | --- |
 | Chris McCandless («Hacia rutas salvajes») | 1,08 en español | 1,43 M en español; 14 de 24 pasan de 3 veces su canal | demanda (corto 25) |
 | Nutty Putty (la cueva, John Jones) | 0,77 en español | 1,40 M en español; 35,0 M en inglés | demanda (corto 26) |
-| Alex Honnold (El Capitán, sin cuerda) | 0,76 en español | 15,85 M en español; 17 de 32 pasan de 20.000 vistas | demanda: la candidata más fuerte |
-| John Allen Chau (Sentinel del Norte) | 0,66 en español | 441.000 en español | demanda |
+| Alex Honnold (El Capitán, sin cuerda) | 0,76 en español | 15,85 M en español; 17 de 32 pasan de 20.000 vistas | demanda (corto 28; este vuelve) |
+| John Allen Chau (Sentinel del Norte) | 0,66 en español | 441.000 en español | demanda (corto 29) |
 | George Mallory (Everest, 1924) | 0,53 en inglés | 2,79 M en inglés; en español, un solo Short de 1.000 vistas | **hueco** (corto 24) |
 | Timothy Treadwell (el hombre de los osos) | 0,43 en español | 1,5 M | demanda |
 | Philippe Petit (las Torres Gemelas, 1974) | 0,43 en inglés, 0,27 en español | 19,6 M en inglés; 726.000 en español, 42 veces su canal | **hueco** (corto 27; este vuelve) |
@@ -81,6 +83,8 @@ privada: la escaladora de los selfies.
 - **Quien deja en casa** (la familia) aparece una vez, sin cargar las tintas.
 - Nada de suicidios, ni de víctimas recientes que eran personas anónimas, ni retos que alguien pueda imitar contados como
   una hazaña.
+- **Si el riesgo toca a otros** (un pueblo aislado, unos rescatistas, los hijos), lo que les pasó a ellos es parte de la historia, y a veces es lo que casi nadie
+  cuenta: en el corto 29, el dato tapado es lo que un oficial británico le hizo a ese pueblo en 1880.
 - Se alternan con las de supervivencia: el canal sigue siendo el de quien vuelve.
 
 ## Nombre (a elegir; comprobar que está libre en YouTube y Facebook)
