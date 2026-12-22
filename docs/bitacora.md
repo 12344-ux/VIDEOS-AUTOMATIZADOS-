@@ -2038,11 +2038,63 @@ entiende en las 32 frases: coincide el 99 % de las letras. Veintiuna imágenes d
 que se usan y 5 descartadas), de 122 a 197 s cada una; los repuestos se intercalan en el lote. El corto entero, 1 h 23 min desde que
 se pidió. Medido y mirado en hojas de fotogramas; escuchado, no: eso le toca al usuario.
 
+### 4. Línea nueva en supervivencia: los que se arriesgaron, y los que no volvieron (22-dic)
+
+- **Pedido del usuario:** «he notado que los vídeos por ejemplo en donde se ve que la gente arriesgo su vida sin sentido son los
+  que generan más interacción, creo que podríamos hacer unos así y también otros no solo donde el protagonista sobrevivio sino donde
+  lamentablemente no lo hizo, por ejemplo alguien escalando una montaña o algo así». El estilo, el mismo.
+- **Medido antes de hacer nada, y se confirma:** 17 búsquedas en YouTube; comentarios por cada 1.000 vistas (mediana de los Shorts
+  con más de 20.000): 0,59 en los de riesgo o muerte frente a 0,32 en los de supervivencia, y solo en español, 0,57 frente a 0,26. Los
+  me gusta bajan (21,9 frente a 37,7). La tabla por historias y las reglas de la línea, en `canales/supervivencia/CANAL.md`.
+- **Decidido:** la primera, el hueco (**George Mallory**: 2,79 M en un Short en inglés; en español, uno solo, de 1.000 vistas); la
+  segunda, la demanda probada (**Chris McCandless**: 1,43 M en español y 14 de 24 Shorts por encima de 3 veces su canal).
+
+### 5. El corto 24: «Lo que faltaba en su bolsillo» (George Mallory)
+
+- 82 s, 27 escenas, voz M2, 33 frases. Once páginas de fuentes para los datos (PBS NOVA y el American Alpine Club, los de la
+  expedición de 1999); lo que cambia de una a otra, en su `PUBLICACION.md`.
+- **El secreto:** qué faltaba entre sus cosas, tachado en el segundo 4 y leído al 83 % (LA FOTO DE RUTH). El cierre, «¿Valió la
+  pena?», empalma con «Lo encontraron en el Everest…». Ni el cuerpo ni su cara: la cuerda, los objetos y la ladera.
+- **El Everest, en 3D y con su relieve real** (`video/relieve/`, nuevo): cuatro vuelos dibujados aquí, en la CPU, sobre los datos de
+  altura de Copernicus (30 m), con la cumbre, el campamento, la ruta y el sitio del hallazgo en sus coordenadas. FLUX no sabe
+  dibujar el Everest y las vistas de satélite no se pueden usar. Es un trazador de rayos en C (`relieve.c`): relieve, sombras del sol, nieve en lo
+  tendido y roca en lo empinado, estratos, niebla y penacho; `volar.py` lee los fotogramas clave de un JSON y devuelve el vídeo y dónde
+  cae cada rótulo en cada fotograma.
+- **Vídeo dentro de una escena** (el kit no podía): `montar.py` copia el clip al proyecto y HyperFrames lo sincroniza; los rótulos lo
+  siguen con las posiciones que da `volar.py` (`escenas/everest.html`). También nuevo: `/*INCLUYE:x.js*/` en las plantillas, y la ventisca de
+  `comun/ventisca.js` (nieve en primer plano, igual en cada render).
+- **Planos cercanos, ahora de serie** (`imagen/cercas.py`): un bloque «cercas» en `recursos/imagenes.json` y la etapa `imagenes` los saca
+  sola: él alejándose de su familia, la foto de Ruth y la foto en la nieve, por encima del subtítulo. A mano (`recortes.py`), las
+  gafas, que FLUX puso al pie de la plancha (la manta se alarga por abajo para subirlas), y un tercer brazo que sujetaba un piolet.
+- **Sonido:** tres efectos con su golpe en pantalla (el alud, la ráfaga que cierra las nubes y el disparo de la cámara). Música, 17 LU
+  bajo la voz (20 cuando desaparecen y en la revelación); los efectos, 13 LU por debajo, 0 avisos y ningún hueco.
+
+**Lo que encontró la revisión:**
+
+- **La familia tenía cuatro niños** (eran tres): FLUX no cuenta con «one woman and three small children»; sí con el total y
+  uno a uno («exactly four people standing in one horizontal row: one tall woman, two little girls and one very small boy»).
+- **La cuerda era un nudo de seis puntas**, no una cuerda rota: otra semilla y otra descripción («its torn end unravelled into three
+  short frayed strands»).
+- **Dos textos no daban tiempo a leerse** (los señaló el `check`): la cita del New York Times, 0,7 s, y la pregunta final, 1,5 s. Ahora la
+  cita abre la escena y la pregunta aguanta 2 s.
+- **El rótulo «Mallory e Irvine» se salía** por la derecha y la ruta hasta la cima era un hilo de 2 px: sitio nuevo y 13 px.
+- **Dos efectos por encima de la voz y silencios en las pausas:** volúmenes más bajos y la música, sin callarse del todo.
+- **Las pruebas mías frenaban a FLUX:** cada comando va en su grupo de planificación y `nice` no sirve entre grupos; los vuelos, con
+  `echo 19 > /proc/self/autogroup`, usan solo lo que sobra.
+
+**Render y entrega:** 6 min 30 s de render (con la voz y la música del corto 25 a la vez) y 32 s de entrega (`BUCLE=1 GRAVES=-20 PICO=-2 …
+-14 copiar`: sin `PICO=-2`, el AAC acababa en −0,9 dBTP). En el MP4: 82,05 s, −14,5 LUFS, pico −1,7 dBTP, ningún silencio y el último
+fotograma igual que el primero, salvo el texto. Transcrita a ciegas la mezcla final: parecido medio de 0,99 con el guion, y reconoce
+hasta «George Mallory». Entregado: `salidas/supervivencia/cortos/24-mallory/entrega/mallory.mp4` (74 MB). Tiempos: 17 planchas en 71 min y los
+cuatro vuelos (627 fotogramas), unos 55 min de CPU: 14 con los cuatro núcleos libres.
+
 ## Siguiente paso
 
-- **Supervivencia, el corto 23:** «Dos bombas atómicas» (Tsutomu Yamaguchi), entregado en la sesión 16: que el usuario lo vea y lo
-  publique (`salidas/supervivencia/cortos/23-yamaguchi/entrega/yamaguchi.mp4`, con su `PUBLICACION.md`). Las siguientes candidatas,
-  ya medidas: Hiroo Onoda y Ewa Wiśnierska.
+- **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): el corto 24, George Mallory
+  (`salidas/supervivencia/cortos/24-mallory/entrega/mallory.mp4`, con su `PUBLICACION.md`), entregado: que el usuario lo vea, lo publique y compare sus
+  comentarios por cada 1.000 vistas con los de los de siempre. Las siguientes, ya medidas: Nutty Putty (John Jones), John Allen Chau y Timothy
+  Treadwell. Se alternan con las de supervivencia: Hiroo Onoda y Ewa Wiśnierska, también medidas. El corto 23 (Tsutomu Yamaguchi) está
+  entregado y le gustó («Buen trabajo»).
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
 0. **Incidentes:** que el usuario vea «No es un avión» (`salidas/incidentes/cortos/01-valentich/entrega/valentich.mp4`),
@@ -2052,9 +2104,9 @@ se pidió. Medido y mirado en hojas de fotogramas; escuchado, no: eso le toca al
    Canales nuevos: que el usuario vea los cortos (Chile en geografía; Juliane, Okene, Alvarenga, Lincoln Hall, los 33,
    Prosperi, Bågenholm, Simpson, los niños de la selva, el náufrago, la cueva de Tailandia, Apolo 13, Aron Ralston,
    Alexander Selkirk, los Andes, Yossi Ghinsberg, Poon Lim, Shackleton, Violet Jessop, el vuelo 5390, la familia Belón, Jan
-   Baalsrud y Tsutomu Yamaguchi en supervivencia),
+   Baalsrud, Tsutomu Yamaguchi y George Mallory en supervivencia),
    elija los nombres y cree los dos canales de YouTube y las dos páginas de Facebook. Supervivencia: los dos colombianos no
-   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–23 (historias conocidas en todo el mundo, una con hueco
+   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–24 (historias conocidas en todo el mundo, una con hueco
    y otra con demanda probada en español, medidas en inglés y en español). **Antes de medir, la clave de YouTube en el
    entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): en las sesiones 12 a 14 no
    estaba y en la 16 ya responde; el 17 y el 18 salieron de las candidatas ya medidas, y del 19 al 22, del dataset de

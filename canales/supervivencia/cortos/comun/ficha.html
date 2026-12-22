@@ -1,7 +1,8 @@
 <template>
   <!-- Plantilla común del canal: el secreto tachado de cada historia (el bucle abierto), en una ficha a máquina.
        Parámetros (conf): cab, linea, tapada (admite <br>), tam (px del secreto, 128 por defecto), modo, fondo y las anclas:
-         oculta  en (entra la ficha), escribe [desde, hasta] (la línea, a máquina), barra (la tapa), late (la barra late)
+         oculta  en (entra la ficha), escribe [desde, hasta] (la línea, a máquina), barra (la tapa), late (la barra late);
+                 fondo_en (opcional): la imagen, oscura, detrás de la ficha
          revela  en (vuelve la ficha, ya escrita y tapada), quita (la barra se va), fondo_en (aparece la imagen)
        Un ancla es un número (segundos desde que empieza la escena) o ["palabra", n, desfase]. -->
   <style>
@@ -37,6 +38,7 @@
       $(".tapada .txt").innerHTML = C.tapada;
       if (C.tam) $(".tapada").style.fontSize = C.tam + "px";   // tam: el secreto más grande (una palabra corta); 128 por defecto
       const linea = $(".linea .t");
+      if (C.fondo_en != null) tl.fromTo($(".fondo"), { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1.0, duration: C.modo === "oculta" ? 0.4 : 1.2, ease: "power2.out" }, A(C.fondo_en));
       if (C.modo === "oculta") {
         tl.fromTo($(".ficha"), { autoAlpha: 0, y: 60, rotation: -2 }, { autoAlpha: 1, y: 0, rotation: -1, duration: 0.45, ease: "expo.out" }, A(C.en));
         const [e0, e1] = C.escribe.map(A);
@@ -50,7 +52,6 @@
         }
       } else {
         linea.textContent = C.linea;
-        if (C.fondo_en != null) tl.fromTo($(".fondo"), { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1.0, duration: 1.2, ease: "power2.out" }, A(C.fondo_en));
         tl.fromTo($(".ficha"), { autoAlpha: 0, y: 40, rotation: -1 }, { autoAlpha: 1, y: 0, rotation: -1, duration: 0.35, ease: "expo.out" }, A(C.en));
         tl.fromTo($(".barra"), { scaleX: 1 }, { scaleX: 0, duration: 0.35, ease: "power3.inOut", immediateRender: false }, A(C.quita) - 0.08);
         tl.fromTo($(".tapada"), { scale: 1 }, { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1, transformOrigin: "left center", immediateRender: false }, A(C.quita) + 0.25);

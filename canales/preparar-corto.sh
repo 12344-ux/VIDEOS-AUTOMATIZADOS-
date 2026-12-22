@@ -92,5 +92,6 @@ PY
     "$PYF" "$REPO/imagen/ampliar.py" "$f" -o "${f%.png}_1920.png" --tamano 1080x1920
     python3 -c "from PIL import Image; Image.open('${f%.png}_1920.png').convert('RGB').save('$j', quality=93)"
   done
+  "$PYF" "$REPO/imagen/cercas.py" "$AQUI/recursos/imagenes.json" "$T/img"   # los planos cercanos (bloque «cercas»)
 fi
 printf '\nListo en %d min %d s: %s\n' $((SECONDS / 60)) $((SECONDS % 60)) "$T"

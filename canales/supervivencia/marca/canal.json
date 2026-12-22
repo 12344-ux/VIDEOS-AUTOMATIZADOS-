@@ -17,6 +17,7 @@
   "barlowcond-800.woff2": "@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2",
   "barlow-500.woff2": "@fontsource/barlow/files/barlow-latin-500-normal.woff2",
   "barlow-800.woff2": "@fontsource/barlow/files/barlow-latin-800-normal.woff2",
-  "specialelite-400.woff2": "@fontsource/special-elite/files/special-elite-latin-400-normal.woff2"
+  "specialelite-400.woff2": "@fontsource/special-elite/files/special-elite-latin-400-normal.woff2",
+  "caveat-700.woff2": "@fontsource/caveat/files/caveat-latin-700-normal.woff2"
  }
 }

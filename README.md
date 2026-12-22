@@ -18,7 +18,7 @@ más»; la llevan también las versiones m2 de Coca-Cola y Kodak (`montar.py --v
 
 **Dos canales nuevos en prueba, elegidos con el rastreador:** geografía con mapas animados y historias reales de
 supervivencia, cada uno con su marca y su voz, para Shorts y Reels. Su primer corto de cada uno está hecho:
-«¿Por qué Chile es tan largo?» (60 s, `canales/geografia/cortos/01-chile/`) y, en supervivencia, veintitrés: «La chica que
+«¿Por qué Chile es tan largo?» (60 s, `canales/geografia/cortos/01-chile/`) y, en supervivencia, veinticuatro: «La chica que
 cayó del cielo» (69 s), «60 horas bajo el mar» (69 s), «438 días a la deriva» (67 s), «Dado por muerto en el Everest»
 (Lincoln Hall, 78 s), «69 días bajo tierra» (los 33 de Chile, 80 s), «9 días en el Sahara» (Mauro Prosperi, 73 s),
 «80 minutos bajo el hielo» (Anna Bågenholm, 66 s), «Cortó la cuerda» (Joe Simpson, 72 s) y, para la audiencia
@@ -31,6 +31,9 @@ camarera de los tres gemelos del Titanic, 78 s), «Fuera del avión» (el vuelo 
 (la familia de María Belón en el tsunami de 2004, 83 s), «El duodécimo hombre» (Jan Baalsrud, Noruega, 1943, 78 s) y «Dos
 bombas atómicas» (Tsutomu Yamaguchi, Hiroshima y Nagasaki, 1945, 84 s), en `canales/supervivencia/cortos/`,
 con la estrategia de retención de [canales/RETENCION.md](canales/RETENCION.md) y el sonido medido antes de renderizar.
+Desde el 22-dic el canal cuenta también las de quienes se arriesgaron y no volvieron (dan el doble de comentarios, medido en
+YouTube): la primera, «75 años perdido en el Everest» (George Mallory, 1924, 82 s), con el Everest en 3D dibujado desde su
+relieve real (`video/relieve/`).
 
 **Un tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`): casos reales que nadie ha explicado, como
 expedientes numerados, con su marca (negro, blanco frío y el verde de una pantalla de radar), la voz M5 y el visor en cada
@@ -60,6 +63,7 @@ idea difícil (engranajes, órbita, espirales, mapa, línea de tiempo). Todo se 
 | Efectos de sonido | Grabaciones CC0 de BigSoundBank y la biblioteca de HyperFrames | ✅ `audio/efectos.py`, `audio/tecleo.py` |
 | Mezcla de audio | Agache de la música bajo la voz, −14 LUFS | ✅ `audio/mezclar.py` |
 | Animaciones en canvas | Canvas en Chromium → MP4 con desenfoque de movimiento | ✅ `video/renderizar_canvas.mjs` |
+| Relieve real en 3D | Copernicus DEM GLO-30 y un trazador de rayos propio en C | ✅ `video/relieve/` |
 | Motor de edición y motion | HyperFrames 0.8.216 + GSAP; WebGL con llvmpipe de Mesa | ✅ instalado y medido, `video/hf.sh` |
 | 2.5D y recortes | Depth Anything V2 Small, capas con OpenCV, BiRefNet lite | ✅ `imagen/profundidad.py`, `capas25d.py`, `recortar.py` |
 | Volumen de entrega | loudnorm en dos pasadas a −15 LUFS (los cortos, a −14 y con `BUCLE=1`: el bucle no salta) | ✅ `video/entregar.sh` |
@@ -169,6 +173,7 @@ imagen/profundidad.py       mapa de profundidad (Depth Anything V2 Small)
 imagen/capas25d.py          sujeto y fondo rellenado para el 2.5D por capas
 imagen/recortar.py          quita el fondo de un objeto (BiRefNet lite)
 imagen/ampliar.py           amplía ×2 con EDSR (el de FastSD) y encaja en 1920 × 1080
+imagen/cercas.py            los planos cercanos de un corto, recortados de sus planchas y ampliados (bloque «cercas» de imagenes.json)
 imagen/pruebas/             banco de pruebas: comparar modelos y montar hojas comparativas
 voz/narrar.py               texto o guion → WAV + JSON con los tiempos de cada frase y palabra
 voz/alinear.py              tiempo de cada palabra de cualquier voz (alineación forzada)
@@ -184,6 +189,7 @@ video/chrome-llvmpipe.sh    Chrome para HyperFrames: WebGL en llvmpipe y la pág
 video/entregar.sh           versión de entrega: −15 LUFS y archivo más ligero
 video/renderizar_canvas.mjs escena HTML animada → MP4
 video/plantilla_titulo.html plantilla de título animado
+video/relieve/              vuelos en 3D sobre el relieve real de cualquier sitio (Copernicus DEM), dibujados en la CPU
 estilos/                    las tres pruebas de estilo en HyperFrames y su preparar.sh
 videos/anticitera/          el primer vídeo: guion, prompts, preparar-apertura.sh y la apertura en HyperFrames
 canales/businessformen/     el primer canal: marca, kit de montaje (montar.py, también para los demás canales), vídeos y cortos
@@ -221,6 +227,10 @@ uno con su licencia:
   comercial**. Para uso comercial (anuncios, vídeos que se moneticen): ACE-Step 1.5, MIT; su ficha dice que se
   entrenó con música licenciada y libre de derechos y que lo generado se puede usar comercialmente.
 - Efectos: BigSoundBank, CC0; biblioteca de HyperFrames, licencia de Pixabay.
+- Relieve de los vuelos en 3D: Copernicus DEM GLO-30, uso libre **citándolo** en la descripción de cada vídeo: «© DLR e.V.
+  2010–2014 y © Airbus Defence and Space GmbH 2014–2018, cedido en COPERNICUS por la Unión Europea y la ESA».
+- Ríos, sendas y puntos del mapa del corto 25 (`recursos/osm.json`): © OpenStreetMap contributors, licencia ODbL; también hay que
+  citarlos en la descripción.
 - Supertonic-3: Open RAIL-M. Permite uso comercial, pero obliga a avisar de que el contenido está
   generado por máquina y prohíbe suplantar a personas. Alineador wav2vec2 en español: Apache 2.0.
 - Voces de Piper: `es_AR-daniela-high` se entrenó con datos CC BY-SA 4.0 (OpenSLR 61) y

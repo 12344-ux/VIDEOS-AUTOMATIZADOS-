@@ -1,0 +1,10 @@
+{
+ "_nota": "El Everest para video/relieve/terreno.py: el centro es la cima. Las cumbres se suben a su altura real (30 m de malla las redondean).",
+ "centro": [27.98917, 86.92556],
+ "lejos_km": [-30, 24, -18, 30],
+ "cerca_km": [-4.6, 4.6, -2.4, 6.0],
+ "paso": 3,
+ "cumbres": [[27.98917, 86.92556, 8849, 190], [27.9617, 86.9330, 8516, 190]],
+ "estratos": 34,
+ "semilla": 24
+}

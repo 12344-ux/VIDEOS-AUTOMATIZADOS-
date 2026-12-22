@@ -76,7 +76,8 @@ HyperFrames (vertical, explicativos e historia) y lo aprendido en los cortos de 
   **El sonido no compite con la voz:** `python3 audio/revisar_mezcla.py <proyecto>` antes de renderizar, con 0 avisos
   (cada efecto, al menos 8 LU bajo la voz mientras habla; en una pausa, no más de 3 LU bajo su nivel medio).
 - **P1:** reenganches cada 15–20 s; la recompensa es el plano más grande y llega con silencio antes; el último plano
-  empalma con el primero; el sonido no tiene huecos.
+  empalma con el primero; el sonido no tiene huecos. **Cada texto da tiempo a leerse:** 0,5 s más 0,3 s por palabra (1,5 s como
+  mínimo), y la pregunta o la frase final, 2 s; lo mide `hf.sh check` (`line_unread`).
 - **P2:** ningún recurso visual se repite dos veces seguidas; las curvas de movimiento según su papel
   (`docs/investigacion-edicion.md`).
 

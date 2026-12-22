@@ -1,7 +1,7 @@
 <template>
   <!-- Plantilla común del canal: el gancho (el final contado en el fotograma 0) y la vuelta al principio para el bucle.
        Parámetros (conf): foto, camara [escala1, x1, y1] (desde escala 1), cifra (admite <br>), tam (px de la cifra), interlinea, y,
-       unidad, linea, modo y:
+       unidad, linea (vacía: sin ella), nieve {n, vx, vy, alfa} (ventisca.js), modo y:
          inicio  todo a la vista en el fotograma 0; sonda {en, prof} (opcional: la profundidad baja de 0 a prof metros)
          vuelta  la imagen y los textos vuelven (en_cifra, en_linea) y el último fotograma es el primero del vídeo
        Un ancla es un número (segundos desde que empieza la escena) o ["palabra", n, desfase]. -->
@@ -45,6 +45,7 @@
   <script>
     (function () {
 /*AYUDA*/
+/*INCLUYE:ventisca.js*/
       const C = {{p:conf}};
       const A = (a) => (typeof a === "number" ? a : (a[3] === "fin" ? f(a[0], a[1] || 1) : w(a[0], a[1] || 1)) + (a[2] || 0));
       // cifra admite <br> (unas palabras en dos renglones, «Dado por<br>muerto») y tam, su tamaño en px (300 por defecto).
@@ -54,13 +55,15 @@
       $(".cifra .g")[String(C.cifra).includes("<br>") ? "innerHTML" : "textContent"] = C.cifra;
       $(".cifra .u").textContent = C.unidad || "";
       $(".linea span").textContent = C.linea;
+      if (!C.linea) $(".linea").style.display = "none";   // la vuelta puede acabar en una pregunta (corto 24), sin el bloque naranja
       const cam = C.camara || [1.12, 0, -40];
+      if (C.nieve) ventisca(C.nieve, C.modo === "vuelta" ? DUR : 0);   // en la vuelta, los copos acaban donde empiezan
       if (C.modo === "vuelta") {
         // La imagen vuelve a escala 1 justo al acabar: el último fotograma es el primero del vídeo.
         tl.fromTo($(".vista"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: "power2.out" }, 0);
         tl.fromTo($(".foto"), { scale: 1.07, x: 0, y: 30 }, { scale: 1.0, x: 0, y: 0, duration: DUR, ease: "power2.out" }, 0);
         tl.fromTo($(".cifra"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "expo.out" }, A(C.en_cifra));
-        tl.fromTo($(".linea"), { autoAlpha: 0, scaleX: 0.3, transformOrigin: "left center" }, { autoAlpha: 1, scaleX: 1, duration: 0.3, ease: "expo.out" }, A(C.en_linea));
+        tl.fromTo($(".linea"), { autoAlpha: 0, scaleX: 0.3, transformOrigin: "left center" }, { autoAlpha: 1, scaleX: 1, duration: 0.3, ease: "expo.out" }, A(C.en_linea != null ? C.en_linea : C.en_cifra));
       } else {
         tl.fromTo($(".foto"), { scale: 1.0, x: 0, y: 0 }, { scale: cam[0], x: cam[1], y: cam[2], duration: DUR, ease: "none" }, 0);
         if (C.sonda) {

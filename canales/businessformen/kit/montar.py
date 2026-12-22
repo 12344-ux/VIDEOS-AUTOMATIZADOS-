@@ -35,6 +35,7 @@ En montaje.py hay disponibles:
   musica(nombre, desde, hasta, vol=0.3, fi=0.6, fo=1.0, puntos=[(t, v)])   lecho de música (musica/<nombre>.wav)
   DURACION = ...                         duración del vídeo (si no, la última palabra más COLA)
   AQUI                                   la carpeta del vídeo (para leer sus recursos/)
+  TRABAJO                                su carpeta de salidas/ (voz, img, video…: lo generado)
   VARIANTE                               None, o el nombre de la variante (--variante): para cambiar, p. ej., el sonido
 
 En las plantillas de escena:
@@ -45,6 +46,8 @@ En las plantillas de escena:
   /*MARCA*/         el CSS de la marca (fuentes, colores, clases comunes), dentro de <style>
   /*CORTO*/         el CSS común de los cortos verticales (kit/corto.css): zona segura y tamaños para el móvil
   Una plantilla que no está en escenas/ se busca en la carpeta comun/ de al lado (cortos/comun/: golpe rojo, foto…).
+  /*INCLUYE:x.js*/  el archivo x.js de escenas/ o de comun/ (un trozo que usan varias plantillas)
+  assets/video/x.mp4  un vídeo de <trabajo>/video/ (los vuelos de video/relieve): <video class="clip" muted …>
   /*AYUDA*/         las ayudas de JS: w("palabra", n), f("palabra", n) y serie("palabra", k, n) en tiempo local, fmt(),
                     cuenta(), sube(), trocea(), cortina(), alBuscar()…
 """
@@ -159,7 +162,8 @@ def cargar(vid):
     def sin_subtitulos(desde, hasta):
         v.sin_subs.append((r3(desde), r3(hasta)))
 
-    nombres = dict(w=v.w, VOZ0=VOZ0, VARIANTE=VARIANTE, escena=escena, sonido=sonido, musica=musica, AQUI=v.dir, formato=formato,
+    nombres = dict(w=v.w, VOZ0=VOZ0, VARIANTE=VARIANTE, escena=escena, sonido=sonido, musica=musica, AQUI=v.dir, TRABAJO=v.trabajo,
+                   formato=formato,
                    subtitulos=subtitulos, sin_subtitulos=sin_subtitulos)
     ruta = os.path.join(v.dir, 'montaje.py')
     exec(compile(open(ruta).read(), ruta, 'exec'), nombres)
@@ -206,8 +210,8 @@ def anclas_fuera(v):
     return fuera
 
 
-def plantilla(v, nombre):
-    for ruta in (os.path.join(v.dir, 'escenas', nombre + '.html'), os.path.join(os.path.dirname(v.dir), 'comun', nombre + '.html')):
+def plantilla(v, nombre, ext='.html'):
+    for ruta in (os.path.join(v.dir, 'escenas', nombre + ext), os.path.join(os.path.dirname(v.dir), 'comun', nombre + ext)):
         if os.path.exists(ruta):
             return open(ruta).read()
     raise SystemExit(f'{v.id}: no está la plantilla «{nombre}» (ni en escenas/ ni en ../comun/)')
@@ -221,7 +225,8 @@ def comp_escena(v, e, marca_css, ayuda_js):
         val = e['p'][m.group(1)]
         return val if isinstance(val, str) else json.dumps(val, ensure_ascii=False)
 
-    s = fuente.replace('/*MARCA*/', marca_css).replace('/*AYUDA*/', ayuda_js)
+    s = re.sub(r'/\*INCLUYE:([\w-]+)\.js\*/', lambda m: plantilla(v, m.group(1), '.js').rstrip(), fuente)
+    s = s.replace('/*MARCA*/', marca_css).replace('/*AYUDA*/', ayuda_js)
     s = s.replace('/*CORTO*/', open(propio('corto.css')).read())
     s = s.replace('/*ENTRADA*/null', json.dumps(e.get('entrada')))
     s = s.replace('/*W*/', json.dumps(v.mapa(), ensure_ascii=False, separators=(',', ':')))
@@ -464,6 +469,12 @@ def escribir(v):
     for f in os.listdir(os.path.join(v.trabajo, 'img')):
         if f.endswith('.jpg') or f.endswith('_frente.png'):
             shutil.copy2(os.path.join(v.trabajo, 'img', f), os.path.join(a, 'img', f))
+    videos = os.path.join(v.trabajo, 'video')
+    if os.path.isdir(videos):
+        os.makedirs(os.path.join(a, 'video'), exist_ok=True)
+        for f in os.listdir(videos):
+            if f.endswith('.mp4'):
+                shutil.copy2(os.path.join(videos, f), os.path.join(a, 'video', f))
     for f in ('grano.png', 'desgaste.png'):
         origen = os.path.join(REPO, 'salidas', SLUG, 'marca', 'img', f)
         if not os.path.exists(origen):   # las texturas son las mismas para todos los canales
@@ -477,10 +488,10 @@ def escribir(v):
     # Las imágenes que piden las escenas y no están: saldrían en negro, y ni el check de HyperFrames lo dice.
     pedidas = set()
     for f in os.listdir(os.path.join(p, 'compositions')):
-        pedidas |= set(re.findall(r'assets/img/([\w.-]+\.(?:jpg|png))', open(os.path.join(p, 'compositions', f)).read()))
-    faltan = sorted(f for f in pedidas if not os.path.exists(os.path.join(a, 'img', f)))
+        pedidas |= set(re.findall(r'assets/((?:img|video)/[\w.-]+\.(?:jpg|png|mp4))', open(os.path.join(p, 'compositions', f)).read()))
+    faltan = sorted(f for f in pedidas if not os.path.exists(os.path.join(a, f)))
     if faltan:
-        avisos.append('faltan imágenes (saldrían en negro): ' + ', '.join(faltan))
+        avisos.append('faltan imágenes o vídeos (saldrían en negro): ' + ', '.join(f.split('/')[1] for f in faltan))
     return avisos
 
 

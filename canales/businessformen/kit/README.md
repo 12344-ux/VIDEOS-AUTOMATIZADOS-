@@ -43,6 +43,17 @@ cd canales/businessformen/videos/<vídeo>/proyecto && ../../../../../video/hf.sh
   que estar en la miniatura no se anima, se deja puesto.
 - Una plantilla que no está en `escenas/` se busca en `../comun/` (el golpe rojo de los cortos).
 
+## Vídeo dentro de una escena (sesión 16)
+
+- `montar.py` copia los MP4 de `salidas/…/<corto>/video/` a `assets/video/`. En la plantilla van con
+  `<video id="…" class="clip" muted playsinline data-start="0" data-duration="{{DUR}}" data-track-index="1" src="assets/video/x.mp4">`:
+  HyperFrames los sincroniza con la escena, cuadro a cuadro. El clip tiene que durar algo más que la escena.
+- Así entran los vuelos en 3D de `video/relieve/` (ver su README): cada MP4 trae un JSON con dónde cae cada punto del mapa en
+  cada cuadro, y la escena dibuja encima los rótulos, nítidos y pegados al terreno (`everest.html`, en el corto 24 de
+  supervivencia). En `montaje.py`, `TRABAJO` es la carpeta de `salidas/` del corto, para leer ese JSON.
+- `/*INCLUYE:x.js*/` mete en la plantilla el `x.js` de `escenas/` o de `../comun/`: un trozo que usan varias (la ventisca de
+  `cortos/comun/ventisca.js`).
+
 ## Lo que hay que saber (medido o roto al hacer el vídeo 1)
 
 - HyperFrames encierra el CSS de cada subcomposición bajo `[data-composition-id="…"]`: la raíz de la plantilla no

@@ -45,6 +45,8 @@ exactamente estos dominios, y con ellos se instaló todo y se hicieron los corto
 | Efectos CC0 | `bigsoundbank.com` |
 | La extensión httpfs de DuckDB (rastreador) | `extensions.duckdb.org` |
 | Contrastar los datos de los guiones | `en.wikipedia.org`, `es.wikipedia.org` |
+| Relieve real para los vuelos en 3D (`video/relieve/`, desde la sesión 16) | `copernicus-dem-30m.s3.amazonaws.com` |
+| Ríos, sendas y puntos de un sitio concreto (corto 25; una sola petición, y sus datos quedan en `recursos/osm.json`) | `api.openstreetmap.org` |
 
 PyPI, npm, `apt-get`, GitHub (git y `raw.githubusercontent.com`) entran con la casilla de gestores de paquetes o ya estaban.
 La API de Wikipedia limita el ritmo (429): pedir los artículos de uno en uno, con unos segundos entre petición y petición.

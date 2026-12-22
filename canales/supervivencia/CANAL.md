@@ -33,9 +33,55 @@ comparte más que la media; de ahí la familia de María Belón en el tsunami de
 demanda), y Jan Baalsrud, el comando noruego que escapó de los nazis por la nieve en 1943 (el hueco: un solo vídeo en
 español en el mes, de 1.100 vistas). El 23 (21-dic), otra vez con la clave de YouTube y ocho historias medidas: Tsutomu
 Yamaguchi, el ingeniero que sobrevivió a las bombas de Hiroshima y de Nagasaki. Junta las dos cosas, la demanda en español
-(717.000 vistas en un Short, 24,6 veces su canal) y el hueco con el inglés (21,7 M y 11,3 M), y estrena escenario.
+(717.000 vistas en un Short, 24,6 veces su canal) y el hueco con el inglés (21,7 M y 11,3 M), y estrena escenario. El 24 (22-dic)
+abre la línea de los que no volvieron (más abajo): George Mallory en el Everest, el hueco.
+
+## Línea nueva: los que se arriesgaron, y los que no volvieron (22-dic-2026)
+
+Lo pidió el usuario tras ver sus estadísticas: «los vídeos por ejemplo en donde se ve que la gente arriesgo su vida sin
+sentido son los que generan más interacción, creo que podríamos hacer unos así y también otros no solo donde el
+protagonista sobrevivio sino donde lamentablemente no lo hizo, por ejemplo alguien escalando una montaña». El estilo es el
+mismo; cambia el final. **Se midió y se confirma**: 17 búsquedas en YouTube, los Shorts de los últimos diez años con más de
+20.000 vistas, y los comentarios por cada 1.000 vistas (mediana):
+
+| | Riesgo o muerte | Supervivencia |
+| --- | --- | --- |
+| Todos los idiomas | **0,59** (87 Shorts) | 0,32 (75) |
+| Solo en español | **0,57** (48) | 0,26 (21) |
+
+En español, más del doble. Los me gusta, en cambio, bajan (21,9 por 1.000 frente a 37,7): se discute más de lo que gusta.
+Por historia, en comentarios por 1.000 vistas:
+
+| Historia | Comentarios | Lo más visto | Para qué |
+| --- | --- | --- | --- |
+| Chris McCandless («Hacia rutas salvajes») | 1,08 en español | 1,43 M en español; 14 de 24 pasan de 3 veces su canal | demanda |
+| Nutty Putty (la cueva, John Jones) | 0,77 en español | 1,40 M en español | demanda |
+| John Allen Chau (Sentinel del Norte) | 0,66 en español | 441.000 en español | demanda |
+| George Mallory (Everest, 1924) | 0,53 en inglés | 2,79 M en inglés; en español, un solo Short de 1.000 vistas | **hueco** (corto 24) |
+| Timothy Treadwell (el hombre de los osos) | 0,43 en español | 1,5 M | demanda |
+| Los muertos del Everest | 0,34 en español | 772.000 en 93 días, en un canal de 1.100 suscriptores | tema en alza |
+
+Flojas o gastadas: Maurice Wilson, Toni Kurz, Franz Reichelt, el barril del Niágara, el Titan. Descartada por reciente y
+privada: la escaladora de los selfies.
+
+**Cómo se cuentan** (además de las reglas de siempre):
+
+- **El final va delante, también aquí**: «Lo encontraron en el Everest, setenta y cinco años después». El suspense no es si
+  muere, sino qué pasó, por qué fue y qué falta por saber.
+- **Un motivo humano**, no un tonto al que señalar: por qué lo hizo, con sus palabras. Quien juzga es el espectador.
+- **Se cierra con una pregunta** que se queda en pantalla y pide opinión («¿Valió la pena?»), y la misma, en el comentario
+  fijado. Es lo que mueve los comentarios.
+- **Nunca el cuerpo** ni la agonía: la cuerda, los objetos, el sitio vacío. Tampoco grabaciones reales de una muerte (el
+  audio de Treadwell, por ejemplo).
+- **Las hipótesis, con «quizá» y «si»**; lo que no se sabe, se dice.
+- **Quien deja en casa** (la familia) aparece una vez, sin cargar las tintas.
+- Nada de suicidios, ni de víctimas recientes que eran personas anónimas, ni retos que alguien pueda imitar contados como
+  una hazaña.
+- Se alternan con las de supervivencia: el canal sigue siendo el de quien vuelve.
 
 ## Nombre (a elegir; comprobar que está libre en YouTube y Facebook)
+
+(Con la línea nueva, «Los que Volvieron» y «Sobrevivientes» se quedan cortos: no todos vuelven.)
 
 - **Contra Todo Pronóstico**: la promesa de cada historia.
 - **Los que Volvieron**: intriga y dice el tema.

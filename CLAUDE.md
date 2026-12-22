@@ -40,6 +40,9 @@ canal (`montar.py --canal`, `canales/preparar-corto.sh`). Las historias reales, 
 inventar lo que las fuentes no dicen. **La audiencia de supervivencia** (1-nov): más del 50 % de Colombia y de 50–60 años.
 Los dos cortos colombianos (9 y 10) **no funcionaron** (2-nov): se vuelve a la fórmula de los cortos 1–8, historias conocidas
 en todo el mundo medidas en inglés y en español, una con hueco y otra con demanda probada (ver `canales/supervivencia/CANAL.md`).
+**Línea nueva** (22-dic, la pidió el usuario): además de los que sobreviven, los que se arriesgaron sin necesidad y los que no
+volvieron. Medido: en español dan más del doble de comentarios (0,57 por 1.000 vistas frente a 0,26). Mismo estilo; nunca el
+cuerpo ni burla, y se cierra con una pregunta («¿Valió la pena?»). El primero, George Mallory (corto 24); reglas y candidatas, en su `CANAL.md`.
 
 **Tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`, voz M5): lo pidió el usuario para «atraer a más
 población»: casos reales y extraños que nadie ha explicado (un avistamiento, una desaparición), como expedientes numerados.
@@ -145,8 +148,13 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   A un hombre tumbado en una camilla, un trineo o una cama le pone cara aunque el prompt la tape («completely wrapped in furs
   with his head covered», tres veces de tres): desde lo alto y de lejos, o la escena vacía (la cama con muletas). Y lo que
   pinta del cuerpo puede contradecir la historia: los pies vendados de quien se cortó nueve dedos salieron con los diez.
+  Para que cuente bien a la gente, el total y uno a uno: «one woman and three small children» dio cuatro niños; «exactly four
+  people standing in one horizontal row: one tall woman, two little girls and one very small boy», los tres.
 - Mover un entorno virtual rompe sus ejecutables (las rutas van escritas dentro); usar `env/bin/python -m ...`.
 - La CPU tiene 4 núcleos: no medir tiempos mientras corre otra cosa pesada.
+- Cada comando va en su grupo de planificación (`sched_autogroup`): `nice` no le quita prioridad frente a otro comando, y una prueba
+  suelta se come la mitad de la CPU de FLUX. Para que un render largo use solo lo que sobra, `echo 19 > /proc/self/autogroup` al
+  empezar su comando: con FLUX en marcha, un vuelo del Everest siguió avanzando con 1 núcleo de los 4.
 - Para esperar a procesos largos, usar tareas en segundo plano y Monitor, no `sleep`. Una tarea en segundo plano sin
   plazo se corta a los 30 min (cortó un lote de FLUX en la sesión 11): para lotes y renders largos, plazo de 2 h.
 - No cargar otro modelo (BiRefNet, MusicGen, dos pasadas seguidas de EDSR) con el servidor de imágenes encendido: se acaba
@@ -181,7 +189,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   bucle de espera: se encuentra a sí mismo y no termina nunca.
 - Cargar cada modelo una vez por trabajo: voz y música antes que FLUX, o después de todo el lote de planchas.
 - No editar un guion de bash mientras se ejecuta: bash lo lee sobre la marcha y falla (pasó con
-  `preparar-apertura.sh`). Esperar a que acabe o escribir otro archivo.
+  `preparar-apertura.sh`). Esperar a que acabe, o escribir el nuevo aparte y ponerlo con `mv` (el que corre sigue con el viejo).
 - Supertonic da ya siempre la misma voz (semilla por frase en `voz/supertonic_frases.py`). Para encajar una toma
   nueva en una composición ya cronometrada, `voz/ajustar.py` (anclas en palabras; tramos de menos de un 5 %).
 - Kit de vídeos largos (`videos/anticitera/kit/`): los montajes se anclan a palabras con `w("palabra", n)`; si la

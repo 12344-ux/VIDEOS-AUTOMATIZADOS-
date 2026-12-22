@@ -1,0 +1,17 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md).",
+ "semilla": 241,
+ "candidatas": [
+  "documentary music, solo piano and high strings, slow, cold and vast, a lonely climb on a frozen mountain, solemn and mysterious, steady and continuous, no drums, 68 bpm",
+  "documentary music, solo piano and high strings, slow, intimate and sorrowful, an unsolved mystery, memory of a lost climber, steady and continuous, no drums, 64 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 84,
+  "entrada": 0,
+  "recorte": 1.9,
+  "comprimir": 3,
+  "inicio": 2.5,
+  "_por_que": "Las dos salen sin graves (0 y 1 % bajo 150 Hz), pero la 1 tiene el 93 % entre 150 y 400 Hz (turbia en un móvil) y se apaga a los 15 s; la 2, el 93 % entre 400 y 1.000 Hz y pareja. Empieza baja 2,5 s (se quitan) y sus frases duran 7,5 s: con 1,9 s de recorte y 3 de cruce, cada vuelta cae a los 22,5 s, a compás."
+ }
+}

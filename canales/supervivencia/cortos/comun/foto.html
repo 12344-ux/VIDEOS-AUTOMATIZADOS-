@@ -2,7 +2,7 @@
   <!-- Plantilla común del canal: una imagen a sangre con su cámara y lo que pasa encima, anclado a las palabras de la voz.
        Todo va en el parámetro conf (JSON) de montaje.py:
          foto, camara [escala0, escala1, x1, y1], origen, brillo, techo (oscurece el cielo), lluvia, destellos [ancla…],
-         temblores [ancla…], agua {en, hasta, y} (el agua sube hasta y), haz {en} (una linterna que entra),
+         temblores [ancla…], nieve {n, vx, vy, alfa} (ventisca.js), agua {en, hasta, y} (el agua sube hasta y), haz {en} (una linterna que entra),
          cuenta {etiqueta, x, y, pasos [[valor, ancla]…]} y textos [{html, clase, x, y, ancho, tam, centro, en, modo, sale}…]
        Un ancla es un número (segundos desde que empieza la escena) o ["palabra", n, desfase] (["palabra", n, d, "fin"]:
        desde que acaba). La palabra, una sola (el w() de JavaScript no acepta dos).
@@ -49,6 +49,7 @@
   <script>
     (function () {
 /*AYUDA*/
+/*INCLUYE:ventisca.js*/
       const C = {{p:conf}};
       const A = (a) => (typeof a === "number" ? a : (a[3] === "fin" ? f(a[0], a[1] || 1) : w(a[0], a[1] || 1)) + (a[2] || 0));
       const cam = C.camara || [1.0, 1.08, 0, 0];
@@ -61,6 +62,7 @@
         $(".lluvia").style.display = "block";
         alBuscar((t) => { $(".lluvia").style.transform = `translate(${-(t * 260) % 120}px, ${(t * 900) % 240}px)`; });
       }
+      if (C.nieve) ventisca(C.nieve);
       (C.destellos || []).forEach((a) => tl.fromTo($(".flash"), { opacity: 0 }, { keyframes: [{ opacity: 0.85, duration: 0.04 }, { opacity: 0.1, duration: 0.08 }, { opacity: 0.6, duration: 0.04 }, { opacity: 0, duration: 0.3 }] }, A(a)));
       (C.temblores || []).forEach((a) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -9, y: 5, duration: 0.05 }, { x: 7, y: -4, duration: 0.05 }, { x: -3, y: 2, duration: 0.05 }, { x: 0, y: 0, duration: 0.07 }] }, A(a)));
       if (C.agua) {
