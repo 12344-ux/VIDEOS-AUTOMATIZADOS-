@@ -2587,7 +2587,8 @@ planos, 843 cuadros con caminos de luz, al 72 % del tamaño y 16 rayos por punto
   fosa (`fosa.c`: la caja transparente vista desde dentro, con la tierra que la va tapando; las capas, con sus cotas; el derrumbe, el salto y los ochenta hombres).
 - **Un mapa con el satélite de verdad** (`mapa.py` del corto 46): el lago y el canal, en una imagen de Sentinel-2 de un 20 de noviembre (el de 2024); encima, el agua que corre al revés.
 - **Subtítulos:** «un treinta y uno de octubre» salía como **«32 de octubre»**: el que pasa los números a cifras (`kit/subtitulos.py`) le sumaba el «un» de delante. Arreglado y pasado por las 1.330 frases de todos los cortos y vídeos: solo
-  cambia una más, la de la pizza de BusinessForMen (corto 06), donde la voz dice «un catorce por ciento» y se escribía «15 %». Ese vídeo ya está entregado: si está publicado, el subtítulo lleva el error.
+  cambia una más, la de la pizza de BusinessForMen (corto 06), donde la voz dice «un catorce por ciento» y salía «15 %». El vídeo entregado está bien:
+  en ese tramo no lleva subtítulos y el rótulo dice +14,3 % (comprobado en su `proyecto/`).
 
 ### 6. El corto 46: «Se le vació un lago encima» (el lago Peigneur, Luisiana, 20 de noviembre de 1980)
 
