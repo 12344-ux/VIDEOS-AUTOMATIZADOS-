@@ -15,7 +15,7 @@ QUIEN = dict(clase='etiqueta', x=80, tam=76)
 CAE = w('metros', 1, mas=-0.04) - 2.0         # el salto: 41,66 s; el barril toca el agua 3,36 s después
 AGUA = CAE + CAIDA['antes'] + CAIDA['cae']
 TOC = [w('martillo', fin=True, mas=d) for d in (0.10, 0.46, 0.82)]          # los tres martillazos, en la pausa
-RESPONDE = [w('contestan', fin=True, mas=d) for d in (0.14, 0.50, 0.86)]    # y la respuesta, con el mismo ritmo
+RESPONDE = [w('contestan', fin=True, mas=d) for d in (0.10, 0.42, 0.74)]    # y la respuesta, un poco más deprisa: el tercero tiene que dar tiempo a leerse
 
 # 0–6 s. EL GANCHO.
 escena('s01', 'gancho', 0, foto='gancho', conf=dict(modo='inicio', camara=[1.1, 0, -20], cifra='<small>A este hombre</small><br>no lo mató', tam=178, interlinea=0.98, y=206, linea='el Niágara', tam_linea=196, late=['Niágara', 1, 0.0]))
