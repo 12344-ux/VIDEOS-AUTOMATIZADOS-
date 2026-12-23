@@ -43,11 +43,11 @@ clip('s10', w('Pero tiene', mas=-0.12), 'nueve', ('proa', 'popa'), medida=dict(d
 
 # 21–36 s. SALE. CABO VERDE, LA LUZ Y LA CALMA.
 escena('s11', 'foto', w('Le advierten', mas=-0.12), foto='velero', conf=dict(camara=[1.5, 1.62, 0, 0], brillo=0.62, textos=[dict(html='Si sales…', clase='diario', x=80, y=214, tam=80, en=['si', 1, 0.0], modo='escribe'), dict(html='quizá no puedas<br>volver', clase='golpe', x=76, y=330, tam=128, en=['quizá', 1, 0.0], modo='grande')]))
-escena('s12', 'foto', w('Y sale', mas=-0.12), foto='salida', conf=dict(camara=[1.0, 1.08, 0, 0], suave=0.9))
+escena('s12', 'foto', w('Y sale', mas=-0.12), foto='salida', conf=dict(camara=[1.42, 1.52, 0, 0], origen='50% 98%', suave=0.75))   # más cerca: él, por encima del subtítulo
 clip('s13', SALE, 'cabo', ('CaboVerde',), sitios=[dict(punto='CaboVerde', html='Cabo Verde', clase='caja', dx=60, dy=60, en=['Cabo', 1, 0.0])])
 escena('s14', 'foto', w('la policía', mas=-0.12), foto='patrulla', conf=dict(camara=[1.0, 1.14, 0, 0], filtros=[[0.35, 0.12, 'brightness(1.35) saturate(1.5) contrast(1)'], [0.55, 0.3, 'brightness(0.95) saturate(1) contrast(1)'], [1.05, 0.12, 'brightness(1.35) saturate(1.5) contrast(1)'], [1.25, 0.3, 'brightness(0.95) saturate(1) contrast(1)']],
        textos=[dict(html='Prohibido<br>entrar', clase='golpe', x=76, y=206, tam=140, en=['no', 3, 0.0], modo='grande')]))
-escena('s15', 'luz', w('Esa noche', mas=-0.12), foto='luz', sitio=[540, 700])
+escena('s15', 'luz', w('Esa noche', mas=-0.12), foto='luz', sitio=[190, 850])
 escena('s16', 'foto', w('Y luego', mas=-0.12), foto='calma', conf=dict(camara=[1.18, 1.0, 0, 0], suave=0.9, textos=[dict(html='Nada', clase='grande', x=70, y=200, tam=300, en=['nada', 1, 0.0], modo='grande')]))
 DIAS = [w('Siete', 1), w('viento', fin=True)]
 escena('s17', 'foto', w('Siete', 1, mas=-0.12), foto='calma', conf=dict(camara=[1.5, 1.62, 0, 40], suave=0.9, cuenta=dict(etiqueta='días quieto', x=80, y=214, pasos=[[i + 1, round(0.12 + i * (DIAS[1] - DIAS[0]) / 7, 2)] for i in range(7)])))

@@ -55,7 +55,7 @@
         const q = w("quedan", 2), d = w("adentro"); V.forEach((v) => v.forEach((e) => { e.style.visibility = "hidden"; }));
         fu.style.display = ""; fu.setAttribute("d", LARGO); fu.style.fill = "#c9bfa9";
         tl.fromTo(pi, { y: 0, x: 0, rotation: 0, svgOrigin: "430 900" }, { y: -330, x: -30, rotation: -7, duration: Math.max(0.5, q - 0.15), ease: "power2.inOut" }, 0.12);
-        tl.to(pl, { keyframes: [{ fill: "#ffb38a", duration: 0.12 }, { fill: "#ff5e1a", duration: 0.25 }] }, q); cae(rot("p", "<b>Se quedan</b><br>adentro", "left:556px;font-size:118px;text-align:right"), d);
+        tl.to(pl, { keyframes: [{ fill: "#ffb38a", duration: 0.12 }, { fill: "#ff5e1a", duration: 0.25 }] }, q); cae(rot("p", "<b>Se quedan</b><br>adentro", "left:558px;font-size:104px;text-align:right;transform-origin:100% 50%"), d);
         [[640, 880, 640, 940]].forEach(([x0, y0, x1, y1]) => { const e = nodo("path", { class: "tinta flecha", d: `M${x0} ${y0 - 130}V${y1 - 14}M${x1 - 26} ${y1 - 44}L${x1} ${y1 - 12}L${x1 + 26} ${y1 - 44}`, "stroke-width": 12 }, mu); e.style.strokeWidth = "13"; aparece(e, q + 0.05, 0.2); });
       } else {
         gsap.set(mu, { x: -30 }); const s = w("seis"), e = f("calcetines", 2), n = rot("g", "1", "left:720px;top:150px;font-size:320px"), p = rot("d", "pares de<br>calcetines", "left:720px;top:424px;font-size:54px"), col = ["#8b8579", "#a69e8e", "#77716a", "#9b9384", "#857e72", "#b0a797"], M = []; V.forEach((v) => v.forEach((x) => { x.removeAttribute("stroke-dasharray"); }));
