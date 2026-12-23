@@ -26,14 +26,14 @@
   <script>
     (function () {
 /*AYUDA*/
-      const V = [["08:40", "Lisboa"], ["09:15", "Madrid"], ["10:05", "Buenos Aires"], ["11:30", "Bogotá"], ["12:20", "París"], ["13:45", "Nueva York"], ["15:10", "São Paulo"]], T2 = $(".tab"), FI = [];
+      const V = [["08:40", "Lisboa"], ["09:15", "Madrid"], ["10:05", "Buenos Aires"], ["11:30", "Bogotá"], ["12:20", "París"], ["13:45", "Nueva York"]], T2 = $(".tab"), FI = [];
       $(".d").textContent = "marzo 2020";
       V.forEach(([h, c]) => { const e = document.createElement("div"); e.className = "fila"; e.innerHTML = `<span class="h">${h}</span><span class="c">${c}</span><span class="e si">a tiempo</span><span class="e no">cancelado</span>`; T2.appendChild(e); FI.push(e); });
       const cae = (el, t, k = 1.3) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
       const F2 = $(".foto");
       if ("{{p:modo}}" === "caen") {
         tl.fromTo(F2, { scale: 1.0 }, { scale: 1.1, duration: DUR, ease: "none" }, 0); tl.fromTo(T2, { y: 26 }, { y: -10, duration: DUR, ease: "none" }, 0);
-        const t0 = w("mundo", 1) - 0.1; [0, 4, 1, 5, 3, 6, 2].forEach((i, k) => { const t = t0 + k * {{p:paso}}; tl.to(FI[i].querySelector(".si"), { autoAlpha: 0, duration: 0.05 }, t); tl.fromTo(FI[i].querySelector(".no"), { autoAlpha: 0, scaleY: 0.1 }, { autoAlpha: 1, scaleY: 1, duration: 0.14, ease: "power3.out" }, t + 0.03); });
+        const t0 = w("mundo", 1) - 0.1; [0, 4, 1, 5, 3, 2].forEach((i, k) => { const t = t0 + k * {{p:paso}}; tl.to(FI[i].querySelector(".si"), { autoAlpha: 0, duration: 0.05 }, t); tl.fromTo(FI[i].querySelector(".no"), { autoAlpha: 0, scaleY: 0.1 }, { autoAlpha: 1, scaleY: 1, duration: 0.14, ease: "power3.out" }, t + 0.03); });
         $(".t").innerHTML = "Marzo<small>de 2020</small>"; cae($(".t"), w("Marzo", 1) + 0.05);
         tl.to(F2, { filter: "brightness(0.2) saturate(0.5)", duration: 0.5, ease: "power2.in" }, w("encierra", 1));
       } else {   // ya están todas canceladas: la cámara se va a la de Buenos Aires

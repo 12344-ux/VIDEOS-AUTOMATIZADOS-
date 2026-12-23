@@ -43,6 +43,8 @@ Y desde el 23-dic, cuatro más para probar el arranque «A este hombre…», que
 quitó su propio apéndice, 1961, 88 s), «Lo salvó un calabozo» (Ludger Sylbaris y el volcán de la Martinica, 1902, 84 s) y «Mil globos» (el padre Adelir de Carli, Brasil, 2008, 85 s).
 Y otros cuatro con el mismo arranque (36 a 39): «Se lo tragó una ballena» (Michael Packard, Cape Cod, 2021, 83 s), «El Fusilado» (Wenceslao Moguel, Yucatán, 1915, 82 s), «Saltó sin
 paracaídas» (Nicholas Alkemade, 1944, 88 s: dura lo mismo que su caída) y «No lo mató el Niágara» (Bobby Leach, 1911, 87 s).
+Y cuatro más (42 a 45): «Le desapareció su país» (Serguéi Krikaliov, en órbita mientras se acababa la Unión Soviética, 1991, 85 s), «Cinco minutos de aire» (Chris Lemons, mar del Norte, 2012, 87 s), «Cruzó el Atlántico para
+llegar donde su papá» (Juan Manuel Ballestero, 2020, 79 s) y «Se le cayeron las plantas de los pies» (Douglas Mawson, Antártida, 1913, 80 s), con tres maquetas nuevas: la Tierra entera, el mar en corte y una grieta en el hielo.
 
 **Un tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`): casos reales que nadie ha explicado, como
 expedientes numerados, con su marca (negro, blanco frío y el verde de una pantalla de radar), la voz M5 y el visor en cada

@@ -1,23 +1,25 @@
 <template>
-  <!-- Un titular sobre el periódico de arriba del montón. foto: los periódicos; caja: [x, y, ancho, giro] del papel en blanco; renglones: [[tamaño, texto]…]. -->
+  <!-- Un titular sobre el periódico de arriba del montón. foto: los periódicos; caja: [x, y, ancho, giro] del papel en blanco; renglones: [[tamaño, texto]…].
+       Encima del titular va la cuerda del montón (foto_frente.png, recortes.py). -->
   <style>
 /*MARCA*/
 /*CORTO*/
     #{{ID}} .hoja { position: absolute; mix-blend-mode: multiply; color: #131210; text-transform: uppercase; }
     #{{ID}} .hoja div { font: 800 150px/0.92 "Barlow Condensed", sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
     #{{ID}} .hoja .b { margin-top: 14px; font: 400 44px/1.2 "Special Elite", monospace; text-transform: none; letter-spacing: 0; }
-    #{{ID}} .marca { position: absolute; left: -14px; right: -14px; top: 6%; bottom: 0; background: rgba(255, 94, 26, 0.75); transform-origin: 0 50%; z-index: -1; }
+    #{{ID}} .marca { position: absolute; left: -14px; right: -14px; top: 6%; bottom: 0; background: rgba(255, 94, 26, 0.75); transform-origin: 0 50%; }
+    #{{ID}} .l b { position: relative; font: inherit; }
     #{{ID}} .l { position: relative; display: inline-block; }
   </style>
   <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
-    <div id="{{ID}}" class="esc"><div class="capa plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="hoja"></div></div><div class="capa velo"></div></div>
+    <div id="{{ID}}" class="esc"><div class="capa plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="hoja"></div><img class="foto" src="assets/img/{{p:foto}}_frente.png" alt="" /></div><div class="capa velo"></div></div>
   </div>
   <script>
     (function () {
 /*AYUDA*/
       const [X, Y, A2, GI] = {{p:caja}}, R = {{p:renglones}}, h = $(".hoja");
       Object.assign(h.style, { left: X + "px", top: Y + "px", width: A2 + "px", transform: `rotate(${GI}deg)`, transformOrigin: "0 0" });
-      h.innerHTML = R.map(([tam, t], i) => `<div${tam < 80 ? ' class="b"' : ""} style="font-size:${tam}px"><span class="l">${t}${i === 0 ? '<span class="marca"></span>' : ""}</span></div>`).join("");
+      h.innerHTML = R.map(([tam, t], i) => `<div${tam < 80 ? ' class="b"' : ""} style="font-size:${tam}px"><span class="l">${i === 0 ? '<span class="marca"></span>' : ""}<b>${t}</b></span></div>`).join("");
       tl.fromTo($(".plano"), { scale: 1.16, transformOrigin: `${X + A2 / 2}px ${Y + 150}px`, rotation: -1.2 }, { scale: 1.02, rotation: 0, duration: DUR, ease: "power2.out" }, 0);
       tl.fromTo($(".marca"), { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.inOut" }, w("abandonado", 1) - 0.05);
       fin();

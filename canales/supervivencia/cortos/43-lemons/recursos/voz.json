@@ -1,98 +1,26 @@
 [
- {
-  "texto": "A este hombre le quedaban cinco minutos de aire.",
-  "pausa": 0.3
- },
- {
-  "texto": "Tardaron treinta y tres en llegar.",
-  "pausa": 0.4
- },
- {
-  "texto": "Y lo salvó justo lo que lo estaba matando.",
-  "pausa": 0.5
- },
- {
-  "texto": "Dos mil doce, mar del Norte. Cris Lémons es buzo: arregla tuberías a cien metros de profundidad.",
-  "pausa": 0.35
- },
- {
-  "texto": "Un solo cable lo une al barco. Por ahí le llegan el aire, la luz… y el calor.",
-  "pausa": 0.4
- },
- {
-  "texto": "Arriba hay tormenta. Y falla la computadora que sujeta el barco.",
-  "pausa": 0.4
- },
- {
-  "texto": "Ocho mil toneladas a la deriva. Y él, amarrado.",
-  "pausa": 0.45
- },
- {
-  "texto": "Su compañero Deiv intenta alcanzarlo. El barco se lo lleva.",
-  "pausa": 0.4
- },
- {
-  "texto": "El cable se atora en un hierro. Cruje. Se tensa… y revienta.",
-  "pausa": 1.1
- },
- {
-  "texto": "Oscuridad total. Ya no hay aire, ni luz, ni calor.",
-  "pausa": 0.45
- },
- {
-  "texto": "Le queda una botella de emergencia: unos cinco minutos.",
-  "pausa": 0.45
- },
- {
-  "texto": "Trepa a ciegas, buscando la campana que lo lleva arriba. No está.",
-  "pausa": 0.5
- },
- {
-  "texto": "Entonces se acurruca… y le pide perdón a Mórag, su prometida.",
-  "pausa": 0.6
- },
- {
-  "texto": "Respira lo último que queda.",
-  "pausa": 1.2
- },
- {
-  "texto": "Minuto veintidós. Un robot lo encuentra. Todavía mueve la mano.",
-  "pausa": 0.5
- },
- {
-  "texto": "Minuto veinticinco. Ya no.",
-  "pausa": 0.8
- },
- {
-  "texto": "Por fin, el barco vuelve. Deiv sale por él, y lo arrastra hasta la campana.",
-  "pausa": 0.4
- },
- {
-  "texto": "Le quitan el casco. Está azul. No respira.",
-  "pausa": 0.5
- },
- {
-  "texto": "Dos soplos, boca a boca…",
-  "pausa": 0.9
- },
- {
-  "texto": "Y respira.",
-  "pausa": 0.7
- },
- {
-  "texto": "¿Cómo? Los médicos creen que fue el frío.",
-  "pausa": 0.45
- },
- {
-  "texto": "El agua, a unos tres grados, lo estaba matando. Pero lo apagó tan rápido… que casi no gastaba oxígeno.",
-  "pausa": 0.5
- },
- {
-  "texto": "Tres semanas después volvió a bajar. Y se casó con Mórag.",
-  "pausa": 0.5
- },
- {
-  "texto": "Si te quedaran cinco minutos… ¿a quién le hablarías?",
-  "pausa": 0.3
- }
+ {"texto": "A este hombre le quedaban cinco minutos de aire.", "pausa": 0.3},
+ {"texto": "Tardaron treinta y tres en llegar.", "pausa": 0.4},
+ {"texto": "Y lo salvó justo lo que lo estaba matando.", "pausa": 0.5},
+ {"texto": "Dos mil doce, mar del Norte. Cris Lémons es buzo: arregla tuberías a cien metros de profundidad.", "pausa": 0.35},
+ {"texto": "Un solo cable lo une al barco. Por ahí le llegan el aire, la luz… y el calor.", "pausa": 0.4},
+ {"texto": "Arriba hay tormenta. Y falla la computadora que sujeta el barco.", "pausa": 0.4},
+ {"texto": "Ocho mil toneladas a la deriva. Y él, amarrado.", "pausa": 0.45},
+ {"texto": "Su compañero Deiv intenta alcanzarlo. El barco se lo lleva.", "pausa": 0.4},
+ {"texto": "El cable se atora en un hierro. Cruje. Se tensa… y revienta.", "pausa": 1.1, "respiro": [["Se tensa", 0.4]]},
+ {"texto": "Oscuridad total. Ya no hay aire, ni luz, ni calor.", "pausa": 0.45},
+ {"texto": "Le queda una botella de emergencia: unos cinco minutos.", "pausa": 0.45},
+ {"texto": "Trepa a ciegas, buscando la campana que lo lleva arriba. No está.", "pausa": 0.5},
+ {"texto": "Entonces se acurruca… y le pide perdón a Mórag, su prometida.", "pausa": 0.6},
+ {"texto": "Respira lo último que queda.", "pausa": 1.2},
+ {"texto": "Minuto veintidós. Un robot lo encuentra. Todavía mueve la mano.", "pausa": 0.5},
+ {"texto": "Minuto veinticinco. Ya no.", "pausa": 0.8},
+ {"texto": "Por fin, el barco vuelve. Deiv sale por él, y lo arrastra hasta la campana.", "pausa": 0.4},
+ {"texto": "Le quitan el casco. Está azul. No respira.", "pausa": 0.5},
+ {"texto": "Dos soplos, boca a boca…", "pausa": 0.9},
+ {"texto": "Y respira.", "pausa": 0.7},
+ {"texto": "¿Cómo? Los médicos creen que fue el frío.", "pausa": 0.45},
+ {"texto": "El agua, a unos tres grados, lo estaba matando. Pero lo apagó tan rápido… que casi no gastaba oxígeno.", "pausa": 0.5},
+ {"texto": "Tres semanas después volvió a bajar. Y se casó con Mórag.", "pausa": 0.5},
+ {"texto": "Si te quedaran cinco minutos… ¿a quién le hablarías?", "pausa": 0.3}
 ]

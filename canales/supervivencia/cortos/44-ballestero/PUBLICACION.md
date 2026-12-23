@@ -17,7 +17,7 @@ En Cabo Verde la policía no lo dejó desembarcar. Esa noche lo siguió la luz d
 
 Su ruta pasaba por encima del barco de su papá: el pesquero 7 de Agosto, que se incendió en 1977 al sur de Cabo Verde. Carlos y sus 20 tripulantes esperaron dos días en un bote, junto a la columna de humo. Juan Manuel tenía entonces unos cuatro años.
 
-Una ola le rompió el velero frente a Brasil. Lo arregló y siguió. Llegó a Mar del Plata el 17 de junio, 85 días después, al puerto donde había aprendido a navegar. Esperó tres días más a bordo, por el virus, y por fin abrazó a su papá. En Argentina era el Día del Padre.
+Una ola le rompió el velero frente a Brasil. Lo arregló y siguió. Llegó a Mar del Plata el 17 de junio, 85 días después, al puerto donde había aprendido a navegar. Esperó tres días más a bordo, por el virus, y por fin abrazó a su papá, a tiempo para el Día del Padre.
 
 Fuentes: The New York Times (en The Irish Times), la entrevista de la revista Noticias (Perfil), Explorersweb, Cadena 3 y National Catholic Register.
 
@@ -51,3 +51,5 @@ La voz de este vídeo está generada con inteligencia artificial. Las imágenes 
 - https://www.irishtimes.com/news/world/man-sails-solo-across-atlantic-to-be-with-father-90-during-lockdown-1.4291399
 - https://noticias.perfil.com/noticias/informacion-general/la-increible-historia-del-navegante-argentino-que-cruzo-el-atlantico-solo.phtml
 - https://explorersweb.com/?p=17968
+- https://www.cadena3.com/noticia/juntos/cruzo-el-atlantico-en-velero-para-ver-a-sus-padres_263193
+- https://www.ncregister.com/news/faith-lets-you-cross-oceans-sailor-treks-5-500-miles-to-see-father-amid-pandemic

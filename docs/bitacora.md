@@ -2514,6 +2514,26 @@ cuanto pasó la revisión. Lo que más pesa es FLUX: 77 planchas buenas y 14 rep
 **Tiempos de la segunda tanda:** 4 h 59 min desde el pedido (11:48 UTC) hasta el último MP4: el 36 a las 13:26, el 37 a las 14:28, el 38 a las 15:20 y el 39 a las 16:47, cada uno enviado en cuanto pasó la revisión. Lo que
 manda es FLUX: 86 planchas (12 repetidas), a unos 95–120 s cada una con la máquina libre y al doble si se cruza con otra cosa pesada. Lo demás: EDSR, 8 s por plancha; un render, 3 min 15–31 s; entrega y revisión, 49–56 s.
 
+### 13. La tercera tanda: cortos 42 a 45
+
+- **Pedido del usuario:** «vamos con otros 4 como esos». Mismo arranque «A este hombre…», misma receta. (El 40 y el 41 son de la otra sesión.)
+- **Cómo se eligieron:** el tema, medido en el dataset de TikTok (español; la media de vídeos que pasan de 100.000 vistas es el 3,92 %): la Antártida, ×3,4 (Mawson); el buzo sin aire, «último aliento», ×2,8 (Lemons);
+  «por su padre», ×2,4, y la pandemia, ×2,2 (Ballestero); la Unión Soviética, ×2,0 (Krikaliov, con fecha: el 25 de diciembre hace 35 años que se arrió la bandera). Los cuatro vuelven, y cada uno trae un secreto tachado que
+  le da la vuelta a lo que uno cree: podía bajar, lo salvó lo que lo mataba, debajo estaba el barco de su papá, «¿cuál de los tres eres?».
+- **Lo nuevo en la forma: algo que cuenta encima todo el vídeo** (`encima()`): los días en órbita y el país que encoge (42), los 33 minutos en casillas, cinco de aire (43), los kilómetros que faltan hasta su papá (44) y las
+  tres siluetas que se apagan (45).
+- **En reserva,** en `CANAL.md`: Vasili Arjípov, Gonzalo Guerrero, Alcides Moreno, Shavarsh Karapetian, Hugh Glass, William Rankin, Anatoli Bugorski, Rodney Fox y John Colter.
+
+### 14. Tres motores 3D nuevos, y uno más rápido
+
+- **La Tierra entera** (`video/maqueta/orbita.c`): la NASA (Blue Marble), con el relieve de AWS Terrain Tiles y los países de Natural Earth, que se encienden y se apagan uno a uno, la estela de la estación y una ruta por mar.
+  `cortos/42-krikaliov/tierra.py` prepara los datos (sirven para cualquier corto). 0,17–0,25 s por fotograma a 810 × 1440.
+- **El mar en corte** (`video/maqueta/mar.c`): la superficie con olas y tormenta, un barco de 107 m o un velero de nueve, el fondo a 91 m, la campana, los cables, los buzos y un pesquero hundido. Vale para casi cualquier
+  historia de mar.
+- **Una grieta en el hielo** (`video/maqueta/grieta.c`): dos paredes azules, el puente de nieve que la tapa y que se rompe, y un hombre colgado de una cuerda que cae y trepa.
+- **`previo()` y `salida()`** (`video/maqueta/base.h`): un rayo por cada 8 × 8 píxeles mira antes hasta dónde está libre el camino, y los demás empiezan ahí. En la grieta, un 30 % menos por fotograma.
+- **`cortos/comun/clip.html`:** cualquier plano de una maqueta con sus rótulos, sitios, anillos, cotas y tachones, todo desde `montaje.py` (antes, una plantilla por corto).
+
 ## Siguiente paso
 
 - **La prueba «A este hombre…»** (supervivencia, cortos 32 a 39, 23-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien»): Marcos Rodríguez
