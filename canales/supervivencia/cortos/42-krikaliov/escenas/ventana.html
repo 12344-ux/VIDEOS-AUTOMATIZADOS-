@@ -1,0 +1,43 @@
+<template>
+  <!-- El gancho y la vuelta al principio: por la ventana de la estación, la Tierra en 3D con el país encendido (recursos/orbita.json), y encima la plancha con el
+       cristal recortado (recortes.py). Lo de fuera se mueve menos que el marco. modo: inicio (se apaga en «desapareció»; el título ya está en el fotograma 0) o
+       vuelta (se vuelve a encender y el último fotograma es el primero). clip: el plano del globo; frente: la plancha recortada. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .maqueta, #{{ID}} .marco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(5, 6, 8, 0.8) 0%, rgba(5, 6, 8, 0.55) 22%, rgba(5, 6, 8, 0) 36%); }
+    #{{ID}} .bloque-g { position: absolute; left: 76px; top: 112px; }
+    #{{ID}} .cifra { font: 800 146px/0.98 "Barlow Condensed", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 44px rgba(0, 0, 0, 0.75); }
+    #{{ID}} .cifra small { display: inline-block; font-size: 0.6em; line-height: 1; letter-spacing: 0; margin-bottom: 0.06em; }
+    #{{ID}} .linea { margin-top: 14px; font: 800 218px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; }
+    #{{ID}} .linea span { display: inline-block; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; transform-origin: 0 50%; }
+    #{{ID}} .final .cifra { font-size: 212px; line-height: 0.99; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="capa vista">
+      <video id="{{ID}}-maqueta" class="maqueta clip" muted playsinline src="assets/video/{{p:clip}}.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video>
+      <img class="marco" src="assets/img/{{p:frente}}.png" alt="" />
+      <div class="capa techo"></div>
+      <div class="bloque-g"><div class="cifra"></div><div class="linea"><span>su país</span></div></div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const M = $(".marco"), G = $(".maqueta"), C = $(".cifra"), L2 = $(".linea");
+      M.style.transformOrigin = G.style.transformOrigin = "50% 47%";
+      if ("{{p:modo}}" === "inicio") {
+        C.innerHTML = "<small>A este hombre</small><br>le desapareció";
+        tl.fromTo(M, { scale: 1 }, { scale: 1.09, duration: DUR, ease: "none" }, 0); tl.fromTo(G, { scale: 1 }, { scale: 1.03, duration: DUR, ease: "none" }, 0);
+        tl.fromTo($(".linea span"), { scale: 1 }, { keyframes: [{ scale: 1.1, duration: 0.09 }, { scale: 1, duration: 0.2 }], immediateRender: false }, w("país…", 1));
+      } else {
+        $(".bloque-g").classList.add("final"); C.innerHTML = "¿Te habrías<br>quedado?"; L2.style.display = "none";
+        tl.fromTo($(".vista"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power2.out" }, 0);
+        tl.fromTo(M, { scale: 1.09 }, { scale: 1, duration: DUR - 0.1, ease: "power2.out" }, 0); tl.fromTo(G, { scale: 1.03 }, { scale: 1, duration: DUR - 0.1, ease: "power2.out" }, 0);
+        tl.fromTo(C, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, w("habrías", 1) - 0.12);
+      }
+      fin();
+    })();
+  </script>
+</template>

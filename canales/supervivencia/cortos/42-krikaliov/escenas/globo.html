@@ -1,0 +1,65 @@
+<template>
+  <!-- Un plano del globo en 3D (recursos/orbita.json, video/maqueta/orbita.c) y lo que va encima, pegado a su sitio. clip: pais, sevan, base, vueltas o quince;
+       puntos: dónde cae cada república en cada cuadro; van (sevan y vueltas): [[nombre en el motor, rótulo, fecha, segundo de la escena en que se apaga]…]. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .maqueta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(5, 6, 8, 0.72) 0%, rgba(5, 6, 8, 0.4) 20%, rgba(5, 6, 8, 0) 34%); }
+    #{{ID}} .suave { background: radial-gradient(ellipse 640px 165px at 50% 1240px, rgba(5, 6, 8, 0.62) 0%, rgba(5, 6, 8, 0.48) 40%, rgba(5, 6, 8, 0.14) 76%, rgba(5, 6, 8, 0) 100%); }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 170px/0.92 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); visibility: hidden; transform-origin: 0 60%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 130px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .nota { position: absolute; left: 80px; font: 400 48px/1.25 "Special Elite", monospace; white-space: nowrap; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95); visibility: hidden; }
+    #{{ID}} .sitio { position: absolute; left: 0; top: 0; }
+    #{{ID}} .rep { position: absolute; font: 800 58px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.8); visibility: hidden; }
+    #{{ID}} .rep small { display: block; margin-top: 4px; font: 400 36px/1 "Special Elite", monospace; letter-spacing: 0; text-transform: none; color: #ffb08c; }
+    #{{ID}} .rep i { position: absolute; left: -8px; right: -8px; top: 24px; height: 8px; background: #ff5e1a; transform-origin: 0 50%; }
+    #{{ID}} .quedan { position: absolute; left: 76px; top: 200px; visibility: hidden; }
+    #{{ID}} .quedan .n { display: inline-block; font: 800 300px/0.84 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); transform-origin: 0 70%; }
+    #{{ID}} .quedan .e { display: block; margin-top: 16px; font: 400 46px/1.2 "Special Elite", monospace; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95); }
+    #{{ID}} .punto { fill: #ff5e1a; stroke: #0b0a09; stroke-width: 5; }
+    #{{ID}} .onda { fill: none; stroke: #ff5e1a; stroke-width: 6; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <video id="{{ID}}-maqueta" class="maqueta clip" muted playsinline src="assets/video/{{p:clip}}.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video>
+      <div class="capa techo"></div>
+      <div class="capa suave"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+/*INCLUYE:maqueta.js*/
+      const VAN = {{p:van}};
+      const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);   // golpea en su palabra
+      if (MODO === "pais") {
+        cae(pon('<div class="grande" style="top:206px">La Unión</div>'), w("Unión", 1));
+        cae(pon('<div class="sello" style="top:366px">Soviética</div>'), w("Soviética", 1), 1.2);
+        entra(pon('<div class="nota" style="top:520px">15 repúblicas</div>'), w("grande", 1), 0.3);
+      } else if (MODO === "sevan") {
+        VAN.forEach(([n, txt, fecha, t, dx, dy]) => {   // el nombre se tacha cuando la república se apaga
+          const r = sitio(n, "rep", `${txt}<i></i><small>${fecha}</small>`, dx, dy);
+          tl.fromTo(r, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, 0.06); tl.fromTo(r.querySelector("small"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, t);
+          tl.fromTo(r.querySelector("i"), { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, t);
+        });
+      } else if (MODO === "base") {
+        const r = sitio("Kazajistan", "rep", "Kazajistán", -40, -210), b = sitio("Baikonur", "rep", 'Baikonur<i></i><small>la base de despegue</small>', 44, -34);
+        r.style.fontSize = "92px"; b.style.fontSize = "70px"; b.querySelector("small").style.fontSize = "42px";
+        const c = sigue(dibuja("circle", "punto", { r: 17 }), "Baikonur"), o = sigue(dibuja("circle", "onda", { r: 20 }), "Baikonur");
+        entra(r, w("kazajo", 1) - 0.1, 0.25); tl.set(c, { visibility: "visible" }, w("no", 1) - 0.1); entra(b, w("no", 1) - 0.1, 0.25); tl.fromTo(b.querySelector("i"), { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, w("despegue", 1));
+        tl.set(o, { visibility: "visible" }, w("base", 1)); [0, 0.55].forEach((d) => tl.fromTo(o, { attr: { r: 20 }, opacity: 0.9 }, { attr: { r: 110 }, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, w("base", 1) + d));
+      } else if (MODO === "vueltas") {
+        const v = pon('<div class="quedan"><span class="n">16</span><span class="e">vueltas al día</span></div>'), q = pon('<div class="quedan"><span class="n">8</span><span class="e">repúblicas quedan</span></div>'), n = q.querySelector(".n"), e = q.querySelector(".e"), t0 = w("vez", 1) - 0.25;
+        cae(v, w("dieciséis", 1)); sale(v, t0 - 0.1, 0.15); tl.fromTo(q, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, t0);
+        const ts = VAN.map((r) => r[3]); alBuscar((t) => { const k = 8 - ts.filter((x) => t >= x).length; n.textContent = k; e.textContent = k === 1 ? "república queda" : "repúblicas quedan"; });
+        ts.forEach((t) => tl.fromTo(n, { scale: 1.16 }, { scale: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, t));
+      } else if (MODO === "quince") {
+        const n = pon('<div class="grande" style="top:190px;font-size:430px;line-height:0.84">15</div>');
+        cae(n, w("quince", 1), 1.3); cae(pon('<div class="sello" style="top:566px">países</div>'), w("quince", 1) + 0.22, 1.2);
+      }
+      fin();
+    })();
+  </script>
+</template>

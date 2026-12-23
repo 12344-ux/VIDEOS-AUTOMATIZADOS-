@@ -1,0 +1,32 @@
+<template>
+  <!-- El parche del hombro: subió con el de la Unión Soviética y bajó con el de Rusia. foto: la manga con el parche en blanco; caja: [x, y, ancho, alto, giro]. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .parche { position: absolute; perspective: 1400px; }
+    #{{ID}} .cara { position: absolute; inset: 0; overflow: hidden; border-radius: 10px; backface-visibility: hidden; }
+    #{{ID}} .cara::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 2px, rgba(255, 255, 255, 0.05) 2px 5px), linear-gradient(115deg, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.26)); }
+    #{{ID}} .urss { background: #b9141c; display: flex; align-items: center; justify-content: center; font: 800 300px/1 "Barlow Condensed", sans-serif; letter-spacing: 0.03em; color: #f1c744; }
+    #{{ID}} .rusia { background: linear-gradient(180deg, #eceae4 0 33.4%, #1f3f94 33.4% 66.7%, #c3202a 66.7%); }
+    #{{ID}} .t { position: absolute; left: 76px; font: 800 158px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; visibility: hidden; transform-origin: 0 60%; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); }
+    #{{ID}} .t.sello { background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; text-shadow: none; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="capa plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="parche"><div class="cara urss">CCCP</div><div class="cara rusia"></div></div></div>
+      <div class="capa velo"></div><div class="t" style="top:206px">Subió soviético</div><div class="t sello" style="top:376px">Bajó ruso</div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const [X, Y, A2, H2, GI] = {{p:caja}}, p = $(".parche");
+      Object.assign(p.style, { left: X + "px", top: Y + "px", width: A2 + "px", height: H2 + "px", transform: `rotate(${GI}deg)`, transformOrigin: "0 0" });
+      $(".urss").style.fontSize = Math.min(H2 * 0.72, A2 * 0.44) + "px";
+      tl.fromTo($(".plano"), { scale: 1.02 }, { scale: 1.12, transformOrigin: `${X + A2 / 2}px ${Y + H2 / 2}px`, duration: DUR, ease: "none" }, 0);
+      const t = w("Bajó", 1) - 0.1;
+      tl.fromTo($(".urss"), { rotationX: 0 }, { rotationX: 90, duration: 0.16, ease: "power2.in" }, t); tl.fromTo($(".rusia"), { rotationX: -90 }, { rotationX: 0, duration: 0.2, ease: "power2.out" }, t + 0.16);
+      const cae = (el, x) => tl.fromTo(el, { autoAlpha: 0, scale: 1.35 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, x - 0.12);
+      cae($$(".t")[0], w("Subió", 1)); cae($$(".t")[1], w("Bajó", 1) + 0.1);
+      fin();
+    })();
+  </script>
+</template>

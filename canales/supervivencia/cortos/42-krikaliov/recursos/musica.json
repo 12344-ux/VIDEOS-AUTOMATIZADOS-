@@ -1,0 +1,8 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md).",
+ "semilla": 421,
+ "candidatas": [
+  "documentary music, solo piano and high strings, floating in orbit above the sleeping earth, weightless, nostalgic and lonely, slow arpeggios, steady and continuous, no drums, 70 bpm",
+  "documentary music, solo piano and high strings, quiet farewell to a country that no longer exists, melancholic and dignified, repeating gentle pattern, steady and continuous, no drums, 76 bpm"
+ ]
+}
