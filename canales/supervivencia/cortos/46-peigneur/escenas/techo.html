@@ -1,0 +1,72 @@
+<template>
+  <!-- La pregunta final, mirando al techo de la mina (plancha «techo»), y la vuelta al principio: el techo revienta por la mancha y detrás está el primer
+       fotograma del corto (gancho_0, sacado del agua animada, con su título). Parámetros: detras, x, y (la mancha, en 1080 × 1920), zoom (la plancha, ampliada desde
+       arriba para que la mancha quede debajo de la pregunta; x, y, ya ampliadas), abre (segundos). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .lona, #{{ID}} .lona img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .arriba { background: linear-gradient(180deg, rgba(11, 10, 9, 0.5) 0%, rgba(11, 10, 9, 0.3) 38%, rgba(11, 10, 9, 0) 62%); }
+    #{{ID}} .tras { visibility: hidden; }
+    #{{ID}} .gota { position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0;   /* una gota de agua: se ve a través de ella, con el brillo arriba y la luz dada la vuelta abajo */
+      background: radial-gradient(circle at 34% 27%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.55) 6%, rgba(255, 255, 255, 0) 14%),
+        radial-gradient(circle at 60% 76%, rgba(232, 224, 190, 0.62) 0%, rgba(206, 192, 150, 0.26) 24%, rgba(0, 0, 0, 0) 46%),
+        radial-gradient(circle at 50% 50%, rgba(18, 14, 8, 0.10) 0%, rgba(18, 14, 8, 0.22) 60%, rgba(12, 9, 6, 0.62) 86%, rgba(226, 230, 214, 0.42) 96%, rgba(255, 255, 255, 0) 100%); }
+    #{{ID}} .trozo { position: absolute; left: 0; top: 0; opacity: 0; }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 220px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 46px rgba(0, 0, 0, 0.9); visibility: hidden; transform-origin: 0 60%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 200px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    /* El título del gancho, igual que en comun/gancho.html. */
+    #{{ID}} .velo2 { background: var(--velo, none); }
+    #{{ID}} .bloque-g { position: absolute; left: 76px; }
+    #{{ID}} .cifra { font: 800 300px/0.84 "Barlow Condensed", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 44px rgba(0, 0, 0, 0.75); }
+    #{{ID}} .cifra small { display: inline-block; font-size: 0.56em; line-height: 1; letter-spacing: 0; margin-bottom: 0.06em; }
+    #{{ID}} .linea { margin-top: 18px; font: 800 92px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; }
+    #{{ID}} .linea span { display: inline-block; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.16em 0; }
+    #{{ID}} .velo { opacity: 0.55; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="lona cielo"><img src="assets/img/{{p:foto}}.jpg" alt="" style="transform: scale({{p:zoom}}); transform-origin: 50% 0" /></div>
+      <div class="capa arriba"></div>
+      <div class="gotas"></div>
+      <div class="textos"></div>
+      <div class="lona borde" style="background:#1b1713;visibility:hidden"></div>
+      <div class="lona tras">
+        <img src="assets/img/{{p:detras}}.jpg" alt="" />
+        <div class="capa velo"></div>
+        <div class="capa sombra2"></div>
+        <div class="bloque-g"><div class="cifra num"></div><div class="linea"><span></span></div></div>
+      </div>
+      <div class="trozos"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const G0 = {{p:gancho}}, X = {{p:x}}, Y = {{p:y}}, ABRE = {{p:abre}}, tA = DUR - ABRE;
+      const pon = (html, donde = ".textos") => { const d = document.createElement("div"); d.innerHTML = html.trim(); const e = d.firstChild; $(donde).appendChild(e); return e; };
+      const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      let sem = 7; const azar = () => { sem = (sem * 16807) % 2147483647; return sem / 2147483647; };
+      // El título, con las mismas medidas que en el gancho.
+      $(".cifra").style.fontSize = G0.tam + "px"; $(".cifra").innerHTML = G0.cifra; $(".linea span").textContent = G0.linea; $(".linea").style.fontSize = G0.tam_linea + "px"; $(".bloque-g").style.top = G0.y + "px";
+      $(".sombra2").style.cssText = `opacity:${G0.sombra};background:radial-gradient(ellipse 760px 430px at 46% ${G0.y + 250}px, rgba(11,10,9,1) 0%, rgba(11,10,9,0.86) 45%, rgba(11,10,9,0.4) 75%, rgba(11,10,9,0) 100%)`;
+      // El boquete: un círculo de picos que crece desde la mancha.
+      const N = 34, R = Array.from({ length: N }, (_, i) => (i % 2 ? 0.80 : 1.0) * (0.86 + 0.28 * azar())), poli = (r, k) => "polygon(" + R.map((q, i) => { const a = (i / N) * 2 * Math.PI; return `${(X + Math.cos(a) * r * q * k).toFixed(1)}px ${(Y + Math.sin(a) * r * q * k).toFixed(1)}px`; }).join(",") + ")";
+      const trozos = Array.from({ length: 26 }, () => { const s = 26 + 74 * azar() * azar(), e = pon(`<div class="trozo" style="width:${s}px;height:${s * (0.6 + 0.5 * azar())}px;background:linear-gradient(${Math.round(360 * azar())}deg,#8d8a83,#35322d);clip-path:polygon(${[0, 1, 2, 3, 4].map((i) => { const a = (i / 5) * 2 * Math.PI + azar(); return `${50 + 48 * Math.cos(a)}% ${50 + 48 * Math.sin(a)}%`; }).join(",")})"></div>`, ".trozos"); return { e, a: 2 * Math.PI * azar(), v: 500 + 1300 * azar(), g: 500 * (azar() - 0.5), k: 1 + 1.6 * azar() }; });
+      const gotas = Array.from({ length: 5 }, (_, i) => ({ e: pon('<div class="gota"></div>', ".gotas"), t: 0.25 + 0.72 * i, a: Math.PI * (0.14 + 0.72 * azar()), d: 420 + 420 * azar() }));   // hacia abajo: por delante de la pregunta, ninguna
+      alBuscar((t) => {
+        const z = 1 + 0.10 * paso(t, 0, DUR, "sine.inOut"), u = paso(t, tA, ABRE - 0.06, "power2.in"), s = $(".cielo"), temb = t < tA && t > tA - 0.5 ? (t - tA + 0.5) * 16 : 0;
+        s.style.transformOrigin = `${X}px ${Y}px`; s.style.transform = `translate(${temb * Math.sin(t * 91)}px, ${temb * Math.cos(t * 77)}px) scale(${z + 0.02 * (temb > 0) + 0.25 * u})`;
+        gotas.forEach((g) => { const v = (t - g.t) / 0.62, on = v > 0 && v < 1; g.e.style.opacity = on ? Math.min(1, v * 6, (1 - v) * 7) : 0; const q = Math.max(0, v), r = 8 + 150 * q ** 3; g.e.style.width = g.e.style.height = r + "px"; g.e.style.transform = `translate(${X + Math.cos(g.a) * g.d * q * q - r / 2}px, ${Y + Math.sin(g.a) * g.d * q * q - r / 2}px)`; });
+        const r = 30 + 2150 * u, on = t >= tA; $(".tras").style.visibility = $(".borde").style.visibility = on ? "visible" : "hidden"; $(".tras").style.clipPath = u > 0.995 ? "none" : poli(r, 1); $(".borde").style.clipPath = poli(r, 1.1 + 0.1 * (1 - u));
+        trozos.forEach((q) => { const v = t - tA; q.e.style.opacity = v > 0 && u < 0.97 ? 1 : 0; q.e.style.transform = `translate(${X + Math.cos(q.a) * (60 + q.v * v * 1.5)}px, ${Y + Math.sin(q.a) * (60 + q.v * v * 1.5)}px) rotate(${q.g * v}deg) scale(${1 + q.k * v * 1.4})`; });
+        $(".textos").style.opacity = 1 - paso(t, tA + 0.08, 0.22); $(".arriba").style.opacity = 1 - paso(t, tA, 0.2);
+      });
+      cae(pon('<div class="grande" style="top:206px;font-size:180px">Y tú…</div>'), w("tú", 1), 1.2);
+      cae(pon('<div class="grande" style="top:372px;font-size:164px">¿trabajarías</div>'), w("trabajarías", 1), 1.2);
+      cae(pon('<div class="sello" style="top:546px;font-size:172px">debajo de</div>'), w("debajo", 2), 1.2);
+      cae(pon('<div class="sello" style="top:730px;font-size:230px;padding-bottom:0.09em">un lago?</div>'), w("lago", 8) - 0.28, 1.3);
+      fin();
+    })();
+  </script>
+</template>

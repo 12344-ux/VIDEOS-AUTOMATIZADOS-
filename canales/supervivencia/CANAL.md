@@ -132,10 +132,18 @@ prueba diga algo, todo lo demás va igual: voz, estilo, 88 segundos, el secreto 
 con los ocho de antes (24–31): si ganan los nuevos, es el arranque. Después, el 40 con el 41: si «gente» va igual que «hombre», valen los dos y caben historias de grupo; si no, se sigue con uno solo. Con un solo corto de
 cada, una historia más fuerte que la otra pesa más que la palabra: para darlo por bueno, al menos dos de «gente».
 
-En reserva, medidas en YouTube el 23-dic: **«A esta gente se le vació un lago encima»** (el lago Peigneur, Luisiana, 1980: 19,2 M en inglés y 8,81 M en 16 días; en español, 43.000: el hueco más grande), **Anatoli Bugorski**
+**Y la segunda pareja** (23-dic, cortos 46 y 47: «Vamos con otros 2»), otra vez uno de cada, para que la palabra no dependa de una sola historia:
+
+| Corto | Primera frase | Lo que se tapa | Por qué esta |
+| --- | --- | --- | --- |
+| 46 | «A esta gente se le vació un lago encima» (el lago Peigneur, Luisiana, 1980) | cuánto medía el agujero: como una pizza | el hueco más grande: 19,2 M en inglés (y 8,81 M en 16 días); en español, 43.000, y todos la cuentan desde el lago. Aquí, desde la mina; salieron todos |
+| 47 | «A este hombre lo enterraron vivo. Y lo pidió él» (Joe Burrus, Fresno, 1990) | cómo probó la caja: se subió encima y saltó | demanda, y de los que se arriesgaron sin necesidad: 13,2 M en inglés (3.372 comentarios) y 1,78 M en español en un vídeo de 7 s; no vuelve |
+
+En reserva, medidas en YouTube el 23-dic: **Anatoli Bugorski**
 (la cabeza en un acelerador: 9,2 M en español en 68 días, y 3,94 M en 41 días en un canal de 28.000 suscriptores), William Rankin (el piloto que cayó por dentro de una tormenta: 1,47 M en inglés en 9 días y nada en español), la
 familia Lykov, los abandonados de la isla Tromelin y la erupción de Whakaari. Contrastados y sin medir: Rodney Fox (el tiburón blanco), John Colter (la carrera, desnudo, delante de los pies negros, 1809), Douglas Mawson (la
-Antártida, 1912) y Gonzalo Guerrero (el náufrago español que se hizo maya). Flojos: Phineas Gage, John «Babbacombe» Lee (el hombre al que no pudieron ahorcar, 1885) y los perros de Nome. Descartados: Roy Sullivan, el de los siete rayos,
+Antártida, 1912) y Gonzalo Guerrero (el náufrago español que se hizo maya). Flojos: Phineas Gage, John «Babbacombe» Lee (el hombre al que no pudieron ahorcar, 1885), los perros de Nome,
+Marius Els (al que mató su hipopótamo: 16.000 en español) y Michael Malloy (el que no se moría, 1933: 20.400). Sin medir, el mago Chung Ling Soo (la bala que tenía que atrapar, 1918). Descartados: Roy Sullivan, el de los siete rayos,
 que se suicidó; Garry Hoy, por ser una persona privada, y Vladímir Komarov (Soyuz 1): lo que más llama la atención de su historia, que maldijera al caer, es un mito.
 
 ## Nombre (a elegir; comprobar que está libre en YouTube y Facebook)

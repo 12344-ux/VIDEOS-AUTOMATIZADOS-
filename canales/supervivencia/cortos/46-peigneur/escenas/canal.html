@@ -1,0 +1,64 @@
+<template>
+  <!-- El lago Peigneur en el mapa (mapa.py): de Norteamérica dibujada (Natural Earth) a la imagen del satélite Sentinel-2, sin cortar.
+       Modos: llega (dónde y cuándo: la cámara cae desde lo alto hasta el lago) y reves (el canal de Delcambre, calcado: el agua iba del lago al mar y se da la vuelta). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .mar { background: radial-gradient(ellipse 900px 1100px at 50% 40%, #1f5674 0%, #0c2130 100%); }
+    #{{ID}} .tierra { fill: #59643f; stroke: #d9d1bf; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .estados { fill: none; stroke: rgba(217, 209, 191, 0.42); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .luis { fill: #ff5e1a; stroke: #0b0a09; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .foto-sat { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; opacity: 0; }
+    #{{ID}} .sombra { background: linear-gradient(180deg, rgba(11, 10, 9, 0.72) 0%, rgba(11, 10, 9, 0.4) 18%, rgba(11, 10, 9, 0) 34%); }
+    #{{ID}} .cauce { fill: none; stroke: #0b2f3f; stroke-width: 34; stroke-linejoin: round; stroke-linecap: round; opacity: 0.85; }
+    #{{ID}} .agua { fill: none; stroke: #3fa3c4; stroke-width: 22; stroke-linejoin: round; stroke-linecap: round; }
+    #{{ID}} .aro { fill: none; stroke: #ff5e1a; stroke-width: 10; }
+    #{{ID}} .flecha { fill: none; stroke-width: 13; stroke-linejoin: round; stroke-linecap: round; }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 220px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 50px rgba(0, 0, 0, 0.8); visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 180px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .rotulo { position: absolute; font: 800 84px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.02em; background: rgba(11, 10, 9, 0.9); padding: 0.14em 0.34em 0.08em; border-left: 8px solid #ff5e1a; white-space: nowrap; visibility: hidden; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa mar"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><g class="mundo"><path class="tierra" d="{{p:tierra}}" /><path class="estados" d="{{p:estados}}" /><path class="luis" d="{{p:luisiana}}" /></g></svg>
+      <img class="foto-sat" src="assets/img/canal.jpg" alt="" />
+      <svg class="mapa encima" viewBox="0 0 1080 1920"></svg>
+      <div class="capa sombra"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const MODO = "{{p:modo}}", V = {{p:ventana}}, CANAL = {{p:canal}}, mundo = $(".mundo"), sat = $(".foto-sat"), encima = $(".encima"); gsap.set(mundo, { svgOrigin: "0 0" });
+      const pon = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); const e = d.firstChild; RAIZ.appendChild(e); return e; };
+      const dib = (n, c, a = {}) => { const e = document.createElementNS("http://www.w3.org/2000/svg", n); e.setAttribute("class", c); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); encima.appendChild(e); return e; };
+      const cae = (el, t, k = 1.3) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      // La cámara: píxeles por kilómetro y qué punto (en km desde el lago) cae en (540, cy).
+      let k = 1, c = [0, 0], cy = 700; const en = (p) => [540 + k * (p[0] - c[0]), cy + k * (p[1] - c[1])];
+      const coloca = () => { const o = en([0, 0]), s = en([V[0], V[1]]); gsap.set(mundo, { x: o[0], y: o[1], scale: k }); sat.style.transform = `translate(${s[0]}px, ${s[1]}px) scale(${(k * V[2]) / 1080})`; };
+
+      if (MODO === "llega") {
+        const aro = dib("circle", "aro", { r: 10 }), t1 = 1.45;
+        alBuscar((t) => { const u = paso(t, 0.1, t1, "power2.inOut"), z = paso(t, 0.1 + t1, DUR, "none"); k = Math.exp(Math.log(0.27) * (1 - u) + Math.log(104) * u) * (1 + 0.10 * z); c = [150 * (1 - u) * (1 - u), 260 * (1 - u) * (1 - u)]; coloca(); sat.style.opacity = Math.min(1, Math.max(0, (Math.log(k) - Math.log(14)) / (Math.log(46) - Math.log(14))));
+          const q = en([0, 0]), v = paso(t, t1 - 0.25, 0.35, "power2.out"); aro.setAttribute("cx", q[0]); aro.setAttribute("cy", q[1] + 8); aro.setAttribute("r", 300 - 72 * v); aro.style.opacity = v; });
+        cae(pon('<div class="grande" style="top:206px">Luisiana</div>'), w("Luisiana", 1) + 0.05, 1.2); cae(pon('<div class="sello" style="top:404px">1980</div>'), w("ochenta", 1));
+      } else {
+        const M = CANAL, cauce = dib("path", "cauce"), agua = dib("path", "agua"), N = 15, G = Array.from({ length: N }, () => dib("path", "flecha")), tv = w("corre", 2) + 0.12;
+        const d = [0]; for (let i = 1; i < M.length; i++) d.push(d[i - 1] + Math.hypot(M[i][0] - M[i - 1][0], M[i][1] - M[i - 1][1])); const LARGO = d[d.length - 1];
+        const punto = (s) => { s = Math.min(LARGO - 1e-4, Math.max(0, s)); let i = 1; while (d[i] < s) i++; const u = (s - d[i - 1]) / (d[i] - d[i - 1]); return [0, 1].map((q) => M[i - 1][q] + (M[i][q] - M[i - 1][q]) * u); };
+        const VE = 3.4, avance = (t) => t < tv ? VE * t : VE * tv + VE * 0.16 * (1 - Math.exp(-(t - tv) / 0.16)) - 2.1 * VE * Math.max(0, t - tv - 0.12);   // kilómetros recorridos: va, frena y se da la vuelta
+        alBuscar((t) => {
+          k = 53 * (1.06 - 0.06 * paso(t, 0, DUR, "sine.inOut")); c = [0.7, 7.6]; cy = 950; coloca(); sat.style.opacity = 1; const L_ = M.map((p) => en(p).map((v) => v.toFixed(1)).join(",")).join("L"); cauce.setAttribute("d", "M" + L_); agua.setAttribute("d", "M" + L_);
+          const r = paso(t, tv - 0.02, 0.22, "power2.inOut"), a = avance(t), P = LARGO / N;
+          G.forEach((g, i) => { const s = (((i * P + a) % LARGO) + LARGO) % LARGO, p = punto(s), q = punto(s + 0.12), o = punto(s - 0.12), an = Math.atan2(q[1] - o[1], q[0] - o[0]) + Math.PI * r, [x, y] = en(p), f = Math.min(1, s / 0.5, (LARGO - s) / 0.5);
+            g.setAttribute("d", "M-15,-24L13,0L-15,24"); g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((an * 180) / Math.PI).toFixed(1)}) scale(${(1 + 0.25 * r).toFixed(3)})`); g.style.stroke = r > 0.5 ? "#ff5e1a" : "#f2ede4"; g.style.opacity = f; });
+        });
+        const pega = (h, p, dx, dy) => { const e = pon(`<div class="rotulo">${h}</div>`); alBuscar(() => { const q = en(p); e.style.left = q[0] + dx + "px"; e.style.top = q[1] + dy + "px"; }); return e; };
+        entra(pega("El lago", [0, 0], 110, -46), 0.05, 0.25); entra(pega("El mar", [7.4, 17.2], -330, 60), 0.2, 0.25);
+        cae(pon('<div class="grande" style="top:200px;font-size:160px">El canal</div>'), 0.12, 1.15); cae(pon('<div class="sello" style="top:346px;font-size:134px">al revés</div>'), tv + 0.06);   // con el agua que se da la vuelta, para que dé tiempo a leerlo
+      }
+      fin();
+    })();
+  </script>
+</template>

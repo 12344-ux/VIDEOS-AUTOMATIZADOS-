@@ -1,0 +1,8 @@
+{
+ "_nota": "Las paladas del gancho (cortos/comun/tierra.py), en la plancha a 1080 × 1920. La primera cae a los 0,62 s, donde suena palada1; los pulgares se ven hasta la última.",
+ "gancho": {"de": "gancho", "dur": 3.0, "muestra": [620, 480, 880, 760], "luz": [0.45, -0.55], "primero": "gancho_0", "paladas": [
+  {"en": 0.62, "x": 500, "y": 1420, "rx": 215, "ry": 150, "desde": [-200, 1500], "n": 130},
+  {"en": 1.80, "x": 590, "y": 1190, "rx": 200, "ry": 105, "desde": [1280, 1300], "n": 130},
+  {"en": 2.62, "x": 540, "y": 960, "rx": 250, "ry": 130, "desde": [-200, 900], "n": 140}
+ ]}
+}

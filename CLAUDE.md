@@ -47,8 +47,10 @@ McCandless (corto 25, la demanda probada), John Jones en la cueva Nutty Putty (c
 osos (corto 30) y, de los que volvieron, Philippe Petit entre las Torres Gemelas (corto 27), Alex Honnold en El Capitán (corto 28) y Hiroo Onoda, el soldado que siguió
 en guerra 29 años (corto 31); reglas y candidatas, en su `CANAL.md`.
 **En prueba, el arranque «A este hombre…»** (23-dic, el usuario vio que se recibe mejor): cortos 32 a 39, con su plantilla y lo medido en `CANAL.md`; los
-cuatro primeros le gustaron («quedaron muy bien») y pidió otros cuatro. Y, para confirmarlo, el 40 («A este hombre…», Louis Slotin y el núcleo del demonio) y el 41 («A esta gente…», el vuelo 243 de Aloha). Al publicarlos, compararlos con los
-24–31, y «hombre» con «gente», antes de seguir por ahí. **Con dos sesiones a la vez, antes de numerar un corto se mira la otra rama** (`git fetch origin`): los 40 y 41 se empezaron como 36 y 37.
+cuatro primeros le gustaron («quedaron muy bien») y pidió otros cuatro. Y, para confirmarlo, el 40 («A este hombre…», Louis Slotin y el núcleo del demonio) y el 41 («A esta gente…», el vuelo 243 de Aloha); después,
+otra pareja: el 46 («A esta gente…», el lago Peigneur, contado desde la mina) y el 47 («A este hombre…», el mago Joe Burrus). Al publicarlos, compararlos con los
+24–31, y «hombre» con «gente», antes de seguir por ahí. **Con dos sesiones a la vez, antes de numerar un corto se mira la otra rama** (`git fetch origin`) y se vuelve a mirar antes de generar nada: los 40 y 41 se
+empezaron como 36 y 37, y los 46 y 47, como 42 y 43 (la otra sesión reservó del 42 al 45 once minutos después de mirar). La que tenga permiso para subir, que reserve los suyos con un commit en `CANAL.md`, como hizo ella.
 
 **Tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`, voz M5): lo pidió el usuario para «atraer a más
 población»: casos reales y extraños que nadie ha explicado (un avistamiento, una desaparición), como expedientes numerados.
@@ -353,6 +355,11 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   «revelado», en el JSON de la maqueta, aclara solo la luminancia. Y en el plano que cierra el bucle, la última clave de la cámara va antes del final de
   **la escena**, no del clip (se quedó a 36 px del primer encuadre; ahora lo mide `video/revisar_entrega.py`).
   Quien sale en ella va vestido como en las planchas, y con detalle: el que caía en el 38 iba de azul en vez de cuero y, teñido de un solo marrón, parecía desnudo (`ropa` 3 de `base.h`: arrugas, correas, cuello y casco).
+- **Un borrador de maqueta, a escala 0,4 como mínimo si hay algo fino o metido en otra cosa**: a 0,25, el hombre de dentro de la caja transparente del corto 47 desaparecía (la tolerancia del rayo crece con el tamaño del píxel), y a 0,6 estaba.
+  Y lo que se sostiene con la mano necesita su forma: unas palas hechas con un palo y un óvalo parecían bastoncillos de algodón (`hoja_pala()` de `fosa.c`: la hoja curva, con su filo).
+- **Una plancha que se mueve** (cortos 46 y 47): `cortos/comun/corriente.py` hace correr el agua, el barro o el humo de una imagen de FLUX (unas líneas de `recursos/corrientes.json`: por dónde baja, con qué ancho y a qué velocidad), y
+  `cortos/comun/tierra.py` le echa paladas de tierra encima. En el montaje, `clip="x"` en `foto` o `gancho`. Unos quince segundos de cálculo por clip y parece un vídeo: gasta mejor el tiempo que otra plancha.
+- **Una cámara sobre una imagen de satélite no puede enseñar más de lo que hay**: al alejarse, arriba asomaba el mapa dibujado de debajo, como una franja roja. Se calcula con los kilómetros de la ventana (`canal.html`, corto 46).
 - **Un lugar real en 3D** (`video/maqueta/paisaje.c`; El Capitán, Sentinel del Norte, la costa de Katmai y la isla de Lubang, cortos 28 a 31): el relieve, del láser del USGS (1 m por punto, solo EE. UU.) o de Copernicus
   (30 m, todo el mundo), y el color, de Sentinel-2 (10 m). La malla gruesa, siempre unos metros por debajo de la fina: si asoma, sale una segunda pared. Una plancha pegada en la roca
   trae su propia luz: de noche, fuera (`pega: 0`). Si se queda corta, no se alarga en espejo (al alejarse la cámara hace un caleidoscopio): con la roca del otro lado y el borde irregular

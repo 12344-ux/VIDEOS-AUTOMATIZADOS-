@@ -57,6 +57,9 @@ def cifras(tokens):
             j += 1
             if re.search(r'[.,:;?!]$', ultimo):
                 break
+            # Detrás de una unidad solo sigue «mil»: «un treinta y uno de octubre» es «un 31», no «32».
+            if j < len(tokens) and limpia(ultimo) in UNIDADES and limpia(tokens[j]['texto']) in NUMERO and limpia(tokens[j]['texto']) != 'mil':
+                break
             # «y» solo une decenas y unidades: «setenta y tres», no «sesenta y seis y mil…».
             if (j + 1 < len(tokens) and limpia(tokens[j]['texto']) == 'y' and limpia(tokens[j - 1]['texto']) in DECENAS
                     and limpia(tokens[j + 1]['texto']) in UNIDADES and UNIDADES[limpia(tokens[j + 1]['texto'])] < 10):

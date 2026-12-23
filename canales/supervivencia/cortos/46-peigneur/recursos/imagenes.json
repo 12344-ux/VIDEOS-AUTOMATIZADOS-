@@ -1,0 +1,111 @@
+{
+ "_nota": "Planchas de FLUX.3 (imagen/generar.py). Lo que tiene que moverse (el lago, la torre, las barcazas, la mina en corte) es 3D: ver lago.py y mina.py. Nadie de frente. El agua de las planchas se anima con comun/corriente.py. «aparte»: el horizonte del 3D (1280 × 720), que no pasa por preparar-corto.sh.",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 4201,
+   "prompt": "Deep inside a gigantic underground salt mine with very high grey white walls with dark wavy horizontal stripes and a flat ceiling: an enormous column of white and brown water bursts through the ceiling and crashes down to the floor in the middle of the frame, white spray everywhere, in front of it eight small dark silhouettes of miners with helmets and headlamps, seen from behind, stand on the wet shining floor and look up at the water, each one about one sixth of the picture height, warm lamps on the walls, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "agujero",
+   "semilla": 4202,
+   "prompt": "Seen straight from above: flat wet brown mud with one perfectly round deep black hole exactly in the middle of the frame, the hole about half as wide as the picture, thin streams of brown water run into the hole from all sides in curved spiral lines with a little white foam, nothing else in the image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "lago",
+   "semilla": 4203,
+   "prompt": "Early morning on a calm shallow lake in Louisiana: flat mirror water, bald cypress trees with long hanging grey Spanish moss at the left and right edges, one small aluminium fishing boat with exactly two people seen from behind far away in the middle of the frame, thin mist, soft golden light, a flat green shore far behind, one single scene, vertical composition"
+  },
+  {
+   "nombre": "mina",
+   "semilla": 4204,
+   "prompt": "Inside a gigantic underground salt mine: one straight tunnel as high as a cathedral with a flat ceiling and vertical grey white salt walls with dark wavy horizontal stripes, a row of warm yellow lamps along both walls that gets smaller into the distance, on the floor in the middle one small yellow mining truck seen from behind and next to it two tiny miners with white helmets seen from behind, each one about one twelfth of the picture height, no faces visible, a wide smooth floor of crushed white salt in the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "orilla",
+   "semilla": 4205,
+   "prompt": "The year 1980, grey morning light: exactly seven oil workers standing in one horizontal row on a grassy lake shore, all seen from behind, white hard hats, blue overalls and orange life vests, full body in the middle distance, they look at one tall steel lattice drilling tower that leans strongly to the right side in the middle of a flat calm lake far away, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "barro",
+   "semilla": 4206,
+   "prompt": "Inside a huge dark underground salt mine tunnel: a wide torrent of brown muddy water rushes along the whole floor toward the viewer and carries five floating blue and red steel fuel drums, grey white striped salt walls, warm lamps under the ceiling, in the foreground at the left edge the dark back of one miner with a white helmet and a headlamp, seen from behind from the waist up, only one person in the whole image, no face visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "interruptor",
+   "semilla": 4207,
+   "prompt": "Close-up in a dark underground workshop: the right hand of a man in a worn leather glove holds the big red handle of one large old electrical lever switch on the front of a grey metal switch box, a few small sparks, warm side light, only one hand in the whole image, the hand and the red handle large in the upper half of the frame, below only dark grey metal, one single scene, vertical composition"
+  },
+  {
+   "nombre": "reunion",
+   "semilla": 4208,
+   "prompt": "Inside a huge underground salt mine tunnel lit by warm lamps: a group of nine miners in blue overalls and white helmets with metal lunch boxes in their hands walk calmly and relaxed side by side away from the camera, all seen from behind, full body in the middle distance, grey white striped salt walls, no faces visible, a wide dry salt floor in the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "capataz",
+   "semilla": 4209,
+   "prompt": "Inside a dark huge underground salt mine tunnel: one old white pickup truck of the 1970s seen from directly behind with two red tail lights drives away from the camera into the darkness through shallow brown water that splashes high from its wheels, the beams of its headlights shine on grey white striped salt walls ahead, nobody visible, the truck in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "ascensor",
+   "semilla": 4210,
+   "prompt": "Deep inside a salt mine: one single narrow open steel elevator cage with one yellow lamp inside hangs on thick steel cables in a dark vertical shaft in the middle of the frame, a dense line of miners with white helmets and blue overalls waits in front of it, all seen from behind, shallow brown water around their boots, grey white striped salt walls, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "arboles",
+   "semilla": 4211,
+   "prompt": "Seen from a helicopter: a big piece of green land with six large oak trees breaks off and slides down into a huge brown muddy whirlpool, the trees tilt and fall into the water with their roots, one white truck slides down the broken edge of brown earth, high muddy cliffs, white foam, grey morning light, nobody in the image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "vacio",
+   "semilla": 4212,
+   "prompt": "Seen from high above: a completely empty lake bed of wet shining brown mud with one huge deep dark crater in the middle of the frame, many small streams of water run toward the crater, five small white fishing boats lie tilted on the mud, a thin line of green trees all around, grey sky, nobody in the image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cascada",
+   "semilla": 4213,
+   "prompt": "A wide powerful waterfall of brown and white water falls over a very high vertical cliff of brown mud into a deep huge crater, seen from the front from inside the crater, at the top of the cliff flat green marsh land under a grey sky, white mist at the foot, nobody in the image, the falling water in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "jaula",
+   "semilla": 4214,
+   "prompt": "The closed steel lattice door of an old mine elevator at the surface, behind it a black empty shaft with two thick steel cables, one single red lamp glows above the door, wet concrete walls, drops of water, cold light, nobody in the image, the door large in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "todos",
+   "semilla": 4215,
+   "prompt": "Bright golden morning sunlight in front of a grey industrial mine building: a big group of about twenty miners with white helmets and dirty blue overalls stands outside on the grass, all seen from behind, some embrace each other, one raises his white helmet high in the air, no faces visible, the group in the middle distance, wide green grass in the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "pizza",
+   "semilla": 4216,
+   "prompt": "Seen straight from above: one whole perfectly round pizza with golden melted cheese, red tomato sauce and pepperoni slices lies exactly in the middle of a dark brown wooden table, the pizza about two thirds as wide as the picture, warm light from the side, nothing else on the table, one single scene, vertical composition"
+  },
+  {
+   "nombre": "mapas",
+   "semilla": 4217,
+   "prompt": "Seen straight from above on a dark wooden desk under one warm lamp: exactly two big old technical maps on yellowed paper lie one above the other, both with thin black contour lines and a grid but completely without letters, on each map one hand drawn red circle, one brass compass and a wooden ruler between them, nobody in the image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "papeles",
+   "semilla": 4218,
+   "prompt": "Seen from above: dark brown water turns in a big whirlpool with curved streaks of white foam, seven white sheets of paper and one rolled technical drawing spin around on the water and sink toward the dark center in the middle of the frame, nobody in the image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "techo",
+   "semilla": 4219,
+   "prompt": "Looking straight up at the flat grey white salt ceiling of a huge underground mine tunnel with dark wavy stripes: one dark wet round stain in the middle of the frame, a few big shining drops of water fall from it, two rows of warm lamps at the left and right edge lead away, nobody in the image, one single scene, vertical composition"
+  }
+ ],
+ "cercas": [],
+ "aparte": [
+  {
+   "nombre": "horizonte",
+   "semilla": 4220,
+   "ancho": 1280,
+   "alto": 720,
+   "prompt": "Wide flat landscape photographed from the middle of a calm lake in Louisiana just after sunrise: the flat water horizon exactly in the middle height of the picture, on the horizon one thin continuous line of dark green oak and cypress trees, above it a big soft clear early morning sky, warm pale golden light near the horizon that turns into soft blue higher up, a few thin clouds, below it only calm water that reflects the golden sky, nobody and nothing else in the image, panoramic composition"
+  }
+ ]
+}

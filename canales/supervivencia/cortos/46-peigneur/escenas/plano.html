@@ -1,0 +1,83 @@
+<template>
+  <!-- El lago y la mina en 3D (recursos/lago.json y mina.json) y, encima, lo que cuenta la voz. Modos: el nombre del plano (sube, escala, siete, broca, ladea,
+       hunde, luces, hondo, busca, remolino, vacia y corchos). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .maqueta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 16, 22, 0.62) 0%, rgba(11, 16, 22, 0.4) 20%, rgba(11, 16, 22, 0) 37%); }
+    #{{ID}} .suave { background: radial-gradient(ellipse 640px 165px at 50% 1244px, rgba(11, 10, 9, 0.52) 0%, rgba(11, 10, 9, 0.4) 40%, rgba(11, 10, 9, 0.12) 75%, rgba(11, 10, 9, 0) 100%); }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 200px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.75); visibility: hidden; transform-origin: 0 60%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 150px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .num { font-variant-numeric: tabular-nums; }
+    #{{ID}} i { font-style: normal; font-size: 0.56em; margin-left: 0.12em; text-transform: none; }
+    #{{ID}} .rotulo { position: absolute; font: 800 92px/1 "Barlow Condensed", sans-serif; background: rgba(11, 10, 9, 0.9); border-left: 8px solid #ff5e1a; padding: 0.12em 0.3em 0.06em; white-space: nowrap; visibility: hidden; }
+    #{{ID}} .cuantos { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: #ff5e1a; color: #0b0a09; font: 800 52px/64px "Barlow Condensed", sans-serif; text-align: center; visibility: hidden; }
+    #{{ID}} .vez { position: absolute; left: 0; width: 1080px; top: 250px; text-align: center; font: 800 640px/1 "Barlow Condensed", sans-serif; color: #ff5e1a; opacity: 0; }
+    #{{ID}} .cota { fill: none; stroke: #ff5e1a; stroke-width: 9; stroke-linecap: round; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7)); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <video id="{{ID}}-maqueta" class="maqueta clip" muted playsinline src="assets/video/{{p:clip}}.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video>
+      <div class="capa suave"></div>
+      <div class="capa techo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+/*INCLUYE:maqueta.js*/
+      const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);   // golpea en su palabra
+      const G = (h, y, tam) => pon(`<div class="grande num" style="top:${y}px;font-size:${tam}px">${h}</div>`), S = (h, y, tam) => pon(`<div class="sello num" style="top:${y}px;font-size:${tam}px">${h}</div>`);
+      const tiembla = (t, k = 1, n = 3) => { const q = []; for (let i = 0; i < n * 2; i++) q.push({ x: (i % 2 ? 1 : -1) * 13 * k * (1 - i / (n * 2)), y: (i % 3 ? -1 : 1) * 9 * k * (1 - i / (n * 2)), scale: 1 + 0.027 * k * (1 - i / (n * 2)), duration: 0.05 }); q.push({ x: 0, y: 0, scale: 1, duration: 0.06 }); tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: q, immediateRender: false }, t); };
+      const pega = (h, n, dx, dy) => { const e = pon(`<div class="rotulo num">${h}</div>`); alBuscar((t) => { const q = donde(n, t); e.style.left = q[0] + dx + "px"; e.style.top = q[1] + dy + "px"; }); return e; };   // un rótulo que va con su punto
+      const cota = (a, b, lejos, t0, d) => {   // una cota de a a b, a «lejos» píxeles a su derecha, que se estira desde a; devuelve su punto medio en cada segundo
+        const l = [0, 1, 2].map(() => dibuja("path", "cota")), n = (t) => { const p = donde(a, t), q = donde(b, t), L_ = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, u = [(q[0] - p[0]) / L_, (q[1] - p[1]) / L_], m = Math.sign(-u[1]) || 1, v = [-u[1] * m, u[0] * m]; return { p: [p[0] + v[0] * lejos, p[1] + v[1] * lejos], q: [q[0] + v[0] * lejos, q[1] + v[1] * lejos], v }; };
+        l.forEach((e) => { e.style.visibility = "visible"; });
+        alBuscar((t) => { const { p, q, v } = n(t), u = paso(t, t0, d, "power2.inOut"), y = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u], r = (o) => `M${o[0] - v[0] * 26},${o[1] - v[1] * 26}L${o[0] + v[0] * 26},${o[1] + v[1] * 26}`; l[0].setAttribute("d", `M${p}L${y}`); l[1].setAttribute("d", r(p)); l[2].setAttribute("d", r(y)); l.forEach((e) => { e.style.opacity = u > 0.01 ? 1 : 0; }); });
+        return (t) => { const { p, q } = n(t); return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; };
+      };
+      const cuantos = (n, t0, cada) => Array.from({ length: n }, (_, i) => { const e = pon(`<div class="cuantos num">${i + 1}</div>`), p = "h" + (i + 1); alBuscar((t) => { const q = donde(p, t); e.style.left = q[0] + "px"; e.style.top = q[1] - 44 + "px"; }); tl.fromTo(e, { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.13, ease: "power3.in" }, t0 + cada * i); return e; });
+      const tira = (el, n, t0) => alBuscar((t) => { let k = 0; for (let i = 0; i < n; i++) if (t >= t0(i)) k = i + 1; el.firstChild.data = String(k); });   // un contador que sube de uno en uno
+
+      if (["luces", "hondo", "busca", "broca"].includes(MODO)) $(".suave").style.opacity = 0.7;
+      if (["luces"].includes(MODO)) $(".techo").style.display = "none";
+      if (["siete", "ladea", "hunde"].includes(MODO)) $(".techo").style.opacity = 0.55;   // que el amanecer se vea
+      if (MODO === "sube") {
+        const a = G("Unas 50", 204, 240), b = S("personas", 418, 178), t = w("cuatrocientos", 1); cae(a, w("cincuenta", 1), 1.2); cae(b, w("personas", 1)); sale(a, t - 0.2, 0.1); sale(b, t - 0.2, 0.1);
+        const n = G("0<i>m</i>", 204, 300), v = { x: 0 }; aparece(n, t - 0.05, 0.08); alBuscar((x) => { v.x = Math.min(400, Math.max(0, 400 * paso(x, t, 0.85, "power2.out"))); n.firstChild.data = String(Math.round(v.x / 10) * 10); }); cae(S("bajo tierra", 480, 160), w("bajo", 1) + 0.05);
+        [["m300", "−300"], ["m200", "−200"], ["m100", "−100"]].forEach(([p, h]) => { const e = pega(h + "<i>m</i>", p, 0, -46); e.style.visibility = "visible"; alBuscar((x) => { const y = donde(p, x)[1]; e.style.left = "690px"; e.style.opacity = y > 640 && y < 1500 ? 1 : 0; }); });
+        const l = pega("El lago", "lago", 0, 34); alBuscar(() => { l.style.left = "640px"; }); aparece(l, 3.45, 0.2);
+      } else if (MODO === "escala") {
+        const a = S("mina de sal", 838, 152), t1 = w("túneles", 1) - 0.25; cae(a, w("mina", 1)); const l = pega("El lago", "lago", 0, -118); alBuscar(() => { l.style.left = "76px"; }); aparece(l, 0.1, 0.2);
+        const m = cota("lago", "suelo", 400, 0.15, 0.8), c = pon('<div class="rotulo num">400<i>m</i></div>'); alBuscar((t) => { const q = m(t); c.style.left = q[0] - 262 + "px"; c.style.top = q[1] - 52 + "px"; }); aparece(c, 0.55, 0.2); [a, l, c].forEach((e) => sale(e, t1, 0.12)); tl.to(svg, { autoAlpha: 0, duration: 0.12 }, t1);
+        const n = G("1", 204, 330), u = G("piso", 478, 130); aparece(n, 2.62, 0.1); aparece(u, 2.62, 0.1); alBuscar((x) => { const p = Math.max(1, Math.min(8, Math.ceil(8 * Math.min(1, Math.max(0, (x - 2.35) / 2.15)) - 0.15))); n.firstChild.data = String(p); u.firstChild.data = p > 1 ? "pisos" : "piso"; });
+      } else if (MODO === "siete") {
+        const t = w("siete", 1); cuantos(7, t - 0.05, 0.1); cae(G("7 hombres", 204, 220), t + 0.35, 1.15); cae(S("buscan petróleo", 402, 128), w("petróleo", 1));
+      } else if (MODO === "broca") {
+        cae(S("Atascada", 906, 200), w("atasca", 1)); tiembla(w("atasca", 1), 0.8, 4); entra(pega("a 374<i>m</i>", "broca", 90, -70), 0.05, 0.2);
+      } else if (MODO === "ladea") {
+        cae(G("7:25", 204, 300), 0.12, 1.15); cae(S("de la mañana", 482, 128), 0.42, 1.15);
+      } else if (MODO === "hunde") {
+        const m = cota("pie", "cima", 96, w("cuarenta", 1) - 0.1, 0.5), r = pon('<div class="rotulo num" style="font-size:140px">45<i>m</i></div>'), t = w("desaparece", 1); alBuscar((x) => { const q = m(x); r.style.left = Math.min(q[0] + 26, 772) + "px"; r.style.top = q[1] - 80 + "px"; }); aparece(r, w("cuarenta", 1) + 0.1, 0.15); sale(r, t - 0.25, 0.12); tl.to(svg, { autoAlpha: 0, duration: 0.12 }, t - 0.25);
+        const g = G("Desaparece", 204, 206); cae(g, t, 1.2); cae(S("en 3 metros", 392, 160), w("tres", 2)); tiembla(t + 1.35, 1.1, 6);
+      } else if (MODO === "luces") {
+        const O = {{p:apaga}}; O.forEach((t, i) => { const e = pon(`<div class="vez num">${i + 1}</div>`); alBuscar((x) => { e.style.opacity = x >= t + 0.03 && x < (O[i + 1] || t + 0.46) ? 1 : 0; }); });   // cada número, hasta el apagón siguiente
+        cae(G("¡A salir!", 206, 250), w("salir", 1), 1.25);
+      } else if (MODO === "hondo") {
+        cae(G("Aquí no", 204, 190), w("no", 1) - 0.5, 1.2); cae(S("llega la señal", 374, 142), w("señal", 2) - 0.45);
+      } else if (MODO === "busca") {
+        cae(S("a buscarlos", 214, 176), w("buscarlos", 1));
+      } else if (MODO === "remolino") {
+        const n = G("0", 204, 330), t0 = (i) => 1.05 + 0.205 * i; aparece(n, 1.0, 0.06); tira(n, 11, t0); cae(S("barcazas", 500, 168), w("barcazas", 1));
+      } else if (MODO === "vacia") {
+        const n = G("0<i>horas</i>", 200, 280); aparece(n, 0.05, 0.08); alBuscar((x) => { const h = Math.min(3, Math.floor(3.02 * paso(x, 0.05, 0.75, "none"))); n.firstChild.data = String(h); n.lastChild.textContent = h === 1 ? "hora" : "horas"; });
+      } else if (MODO === "corchos") {
+        const a = G("2 días", 204, 260), b = S("después", 432, 170), t0 = (i) => 2.16 + 0.27 * i; cae(a, w("Dos", 1) + 0.1, 1.15); cae(b, w("después", 1)); sale(a, 1.98, 0.1); sale(b, 1.98, 0.1);
+        const n = G("0<i>de 11</i>", 204, 300); aparece(n, 2.1, 0.06); tira(n, 9, t0); cae(S("vuelven a salir", 482, 136), w("salir", 2));
+      }
+      fin();
+    })();
+  </script>
+</template>

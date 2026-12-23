@@ -58,6 +58,10 @@ cd canales/businessformen/videos/<vídeo>/proyecto && ../../../../../video/hf.sh
 - `montar.py` copia los MP4 de `salidas/…/<corto>/video/` a `assets/video/`. En la plantilla van con
   `<video id="…" class="clip" muted playsinline data-start="0" data-duration="{{DUR}}" data-track-index="1" src="assets/video/x.mp4">`:
   HyperFrames los sincroniza con la escena, cuadro a cuadro. El clip tiene que durar algo más que la escena.
+- **Una plancha que se mueve** (corto 46): `{{FOTO}}` en la plantilla es la imagen de la escena, o su vídeo si se pasa `clip="x"` en el `montaje.py`, con la misma
+  cámara y los mismos rótulos. Lo llevan `comun/foto.html` y `comun/gancho.html`. Los clips salen de `comun/corriente.py` (el agua, el barro o el humo de la plancha corren
+  de verdad: `recursos/corrientes.json`) y de `comun/tierra.py` (le caen paladas de tierra encima: `recursos/tierra.json`). Con `"primero": "gancho_0"` dejan además su primer cuadro
+  como imagen, para que el bucle acabe justo donde empieza el vídeo.
 - Así entran los vuelos en 3D de `video/relieve/` (ver su README): cada MP4 trae un JSON con dónde cae cada punto del mapa en
   cada cuadro, y la escena dibuja encima los rótulos, nítidos y pegados al terreno (`everest.html`, en el corto 24 de
   supervivencia). En `montaje.py`, `TRABAJO` es la carpeta de `salidas/` del corto, para leer ese JSON.

@@ -1,0 +1,67 @@
+<template>
+  <!-- La pregunta final, con la pala en las manos y la caja en el fondo de la fosa, y la vuelta al principio: la tierra de la pala cae, la cámara cae detrás y
+       lo que hay abajo es el primer fotograma del corto (gancho_0, con su título). Parámetros: detras, x, y (el centro de la caja en la plancha «pala», en
+       1080 × 1920), sale (de dónde cae la tierra), muestra [x, y] (un sitio con tierra: de ahí es la de los terrones), abre (segundos). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .lona, #{{ID}} .lona img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .arriba { background: linear-gradient(180deg, rgba(11, 10, 9, 0.66) 0%, rgba(11, 10, 9, 0.42) 36%, rgba(11, 10, 9, 0) 60%); }
+    #{{ID}} .tras { visibility: hidden; transform-origin: 0 0; }
+    #{{ID}} .trozo { position: absolute; left: 0; top: 0; opacity: 0; }
+    #{{ID}} .trozo i { position: absolute; inset: 0; background-image: url("assets/img/{{p:foto}}.jpg"); background-size: 1080px 1920px; }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 220px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 46px rgba(0, 0, 0, 0.9); visibility: hidden; transform-origin: 0 60%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 200px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    /* El título del gancho, igual que en comun/gancho.html. */
+    #{{ID}} .bloque-g { position: absolute; left: 76px; }
+    #{{ID}} .cifra { font: 800 300px/0.84 "Barlow Condensed", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 44px rgba(0, 0, 0, 0.75); }
+    #{{ID}} .cifra small { display: inline-block; font-size: 0.56em; line-height: 1; letter-spacing: 0; margin-bottom: 0.06em; }
+    #{{ID}} .linea { margin-top: 18px; font: 800 92px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; }
+    #{{ID}} .linea span { display: inline-block; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.16em 0; }
+    #{{ID}} .velo { opacity: 0.55; }
+    #{{ID}} .techo2 { background: linear-gradient(180deg, rgba(11, 10, 9, 0.82) 0%, rgba(11, 10, 9, 0.55) 22%, rgba(11, 10, 9, 0) 42%); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="lona cielo"><img src="assets/img/{{p:foto}}.jpg" alt="" /></div>
+      <div class="capa arriba"></div>
+      <div class="lona tras">
+        <img src="assets/img/{{p:detras}}.jpg" alt="" />
+        <div class="capa velo"></div>
+        <div class="capa techo2"></div>
+        <div class="bloque-g"><div class="cifra num"></div><div class="linea"><span></span></div></div>
+      </div>
+      <div class="trozos"></div>
+      <div class="textos"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const G0 = {{p:gancho}}, X = {{p:x}}, Y = {{p:y}}, [SX, SY] = {{p:sale}}, [MX, MY] = {{p:muestra}}, ABRE = {{p:abre}}, tA = DUR - ABRE, K0 = {{p:cabe}};
+      const pon = (html, donde = ".textos") => { const d = document.createElement("div"); d.innerHTML = html.trim(); const e = d.firstChild; $(donde).appendChild(e); return e; };
+      const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      let sem = 11; const azar = () => { sem = (sem * 16807) % 2147483647; return sem / 2147483647; };
+      $(".cifra").style.fontSize = G0.tam + "px"; $(".cifra").innerHTML = G0.cifra; $(".linea span").textContent = G0.linea; $(".linea").style.fontSize = G0.tam_linea + "px"; $(".bloque-g").style.top = G0.y + "px";
+      if (G0.interlinea) $(".cifra").style.lineHeight = G0.interlinea;
+      // Los terrones: trozos de la propia tierra de la plancha, con el borde roto; caen de la pala a la caja y, como se alejan, encogen.
+      const trozos = Array.from({ length: 64 }, () => { const s = 24 + 150 * azar() ** 2.4, n = 9, e = pon(`<div class="trozo" style="width:${s}px;height:${s * (0.7 + 0.4 * azar())}px;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.55))"><i style="background-position:${-(MX + 200 * (azar() - 0.5))}px ${-(MY + 140 * (azar() - 0.5))}px;clip-path:polygon(${Array.from({ length: n }, (_, i) => { const a = (i / n) * 2 * Math.PI, r = 34 + 15 * azar(); return `${50 + r * Math.cos(a)}% ${50 + r * Math.sin(a)}%`; }).join(",")})"></i></div>`, ".trozos"); return { e, s, x: SX + 330 * (azar() - 0.5), y: SY + 90 * (azar() - 0.5), a: 2 * Math.PI * azar(), d: 150 * azar(), g: 500 * (azar() - 0.5), t: 0.10 * azar(), v: 0.36 + 0.10 * azar() }; });
+      const M0 = 1 / K0;      // a qué escala cabe el gancho en la caja del fondo
+      alBuscar((t) => {
+        const u = paso(t, tA + 0.06, ABRE - 0.09, "power3.in"), z0 = 1 + 0.05 * paso(t, 0, DUR - ABRE, "none"), z = z0 * Math.exp(Math.log(K0) * u), s = $(".cielo img");
+        // La cámara cae hacia la caja: el punto (X, Y) va al centro mientras crece.
+        const px = X + (540 - X) * u, py = Y + (960 - Y) * u; s.style.transformOrigin = "0 0"; s.style.transform = `translate(${px - X * z}px, ${py - Y * z}px) scale(${z})`;
+        const m = M0 * z, on = t >= tA + 0.06, k = $(".tras"); k.style.visibility = on ? "visible" : "hidden"; k.style.opacity = paso(t, tA + 0.20, 0.24, "power1.inOut");
+        k.style.transform = u > 0.999 ? "none" : `translate(${px - 540 * m}px, ${py - 960 * m}px) scale(${m})`;
+        trozos.forEach((q) => { const v = (t - tA - q.t + 0.16) / q.v, h = v > 0 && v < 1; q.e.style.opacity = h ? Math.min(1, v * 9) : 0; if (!h) return; const c = 1 / (1 + 3.2 * v * v), x = px + (q.x - X + Math.cos(q.a) * q.d * v) * c, y = py + (q.y - Y + Math.sin(q.a) * q.d * v) * c; q.e.style.transform = `translate(${x - q.s / 2}px, ${y - q.s / 2}px) rotate(${q.g * v}deg) scale(${1.25 * c * (1 + 0.8 * u)})`; });
+        $(".textos").style.opacity = 1 - paso(t, tA + 0.06, 0.2); $(".arriba").style.opacity = 1 - paso(t, tA, 0.25);
+      });
+      const uno = [pon('<div class="grande" style="top:206px;font-size:176px">Si fueras</div>'), pon('<div class="grande" style="top:368px;font-size:164px">su ayudante…</div>')], tp = w("lo", 9);
+      cae(uno[0], w("fueras", 1), 1.2); cae(uno[1], w("ayudante", 1), 1.2); uno.forEach((e) => sale(e, tp - 0.16, 0.12));
+      cae(pon('<div class="grande" style="top:206px;font-size:180px">¿Lo habrías</div>'), w("habrías", 1), 1.2);
+      cae(pon('<div class="sello" style="top:372px;font-size:172px">vuelto a</div>'), w("vuelto", 1), 1.2);
+      cae(pon('<div class="sello" style="top:558px;font-size:216px;padding-bottom:0.04em">enterrar?</div>'), w("enterrar", 1), 1.3);
+      fin();
+    })();
+  </script>
+</template>

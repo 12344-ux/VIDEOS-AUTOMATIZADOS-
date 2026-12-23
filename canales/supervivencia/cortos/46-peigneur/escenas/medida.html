@@ -1,0 +1,36 @@
+<template>
+  <!-- El agujero, a la medida de algo que todo el mundo tiene en la cabeza: una pizza de 36 centímetros, con su cota de lado a lado.
+       Parámetros: foto, y (la altura del centro de la pizza), x0 y x1 (sus dos bordes), en 1080 × 1920. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .foto { transform-origin: 50% {{p:y}}px; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.6) 0%, rgba(11, 10, 9, 0.3) 20%, rgba(11, 10, 9, 0) 34%); }
+    #{{ID}} .cota { fill: none; stroke: #ff5e1a; stroke-width: 12; stroke-linecap: round; filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.85)); }
+    #{{ID}} .mide { position: absolute; left: 0; width: 1080px; text-align: center; font: 800 200px/1 "Barlow Condensed", sans-serif; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.95), 0 0 10px rgba(0, 0, 0, 0.7); visibility: hidden; }
+    #{{ID}} .mide i { font-style: normal; font-size: 0.6em; margin-left: 0.12em; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 176px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+      <div class="capa techo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><path class="cota l" /><path class="cota a" /><path class="cota b" /></svg>
+      <div class="mide num" style="top:{{p:y}}px">36<i>cm</i></div>
+      <div class="sello" style="top:206px">Una pizza</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const Y = {{p:y}}, X0 = {{p:x0}}, X1 = {{p:x1}}, foto = $(".foto"), q = (c, d) => $(".cota." + c).setAttribute("d", d);
+      alBuscar((t) => {
+        const z = 1 + 0.06 * paso(t, 0, DUR, "none"), u = paso(t, 0.02, 0.4, "power3.out"), m = (X0 + X1) / 2, h = ((X1 - X0) / 2) * z * u, c = 540 + (m - 540) * z; foto.style.transform = `scale(${z})`;
+        q("l", `M${c - h},${Y}L${c + h},${Y}`); q("a", `M${c - h},${Y - 44}L${c - h},${Y + 44}`); q("b", `M${c + h},${Y - 44}L${c + h},${Y + 44}`);
+      });
+      aparece($(".mide"), 0.2, 0.15); gsap.set($(".mide"), { y: 24 });
+      tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.35 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, w("pizza", 1) - 0.12);
+      fin();
+    })();
+  </script>
+</template>

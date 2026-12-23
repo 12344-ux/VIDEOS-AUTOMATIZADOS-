@@ -2,6 +2,7 @@
   <!-- Plantilla común del canal: el gancho (el final contado en el fotograma 0) y la vuelta al principio para el bucle.
        Parámetros (conf): foto, camara [escala1, x1, y1] (desde escala 1), cifra (admite <br> y, delante, <small>A este hombre</small><br>, la línea
        pequeña de la serie de los cortos 32 a 35), tam (px de la cifra), interlinea, y, late (ancla: el bloque naranja da un golpe con su palabra),
+       sombra (su opacidad: el título va en medio de la imagen, con una sombra redonda detrás y sin oscurecer lo de arriba),
        unidad, linea (vacía: sin ella), nieve {n, vx, vy, alfa} (ventisca.js), modo y:
          inicio  todo a la vista en el fotograma 0; sonda {en, prof} (opcional: la profundidad baja de 0 a prof metros)
          vuelta  la imagen y los textos vuelven (en_cifra, en_linea) y el último fotograma es el primero del vídeo
@@ -13,6 +14,7 @@
     /* Sin subtítulos encima, el velo de abajo puede ser más leve: que se vea quién está en la imagen. */
     #{{ID}} .velo { opacity: 0.55; }
     #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.82) 0%, rgba(11, 10, 9, 0.55) 22%, rgba(11, 10, 9, 0) 42%); }
+    #{{ID}} .sombra { display: none; }
     #{{ID}} .bloque-g { position: absolute; left: 76px; top: 290px; }
     #{{ID}} .cifra { font: 800 300px/0.84 "Barlow Condensed", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap;
       text-shadow: 0 6px 44px rgba(0, 0, 0, 0.75); }
@@ -33,9 +35,10 @@
   <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
     <div id="{{ID}}" class="esc">
       <div class="capa vista">
-        <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+        {{FOTO}}
         <div class="capa velo"></div>
         <div class="capa techo"></div>
+        <div class="capa sombra"></div>
         <div class="bloque-g">
           <div class="cifra num"><span class="g"></span><span class="u"></span></div>
           <div class="linea"><span></span></div>
@@ -53,6 +56,7 @@
       // cifra admite <br> (unas palabras en dos renglones, «Dado por<br>muerto») y tam, su tamaño en px (300 por defecto).
       if (C.tam) $(".cifra").style.fontSize = C.tam + "px";
       if (C.interlinea) $(".cifra").style.lineHeight = C.interlinea;   // 0,84 por defecto; con una tilde en el segundo renglón, 0,98, y si la cifra abre con «¿», 0,99 (si no, la caja naranja le corta la base)
+      if (C.sombra) { const y = (C.y || 290) + 250; $(".techo").style.display = "none"; $(".sombra").style.cssText = `display:block;opacity:${C.sombra};background:radial-gradient(ellipse 760px 430px at 46% ${y}px, rgba(11,10,9,1) 0%, rgba(11,10,9,0.86) 45%, rgba(11,10,9,0.4) 75%, rgba(11,10,9,0) 100%)`; }
       if (C.y) $(".bloque-g").style.top = C.y + "px";   // más arriba (290 por defecto) si la imagen deja ahí el sitio
       $(".cifra .g")[String(C.cifra).includes("<br>") ? "innerHTML" : "textContent"] = C.cifra;
       $(".cifra .u").textContent = C.unidad || "";

@@ -1,0 +1,132 @@
+{
+ "_nota": "Planchas de FLUX.3 (imagen/generar.py). La fosa por dentro, las capas, el hundimiento y el salto son 3D: ver fosa.py. De Joseph Burrus, nunca la cara ni el cuerpo; lo último que se ve es la cadena que se quitó.",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 4301,
+   "prompt": "Seen straight from above at night: a deep rectangular pit dug in brown earth, at its bottom one long transparent plastic box like a coffin with thin metal edges, inside the box lies one man in a white tuxedo wrapped crosswise in thick steel chains, his two hands in steel handcuffs on his chest with both thumbs up, a thick layer of loose brown earth covers the whole upper third of the box so that his head is not visible, white floodlight from the side, grass at the left and right edges, the hands in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "caja",
+   "semilla": 4302,
+   "prompt": "Daylight in a simple backyard: one empty long transparent plastic box like a coffin, clear plexiglass panels with thin metal edges and small screws, stands on green grass, nobody in the image, seen from the side and slightly from above, the box in the upper half of the frame, a wooden fence behind, one single scene, vertical composition"
+  },
+  {
+   "nombre": "parque",
+   "semilla": 4303,
+   "prompt": "A small amusement park at night on Halloween in the year 1990: strings of warm colored light bulbs, one small Ferris wheel, many glowing carved pumpkins on hay bales in the foreground, a few families with children in simple costumes seen from behind walk toward the lights, no signs, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "mago",
+   "semilla": 4304,
+   "prompt": "Night, outdoors: one man in a white tuxedo with short dark brown hair, seen from behind, stands with both arms spread wide, one long steel chain hangs from his right hand, in front of him a crowd of people as dark blurred silhouettes, bright white floodlights from both sides, light smoke, no faces visible, the man large in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "adicto",
+   "semilla": 4305,
+   "prompt": "Dawn in a dark poor bedroom: one man with short dark brown hair and a grey T-shirt sits on the edge of an unmade bed, seen from behind, his head bowed, weak blue light through a window with half closed blinds, only one person in the whole image, his back to the camera, no face visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "centro",
+   "semilla": 4306,
+   "prompt": "A plain community room with warm evening light: ten people of different ages sit on folding chairs in a circle, all seen from behind or as soft silhouettes against the light of a big window, one of them lays a hand on the shoulder of the person beside him, no faces visible, a wide wooden floor in the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "caja_noche",
+   "semilla": 4307,
+   "prompt": "Night on a small outdoor wooden stage: one long empty transparent plastic box like a coffin with thin metal edges and an open lid stands on two trestles, thick steel chains and one pair of handcuffs hang over its edge, one cold white spotlight from above, light smoke, black background, nobody in the image, the box in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "houdini",
+   "semilla": 4308,
+   "prompt": "The year 1912: one strong short man with dark hair and a white shirt, wrapped in heavy iron chains with padlocks, seen from behind, stands on the iron railing of a bridge high above a grey river, on both sides a crowd of men in dark coats and bowler hats seen from behind, no faces visible, the man in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "tierra",
+   "semilla": 4309,
+   "prompt": "Daylight on a green field with tall fir trees: one man with short dark brown hair, his white shirt and trousers covered with brown earth, stands up out of a fresh pit in the ground and raises both arms high in triumph, seen from behind, in front of him far away a small blurred crowd, no faces visible, the man in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "camion",
+   "semilla": 4310,
+   "prompt": "Night under white floodlights: one big cement mixer truck with a plain grey round drum stands at the edge of a rectangular pit in brown earth, thick wet grey concrete flows down its long steel chute into the pit, two men in jeans with shovels seen from behind stand beside it, no letters on the truck, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "grieta",
+   "semilla": 4311,
+   "prompt": "Close-up on a wooden workbench under a warm lamp: the corner of one transparent plexiglass box is broken, one big triangular piece of clear plastic has fallen off and lies on the wood beside it, long white cracks run through the clear plastic, nobody in the image, the broken corner large in the upper half of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "pegamento",
+   "semilla": 4312,
+   "prompt": "Close-up on a wooden workbench under a warm lamp: one hand of a man presses a small plain white tube without any label and draws a line of clear glue along the cracked edge of a transparent plexiglass panel, only one hand in the whole image, no face visible, the hand and the tube large in the upper half of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "nina",
+   "semilla": 4313,
+   "prompt": "Halloween night in the year 1990 at a small amusement park: one little girl of eight years with a brown ponytail and a simple purple dress with a short black cape, seen from behind, holds the hand of her mother who wears a long brown coat, both look at a place in the ground lit by white floodlights far in front of them, exactly two people in the whole image, no faces visible, both in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "esposas",
+   "semilla": 4314,
+   "prompt": "Close-up in front of a dark background: two hands of a man in white tuxedo sleeves held out side by side, one pair of shiny steel handcuffs closed around both wrists, cold white side light, exactly two hands in the whole image, no face visible, the hands large in the upper half of the frame, below only darkness, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cadenas",
+   "semilla": 4315,
+   "prompt": "The back of one man in a white tuxedo wrapped crosswise several times in thick heavy steel chains with one big steel padlock in the middle, short dark brown hair, seen from directly behind from the waist up, two hands of helpers in dark sleeves pull the chain tight from the left and from the right, night, white floodlight, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "mano",
+   "semilla": 4316,
+   "prompt": "Seen straight from above at night: a transparent plastic lid covered with loose brown earth and small stones, only in the middle a clear gap in the earth, and through it one closed fist in a white sleeve with a steel handcuff around the wrist pushes against the plastic from below, cold white floodlight, no face visible, the fist large in the upper half of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cadena",
+   "semilla": 4317,
+   "prompt": "Close-up at night: one hand in a white tuxedo sleeve with a steel handcuff around the wrist holds up a loose heavy steel chain above the edge of an open transparent plastic box, brown earth walls around, white floodlight from above, only one hand in the whole image, no face visible, the hand and the chain large in the upper half of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "salir",
+   "semilla": 4318,
+   "prompt": "View from the bottom of a deep narrow rectangular pit straight up at night: four walls of brown earth, above them a rectangle of dark blue night sky with bright white floodlights, at the edge the black silhouettes of three men look down, and one of them stretches his open hand far down toward the viewer, no faces visible, the hand in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "hijos",
+   "semilla": 4319,
+   "prompt": "Night at a small amusement park: exactly two boys standing side by side, seen from behind: on the left one taller boy of thirteen years with brown hair and a denim jacket, on the right one smaller boy of ten years with brown hair and a red jacket, they look at a place in the ground lit by white floodlights some meters in front of them, colored light bulbs far away, exactly two people in the whole image, no faces visible, full body in the middle distance, one single scene, vertical composition"
+  },
+  {
+   "nombre": "pulgares",
+   "semilla": 4320,
+   "prompt": "Seen straight from above through a clear transparent plastic lid with a few crumbs of brown earth on it: two hands of a man in white tuxedo sleeves joined by steel handcuffs, both hands closed with both thumbs up, below them a white jacket with a thick steel chain across, white floodlight, exactly two hands in the whole image, no face visible, the hands very large in the upper half of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "camion_va",
+   "semilla": 4321,
+   "prompt": "Night: one big cement mixer truck with a plain grey round drum seen from behind drives away on a dirt road, two red tail lights, dust in the light, in the foreground in the ground one rectangle of smooth fresh wet grey concrete framed by brown earth and grass, white floodlight from the left, no letters on the truck, nobody in the image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cavan",
+   "semilla": 4322,
+   "prompt": "Night under white floodlights: six men in jeans and dark jackets, all seen from behind, dig desperately with shovels in a wide pit in brown earth, earth and dust fly through the air, no faces visible, the men in the middle distance, brown earth in the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "silencio",
+   "semilla": 4323,
+   "prompt": "Dawn on wet green grass beside a dark hole in the ground: one white bow tie and one long heavy steel chain lie on the grass in soft blue light, behind them two shovels stand in a heap of brown earth, far behind the switched off light bulbs of a small amusement park, nobody in the image, the chain and the bow tie in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "pala",
+   "semilla": 4324,
+   "prompt": "First person view at night: my own two hands in brown leather work gloves hold a long wooden shovel full of loose brown earth above a deep rectangular pit, far below at the bottom of the pit lies one long transparent plastic box lit by white light, brown earth walls, exactly two hands in the whole image, no face visible, the shovel and the pit in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "libreta",
+   "semilla": 4325,
+   "prompt": "Seen straight from above on a dark wooden table under a warm lamp: one open notebook with two completely blank pages of plain cream paper that fills almost the whole picture, one yellow pencil lies below it, nothing written on the paper, nobody in the image, one single scene, vertical composition"
+  }
+ ],
+ "cercas": []
+}

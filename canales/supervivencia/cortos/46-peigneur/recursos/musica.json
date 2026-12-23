@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Son la 1 y la 2 de un lote de cuatro (con las del corto 47).",
+ "semilla": 421,
+ "candidatas": [
+  "documentary music, solo piano and high strings, calm water that hides something enormous, slow dread, repeating piano pattern, suspense, steady and continuous, no drums, 72 bpm",
+  "documentary music, solo piano and high strings, a race against rising water, restless repeating piano ostinato, tense and hopeful, steady and continuous, no drums, 88 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 92.6,
+  "entrada": 0,
+  "recorte": 1.5,
+  "comprimir": 3,
+  "umbral": -34,
+  "inicio": 0.1,
+  "_por_que": "La 2 del lote: 2 % bajo 150 Hz y el 81 % entre 400 y 3.000 Hz; pareja (3 dB entre tramos). Vuelta de 25,34 s, donde más se parece a sí misma. La 1 repite un pulso muy corto."
+ }
+}

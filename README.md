@@ -44,7 +44,8 @@ quitó su propio apéndice, 1961, 88 s), «Lo salvó un calabozo» (Ludger Sylba
 Y otros cuatro con el mismo arranque (36 a 39): «Se lo tragó una ballena» (Michael Packard, Cape Cod, 2021, 83 s), «El Fusilado» (Wenceslao Moguel, Yucatán, 1915, 82 s), «Saltó sin
 paracaídas» (Nicholas Alkemade, 1944, 88 s: dura lo mismo que su caída) y «No lo mató el Niágara» (Bobby Leach, 1911, 87 s). Y dos más para confirmarlo, uno con
 «A este hombre…» y otro con «A esta gente…» (cortos 40 y 41): «Se le resbaló un destornillador» (Louis Slotin y el «núcleo del demonio», Los Álamos, 1946, 88 s) y «Se le voló el techo»
-(el vuelo 243 de Aloha, Hawái, 1988, 88 s).
+(el vuelo 243 de Aloha, Hawái, 1988, 88 s). Con ellos, la segunda pareja (46 y 47): «Se le vació un lago encima» (el lago Peigneur, Luisiana, 1980, 90 s), contada desde la mina,
+y «Lo enterraron vivo… y lo pidió él» (el mago Joe Burrus, Fresno, 1990, 89 s).
 
 **Un tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`): casos reales que nadie ha explicado, como
 expedientes numerados, con su marca (negro, blanco frío y el verde de una pantalla de radar), la voz M5 y el visor en cada
@@ -207,14 +208,15 @@ video/renderizar_canvas.mjs escena HTML animada → MP4
 video/plantilla_titulo.html plantilla de título animado
 video/relieve/              vuelos en 3D sobre el relieve real de cualquier sitio (Copernicus DEM), dibujados en la CPU
 video/maqueta/              maquetas en 3D a escala, dibujadas en la CPU: una cueva por dentro (cueva.c), las Torres Gemelas (torres.c), lugares reales con su relieve y, si hace falta,
-                            su volcán en erupción (paisaje.c), un hombre en el cielo, con mil globos o cayendo de un avión en llamas (globos.c), un Boeing 737 con su cabina (avion.c)
-                            y un experimento de mesa con la luz de una foto: caminos de luz, metales y enfoque (nucleo.c)
+                            su volcán en erupción (paisaje.c), un hombre en el cielo, con mil globos o cayendo de un avión en llamas (globos.c), un Boeing 737 con su cabina (avion.c),
+                            un experimento de mesa con la luz de una foto: caminos de luz, metales y enfoque (nucleo.c), un lago que se vacía por un remolino (lago.c), la mina de sal de debajo,
+                            con su barro, su ascensor y sus apagones (mina.c), y una fosa por dentro, sus capas de tierra y cemento y cuánto pesan (fosa.c)
 estilos/                    las tres pruebas de estilo en HyperFrames y su preparar.sh
 videos/anticitera/          el primer vídeo: guion, prompts, preparar-apertura.sh y la apertura en HyperFrames
 canales/businessformen/     el primer canal: marca, kit de montaje (montar.py, también para los demás canales), vídeos y cortos
 canales/geografia/          canal de prueba de geografía: marca, kit de mapas (geo.py) y cortos
 canales/supervivencia/      canal de prueba de historias reales de supervivencia: marca, reglas de sonido y cortos
-                            (con sus plantillas comunes en cortos/comun/)
+                            (con sus plantillas comunes en cortos/comun/, donde también están corriente.py, que mueve el agua de una plancha, y tierra.py, que le echa paladas encima)
 canales/RETENCION.md        cómo se escribe y se monta un corto para que se vea entero
 canales/preparar-corto.sh   fuentes, texturas, voz, música e imágenes de un corto de cualquier canal
 canales/revisar-corto.py    mientras se monta: escenas y anclas, ancho de los rótulos, hoja de fotogramas (con imágenes provisionales), check al final de cada escena y cortes

@@ -1,12 +1,12 @@
 """
-Maquetas en 3D dibujadas en la CPU con un trazador de rayos propio (cueva.c, torres.c, paisaje.c, globos.c, avion.c y nucleo.c): un MP4 por plano y, para cada cuadro, dónde
+Maquetas en 3D dibujadas en la CPU con un trazador de rayos propio (cueva.c, torres.c, paisaje.c, globos.c, avion.c, nucleo.c, lago.c, mina.c y fosa.c): un MP4 por plano y, para cada cuadro, dónde
 cae en pantalla cada punto con nombre (así los rótulos de la composición siguen a la maqueta).
 
   python3 video/maqueta/maqueta.py planos.json --foto baja 0 1.4 --escala 0.35 -o pruebas/       (PNG sueltos)
   python3 video/maqueta/maqueta.py planos.json --video busca baja --escala 0.75 -o salidas/…     (un MP4 y un JSON por plano)
   python3 video/maqueta/maqueta.py planos.json --mueve busca -o salidas/…                        (solo dónde caen los puntos: al cambiar uno de sitio, sin volver a dibujar)
 
-planos.json: {"motor": "cueva", "datos": "carpeta con lo que lee el motor (paisaje, nucleo y avion)", "puntos": {"boca": [x, y, z], …},
+planos.json: {"motor": "cueva", "datos": "carpeta con lo que lee el motor (paisaje, nucleo, avion y lago)", "puntos": {"boca": [x, y, z], …},
               "planos": {"baja": {"dur": 3, "camara": [{"t": 0, "c": [x, y, z], "d": 20, "az": -12, "el": 8, "fov": 30}, …],
                                   "pistas": {"u": [[0, 1.2], [2.5, 6, "entra"]], "lampara": 1}}}}
 La cámara mira a c desde d metros, girada az grados (positivo, desde la derecha) y levantada el grados; pasa por sus claves sin

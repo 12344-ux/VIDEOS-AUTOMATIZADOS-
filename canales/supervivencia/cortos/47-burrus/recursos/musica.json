@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Son la 3 y la 4 de un lote de cuatro (con las del corto 46).",
+ "semilla": 421,
+ "candidatas": [
+  "documentary music, solo piano and high strings, an old music box at night, a magic show with a dark ending, melancholic slow waltz, steady and continuous, no drums, 70 bpm",
+  "documentary music, solo piano and high strings, solemn and intimate, fate closing in, sorrow, restrained, repeating piano notes, steady and continuous, no drums, 66 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 91.6,
+  "entrada": 0,
+  "recorte": 2.04,
+  "comprimir": 3,
+  "umbral": -36,
+  "inicio": 3.0,
+  "_por_que": "La 4 del lote: 0 % bajo 150 Hz. Vuelta de 21,90 s: seis compases justos de 3,65 s (parecido 1,34, el mejor del lote). La 3 se va apagando (−22 a −34 dB). «inicio»: los tres primeros segundos van 7 dB más bajos."
+ }
+}

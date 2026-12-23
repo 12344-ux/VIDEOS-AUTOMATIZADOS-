@@ -46,6 +46,7 @@ En las plantillas de escena:
   {{ANCHO}}, {{ALTO}} el lienzo (1920 × 1080, o 1080 × 1920 en un corto)
   {{DUR}}           su duración; {{T0}}, su comienzo en el vídeo
   {{p:clave}}       un parámetro (JSON si no es texto)
+  {{FOTO}}          la imagen de la escena (foto=…) o, si se pasa clip=…, ese vídeo en su sitio, con la misma cámara
   /*MARCA*/         el CSS de la marca (fuentes, colores, clases comunes), dentro de <style>
   /*CORTO*/         el CSS común de los cortos verticales (kit/corto.css): zona segura y tamaños para el móvil
   Una plantilla que no está en escenas/ se busca en la carpeta comun/ de al lado (cortos/comun/: golpe rojo, foto…).
@@ -225,6 +226,11 @@ def plantilla(v, nombre, ext='.html'):
     raise SystemExit(f'{v.id}: no está la plantilla «{nombre}» (ni en escenas/ ni en ../comun/)')
 
 
+FOTO = '<img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />'
+FOTO_VIVA = ('<div class="foto"><video id="{{ID}}-clip" class="clip" style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover" muted playsinline '
+             'src="assets/video/{{p:clip}}.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video></div>')
+
+
 def comp_escena(v, e, marca_css, ayuda_js):
     fuente = plantilla(v, e['plantilla'])
     dur = r3(e['hasta'] - e['desde'])
@@ -240,6 +246,8 @@ def comp_escena(v, e, marca_css, ayuda_js):
     s = s.replace('/*W*/', json.dumps(v.mapa(), ensure_ascii=False, separators=(',', ':')))
     s = s.replace('/*L*/', json.dumps([[limpia(q['texto']), r3(v.voz0 + q['inicio']), r3(v.voz0 + q['fin'])] for q in v.palabras],
                                       ensure_ascii=False, separators=(',', ':')))
+    if '{{FOTO}}' in s:
+        s = s.replace('{{FOTO}}', FOTO_VIVA if e['p'].get('clip') else FOTO)
     s = re.sub(r'\{\{p:(\w+)\}\}', parametro, s)
     s = s.replace('{{ID}}', e['id']).replace('{{DUR}}', f'{dur:.3f}').replace('{{T0}}', f'{e["desde"]:.3f}')
     s = s.replace('{{ANCHO}}', str(v.ancho)).replace('{{ALTO}}', str(v.alto))
