@@ -39,7 +39,7 @@ escena('s12', 'reloj', w('El juicio', mas=-0.12), foto='juicio')
 
 # 23–42 s. EL PELOTÓN.
 escena('s13', 'grupos', w('Los fusilan', mas=-0.12), foto='pared')
-escena('s14', 'foto', w('Se encomienda', mas=-0.12), foto='peloton', conf=dict(camara=[1.0, 1.16, 0, 0], origen='50% 46%', destellos=[DESCARGA - w('Se encomienda', mas=-0.12)], temblores=[DESCARGA - w('Se encomienda', mas=-0.12), DESCARGA - w('Se encomienda', mas=-0.12) + 0.22]))
+escena('s14', 'foto', w('Se encomienda', mas=-0.12), foto='peloton', conf=dict(camara=[1.04, 1.32, 0, 0], origen='50% 30%', destellos=[DESCARGA - w('Se encomienda', mas=-0.12)], temblores=[DESCARGA - w('Se encomienda', mas=-0.12), DESCARGA - w('Se encomienda', mas=-0.12) + 0.22]))
 escena('s15', 'cae', w('Las balas', mas=-0.10), foto='peloton')
 escena('s16', 'pared', w('Unos', mas=-0.10), foto='pared')
 escena('s17', 'vivo', w('Pero sigue', mas=-0.12), foto='noche')
