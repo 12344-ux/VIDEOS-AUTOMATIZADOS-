@@ -34,7 +34,7 @@ escena('s04', 'ficha', w('Y cuando', mas=-0.12), fondo='silueta', conf=dict(cab=
 # 10,6–25 s. TRES HOMBRES. LA GRIETA.
 escena('s05', 'foto', w('Antártida', mas=-0.12), foto='equipo', conf=dict(camara=[1.0, 1.08, 0, 0], techo=True, suave=0.9, textos=[dict(html='1912', clase='grande', x=70, y=196, tam=320, en=0.1, modo='grande'), dict(html='Antártida', clase='sello', x=76, y=478, tam=130, en=0.05, modo='sello')]))
 escena('s06', 'foto', EQUIPO, foto='equipo', conf=dict(camara=[1.34, 1.5, 0, 30], suave=0.9, techo=True))
-clip('s07', PUENTE, 'puente', textos=[dict(html='La nieve<br>la tapa', clase='golpe', x=76, y=206, tam=130, en=['grieta', 1, 0.0])], suave=0.9)
+clip('s07', PUENTE, 'puente', textos=[dict(html='La nieve<br>la tapa', clase='golpe', x=76, y=206, tam=130, en=['Cruza', 1, 0.05])], suave=0.9)
 escena('s08', 'foto', w('Mira', mas=-0.12), foto='ninnis', conf=dict(camara=[1.12, 1.3, 0, 0], suave=0.9))
 escena('s09', 'foto', w('ya no está', mas=-0.03), foto='ninnis_vacia', conf=dict(camara=[1.3, 1.36, 0, 0], suave=0.9))
 escena('s10', 'foto', w('Se lo tragó', mas=-0.12), foto='hueco', conf=dict(camara=[1.0, 1.5, 0, 0], suave=0.9))

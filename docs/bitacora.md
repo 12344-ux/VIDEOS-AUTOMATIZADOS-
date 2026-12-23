@@ -2537,6 +2537,17 @@ manda es FLUX: 86 planchas (12 repetidas), a unos 95–120 s cada una con la má
 - **`previo()` y `salida()`** (`video/maqueta/base.h`): un rayo por cada 8 × 8 píxeles mira antes hasta dónde está libre el camino, y los demás empiezan ahí. En la grieta, un 30 % menos por fotograma.
 - **`cortos/comun/clip.html`:** cualquier plano de una maqueta con sus rótulos, sitios, anillos, cotas y tachones, todo desde `montaje.py` (antes, una plantilla por corto).
 
+### 15. El corto 42: «Le desapareció su país» (Serguéi Krikaliov, estación Mir, 1991–1992)
+
+- 86 s, voz M2. Datos de Russian Space Web, Inverse, HistoryNet, The New European y Wikipedia; lo que cambia, en su `PUBLICACION.md`. Para publicar el 25 de diciembre: 35 años de la noche en que se arrió la bandera.
+- **El hilo:** un secreto tachado a los 7 segundos («podía bajar cuando quisiera») y contestado al 74 %. Casi todos los vídeos lo cuentan como un «abandonado»; siempre tuvo una nave acoplada para volver. Lo que no había era relevo.
+- **Las quince repúblicas,** encendidas sobre la Tierra de la NASA y apagadas una a una en su fecha, mientras en el rincón suben los días y el país encoge (`encima()`).
+- **Lo que encontró la revisión:** una marca del auricular que parecía media esvástica y las letras inventadas de tres planchas (borradas, `recortes.py`); la silueta de la ventana, con un hueco en el hombro (a mano); la
+  bandera, tan pequeña que no se entendía qué bajaba, y el titular del periódico, que la cuerda no tapaba.
+- **Una pausa que hacía falta:** «no es para él» iba pegado a la frase siguiente. 0,8 s de silencio (`voz/pausas.py`) y se entiende.
+- **Render y entrega:** 4 min 23 s de render, con FLUX en pausa, y 1 min 17 s de entrega y revisión, en una máquina la mitad de rápida que la de la segunda tanda. 2.575 fotogramas, 85,84 s, 80 MB; −14,5 LUFS, LRA 1,8,
+  pico −1,8 dBTP, sin avisos; el bucle, 2 de 255 de mediana. A ciegas, las 39 frases, con un parecido medio de 1,00.
+
 ## Siguiente paso
 
 - **La prueba «A este hombre…»** (supervivencia, cortos 32 a 39 y 42 a 45, 23-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien»): Marcos Rodríguez
