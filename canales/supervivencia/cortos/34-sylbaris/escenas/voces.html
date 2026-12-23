@@ -1,0 +1,31 @@
+<template>
+  <!-- Grita, y nadie le contesta: su voz sale del calabozo en ondas que se apagan entre las ruinas. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .foto { filter: brightness(0.62) saturate(0.7); }
+    #{{ID}} .onda { fill: none; stroke: #ff5e1a; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.7) 0%, rgba(11, 10, 9, 0.4) 20%, rgba(11, 10, 9, 0) 38%); }
+    #{{ID}} .grande { position: absolute; left: 76px; top: 204px; font: 800 230px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); transform-origin: 0 60%; }
+    #{{ID}} .nadie { color: #a9a294; font-size: 190px; top: 420px; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa cam"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><svg class="mapa" viewBox="0 0 1080 1920"></svg></div>
+      <div class="capa velo"></div><div class="capa techo"></div>
+      <div class="grande grita">Grita</div><div class="grande nadie">Nadie</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const C = {{p:centro}}, svg = $("svg"), t0 = w("Grita", 1), on = [];
+      for (let i = 0; i < 5; i++) { const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("class", "onda"); c.setAttribute("cx", C[0]); c.setAttribute("cy", C[1]); c.setAttribute("r", 0); svg.appendChild(c); on.push(c); }
+      alBuscar((t) => on.forEach((c, i) => { const u = Math.min(1, Math.max(0, (t - t0 - 0.05 - i * 0.17) / 1.5)); c.setAttribute("r", (30 + 760 * u).toFixed(1)); c.setAttribute("stroke-width", (15 * (1 - u) + 1).toFixed(1)); c.style.opacity = u > 0 ? ((1 - u) * (1 - u) * (1 - i * 0.13)).toFixed(3) : 0; }));
+      tl.fromTo($(".cam"), { scale: 1.0, transformOrigin: `${C[0]}px ${C[1]}px` }, { scale: 1.1, duration: DUR, ease: "none" }, 0);
+      tl.fromTo($(".grita"), { autoAlpha: 0, scale: 1.4 }, { autoAlpha: 1, scale: 1, duration: 0.16, ease: "power4.in" }, t0 - 0.08); tl.to($(".grita"), { opacity: 0.25, duration: 0.5 }, w("nadie", 1) - 0.15);
+      aparece($(".nadie"), w("nadie", 1) - 0.05, 0.35);
+      fin();
+    })();
+  </script>
+</template>

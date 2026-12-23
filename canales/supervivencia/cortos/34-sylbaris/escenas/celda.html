@@ -1,0 +1,101 @@
+<template>
+  <!-- El calabozo de Saint-Pierre, en corte (un esquema): muros de piedra, medio enterrado, sin ventanas y con la puerta de espaldas al volcán.
+       Modos: corte (cómo es), espalda (se aleja: el volcán queda detrás) y aire (la nube pasa por encima y entra por la rendija). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .cielo { fill: #191512; }
+    #{{ID}} .monte { fill: #2c2721; stroke: #8f8777; stroke-width: 4; }
+    #{{ID}} .humo { fill: #3b352f; }
+    #{{ID}} .tierra { fill: #33291d; }
+    #{{ID}} .ras { fill: none; stroke: #8a7656; stroke-width: 6; stroke-linejoin: round; }
+    #{{ID}} .grava { stroke: #4b3d2b; stroke-width: 5; stroke-linecap: round; }
+    #{{ID}} .muro { fill: #6f6656; stroke: #f2ede4; stroke-width: 6; }
+    #{{ID}} .junta { stroke: #3d372d; stroke-width: 5; fill: none; }
+    #{{ID}} .hueco { fill: #0b0a09; stroke: #f2ede4; stroke-width: 4; }
+    #{{ID}} .madera { fill: #7a4f2a; stroke: #0b0a09; stroke-width: 4; }
+    #{{ID}} .rendija { fill: #ffd9a0; }
+    #{{ID}} .rayo { fill: rgba(255, 214, 150, 0.26); }
+    #{{ID}} .hombre { fill: none; stroke: #f2ede4; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .flecha { fill: none; stroke: #ff5e1a; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .soplo { fill: none; stroke: #ff7a2e; stroke-linecap: round; }
+    #{{ID}} .calor { fill: url(#calor-{{ID}}); }
+    #{{ID}} .cielos { filter: blur(16px); }
+    #{{ID}} .nube { fill: #4a2a18; }
+    #{{ID}} .nube.b { fill: #c2481a; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.6) 0%, rgba(11, 10, 9, 0.35) 18%, rgba(11, 10, 9, 0) 30%); }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 150px/0.95 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.9); visibility: hidden; transform-origin: 0 60%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 150px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .rotulo { position: absolute; font: 800 60px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.9); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; visibility: hidden; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="calor-{{ID}}" gradientUnits="userSpaceOnUse" cx="740" cy="890" r="380"><stop offset="0" stop-color="#ffb070" /><stop offset="0.35" stop-color="#ff5e1a" stop-opacity="0.85" /><stop offset="1" stop-color="#ff5e1a" stop-opacity="0.1" /></radialGradient>
+          <clipPath id="dentro-{{ID}}"><path d="M400 1050V760A165 165 0 0 1 730 760V1050Z" /></clipPath>
+        </defs>
+        <rect class="cielo" x="0" y="0" width="1080" height="1920" />
+        <g class="mundo">
+          <g class="lejos"><g class="humo"></g><path class="monte" d="M-1700 830L-760 250Q-700 222 -640 252L-40 660L240 830Z" /></g>
+          <g class="cielos"></g>
+          <path class="tierra" d="M-2400 820H330V1110H880V1110H930V1050H1000V990H1070V930H1140V870H1210V820H3600V4400H-2800V820Z" />
+          <g class="grava"></g>
+          <path class="ras" d="M-2400 820H330M800 1110H930V1050H1000V990H1070V930H1140V870H1210V820H3200" />
+          <path class="muro" d="M330 1110V760A235 235 0 0 1 800 760V1110Z" />
+          <g class="junta"></g>
+          <path class="hueco" d="M400 1050V760A165 165 0 0 1 730 760V1050Z" />
+          <g clip-path="url(#dentro-{{ID}})"><rect class="calor" x="380" y="560" width="380" height="520" style="opacity:0" /><path class="rayo" d="M742 882V896L560 1052H450Z" /></g>
+          <g class="hombre"><path stroke-width="46" d="M452 938C446 972 446 996 456 1022" /><path stroke-width="30" d="M462 1030L548 962L590 1040" /><path stroke-width="20" d="M456 942L508 990L548 966" /><circle cx="462" cy="884" r="25" fill="#f2ede4" stroke-width="6" /></g>
+          <rect x="728" y="846" width="74" height="206" fill="#0b0a09" /><rect class="madera" x="742" y="850" width="46" height="200" /><rect class="rendija" x="738" y="880" width="54" height="17" />
+          <g class="soplos"></g>
+          <path class="flecha a" pathLength="100" stroke-dasharray="100 100" d="M-560 470C-330 470 -60 520 258 712" /><path class="flecha b" d="M196 720L262 715L236 654" />
+        </g>
+      </svg>
+      <div class="capa techo"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const MODO = "{{p:modo}}", mundo = $(".mundo"), NS = "http://www.w3.org/2000/svg";
+      const pon = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); const e = d.firstChild; RAIZ.appendChild(e); return e; };
+      const crea = (donde, tipo, at) => { const e = document.createElementNS(NS, tipo); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); $(donde).appendChild(e); return e; };
+      const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      const azar = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+      // Las juntas de la piedra: radios en la bóveda e hiladas en los muros.
+      const jun = [];
+      for (let i = 0; i <= 9; i++) { const a = Math.PI * (1 + i / 9), c = Math.cos(a), s = Math.sin(a); jun.push(crea("g.junta", "path", { d: `M${565 + 168 * c} ${760 + 168 * s}L${565 + 232 * c} ${760 + 232 * s}` })); }
+      for (let y = 806; y < 1100; y += 48) { jun.push(crea("g.junta", "path", { d: `M333 ${y}H397` })); if (y < 850) jun.push(crea("g.junta", "path", { d: `M733 ${y}H797` })); }
+      for (let i = 0; i < 90; i++) { const x = -900 + 2700 * azar(i, 1), y = 860 + 520 * azar(i, 2); if (x < 300 || x > 1230 || y > 1150) crea("g.grava", "path", { d: `M${x.toFixed(0)} ${y.toFixed(0)}h${(8 + 26 * azar(i, 3)).toFixed(0)}` }); }
+      for (let i = 0; i < 16; i++) crea("g.humo", "circle", { cx: -700 + 26 * i + 40 * Math.sin(i * 1.9), cy: 215 - 52 * i, r: 40 + 9 * i });
+      // La cámara: el punto [x, y] del dibujo cae en (540, 700), a escala k.
+      const CAM = { corte: [[565, 652, 0.94], [565, 682, 1.0]], espalda: [[640, 760, 1.2], [0, 500, 0.46]], aire: [[565, 672, 0.98], [590, 690, 1.07]] }[MODO];
+      gsap.set(mundo, { svgOrigin: "0 0" });
+      alBuscar((t) => { const u = paso(t, MODO === "espalda" ? 0.05 : 0, MODO === "espalda" ? 0.95 : DUR, MODO === "espalda" ? "power3.inOut" : "sine.inOut"), k = Math.exp(Math.log(CAM[0][2]) * (1 - u) + Math.log(CAM[1][2]) * u), x = CAM[0][0] + (CAM[1][0] - CAM[0][0]) * u, y = CAM[0][1] + (CAM[1][1] - CAM[0][1]) * u; gsap.set(mundo, { x: 540 - k * x, y: 700 - k * y, scale: k }); });
+      gsap.set($$(".flecha"), { autoAlpha: 0 });
+      if (MODO !== "espalda") $(".lejos").style.display = "none";
+
+      if (MODO === "corte") {
+        const tp = w("piedra", 1) - 0.1, te = w("enterrada", 1) - 0.1, tv = w("ventanas", 1) - 0.05;
+        jun.forEach((e, i) => tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.05 }, tp + i * 0.018));
+        tl.fromTo([$(".tierra"), $("g.grava"), $(".ras")], { y: 330, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out" }, te - 0.15);
+        const a = pon('<div class="grande" style="top:212px">De piedra</div>'), b = pon('<div class="grande" style="top:212px;font-size:142px">Medio enterrada</div>'), c = pon('<div class="sello" style="top:352px">sin ventanas</div>');
+        cae(a, w("celda", 1) + 0.05); sale(a, w("medio", 1) - 0.14, 0.08); cae(b, w("medio", 1) + 0.04); cae(c, tv);
+        tl.fromTo($(".hueco"), { stroke: "#f2ede4" }, { keyframes: [{ stroke: "#ff5e1a", strokeWidth: 16, duration: 0.12 }, { stroke: "#f2ede4", strokeWidth: 4, duration: 0.5 }] }, tv);
+      } else if (MODO === "espalda") {
+        const [a, b] = $$(".flecha"), t = w("espalda", 1) - 0.1; tl.set(a, { autoAlpha: 1 }, t); tl.fromTo(a, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.in" }, t); aparece(b, t + 0.42, 0.06);
+        tl.fromTo($(".muro"), { stroke: "#f2ede4" }, { stroke: "#ff5e1a", strokeWidth: 20, duration: 0.12 }, t + 0.45);
+        cae(pon('<div class="grande" style="top:212px;font-size:160px">De espaldas</div>'), t + 0.1); cae(pon('<div class="sello" style="top:362px;font-size:160px">al volcán</div>'), w("volcán", 2));
+        const p = pon('<div class="rotulo" style="left:826px;top:1006px">Puerta</div>'); entra(p, 0.85, 0.25);
+      } else {
+        // La nube corre por encima y el aire se mete por la rendija, a contracorriente.
+        for (let i = 0; i < 26; i++) { const c = crea("g.cielos", "circle", { cy: 330 + 420 * azar(i, 4), r: 120 + 130 * azar(i, 5), class: "nube" + (azar(i, 6) > 0.55 ? " b" : "") }), x0 = -500 + 2100 * azar(i, 7), v = 520 + 300 * azar(i, 8); c.style.opacity = 0.75; alBuscar((t) => c.setAttribute("cx", (((x0 + v * t + 700) % 2600) - 700).toFixed(1))); }
+        const t = w("rendija", 2) - 0.1; for (let i = 0; i < 9; i++) { const y = 881 + 1.9 * i, d = -170 + 42 * i, e = crea("g.soplos", "path", { class: "soplo", "stroke-width": 7 + 5 * azar(i, 2), d: `M${1010 - 20 * i} ${y - 190 + 24 * i}C900 ${y - 40} 850 ${y} 790 ${y}L735 ${y}C640 ${y} 560 ${y + d * 0.5} ${430 + 14 * i} ${y + d * 0.92}` }); e.setAttribute("stroke-dasharray", "46 34"); alBuscar((x) => { const u = paso(x, t + 0.03 * i, 0.5, "power2.out"); e.style.opacity = 0.9 * u; e.setAttribute("stroke-dashoffset", (-x * (260 + 30 * i)).toFixed(1)); }); }
+        tl.fromTo($(".calor"), { opacity: 0 }, { opacity: 0.85, duration: 1.0, ease: "power1.in" }, t + 0.1); $(".rayo").style.display = "none"; $(".rendija").style.fill = "#ffcf9a";
+        cae(pon('<div class="grande" style="top:212px;font-size:160px">Por la rendija</div>'), w("rendija", 2)); cae(pon('<div class="sello" style="top:362px;font-size:160px">aire ardiendo</div>'), w("ardiendo", 1));
+      }
+      fin();
+    })();
+  </script>
+</template>

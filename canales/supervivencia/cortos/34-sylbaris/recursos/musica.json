@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Son la 1 y la 2 del segundo lote (con las del corto 35).",
+ "semilla": 325,
+ "candidatas": [
+  "documentary music, solo piano and high strings, slow, ominous calm before a disaster on a tropical island, solemn, steady and continuous, no drums, 66 bpm",
+  "documentary music, solo piano and high strings, slow, dark and mournful, ashes falling on a silent city, quiet awe, steady and continuous, no drums, 62 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 86.2,
+  "entrada": 0,
+  "recorte": 0.07,
+  "comprimir": 3,
+  "umbral": -30,
+  "inicio": 0,
+  "_por_que": "La 1 se apaga en los últimos 5 s (−32 dB). La 2, el 0 % bajo 150 Hz y el 86 % entre 400 y 2.000 Hz; compás de 3,84 s, siete por vuelta (26,9 s)."
+ }
+}

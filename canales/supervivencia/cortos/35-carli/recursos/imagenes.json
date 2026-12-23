@@ -1,0 +1,87 @@
+{
+ "_nota": "FLUX.3 Image Klein, 720 × 1280, ampliadas a 1080 × 1920. El padre Adelir, siempre de espaldas (es una persona real). El vuelo —los mil globos, la silla, las nubes y el mar— va en 3D (maqueta); aquí, solo la tierra firme, el GPS y el mar vacío.",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "cura",
+   "semilla": 3501,
+   "prompt": "southern Brazil, a Catholic priest in a long white alb with a green stole stands in the open doorway of a small simple white church seen from behind, his back to the camera, no face visible, only one person in the whole image, he looks up at a huge grey cloudy sky, wet ground, the priest large in the middle of the frame, full body"
+  },
+  {
+   "nombre": "camiones",
+   "semilla": 3502,
+   "prompt": "Brazil at night, a long line of old trucks parked on the muddy side of a wet road, in the foreground a tired truck driver sleeps in a cloth hammock hung under the trailer of his truck, his cap over his face, weak yellow light of a lamp post, rain puddles, only one person in the whole image, the hammock in the middle of the frame"
+  },
+  {
+   "nombre": "parapente",
+   "semilla": 3503,
+   "prompt": "an empty classroom with a blank green blackboard, in the front row one empty wooden chair with an orange paragliding harness and a white helmet hanging from its back, soft window light, nobody in the image, the chair large in the middle of the frame"
+  },
+  {
+   "nombre": "plaza",
+   "semilla": 3504,
+   "prompt": "a grey rainy morning in front of a small white church in southern Brazil, a crowd with black umbrellas seen from behind looks up at one enormous dense cluster of hundreds of round party balloons, red, yellow, green, blue, pink and white, that floats above the square tied to the ground with ropes, no faces visible, wet pavement with reflections, the balloons in the middle of the upper half of the frame"
+  },
+  {
+   "nombre": "misa",
+   "semilla": 3505,
+   "prompt": "a Catholic priest in a white and green chasuble seen from behind raises a golden chalice with both hands at the altar of a small simple church, in front of him rows of people with bowed heads in soft shadow, two burning candles, warm light, no faces visible, the priest large in the middle of the frame"
+  },
+  {
+   "nombre": "gps",
+   "semilla": 3506,
+   "prompt": "night, close-up of one hand in a thick silver thermal glove holding a small rugged yellow and black handheld GPS receiver from the year 2008 with a short antenna, its small screen is completely blank and glows pale green, black night sky behind, no face visible, the device very large and centered in the upper half of the frame"
+  },
+  {
+   "nombre": "globos_mar",
+   "semilla": 3527,
+   "prompt": "seen from above, the surface of a dark grey open ocean at dawn, about thirty shrunken wrinkled deflated party balloons, red, yellow, blue, pink and white, float flat on the water and drift apart, half submerged, with long tangled white strings floating in the water, small ripples and a little white foam between them, open sea all around, sad empty mood, nobody in the image, the balloons in the middle and upper part of the frame, only dark water in the lower third"
+  },
+  {
+   "nombre": "remolcador",
+   "semilla": 3508,
+   "prompt": "one small old tugboat with a red hull and a white cabin alone on a vast calm grey blue ocean at dawn, seen from far behind and slightly above, a long wake, thin mist, the boat in the middle of the frame about one quarter of the picture width, nobody visible, natural wide seascape"
+  },
+  {
+   "nombre": "calle",
+   "semilla": 3509,
+   "prompt": "night street in a Brazilian port town, a priest in a black shirt sits on the pavement seen from behind next to an old homeless man wrapped in a grey blanket and lays his hand on his shoulder, warm street light, wet ground, closed shop shutters, no faces visible, exactly two people in the whole image, both in the middle of the frame"
+  },
+  {
+   "nombre": "cabina",
+   "semilla": 3510,
+   "prompt": "inside the cabin of an old truck at night, a truck driver sleeps sitting behind the big steering wheel with his arms crossed and his cap pulled down over his face, a small rosary hangs from the mirror, soft orange light from the dashboard, rain on the windscreen, only one person in the whole image"
+  },
+  {
+   "nombre": "silla",
+   "semilla": 3511,
+   "prompt": "a simple metal chair with a wide harness and many thin white ropes that go straight up from its back out of the frame, standing on wet grass in front of a small white church under light rain, a silver thermal suit and a white helmet lie on the seat, nobody in the image, the chair large in the middle of the frame"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "cura_cerca",
+   "de": "cura",
+   "zoom": 2.0,
+   "ox": 0.47,
+   "oy": 0.54,
+   "nota": "el padre, de espaldas, de cintura para arriba"
+  },
+  {
+   "nombre": "camiones_cerca",
+   "de": "camiones",
+   "zoom": 1.9,
+   "ox": 0.51,
+   "oy": 1.0,
+   "nota": "el camionero en la hamaca, por encima del subtítulo"
+  },
+  {
+   "nombre": "calle_cerca",
+   "de": "calle",
+   "zoom": 1.7,
+   "ox": 0.58,
+   "oy": 0.66,
+   "nota": "las dos espaldas y la mano en el hombro"
+  }
+ ]
+}

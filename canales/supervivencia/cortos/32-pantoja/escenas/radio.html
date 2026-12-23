@@ -1,0 +1,56 @@
+<template>
+  <!-- Lo que Marcos creía al romper la radio: que había gente encerrada adentro. El dial encendido, por dentro, con sus siluetas pidiendo salir. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .fondo { position: absolute; inset: 0; background: radial-gradient(ellipse 760px 760px at 50% 40%, #4a2a12 0%, #170d06 62%, #0b0a09 100%); }
+    #{{ID}} .aro { fill: none; stroke: #c9a566; stroke-width: 20; }
+    #{{ID}} .aro.b { stroke: #4e3517; stroke-width: 6; }
+    #{{ID}} .raya { stroke: #5a3208; stroke-width: 6; stroke-linecap: round; }
+    #{{ID}} .num { font: 700 38px "Barlow Condensed", sans-serif; fill: #5a3208; text-anchor: middle; }
+    #{{ID}} .aguja { stroke: #c2281a; stroke-width: 9; stroke-linecap: round; }
+    #{{ID}} .gente { fill: #1b0f05; stroke: #1b0f05; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .grande { position: absolute; left: 76px; top: 200px; font: 800 176px/0.92 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.9); visibility: hidden; transform-origin: 0 60%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="fondo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="luz-{{ID}}" cx="50%" cy="46%" r="56%"><stop offset="0" stop-color="#fff0bd" /><stop offset="0.5" stop-color="#ffc452" /><stop offset="0.85" stop-color="#d9831d" /><stop offset="1" stop-color="#8a4a0e" /></radialGradient>
+          <clipPath id="dial-{{ID}}"><circle cx="540" cy="760" r="352" /></clipPath>
+        </defs>
+        <g class="todo">
+          <circle cx="540" cy="760" r="356" fill="url(#luz-{{ID}})" />
+          <g class="marcas"></g>
+          <path class="aguja" d="M540 760V452" />
+          <g clip-path="url(#dial-{{ID}})"><g class="gente"></g></g>
+          <circle class="aro" cx="540" cy="760" r="362" /><circle class="aro b" cx="540" cy="760" r="374" />
+        </g>
+      </svg>
+      <div class="grande">¡Hay gente adentro!</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const NS = "http://www.w3.org/2000/svg", crea = (en, tipo, at, txt) => { const e = document.createElementNS(NS, tipo); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); if (txt) e.textContent = txt; en.appendChild(e); return e; };
+      const M = $(".marcas"), G = $(".gente"), aguja = $(".aguja");
+      for (let i = 0; i <= 40; i++) { const a = Math.PI * (1.06 + 0.88 * i / 40), l = i % 5 ? 16 : 32, c = Math.cos(a), s = Math.sin(a); crea(M, "path", { class: "raya", d: `M${540 + 330 * c} ${760 + 330 * s}L${540 + (330 - l) * c} ${760 + (330 - l) * s}` }); if (i % 5 === 0) crea(M, "text", { class: "num", x: 540 + 268 * c, y: 772 + 268 * s }, String([540, 600, 700, 800, 1000, 1200, 1400, 1600, 1700][i / 5])); }
+      // Cinco siluetas de cintura para arriba, contra la luz: [x, y de los pies, escala, fase, brazos en alto]
+      const tg = w("salvar", 1) - 0.2, P = [[300, 1120, 0.92, 0.0, 0], [420, 1140, 1.12, 1.7, 0], [560, 1120, 0.84, 3.1, 2], [684, 1142, 1.16, 4.4, 1], [792, 1118, 0.9, 5.5, 1]];
+      P.forEach(([x, y, k, fase, pose], i) => {
+        const g = crea(G, "g", {}); crea(g, "circle", { cx: 0, cy: -262, r: 38, "stroke-width": 0 }); crea(g, "path", { d: "M-54 -192C-40 -216 40 -216 54 -192L62 20H-62Z", "stroke-width": 14 });
+        const b = [-1, 1].map(() => crea(g, "path", { fill: "none", "stroke-width": 26 }));
+        alBuscar((t) => {
+          const u = paso(t, tg + i * 0.09, 0.3, "back.out(1.6)"), v = Math.sin(t * 9 + fase), salta = Math.abs(Math.sin(t * 5.2 + fase)) * 10; g.setAttribute("transform", `translate(${x} ${(y + 330 * (1 - u) - salta).toFixed(1)}) scale(${k})`);
+          b.forEach((e, j) => { const s = j ? 1 : -1, alto = pose === 2 || pose === j; e.setAttribute("d", alto ? `M${s * 50} -184L${s * (92 + 6 * v)} -246L${s * (74 + 20 * v)} ${-338 - 8 * v}` : `M${s * 50} -184L${s * 88} -132L${s * (100 + 8 * v)} ${-206 + 10 * v}`); });
+        });
+      });
+      gsap.set(aguja, { svgOrigin: "540 760" }); alBuscar((t) => gsap.set(aguja, { rotation: 24 * Math.sin(t * 1.9) + 1.6 * Math.sin(t * 23) }));
+      gsap.set($(".todo"), { svgOrigin: "540 760" }); tl.fromTo($(".todo"), { scale: 0.94 }, { scale: 1.04, duration: DUR, ease: "none" }, 0);
+      const e = $(".grande"); e.style.fontSize = "110px"; tl.fromTo(e, { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, w("gente", 1) - 0.12);
+      fin();
+    })();
+  </script>
+</template>

@@ -46,6 +46,8 @@ cuerpo ni burla, y se cierra con una pregunta («¿Valió la pena?»). Hechos: G
 McCandless (corto 25, la demanda probada), John Jones en la cueva Nutty Putty (corto 26), John Allen Chau en Sentinel del Norte (corto 29), Timothy Treadwell entre
 osos (corto 30) y, de los que volvieron, Philippe Petit entre las Torres Gemelas (corto 27), Alex Honnold en El Capitán (corto 28) y Hiroo Onoda, el soldado que siguió
 en guerra 29 años (corto 31); reglas y candidatas, en su `CANAL.md`.
+**En prueba, el arranque «A este hombre…»** (23-dic, el usuario vio que se recibe mejor): cortos 32 a 35, con su plantilla y lo medido en `CANAL.md`. Al
+publicarlos, comparar con los 24–31 antes de seguir por ahí.
 
 **Tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`, voz M5): lo pidió el usuario para «atraer a más
 población»: casos reales y extraños que nadie ha explicado (un avistamiento, una desaparición), como expedientes numerados.
@@ -162,6 +164,12 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   (en Colombia, un guerrillero): la prenda, descrita entera («a field cap with cloth neck flaps that hang down to his shoulders»). Y mirar qué parece cada cosa: la antena de un teléfono por satélite era el cañón de un
   rifle a la espalda de quien iba sin armas. Lo que sobra delante de niebla o de un cielo en degradado se tapa con lo de al lado **fundido por gradientes** (`funde()`, `recortes.py` del corto 31); copiado a secas, el parche se nota.
   La misma descripción no da siempre a la misma persona («short blond hair»: nueve con el pelo revuelto y uno casi rapado): juntar en una hoja todas las planchas del protagonista antes de ampliar.
+  Duplica a quien acompaña (el padre salió con dos hijos delante y el pastor, con dos niños): «exactly two people in the whole image: one old man and one single small boy», y el sitio de cada uno. El animal
+  que tira de un carro que se aleja sale mirando a la cámara (que tire una persona), y un circo de 1903 llevaba altavoces, focos y un hombre con polo: «lit only by many hanging oil lanterns» y la silueta a contraluz.
+  Una comparación también la dibuja: «lie flat on the water like wet leaves» llenó el mar de hojas de otoño. Y unos globos «on the water» salieron volando: «shrunken wrinkled deflated… half submerged».
+  Las manos, a tamaño real: una palma abierta con monedas salió con un dedo partido en dos y una mano alzada, con tres (mejor las monedas en la mesa). A contraluz también viste: el que aullaba a la luna llevaba camiseta,
+  vaqueros y zapatillas («descalzo», decía la voz), y se dejó en silueta negra (`silueta()`, `recortes.py` del corto 32). Y si tiene cara, se la inventa: «his head thrown back» giró hacia la cámara a quien iba de espaldas.
+  Las letras que inventa en un aparato (la marca, la fecha) se borran en 1 s con `borra_letras()` (`recortes.py` del corto 35), y la pantalla en blanco se rellena en la plantilla.
 - **En vertical, el sujeto de la plancha va por encima del subtítulo** (que ocupa del 61 al 69 % del alto): en el corto 25, cinco de 18 lo
   tenían justo detrás (el autobús, el arroz, las cabezas). FLUX hace caso de «all of them in the upper half of the frame … the whole lower half
   of the frame is only empty dark wooden planks». Si la plancha ya está hecha: un plano cercano (bloque «cercas»), estirar el suelo por abajo
@@ -175,10 +183,13 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
 - Cada comando va en su grupo de planificación (`sched_autogroup`): `nice` no le quita prioridad frente a otro comando, y una prueba
   suelta se come la mitad de la CPU de FLUX. Para que un render largo use solo lo que sobra, `echo 19 > /proc/self/autogroup` al
   empezar su comando: con FLUX en marcha, un vuelo del Everest siguió avanzando con 1 núcleo de los 4.
+  Y al revés: con otra cosa pesada a prioridad normal, FLUX pierde mucho más que su parte (de 110 a 220–250 s por plancha). Lo pesado, de uno en uno. Ni con autogroup 19: ampliando
+  con EDSR de fondo, cada plancha pasó de 115 a 165 s (sus hilos van clavados uno por núcleo y se esperan entre sí). A veces la máquina va así de lenta sin nada más en marcha.
+  Para parar FLUX un rato sin perder el lote: `kill -STOP` al PID de `servidor.py` y `kill -CONT` al acabar (el lote espera hasta una hora).
 - Para esperar a procesos largos, usar tareas en segundo plano y Monitor, no `sleep`. Una tarea en segundo plano sin
   plazo se corta a los 30 min (cortó un lote de FLUX en la sesión 11): para lotes y renders largos, plazo de 2 h.
 - No cargar otro modelo (BiRefNet, MusicGen, dos pasadas seguidas de EDSR) con el servidor de imágenes encendido: se acaba
-  la RAM y el sistema lo mata, con el lote a medias. Apagarlo antes.
+  la RAM y el sistema lo mata, con el lote a medias. Apagarlo antes. Tampoco dos `check` de HyperFrames a la vez (cada uno abre su Chromium): en la sesión 17 el sistema mató el servidor.
 - FLUX escribe letras inventadas si el prompt habla de «espacio para un título»: describir solo la zona
   vacía y añadir «no text».
 - HyperFrames: el desenfoque de movimiento se sale de las máscaras (`overflow: hidden`); `check` da falsos
@@ -254,6 +265,9 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   antes de tener todas las planchas, `canales/revisar-corto.py … mira 3.2,8.5 hoja.png` pone las provisionales (en `proyecto/`, nunca en `salidas/`:
   taparían la ampliación de la buena); `montar.py` las quita y `entregar-corto.sh` no renderiza si queda alguna. En esta máquina no hay `/usr/bin/time`: medir con `$SECONDS`. Y un círculo SVG que nace sin radio, o con uno calculado negativo antes de su escena, da
   avisos del navegador en el render: radio inicial 0 y el tiempo de la escena, como mínimo, 0.
+  Las provisionales tapan el aviso de `montar.py`: borrar los `.jpg` de `proyecto/assets/img/` y volver a montar antes del render final. Merece la pena pasar así el `check` cuanto antes: en el
+  corto 35 sacó una escena sin animar (una palabra contada de más) y siete rótulos que duraban menos de lo que se tarda en leerlos (`line_unread`).
+- El `check` de serie mira 9 momentos del vídeo: en los cortos 32 y 35 (44 y 31 escenas) no vio cuatro rótulos que se salían de la pantalla. `canales/revisar-corto.py … check` lo pasa al final de cada escena.
 - El 2.5D por capas (`imagen/capas25d.py`) solo vale si el corte sigue el contorno de un objeto sobre un fondo liso: en
   una mesa, un pasillo o una pizza en su caja deja una franja borrosa. Mirarlo a tamaño real en el MP4, no en la hoja.
 - En vertical, las mayúsculas de Inter Tight 800 ocupan unos 0,6 em por letra: calcular el ancho de cada línea
@@ -276,7 +290,9 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   deja de funcionar y el `check` lo da como `invalid_inline_script_syntax`. Lo mismo que `L`, `traza`, `W`, `tl`, `aparece`,
   `entra`, `sale`, `sube`, `cuenta`, `paso`, `fin`… (todo lo que declara `ayuda.js`: mirarlo antes de nombrar una función).
 - Los parámetros de `escena()` no pueden llamarse como los suyos: un camino del mapa llamado `entrada` se tomó por la
-  transición de entrada (`KeyError` en `montar.py`).
+  transición de entrada (`KeyError` en `montar.py`), y `desde` es el segundo en que entra.
+- `fondo_ya` de `cortos/comun/ficha.html` es un número (la escala con la que acabó la imagen de la escena de antes): con `True`, el fondo sale negro. Si la escena de antes es la misma ficha, `fondo_fijo: 1.0`.
+- Los estilos por selector de una plantilla no entran en un `<use>` de SVG: clonar el dibujo con `cloneNode`.
 - HyperFrames avisa (`composition_file_too_large`) de las composiciones de más de 300 líneas sin contar los estilos: con
   `ayuda.js` dentro, una plantilla de mapa con cinco modos llegó a 305. Comentarios cortos y líneas juntas.
 - En un `<g>` de SVG, `transformOrigin: "0px 0px"` de GSAP cuenta desde la esquina de **su dibujo**, no desde el origen del
@@ -291,6 +307,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   `fill`/`stroke` como propiedades CSS.
 - El halo oscuro de un rótulo SVG sobre un mapa (`paint-order: stroke`) pide un relleno opaco: con uno semitransparente el
   trazo se ve por dentro de la letra y el rótulo sale perfilado.
+- La franja oscura de detrás del subtítulo, de lado a lado, se ve como una raya gris sobre un fondo claro (nubes, nieve, niebla): ahí, una sombra redonda solo detrás del texto
+  (`.suave` de `escenas/globos.html`, corto 35), y fuera cuando no hay subtítulo.
 - Texto blanco sobre el naranja `#FF5E1A` da 2,6:1 y no se lee: texto oscuro (`#0b0a09`). Con amarillos y naranjas,
   medir el contraste antes de elegir el color del texto.
 - **Los efectos de sonido se miden antes de renderizar** (`python3 audio/revisar_mezcla.py <proyecto>`, 0 avisos): en

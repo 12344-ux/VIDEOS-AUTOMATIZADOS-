@@ -1,0 +1,39 @@
+<template>
+  <!-- Dónde se quema: una silueta de espaldas, a línea, y cada parte se enciende cuando la voz la nombra. Sin heridas. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .fondo { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 1000px at 50% 38%, #2a1a12 0%, #0b0a09 75%); }
+    #{{ID}} .trazo { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .grande { position: absolute; left: 0; width: 1080px; text-align: center; top: 196px; font: 800 176px/0.95 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; visibility: hidden; }
+    #{{ID}} .grande span { display: inline-block; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.16em 0; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="fondo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><defs><filter id="brasa-{{ID}}" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><feGaussianBlur stdDeviation="26" /></filter></defs><g class="cuerpo"></g></svg>
+      <div class="grande"><span>La espalda</span></div><div class="grande"><span>Los brazos</span></div><div class="grande"><span>Las piernas</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const NS = "http://www.w3.org/2000/svg", G = $(".cuerpo"), crea = (at) => { const e = document.createElementNS(NS, "path"); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); G.appendChild(e); return e; };
+      const TORSO = "M462 520C500 500 580 500 618 520C640 560 628 640 616 706C612 740 616 770 620 800H460C464 770 468 740 464 706C452 640 440 560 462 520Z";
+      const BRAZOS = "M444 538C414 590 406 650 398 706S376 800 366 846M636 538C666 590 674 650 682 706S704 800 714 846", PIERNAS = "M494 820C490 900 488 960 490 1010S486 1080 484 1106M586 820C590 900 592 960 590 1010S594 1080 596 1106";
+      // Contorno: el mismo trazo, más ancho y en hueso, y encima el oscuro.
+      const capa = (d, ancho, rel) => ({ borde: crea({ d, class: "trazo", stroke: "#f2ede4", "stroke-width": ancho + 12, style: rel ? "fill:#f2ede4" : "" }), dentro: null });
+      capa(PIERNAS, 78); capa(BRAZOS, 56); capa(TORSO, 16, true); crea({ d: "M540 420V486", class: "trazo", stroke: "#f2ede4", "stroke-width": 62 }); crea({ d: "M540 404V424", class: "trazo", stroke: "#f2ede4", "stroke-width": 104 });
+      const osc = { stroke: "#1b1714", class: "trazo" }; crea({ ...osc, d: PIERNAS, "stroke-width": 78 }); crea({ ...osc, d: BRAZOS, "stroke-width": 56 }); crea({ ...osc, d: TORSO, "stroke-width": 16, style: "fill:#1b1714" }); crea({ ...osc, d: "M540 420V492", "stroke-width": 50 }); crea({ ...osc, d: "M540 404V424", "stroke-width": 92 });
+      crea({ d: "M540 540V770M492 566C510 590 516 616 512 650M588 566C570 590 564 616 568 650", class: "trazo", stroke: "#6e675a", "stroke-width": 4 });
+      const zona = (d, ancho, rel) => ["url(#brasa-{{ID}})", ""].map((filtro, i) => { const e = crea({ d, class: "trazo", stroke: i ? "#ff5e1a" : "#ff7a2e", "stroke-width": ancho + (i ? 0 : 20), style: (rel ? `fill:${i ? "#ff5e1a" : "#ff7a2e"};` : "") + "opacity:0" }); if (filtro) e.setAttribute("filter", filtro); return e; });
+      const Z = [zona(TORSO, 16, true), zona(BRAZOS, 56), zona(PIERNAS, 78)], T = [w("espalda", 2), w("brazos", 1), w("piernas", 1)], G_ = $$(".grande");
+      Z.forEach((z, i) => {
+        tl.fromTo(z, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, T[i] - 0.06); tl.to(z[1], { opacity: 0.72, duration: 0.6 }, T[i] + 0.2);
+        tl.fromTo(G_[i], { autoAlpha: 0, scale: 1.35 }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "power4.in" }, T[i] - 0.14); if (i < 2) sale(G_[i], T[i + 1] - 0.22, 0.08);
+      });
+      gsap.set(G, { svgOrigin: "540 1130" }); tl.fromTo(G, { scale: 0.87 }, { scale: 0.92, duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>

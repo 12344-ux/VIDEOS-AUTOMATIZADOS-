@@ -23,7 +23,13 @@
     X(nubez, 900) X(nubex, 0) X(nubey, 0)   /* a qué altura van y cuánto se han corrido */ \
     X(lampara, 0) X(lx, 0) X(ly, 0) X(lz, 0) X(halo_, 1)   /* la linterna de alguien en la pared: su fuerza y dónde está */ \
     X(pega, 1)      /* 0: sin las planchas pegadas */ \
-    X(bosque, 1) X(piel, 1) X(relieve, 1)   /* cuánto manda cada cosa, para las pruebas */
+    X(bosque, 1) X(piel, 1) X(relieve, 1)   /* cuánto manda cada cosa, para las pruebas */ \
+    X(bocax, 0) X(bocay, 0) X(bocaz, 0)     /* la boca de un volcán */ \
+    X(pluma, 0) X(plumag, 1) X(plumac, 1)   /* su columna de ceniza: hasta qué altura sobre la boca, cuánto de gruesa y de oscura */ \
+    X(flujo, 0) X(flurum, 190) X(fluancho, 0.30)   /* la nube ardiente: cuántos metros ha corrido desde la boca, hacia dónde (brújula) y cuánto se abre */ \
+    X(brasa, 0)     /* lo encendido de su pie */ \
+    X(tizne, 0)     /* 0 a 1: la ceniza tapa el cielo */ \
+    X(cenizal, 0)   /* 0 a 1: la ceniza caída sobre la tierra */
 #include "base.h"
 
 // ---- Las mallas de alturas: cada nivel guarda lo más alto de sus celdas, y el rayo se salta de un paso todo lo que queda por debajo. ----
@@ -143,6 +149,53 @@ static V aire(const Cuadro *q, V c, V o, V d, float t) {   // lo lejano se va al
     if (q->niebla > 0) { const float B = 1235, G = 85, E = 0.0011f; float a = expf(-fmaxf(o.z - B, -60) / G), b = expf(-fmaxf(o.z + d.z * t - B, -60) / G), n = fabsf(d.z) > 1e-3f ? E * G * (b - a) / -d.z : E * a * t; c = mix3(c, mas(por(C_HOR, 0.75f), por(C_SOL, 0.035f)), 1 - expf(-fmaxf(n, 0) * q->niebla)); }
     return c;
 }
+// ---- La ceniza: la columna de la boca y la nube que baja pegada a la ladera. Cada forma dice cuántos metros por dentro está un punto (negativo,
+// fuera); encima, bultos de coliflor. El rayo salta lo que queda lejos y solo mira despacio el borde. ----
+static V BOCA, FLU; static float FAMP;
+static float suelo_en(float x, float y) {
+    for (int i = 0; i < NMA; i++) { const Malla *m = MA + i; float gx = (x - m->x0) * m->inv, gy = (m->y0 - y) * m->inv; if (gx > 1 && gy > 1 && gx < m->w - 2 && gy < m->h - 2) return fmaxf(alt(m, gx, gy), fmaxf(MAR, -50)); }
+    return 0;
+}
+static float f_flujo(const Cuadro *q, V p) {
+    if (q->flujo <= 0) return -1e6f; float x = p.x - BOCA.x, y = p.y - BOCA.y, s = x * FLU.x + y * FLU.y, c = fabsf(x * FLU.y - y * FLU.x), e = q->flujo - s, W = 420 + q->fluancho * fmaxf(s, 0), k = c / W;
+    float f = fminf(fminf(e, s + 420), W - c), H0 = 330 + 0.115f * q->flujo; if (f < -FAMP) return f; if (f <= 0) return fminf(f, 40 - (p.z - suelo_en(p.x, p.y)));
+    float L = 900, n = fminf(e / L, 1), m = fminf((s + 420) / 700, 1), H = H0 * (0.72f + 0.28f * paso(0, 2600, e)) * sqrtf(1 - (1 - n) * (1 - n)) * sqrtf(1 - (1 - m) * (1 - m)) * sqrtf(1 - k * k * k * k); return H - (p.z - suelo_en(p.x, p.y));
+}
+static float f_pluma(const Cuadro *q, V p) {
+    if (q->pluma <= 0) return -1e6f; const float z0 = p.z - BOCA.z, z = lim(z0, 0, q->pluma), k = z / q->pluma, k2 = k * k, ax = -0.10f * z - z * z * 2.2e-5f, ay = -0.03f * z;   // el alisio la inclina hacia el oeste
+    float R = q->plumag * (170 + 0.20f * z + z * z * 1.6e-5f) * sqrtf(fmaxf(1 - k2 * k2 * k2, 0)), f = R - hypotf(p.x - BOCA.x - ax, p.y - BOCA.y - ay); return fminf(f, fminf(z0 + 150, q->pluma - z0));
+}
+static float bultos(V p, int n) {   // redondos por fuera y con surcos: una coliflor
+    float s = 0, a = 0.5f, q = 0; { const float u = ruido3(p.x * 0.7f + 11, p.y * 0.7f, p.z * 0.7f), v = ruido3(p.x * 0.7f, p.y * 0.7f + 17, p.z * 0.7f); p.x += 0.9f * (u - 0.5f); p.y += 0.9f * (v - 0.5f); }
+    for (int i = 0; i < n; i++) { s += a * fabsf(2 * ruido3(p.x, p.y, p.z) - 1); q += a; p = v3(p.x * 2.13f + 5.3f, p.y * 2.13f + 1.7f, p.z * 2.13f + 9.1f); a *= 0.50f; } return s / q;
+}
+static float ceniza_en(const Cuadro *q, V p, int n, int *cual) {   // metros por dentro, ya con sus bultos
+    float a = f_flujo(q, p), b = f_pluma(q, p); if (a < -FAMP && b < -FAMP) return fmaxf(a, b);
+    if (a >= b) { *cual = 0; float av = 0.80f * q->flujo; V r = v3((p.x - FLU.x * av) / 410, (p.y - FLU.y * av) / 410, (p.z - 30 * TT) / 360); return a + FAMP * (2.3f * bultos(r, n) - 1.2f); }
+    *cual = 1; float z = fmaxf(p.z - BOCA.z, 0), e = 1 / (260 + 0.22f * z), k = fminf(1.6f, (110 + 0.13f * z) / FAMP); V r = v3((p.x - BOCA.x) * e, (p.y - BOCA.y) * e, 4.0f * logf(1 + z / 1000) - TT * 0.42f); return b + FAMP * k * (2.2f * bultos(r, n) - 1.2f);
+}
+static float tapa_sol(const Cuadro *q, V p) {   // la sombra que echa la ceniza sobre la tierra
+    if (q->flujo <= 0 && q->pluma <= 0) return 1; float m = -1e6f; for (int i = 0; i < 6; i++) { static const float D[6] = {60, 260, 600, 1100, 1900, 3000}; V r = mas(p, por(SOL, D[i])); m = fmaxf(m, fmaxf(f_flujo(q, r), f_pluma(q, r))); } return 1 - 0.85f * paso(-120, 160, m);
+}
+static V ceniza(const Cuadro *q, V o, V d, float t, V c) {
+    if (q->flujo <= 0 && q->pluma <= 0) return c;
+    // La caja que lo contiene todo.
+    float A = fmaxf(q->flujo, 0), W = 330 + q->fluancho * A + 300, ex = BOCA.x + FLU.x * (A + 300), ey = BOCA.y + FLU.y * (A + 300), Rp = q->pluma > 0 ? q->plumag * (170 + 0.27f * q->pluma) + 0.10f * q->pluma + q->pluma * q->pluma * 2.2e-5f + 400 : 0, m = fmaxf(W, Rp);
+    V a = v3(fminf(BOCA.x, ex) - m, fminf(BOCA.y, ey) - m, 0), b = v3(fmaxf(BOCA.x, ex) + m, fmaxf(BOCA.y, ey) + m, BOCA.z + fmaxf(q->pluma, 1200) + 300); float t0 = 0, t1 = fminf(t, 40000);
+    for (int i = 0; i < 3; i++) { float O = (&o.x)[i], D = (&d.x)[i], u = ((&a.x)[i] - O) / (fabsf(D) > 1e-9f ? D : 1e-9f), v = ((&b.x)[i] - O) / (fabsf(D) > 1e-9f ? D : 1e-9f); t0 = fmaxf(t0, fminf(u, v)); t1 = fminf(t1, fmaxf(u, v)); }
+    if (t1 <= t0) return c;
+    float T = 1, s = t0 + 25 * azar((int)(d.x * 9e4f), (int)(d.y * 9e4f), (int)(d.z * 9e4f)), t2 = -1; V S = v3(0, 0, 0);
+    for (int n = 0; s < t1 && n < 260 && T > 0.02f; n++) {
+        V p = mas(o, por(d, s)); int cual = 0; float g = ceniza_en(q, p, 5, &cual);
+        if (g <= 0) { s += fmaxf(14, -g * 0.45f); continue; }
+        const float ds = 24; if (t2 < 0) t2 = s; int o2; float l1 = ceniza_en(q, mas(p, por(SOL, 55)), 3, &o2), l2 = fmaxf(f_flujo(q, mas(p, por(SOL, 330))), f_pluma(q, mas(p, por(SOL, 330)))), k = 1 - expf(-fminf(g / 45, 1) * ds * 0.040f);
+        float li = lim(0.42f - (l1 - g) / 105, 0.03f, 1) * (0.35f + 0.65f * expf(-fmaxf(l2, 0) / 260)), h = cual ? 400 : p.z - suelo_en(p.x, p.y), al = cual ? 0.30f / q->plumac : 0.135f;
+        V alb = cual ? v3(al, al * 0.965f, al * 0.92f) : v3(al * 1.04f, al * 0.94f, al * 0.84f), lz = mas(por(C_SOL, 0.42f * li), por(C_LUC, 0.55f + 0.75f * paso(0, 900, h) * li)); V em = v3(0, 0, 0);
+        if (q->brasa > 0 && !cual) { float e = q->flujo - ((p.x - BOCA.x) * FLU.x + (p.y - BOCA.y) * FLU.y), av = 0.80f * q->flujo, r = fbm((p.x - FLU.x * av) / 260, (p.y - FLU.y * av) / 260, p.z / 170 - TT * 0.7f, 3), v = q->brasa * expf(-fmaxf(h, 0) / 105) * (0.18f + 0.82f * expf(-e / 900)) * paso(0.48f, 0.74f, r); em = v3(3.0f * v, 0.74f * v, 0.10f * v); }
+        S = mas(S, por(mas(mul(alb, lz), em), T * k)); T *= 1 - k; s += ds;
+    }
+    if (T > 0.999f) return c; return mas(por(c, T), por(aire(q, por(S, 1 / (1 - T)), o, d, t2), 1 - T));
+}
 static int sombra(V p, V n, V l) { float t; int c; return choca(mas(p, mas(por(n, 0.25f + 0.55f * (1 - n.z)), por(l, 0.15f))), l, 0.05f, 6000, &t, &c); }
 static inline float visto(V p) {   // la parte de cielo que ve un punto de la malla fina
     if (!VISTA) return 0.8f; float x = (p.x - MA[0].x0) * MA[0].inv / 4, y = (MA[0].y0 - p.y) * MA[0].inv / 4; if (x < 0 || y < 0 || x >= VW - 1 || y >= VH - 1) return 0.8f;
@@ -185,6 +238,7 @@ static V agua(const Cuadro *q, V o, V d, float t, float pix) {
     }
     n = uni(n); float co = fmaxf(0.02f, -pe(d, n)), F = 0.02f + 0.98f * powf(1 - co, 5) * 0.85f; V R = men(d, por(n, 2 * pe(d, n))); if (R.z < 0.02f) R.z = 0.02f; R = uni(R);
     float s = sombra(p, v3(0, 0, 1), SOL) ? 0 : 1; if (q->nubes > 0) s *= 1 - 0.8f * denso(p.x + SOL.x / SOL.z * q->nubez, p.y + SOL.y / SOL.z * q->nubez, q);
+    s *= tapa_sol(q, p);
     V H = uni(men(SOL, d)); float hh = fmaxf(0, pe(H, n)), e2 = r * r, k = e2 / (3.14159f * powf(hh * hh * (e2 - 1) + 1, 2));
     V c = mul(base, mas(por(C_SOL, 0.92f * s * fmaxf(SOL.z, 0) / 3.14159f), por(C_CIE, 0.80f))); c = mas(por(c, 1 - F), por(cielo(R), F)); return mas(c, por(C_SOL, s * fminf(k, 60) * 0.0065f));
 }
@@ -202,6 +256,8 @@ static V suelo(const Cuadro *q, V o, V d, float t, int cual, float pix) {
         if (cl == 2) { V R = v3(d.x, d.y, fabsf(d.z)); c = mas(por(c, 0.5f), por(cielo(R), 0.0f)); }
     }
     float nl = pe(n, SOL), gl = pe(g, SOL), s = nl > 0 && gl > -0.05f && !sombra(p, g, SOL) ? 1 : 0; if (s > 0 && q->nubes > 0) s *= 1 - 0.8f * denso(p.x + SOL.x / fmaxf(SOL.z, 0.1f) * (q->nubez - p.z), p.y + SOL.y / fmaxf(SOL.z, 0.1f) * (q->nubez - p.z), q);
+    if (s > 0) s *= tapa_sol(q, p);
+    if (q->cenizal > 0) { float g = lim(q->cenizal * (0.55f + 0.75f * paso(0, 900, p.z)) * (0.55f + 0.9f * fbm(p.x * 0.004f, p.y * 0.004f, 2.5f, 4)), 0, 0.94f), v = 0.16f + 0.10f * ruido3(p.x * 0.02f, p.y * 0.02f, 1.5f); c = mix3(c, v3(v, v * 0.97f, v * 0.92f), g); }
     V amb = mas(por(C_LUC, ao * (0.62f + 0.38f * n.z)), por(C_SUE, 0.55f * (1 - 0.6f * n.z) * fmaxf(ao, 0.25f)));
     V luz = mas(por(C_SOL, s * fmaxf(nl, 0) / 3.14159f), amb);
     if (q->lampara > 0) { V l = men(LAMP, p); float r2 = pe(l, l); l = por(l, 1 / sqrtf(r2 + 1e-6f)); luz = mas(luz, por(v3(1.0f, 0.93f, 0.78f), q->lampara * fmaxf(0.15f, pe(n, l)) / (6 + r2))); }
@@ -226,6 +282,8 @@ static void prepara(Cuadro *q) {
     float a = q->solaz * 0.0174533f, e = q->solel * 0.0174533f; SOL = v3(sinf(a) * cosf(e), cosf(a) * cosf(e), sinf(e)); NO = q->noche; TT = q->t; ALBA = 1 - paso(4, 26, q->solel);
     V dia = mix3(v3(3.05f, 2.90f, 2.62f), v3(3.0f, 1.62f, 0.74f), ALBA), cie = mix3(v3(0.135f, 0.235f, 0.420f), v3(0.125f, 0.165f, 0.265f), ALBA), hor = mix3(v3(0.46f, 0.55f, 0.66f), v3(0.44f, 0.40f, 0.42f), ALBA);
     C_SOL = por(mix3(dia, v3(0.085f, 0.105f, 0.150f), NO), q->sol); C_CIE = por(mix3(cie, v3(0.0060f, 0.0095f, 0.0200f), NO), q->cielo); C_HOR = por(mix3(hor, v3(0.0150f, 0.0200f, 0.0330f), NO), q->cielo);
+    BOCA = v3(q->bocax, q->bocay, q->bocaz); FLU = v3(sinf(q->flurum * 0.0174533f), cosf(q->flurum * 0.0174533f), 0); FAMP = 170;
+    if (q->tizne > 0) { const float z = q->tizne; C_SOL = por(C_SOL, 1 - 0.94f * z); C_CIE = mix3(C_CIE, v3(0.030f, 0.026f, 0.024f), 0.92f * z); C_HOR = mix3(C_HOR, v3(0.085f, 0.062f, 0.048f), 0.88f * z); }
     float g = 1.12f * (0.25f * C_CIE.x + 0.60f * C_CIE.y + 0.15f * C_CIE.z); C_LUC = mix3(C_CIE, v3(g, g, g), 0.42f);
     C_SUE = mix3(mul(v3(0.060f, 0.068f, 0.046f), por(C_SOL, 0.32f * fmaxf(SOL.z, 0.1f))), por(C_CIE, 0.25f), 0.35f); LAMP = v3(q->lx, q->ly, q->lz);
     if (q->lampara > 0) { halo(LAMP, por(v3(1.0f, 0.92f, 0.74f), 1.5f * q->halo_), 1.2f, 3.2f); punto("lampara", LAMP); }
@@ -243,7 +301,7 @@ static V color(const Cuadro *q, V o, V d, float pix, float *prof) {
     float t = 1e9f; int cual = 0; V c; int si = choca(o, d, 0.05f, 60000, &t, &cual);
     if (MAR > -1e8f && d.z < -1e-5f) { float w = (MAR - o.z) / d.z; if (w > 0 && (!si || w < t)) { t = w; si = 2; } }
     if (si == 2) c = aire(q, agua(q, o, d, t, pix), o, d, t); else if (si) c = aire(q, suelo(q, o, d, t, cual, pix), o, d, t); else { t = 1e9f; c = aire(q, cielo(d), o, d, 0); }
-    c = nube(q, o, d, t, c); *prof = ve < 1 ? fminf(tp, t) : t; return mas(por(c, ve), pl);
+    c = nube(q, o, d, t, ceniza(q, o, d, t, c)); *prof = ve < 1 ? fminf(tp, t) : t; return mas(por(c, ve), pl);
 }
 
 // ---- Los datos ----

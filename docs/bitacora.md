@@ -2317,15 +2317,132 @@ Capitán (809 cuadros), 56 min (los de lejos, con FLUX a la vez; con la CPU libr
 - **Una provisional ya no puede acabar en el render:** `montar.py` las quita al volver a montar y `entregar-corto.sh` se para si queda alguna.
 - La ficha del 31 tenía un título de 103 letras y la del Tic Tac, de 101 (YouTube admite 100): corregidas.
 
+## Sesión 17 — 23 de diciembre de 2026
+
+Cuatro cortos seguidos para supervivencia, con el mismo arranque: «A este hombre…» (32 a 35). Los cortos 30 (Timothy Treadwell) y 31 (Hiroo Onoda) los hizo
+otra sesión a la vez, en su rama: esta trabajó en la suya, a partir de aquella, y al subir los suyos se juntaron aquí las dos.
+
+### 1. El arranque «A este hombre…», medido antes de escribir
+
+- **Pedido del usuario:** «he notado que los vídeos que empiezan como "A este hombre" tienen mejor recepción así que vamos a probar con estos 4».
+- **Lo que dice el dataset de TikTok** (español, agosto y septiembre de 2026, orgánicos, de 7 a 31 días: 4.627.241 vídeos; el 3,92 % pasa de 100.000 vistas):
+  con «a este hombre» escrito en pantalla solo hay 3, así que **ni lo confirma ni lo desmiente**. Sus parientes sí se pueden medir, y casi todos ganan:
+
+| Empieza con | Vídeos | Pasan de 100.000 | Frente a la media |
+| --- | --- | --- | --- |
+| «la historia de…» | 290 | 9,3 % | ×2,3 |
+| «este niño / este joven…» | 64 | 9,4 % | ×2,3 |
+| «un hombre…» | 297 | 7,4 % | ×1,8 |
+| «este hombre…» | 33 | 6,1 % | ×1,5 |
+| «el hombre que…» | 196 | 5,1 % | ×1,3 |
+
+- **Los temas**, con la misma medida: la Antártida, 12,0 % (×3,1); historias reales, 10,4 % (×2,7); «se operó» y apendicitis, 8,6 % (×2,2); volcanes, 4,8 % (×1,2) y muy compartidos;
+  lobos, 3,8 % (×1,0), pero **5,67 veces compartidos por 1.000 vistas, frente a 2,35** del idioma; tiburones (×0,8) y paracaidismo (×0,7), por debajo.
+- **Las cuatro elegidas** (de los que vuelven, tres; de los que no, una): el niño de los lobos (demanda: murió en agosto y salió en toda la prensa), el cirujano que se operó a sí mismo
+  (demanda), el preso al que salvó su calabozo (hueco: en español, casi 0) y el padre de los globos (hueco, y muy conocido en Brasil). En reserva: William Rankin y Rodney Fox. Descartado,
+  Roy Sullivan, el hombre de los siete rayos: se suicidó.
+- **La clave de YouTube no estaba en este entorno** (403), así que no se pudo medir la demanda de cada historia allí.
+
+### 2. Lo nuevo en el kit
+
+- **El hombre de los globos, en 3D** (`video/maqueta/globos.c`): mil globos contados, con su hilo cada uno, sobre un mar de nubes con volumen; cinco luces (amanecer, día, gris, noche y ocaso).
+- **Un volcán que estalla** (`video/maqueta/paisaje.c`, campos `boca*`, `pluma*`, `flujo`, `brasa`, `tizne` y `cenizal`): la columna de ceniza y la nube que baja pegada al terreno,
+  sobre el relieve de verdad.
+- **La ampliación, a trozos** (`imagen/ampliar.py`): EDSR por losas de 320 px con 40 de margen da **exactamente la misma imagen** (diferencia máxima, 0) con 340 MB de RAM en vez de 687, y los
+  recortes de `cercas.py` ya se pueden hacer con el servidor de imágenes encendido.
+- **Un latido que se oye en un móvil** (`audio/latido.py`): los de BigSoundBank son subgrave puro; este se sintetiza y deja solo el 36 % de la energía por debajo de 150 Hz.
+- **Lobos de verdad**: los aullidos del 32 son de la fonoteca del Servicio de Parques Nacionales de EE. UU. (Yellowstone; dominio público, citando también a MSU Acoustic Atlas / Jennifer Jerrett).
+- **Plantillas comunes** (`cortos/comun/`): el gancho en dos tamaños («A este hombre» en pequeño y el golpe en grande) con `<small>` en la cifra; en `foto.html`, `filtros` (la foto se apaga o pierde el color en una
+  palabra), `niebla` (alguien desaparece en ella), el texto que se borra solo y el `color` de un rótulo (negro sobre una luna llena); en `papel.html`, `mezcla: screen` para escribir con tiza.
+- **`fondo_fijo` en la ficha del secreto** (`cortos/comun/ficha.html`): cuando la escena de antes es la misma ficha, el fondo sigue donde estaba.
+- **El `check`, al final de cada escena** (`canales/revisar-corto.py … check`, con 1/2 y 2/2 por mitades): en sus 9 momentos de serie no vio cuatro rótulos que se salían de la pantalla en los cortos 32 y 35. Los da
+  como «info», así que ahora esos también se enseñan, con los píxeles que se salen.
+- **FLUX y el 3D, de uno en uno.** A la vez, cada plancha pasó de 110 a 220–260 s. Con el servidor de imágenes en pausa (`kill -STOP` a su proceso y `kill -CONT` al acabar; el lote espera hasta una hora), lo que
+  quedaba del volcán se calculó en 10 min y FLUX siguió por donde iba.
+
+### 3. El corto 33: «Lo operaron en la Antártida» (Leonid Rógozov, 1961)
+
+- 88 s, 36 escenas, voz M2. Datos de la BBC (con lo que cuenta su hijo), Wikipedia, All That's Interesting y BioBioChile; lo que cambia de una a otra, en su `PUBLICACION.md`.
+- **El gancho, en dos tiempos:** unas manos de cirujano y, al alejarse, el paciente al que pertenecen. «El cirujano… era él mismo», en el segundo 3.
+- **El hilo es una traición:** «lo traicionó lo que debía ayudarlo», tachado en el 5 y contestado al 58 %: el espejo. La pantalla entera se da la vuelta como un espejo, que es lo que le pasaba a él, y
+  sigue al tacto. La pregunta del cierre pone al público en el sitio del compañero: «Y tú… ¿habrías sostenido el espejo?».
+- **Ni sangre ni herida:** lo de dentro va en una lámina de medicina dibujada a línea (`escenas/cuerpo.html`), con el apéndice que late (`audio/latido.py`) y el corte equivocado.
+- **El dato que engancha en Chile y en Colombia:** en Villa Las Estrellas, el pueblo chileno de la Antártida, a los que van a vivir una temporada larga se les pide no tener apéndice.
+- **Lo que encontró la revisión:** cuatro planchas de 18 repetidas: un tractor de ahora en 1961, la mano en la espalda cuando duele el apéndice, una jeringa clavada en la lámpara y, en lo que él ve desde la
+  camilla, su propia cara al pie. Y retocadas (`recortes.py`): FLUX lo puso moreno y era muy blanco, y le salieron puntos de LED a la lámpara.
+- **Render y entrega:** 5 min de render y 5 min 9 s de entrega y revisión, con FLUX a la vez. MP4 de 1080 × 1920, h264, 30 fps, 2.642 fotogramas, 88,08 s y 54 MB; −14,5 LUFS, LRA 2,1, pico −1,6 dBTP, sin
+  avisos; el bucle vuelve al mismo encuadre (2 de 255 de mediana). Transcritas a ciegas, las 39 frases, con un parecido medio de 0,99. La música se apaga en el último medio segundo (el lecho mide lo mismo que el
+  corto; el del 32 ya va 2 s más largo): casi no se oye, pero si se vuelve a renderizar, alargarlo.
+
+### 4. El corto 35: «Mil globos» (Adelir de Carli, 2008)
+
+- 85 s, 31 escenas, voz M2. Datos de Tribuna do Paraná, Correio Braziliense, Diário do Nordeste, CBS News, The Irish Times y Wikipedia en portugués y en inglés; lo que cambia, en su `PUBLICACION.md`.
+- **De los que se arriesgaron y no volvieron**, con el arranque nuevo: «Se lo llevaron mil globos. Era un cura. Y no volvió», en 4 segundos. **El hilo es lo último que pidió**, tachado en el 5 y leído al
+  68 %, tras medio segundo de silencio: que alguien le enseñara a usar el GPS.
+- **La burla, para quitarle el sitio:** «En internet se burlaron de él» llena la pantalla de «jajaja» sobre su silla, y corta a lo que casi nadie cuenta: había denunciado a los guardias que torturaban a la
+  gente de la calle, y subió para que los camioneros tuvieran dónde descansar. La pregunta llega ahí: «¿Tú lo habrías dejado subir?».
+- **Mil globos de verdad** (`video/maqueta/globos.c`): once planos con la misma maqueta, cada globo con su sitio y su hilo, de uno en uno en la tierra a un punto sobre un mar de nubes; el altímetro
+  va con la voz, y el final vuelve sin corte al primer fotograma.
+- **El GPS se queda en guiones** (`escenas/gps.html`): las cifras corren en la pantalla de la plancha y, en «dónde está», se paran. Qué ponía de verdad no lo cuenta nadie, así que no se inventa.
+- **Lo que encontró la revisión:** la escena de la burla, sin animar (contaba un «él» de más); el fondo de la ficha, en negro (`fondo_ya: True`); siete rótulos que duraban menos de lo que se tarda en leerlos; los globos
+  del mar, primero volando y luego entre hojas de otoño (el prompt decía «like wet leaves»); letras inventadas en el GPS, borradas con `recortes.py`; y, con el vídeo
+  ya hecho, la franja oscura de detrás del subtítulo: sobre un mar de nubes blancas era una raya gris de lado a lado. Ahora es una sombra redonda, solo detrás del texto (`.suave` en `escenas/globos.html`),
+  y se volvió a renderizar.
+- **Render y entrega:** 5 min 26 s de render y 2 min 55 s de entrega y revisión, con FLUX y el volcán a la vez. MP4 de 1080 × 1920, h264, 30 fps, 2.561 fotogramas, 85,38 s y 77 MB; −14,5 LUFS, LRA 1,9, pico
+  −1,7 dBTP, sin avisos; el bucle vuelve al mismo encuadre (2 de 255 de mediana). Transcritas a ciegas, las 39 frases, con un parecido medio de 0,99. Los once planos de los globos, a 1080 × 1920
+  (1.113 cuadros): los siete primeros, en 71 min con la CPU que dejaba FLUX; los cuatro últimos, en 6 con la máquina entera.
+
+### 5. El corto 34: «Lo salvó un calabozo» (Ludger Sylbaris, Martinica, 8 de mayo de 1902)
+
+- 84 s, 33 escenas, voz M2. Datos de Wikipedia, Amusing Planet, Atlas Obscura, Slate, Historic Mysteries y la Universidad de Carleton; lo que cambia, en su `PUBLICACION.md`.
+- **La ironía es el hilo:** «Y lo habían encerrado por algo que parece mentira», tachado en el segundo 5 y contestado al 80 %: se había escapado para irse de fiesta, y volvió solo. El cierre, «¿Suerte…
+  o destino?», no juzga a nadie.
+- **El volcán, el de verdad** (`pelee.py`, `recursos/pelee.json`): la Montagne Pelée y la bahía de Saint-Pierre con el relieve de Copernicus y el color de Sentinel-2, y encima la columna de ceniza y la nube que baja
+  hasta la ciudad con el cronómetro («menos de 1 minuto»). La cúpula de la cima es de 1929; se dice en `PUBLICACION.md`.
+- **Por qué se salvó, dibujado** (`escenas/celda.html`): la celda en corte, de piedra, medio enterrada y sin ventanas; la puerta, de espaldas al volcán; y el aire ardiendo que entra por la única rendija.
+- **Los casi 30.000 muertos, sin enseñarlos:** la cifra, las ruinas vacías y, cuando grita y nadie contesta, la ciudad entera en silencio. De las quemaduras, una silueta.
+- **Para la audiencia de Colombia:** es la historia de Armero antes de Armero, y el vídeo no lo nombra; cómo contestar si sale en los comentarios, en `PUBLICACION.md`.
+- **Lo que encontró la revisión:** cuatro planchas con cosas que no podían ser: un cartel en la puerta del calabozo y una antena sobre el portón (borrados, y cerrada por detrás la camisa de quien vuelve:
+  `recortes.py`), un caballo que miraba hacia el carro del que tiraba, y un circo de 1903 con altavoces colgados y un blanco con polo en el escenario (repetidas: ahora, lámparas de aceite y la silueta en la puerta de la
+  copia). El primer plano del volcán no enseñaba la ciudad: ahora salen las dos cosas, unidas por una línea de puntos («a 7 km»). Y el rótulo de los muertos decía 30.000 a secas: «casi», como la voz. Con el vídeo ya hecho, dos retoques más y otro
+  render: al «¿» de la pregunta final le cortaba la base la caja naranja (`interlinea: 0.99`), y la cámara, al acercarse, dejaba la ciudad debajo del subtítulo.
+- **Render y entrega:** 3 min 26 s de render (con FLUX en pausa) y 1 min 43 s de entrega y revisión. MP4 de 1080 × 1920, h264, 30 fps, 2.525 fotogramas, 84,18 s y 71 MB; −14,5 LUFS, LRA 2,7, pico −1,9 dBTP, sin avisos; el bucle
+  vuelve al mismo encuadre (3 de 255 de mediana). Transcritas a ciegas, las 40 frases, con un parecido medio de 1,00. Los cuatro planos del volcán (438 cuadros a 1080 × 1920), de 1 a 3 cuadros por segundo con la máquina
+  entera.
+
+### 6. El corto 32: «Lo criaron los lobos» (Marcos Rodríguez Pantoja, Sierra Morena, 1953–1965)
+
+- 90 s, 44 escenas, voz M2. Datos del reportaje de Matthew Bremner, Ara, Euronews, VRT, Newsweek, Cordópolis y Wikipedia; lo que cambia, en su `PUBLICACION.md`. Murió el 15 de agosto de 2026: es la de más actualidad.
+- **El hilo es una chaqueta:** «su padre le reclamó una sola cosa», tachado en el segundo 6 y contestado al 84 %: que había perdido la chaqueta. La lleva puesta, enorme, desde la primera vez que sale de niño: quien
+  vuelve a ver el vídeo la encuentra.
+- **Lo de los lobos es su relato, y así se cuenta:** «contaba él», «¿Suena a cuento?» y lo que hizo el antropólogo que lo interrogó seis meses. Los golpes solo se dicen.
+- **Los lobos se oyen y se ven poco:** unos ojos que se abren en la cueva (`escenas/ojos.html`), y al final, 17 pares en el monte que contestan y se van apagando: «Olía a gente».
+- **Sonido:** aullidos de lobos salvajes de Yellowstone, el gruñido de la loba (un gato de BigSoundBank, un 24 % más grave) y la radio contra el suelo (`sonidos.py`).
+- **Lo que encontró la revisión:** seis planchas repetidas: el padre, con dos visitantes delante; el fuego, con dos niños; la siesta, con un niño de dos cabezas; una grabadora de 1975
+  rodeada de vasos de café para llevar; el hombre amarrado, de frente (a las personas reales no se les inventa la cara), y unas monedas sobre una mano con un dedo partido en dos (ahora quedan en la mesa mientras un traje
+  se lleva el fajo). Tres retocadas (`recortes.py`): el que aúlla llevaba camiseta, vaqueros y zapatillas (ahora es una silueta negra contra la luna, y la palabra «Hablar» se borra en negro sobre ella), la chaqueta
+  perdida colgaba de una percha de tienda y al viejo le faltaban dedos y le sobraba un bastón. Y en el montaje, cinco rótulos que tapaban cabezas o manos y un subtítulo blanco sobre una camisa blanca
+  (`suave` en `cortos/comun/papel.html`: una sombra redonda, solo detrás del texto).
+- **Render y entrega:** 3 min 49 s de render y 1 min 1 s de entrega y revisión, con la máquina sola. MP4 de 1080 × 1920, h264, 30 fps, 2.689 fotogramas, 89,64 s y 83 MB; −14,5 LUFS, LRA 2,1, pico −1,8 dBTP, sin avisos;
+  el bucle vuelve al mismo encuadre (2 de 255 de mediana) y la música llega pareja hasta el corte. Dos tramos muy oscuros, a propósito: los ojos en la cueva y el monte antes de que contesten. Transcritas a ciegas, las 46
+  frases, con un parecido medio de 0,99.
+
+**Tiempos de los cuatro:** 5 h 5 min desde el primer mensaje (05:45 UTC), instalación incluida, hasta el último MP4: el 33 a las 07:29, el 35 a las 08:18, el 34 a las 09:17 y el 32 a las 10:49, cada uno enviado en
+cuanto pasó la revisión. Lo que más pesa es FLUX: 77 planchas buenas y 14 repetidas, de 96 a 125 s cada una con la máquina en calma y de 146 a 176 con otra cosa a la vez.
+
 ## Siguiente paso
 
+- **La prueba «A este hombre…»** (supervivencia, cortos 32 a 35, 23-dic): Marcos Rodríguez Pantoja (`salidas/supervivencia/cortos/32-pantoja/entrega/pantoja.mp4`), Leonid Rógozov
+  (`33-rogozov/entrega/rogozov.mp4`), Ludger Sylbaris (`34-sylbaris/entrega/sylbaris.mp4`) y el padre Adelir de Carli (`35-carli/entrega/carli.mp4`), entregados, cada uno con su `PUBLICACION.md`. Que el
+  usuario los vea y los publique, y comparar los cuatro con los 24–31 a las 48 h y a los 7 días: retención a los 3 segundos y comentarios por cada 1.000 vistas. Si ganan, seguir con ese arranque;
+  en reserva, William Rankin y Rodney Fox. **La clave de YouTube no estaba en este entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): sin ella no se puede medir allí la demanda.
 - **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24 a 29 (George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex
   Honnold y John Allen Chau) le gustaron («Buen trabajo», «Exelente trabajo»); el 30, Timothy Treadwell (`salidas/supervivencia/cortos/30-treadwell/entrega/treadwell.mp4`), y el 31, Hiroo
   Onoda (`salidas/supervivencia/cortos/31-onoda/entrega/onoda.mp4`), entregados el 23-dic, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare los comentarios
   por cada 1.000 vistas de los ocho con los de los de siempre, y los de los que no vuelven (24, 25, 26, 29 y 30) con los de los que vuelven (27, 28 y 31). Las siguientes, ya medidas: Louis
   Slotin y el «núcleo del demonio», y Anatoli Bugorski (muchas vistas, pocos comentarios); con hueco, Dave Shaw. Se alternan con las de supervivencia: Ewa Wiśnierska, también medida.
-- **Hay otro Claude con lo mismo** (lo dijo el usuario el 23-dic): se le pidió que saliera de esta rama, en una propia, y que empezara por el corto 32. Antes de elegir historia y número, mirar las
-  demás ramas `claude/…` de GitHub (`git ls-remote --heads origin`), y al acabar, juntarlas. `main` se quedó en el 29 de octubre, sin ningún canal: por eso no lo encontraba.
+- **Dos Claudes con lo mismo** (23-dic): los cortos 30 y 31 los hizo la sesión de la rama `claude/serene-dirac-35vd10`; los 32 a 35, la de `claude/epic-ramanujan-up1ow1`, que salió de aquella y lleva ya los seis: quien
+  siga, que parta de la que vaya por delante (`git ls-remote --heads origin`). `main` se quedó en el 29 de octubre, sin ningún canal.
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
 0. **Incidentes:** que el usuario vea «No es un avión» (`salidas/incidentes/cortos/01-valentich/entrega/valentich.mp4`),

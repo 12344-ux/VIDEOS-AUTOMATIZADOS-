@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Las ocho de los cortos 32 a 35 salieron en una llamada, en lotes de cuatro: estas son la 1 y la 2 del primero.",
+ "semilla": 321,
+ "candidatas": [
+  "documentary music, solo piano and high strings, slow and tender, like an old lullaby on a wild mountain at night, a lonely child, warm and melancholic, steady and continuous, no drums, 70 bpm",
+  "documentary music, solo piano and high strings, slow, nostalgic and mysterious, moonlight on a forest, quiet wonder and longing, steady and continuous, no drums, 64 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 91.7,
+  "entrada": 0,
+  "recorte": 4.61,
+  "comprimir": 3,
+  "umbral": -30,
+  "inicio": 0,
+  "_por_que": "Las dos salen limpias (2 y 3 % bajo 150 Hz). La 2 se repite mejor: su compás dura 3,72 s y a los 22,3 s (seis compases) coinciden sus ataques y sus notas (herramienta: autocorrelación de ataques y croma)."
+ }
+}

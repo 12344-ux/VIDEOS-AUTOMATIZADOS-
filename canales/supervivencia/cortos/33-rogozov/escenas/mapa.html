@@ -1,0 +1,50 @@
+<template>
+  <!-- Dónde está (mapa.py, Natural Earth): de la punta de África a la costa de la Antártida, donde estaba la base soviética. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .mar { fill: url(#mar-{{ID}}); }
+    #{{ID}} .africa { fill: #3a352c; stroke: #8d8571; stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .hielo { fill: #dfe6ea; stroke: #ffffff; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .nom { font-family: "Barlow Condensed", sans-serif; font-weight: 800; letter-spacing: 0.1em; text-anchor: middle; }
+    #{{ID}} .nom.af { fill: #cfc8ba; }
+    #{{ID}} .nom.an { fill: #22313b; }
+    #{{ID}} .onda { fill: none; stroke: #ff5e1a; stroke-width: 7px; }
+    #{{ID}} .punto { fill: #ff5e1a; stroke: #0b0a09; stroke-width: 6px; }
+    #{{ID}} .ano { position: absolute; left: 76px; top: 206px; font: 800 300px/0.9 "Barlow Condensed", sans-serif; text-shadow: 0 6px 50px rgba(0, 0, 0, 0.75); }
+    #{{ID}} .rotulo { position: absolute; font: 800 72px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.9); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <defs><radialGradient id="mar-{{ID}}" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#1d3d52" /><stop offset="1" stop-color="#0d1a23" /></radialGradient></defs>
+        <rect class="mar" x="0" y="0" width="1080" height="1920" />
+        <g class="mundo"><path class="africa" d="{{p:africa}}" /><path class="hielo" d="{{p:hielo}}" /></g>
+        <text class="nom af" font-size="74">ÁFRICA</text>
+        <text class="nom an" font-size="104">ANTÁRTIDA</text>
+        <circle class="onda" r="0" /><circle class="punto" r="17" />
+      </svg>
+      <div class="ano num">1961</div>
+      <div class="rotulo">Base soviética</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const B = {{p:base}}, EA = {{p:et_africa}}, EH = {{p:et_hielo}}, mundo = $(".mundo"), onda = $(".onda"), punto = $(".punto"), rot = $(".rotulo");
+      gsap.set(mundo, { svgOrigin: "0 0" });
+      // De [x, y, escala] a [x, y, escala], con la escala en logaritmo: la cámara baja de África al hielo sin frenar en medio.
+      const C0 = [560, 590, 1.12], C1 = [B[0], B[1] - 26, 3.1];
+      alBuscar((t) => {
+        const u = paso(t, 0, DUR + 0.25, "power2.inOut"), k = Math.exp(Math.log(C0[2]) + (Math.log(C1[2]) - Math.log(C0[2])) * u), v = (k - C0[2]) / (C1[2] - C0[2]) * C1[2] / k;
+        const x = C0[0] + (C1[0] - C0[0]) * v, y = C0[1] + (C1[1] - C0[1]) * v, en = (p) => [540 + k * (p[0] - x), 720 + k * (p[1] - y)], o0 = en([0, 0]), b = en(B);
+        gsap.set(mundo, { x: o0[0], y: o0[1], scale: k });
+        [[".af", EA, 1 - paso(t, 0.3, 0.5)], [".an", EH, paso(t, 0.45, 0.4)]].forEach(([s, p, a]) => { const q = en(p), e = $(s); e.setAttribute("x", q[0]); e.setAttribute("y", q[1]); e.style.opacity = a; });
+        const s = (Math.max(0, t) * 1.5) % 1; onda.setAttribute("cx", b[0]); onda.setAttribute("cy", b[1]); onda.setAttribute("r", 18 + 110 * s); onda.style.opacity = 1 - s;
+        punto.setAttribute("cx", b[0]); punto.setAttribute("cy", b[1]); rot.style.left = b[0] - 60 + "px"; rot.style.top = b[1] - 158 + "px";
+      });
+      entra(rot, 0.45, 0.35); tl.fromTo($(".ano"), { scale: 1.12, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.35, ease: "expo.out" }, w("sesenta", 1) - 0.1);
+      fin();
+    })();
+  </script>
+</template>

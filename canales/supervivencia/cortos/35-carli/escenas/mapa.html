@@ -1,0 +1,72 @@
+<template>
+  <!-- El sur de Brasil (mapa.py, Natural Earth). Modos: inicio (de dónde sale), viento (a dónde quería ir y a dónde lo llevó el viento) y
+       rio (del último contacto a donde lo encontraron). Los recorridos son un esquema. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .mar { fill: url(#mar-{{ID}}); }
+    #{{ID}} .resto { fill: #26231e; stroke: #5c5546; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .pais { fill: #4a4437; stroke: #cfc5ae; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .nom { font: 800 90px "Barlow Condensed", sans-serif; letter-spacing: 0.1em; text-anchor: middle; fill: #d9d1bf; }
+    #{{ID}} .nom.agua { fill: #7fa6bb; font-size: 58px; }
+    #{{ID}} .plan { fill: none; stroke: #f2ede4; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 3 24; }
+    #{{ID}} .ruta { fill: none; stroke: #ff5e1a; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .onda { fill: none; stroke: #ff5e1a; stroke-width: 7px; }
+    #{{ID}} .punto { fill: #ff5e1a; stroke: #0b0a09; stroke-width: 6px; }
+    #{{ID}} .meta { fill: #0b0a09; stroke: #f2ede4; stroke-width: 7px; }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 236px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 50px rgba(0, 0, 0, 0.75); transform-origin: 0 50%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 146px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .rotulo { position: absolute; left: 0; top: 0; font: 800 66px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.9); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; visibility: hidden; }
+    #{{ID}} .nota { position: absolute; left: 80px; top: 1040px; font: 400 38px/1.2 "Special Elite", monospace; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <defs><radialGradient id="mar-{{ID}}" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#1d3d52" /><stop offset="1" stop-color="#0d1a23" /></radialGradient></defs>
+        <rect class="mar" x="0" y="0" width="1080" height="1920" />
+        <g class="mundo"><path class="resto" d="{{p:resto}}" /><path class="pais" d="{{p:brasil}}" /></g>
+        <text class="nom b">BRASIL</text><text class="nom agua">ATLÁNTICO</text>
+        <g class="encima"></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const MODO = "{{p:modo}}", S = {{p:salida}}, D = {{p:destino}}, U = {{p:ultimo}}, C = {{p:cuerpo}}, R = {{p:rio}}, EB = {{p:et_brasil}}, EM = {{p:et_mar}}, mundo = $(".mundo"), encima = $(".encima");
+      gsap.set(mundo, { svgOrigin: "0 0" });
+      const pon = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); const e = d.firstChild; RAIZ.appendChild(e); return e; };
+      const trazo = (clase) => { const e = document.createElementNS("http://www.w3.org/2000/svg", "path"); e.setAttribute("class", clase); encima.appendChild(e); return e; };
+      const bola = (clase, r) => { const e = document.createElementNS("http://www.w3.org/2000/svg", "circle"); e.setAttribute("class", clase); e.setAttribute("r", r); encima.appendChild(e); return e; };
+      // La cámara: [x, y, escala] del mapa en el centro (540, 700); todo lo de encima se coloca en píxeles de pantalla.
+      const CAM = { inicio: [[540, 800, 0.62], [S[0], S[1] - 40, 1.25], DUR + 0.2], viento: [[330, 790, 1.5], [430, 830, 1.62], DUR], rio: [[620, 730, 1.1], [760, 730, 1.24], DUR] }[MODO];
+      let k = 1, cx = 0, cy = 0; const en = (p) => [540 + k * (p[0] - cx), 700 + k * (p[1] - cy)];
+      const curva = (a, b, h) => (u) => { const m = [(a[0] + b[0]) / 2 + h[0], (a[1] + b[1]) / 2 + h[1]], z = 1 - u; return [0, 1].map((i) => z * z * a[i] + 2 * z * u * m[i] + u * u * b[i]); };
+      const hasta = (e, c, u) => { const p = []; for (let i = 0; i <= 30; i++) p.push(en(c(u * i / 30))); e.setAttribute("d", "M" + p.map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join("L")); e.style.visibility = u > 0.004 ? "visible" : "hidden"; return p[30]; };
+      const sitio = (h, p, dx, dy, dcha) => { const e = pon(`<div class="rotulo">${h}</div>`); alBuscar(() => { const q = en(p); if (dcha) { e.style.left = "auto"; e.style.right = 1080 - q[0] + dx + "px"; } else e.style.left = q[0] + dx + "px"; e.style.top = q[1] + dy + "px"; }); return e; };
+      alBuscar((t) => {
+        const u = paso(t, 0, CAM[2], MODO === "inicio" ? "power2.inOut" : "sine.inOut"); k = Math.exp(Math.log(CAM[0][2]) * (1 - u) + Math.log(CAM[1][2]) * u); cx = CAM[0][0] + (CAM[1][0] - CAM[0][0]) * u; cy = CAM[0][1] + (CAM[1][1] - CAM[0][1]) * u;
+        const o0 = en([0, 0]); gsap.set(mundo, { x: o0[0], y: o0[1], scale: k }); [[".b", EB], [".agua", EM]].forEach(([s, p]) => { const q = en(p); $(s).setAttribute("x", q[0]); $(s).setAttribute("y", q[1]); });
+      });
+      const onda = bola("onda", 0), foco = bola("punto", 17), centro = MODO === "rio" ? U : S;
+      if (MODO !== "rio") alBuscar((t) => { const q = en(centro), s = (Math.max(0, t) * 1.5) % 1; [onda, foco].forEach((e) => { e.setAttribute("cx", q[0]); e.setAttribute("cy", q[1]); }); onda.setAttribute("r", 18 + 90 * s); onda.style.opacity = 1 - s; });
+
+      if (MODO === "inicio") {
+        const a = pon('<div class="grande" style="top:206px">Brasil</div>'), b = pon('<div class="sello" style="top:424px;font-size:190px">2008</div>'); entra(a, 0.03, 0.25); tl.fromTo(b, { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "power4.in" }, w("dos", 1) - 0.1);
+        $(".b").style.opacity = 0; entra(sitio("Paranaguá", S, 40, -30), 0.75, 0.25);
+      } else if (MODO === "viento") {
+        [".b", ".agua"].forEach((s) => { $(s).style.opacity = 0; }); const plan = trazo("plan"), ruta = trazo("ruta"), meta = bola("meta", 15), punta = bola("punto", 20), CP = curva(S, D, [-10, -46]), CR = curva(S, U, [18, 6]), tq = w("Quería", 1), tv = w("lleva", 1);
+        const VIENTO = curva(S, [U[0] + 150, U[1] + 40], [70, 90]);   // hacia dónde sopla, más allá del último contacto
+        alBuscar((t) => { hasta(plan, CP, paso(t, tq, f("adentro", 1) - tq, "power1.inOut")); plan.style.opacity = 1 - 0.72 * paso(t, tv - 0.2, 0.3); const q = en(D); meta.setAttribute("cx", q[0]); meta.setAttribute("cy", q[1]); const u = paso(t, tv - 0.15, 0.95, "power2.inOut"), p = hasta(ruta, VIENTO, u); punta.setAttribute("cx", p[0]); punta.setAttribute("cy", p[1]); punta.style.visibility = u > 0 ? "visible" : "hidden"; });
+        aparece(meta, f("adentro", 1) - 0.25, 0.15); const a = pon('<div class="grande" style="top:206px;font-size:152px">Tierra adentro</div>'), b = pon('<div class="sello" style="top:206px;font-size:240px">Al mar</div>');
+        entra(a, w("tierra", 1) - 0.1, 0.25); sale(a, w("El", 3) - 0.1, 0.1); tl.fromTo(b, { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "power4.in" }, w("mar", 1) - 0.14);
+      } else {
+        const ruta = trazo("ruta"), punta = bola("punto", 20), CR = curva(U, C, [70, 120]), t0 = 0.05, d = f("Janeiro", 1) - 0.25; [onda, foco].forEach((e) => e.setAttribute("cx", -200));
+        alBuscar((t) => { const p = hasta(ruta, CR, paso(t, t0, d, "power2.inOut")); punta.setAttribute("cx", p[0]); punta.setAttribute("cy", p[1]); const q = en(U); foco.setAttribute("cx", q[0]); foco.setAttribute("cy", q[1]); });
+        [".b", ".agua"].forEach((s) => { $(s).style.opacity = 0; }); entra(sitio("Último contacto", U, 34, 26), 0.1, 0.25); entra(sitio("Río de Janeiro", R, -230, -150, true), w("Río", 1) - 0.1, 0.3);
+        const n = pon('<div class="grande num" style="top:206px;font-size:190px">Casi 0 km</div>'); aparece(n, 0.05, 0.1); alBuscar((t) => { n.textContent = "Casi " + fmt(Math.round(800 * paso(t, t0, d, "power2.inOut") / 10) * 10) + " km"; });
+      }
+      fin();
+    })();
+  </script>
+</template>

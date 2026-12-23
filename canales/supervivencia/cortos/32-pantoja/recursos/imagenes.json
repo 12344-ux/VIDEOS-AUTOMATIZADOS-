@@ -1,0 +1,200 @@
+{
+ "_nota": "FLUX.3 Image Klein, 720 × 1280, ampliadas a 1080 × 1920. Marcos, siempre de espaldas (es una persona real). La chaqueta marrón, demasiado grande, es el hilo: la lleva puesta desde el principio y es lo único que le reclama su padre.",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 3201,
+   "prompt": "seen from directly behind, a young wild man with long dark matted hair and a deerskin over his shoulders sits on a large flat rock on a mountain ridge, his back to the camera, no face visible, only one person in the whole image; exactly two big grey wolves sit close to him, one on his left side and one on his right side, also seen from behind; all three look out at a vast misty valley of dark oak forests at dusk; the three figures are large, in the middle of the frame; a wide empty deep blue and amber sky fills the upper part, dark rocks and dry grass in the foreground"
+  },
+  {
+   "nombre": "arroyo",
+   "semilla": 3202,
+   "prompt": "a thin barefoot boy with long tangled dark hair and a ragged deerskin crouches on a mossy boulder beside a mountain stream, drinking water from his hands, seen from behind, no face visible, only one person in the whole image, dense dark Mediterranean oak forest, shafts of cold morning light, fog, the boy in the middle of the frame about one third of the picture height"
+  },
+  {
+   "nombre": "padre",
+   "semilla": 32031,
+   "prompt": "rural Spain in the 1960s, exactly two people in the whole image: a stern peasant man with a flat cap and a dark worn jacket stands in the open doorway of a whitewashed village house at dusk, strongly backlit by a yellow lamp inside so that his face is completely black shadow, hands on his hips, full body, in the middle of the frame; and at the right edge of the foreground, seen from behind, the dark blurred shoulder and long matted dark hair of one single young man facing him; the whole left side of the frame is only the bare whitewashed wall of the house and the dirt street"
+  },
+  {
+   "nombre": "nino",
+   "semilla": 3204,
+   "prompt": "Spain, 1953, a seven year old boy with short dark hair seen from behind, his back to the camera, no face visible, only one person in the whole image, he wears a brown corduroy jacket far too big for him with sleeves that cover his hands, short trousers and rope sandals, he stands on a dirt road in front of a poor whitewashed farmhouse, dry hills with olive trees, warm harsh evening light, the boy large in the middle of the frame"
+  },
+  {
+   "nombre": "vela",
+   "semilla": 3205,
+   "prompt": "on a dark wooden table in a poor whitewashed room at night, one single burning candle beside a folded black lace mourning veil and an old wooden rosary, a plain wooden crucifix on the wall behind, deep shadows, the candle in the upper half of the frame, nobody in the image"
+  },
+  {
+   "nombre": "fuera",
+   "semilla": 3206,
+   "prompt": "at night in the rain, a small boy in a brown corduroy jacket far too big for him sits alone on the wet ground against the outside wall of a poor whitewashed house, hugging his knees, his head down and his face hidden behind his knees; beside him a closed wooden door and a long thin olive wood stick leaning against it; weak yellow light from a tiny window; full body in the middle distance, only one person in the whole image"
+  },
+  {
+   "nombre": "venta",
+   "semilla": 3207,
+   "prompt": "rural Spain, 1953, close-up at waist height of two men's hands, one hand giving a few old crumpled banknotes into the open palm of the other hand, one man in a dusty black jacket, the other with leather riding gloves next to a chestnut horse, no faces visible; between them, far behind and out of focus on a dirt road, a small boy in a brown jacket stands alone; the hands and the banknotes large in the middle of the upper half"
+  },
+  {
+   "nombre": "cabras",
+   "semilla": 3208,
+   "prompt": "an old shepherd with a wide felt hat, a wool blanket on his shoulder and a long wooden staff walks up a mountain path, and beside him walks a small boy in a brown corduroy jacket far too big for him, both seen from behind, no faces visible, surrounded by an enormous herd of brown and white goats that covers the whole mountainside, rugged mountains of southern Spain with scattered oak trees, early morning light"
+  },
+  {
+   "nombre": "fuego",
+   "semilla": 32091,
+   "prompt": "night, at the mouth of a small rocky cave, exactly two people in the whole image, one old man and one single small boy: the old shepherd with a wide felt hat crouches behind a small campfire on the right side, his head bent down so that the wide brim hides his whole face, he strikes two stones and bright sparks fly up; the small boy in a brown corduroy jacket crouches alone on the left side of the fire, seen from behind, his back to the camera, no face visible; the ground in front of the fire is empty bare earth, warm orange light on the rock walls, the figures large in the middle of the frame"
+  },
+  {
+   "nombre": "pastor_va",
+   "semilla": 3210,
+   "prompt": "an old shepherd with a wide felt hat and a wool blanket, an old shotgun over his shoulder, walks away alone along a narrow path into thick white fog between dark oak trees, seen from behind, only one person in the whole image, full body, the figure about one third of the picture height in the middle of the frame, cold pale morning light"
+  },
+  {
+   "nombre": "solo",
+   "semilla": 3211,
+   "prompt": "a vast wild mountain landscape at night under an immense sky full of stars, a small boy in a brown jacket sits alone on a big rock beside a tiny dying campfire, seen from behind, only one person in the whole image, the boy about one fifth of the picture height, exactly in the middle of the frame, endless dark forested mountains, no houses, no lights in the distance"
+  },
+  {
+   "nombre": "tormenta",
+   "semilla": 3212,
+   "prompt": "violent thunderstorm at night on a rocky mountainside, heavy rain, a small boy in a brown corduroy jacket runs toward the low black mouth of a cave between huge wet boulders, seen from behind, no face visible, only one person in the whole image, the boy about one quarter of the picture height in the middle of the frame, cold blue light"
+  },
+  {
+   "nombre": "cachorros",
+   "semilla": 3213,
+   "prompt": "exactly four small grey brown wolf pups sleeping curled up together on dry leaves inside a dark rocky den, close view from above, soft warm light from one side, the pups large in the upper half of the frame, only dry leaves and dark stone below"
+  },
+  {
+   "nombre": "duerme",
+   "semilla": 3214,
+   "prompt": "inside a dark rocky den, a small boy in a brown corduroy jacket sleeps on dry leaves curled up next to small grey wolf pups, seen from behind, his back and the back of his head to the camera, no face visible, only one person in the whole image, faint cold blue light from the cave entrance, the boy and the pups large in the middle of the frame"
+  },
+  {
+   "nombre": "loba",
+   "semilla": 3215,
+   "prompt": "seen from inside a dark cave, a large grey she-wolf stands in the cave entrance at night facing the camera, her head low, growling with bared teeth, amber eyes shining, backlit by cold moonlight and rain behind her, her head exactly in the center of the frame, black rock walls all around"
+  },
+  {
+   "nombre": "carne",
+   "semilla": 3216,
+   "prompt": "inside a rocky cave lit by soft warm light, a large grey she-wolf lowers her head and pushes a small dark piece of meat with her muzzle over the stone floor toward a small boy in a brown corduroy jacket who sits on the ground with his back to the camera, no face visible, only one person in the whole image, the wolf and the boy large in the middle of the frame"
+  },
+  {
+   "nombre": "lame",
+   "semilla": 3217,
+   "prompt": "close shot inside a rocky cave with soft golden light, a large grey she-wolf gently licks the cheek of a small boy with short dark hair in a brown corduroy jacket, the boy is seen from behind and his face is completely hidden behind the head of the wolf, tender quiet moment, only one person in the whole image, both in the upper half of the frame"
+  },
+  {
+   "nombre": "panza",
+   "semilla": 32181,
+   "prompt": "seen from above, a big grey she-wolf lies curled up asleep on dry leaves in a cave, and one single small boy in a brown corduroy jacket sleeps curled up against her belly, seen from behind, only his back and the back of his head with short dark hair are visible, his face buried in her thick fur; two small wolf pups sleep at his feet; exactly one child in the whole image; warm golden light, all of them in the upper half of the frame, dry leaves and dark stone below"
+  },
+  {
+   "nombre": "grabadora",
+   "semilla": 32191,
+   "prompt": "1975, a quiet old Spanish café: on a dark wooden table in the foreground stands an old portable tape recorder with two round tape reels on top, beside an open blank notebook, a pen and one small white porcelain espresso cup on its saucer, sharp and large in the lower middle of the frame; behind the table, out of focus, the dark silhouettes of two men sitting face to face, no faces visible, exactly in the middle of the frame; above them only a tall bright window with white net curtains fills the whole upper part"
+  },
+  {
+   "nombre": "pies",
+   "semilla": 3220,
+   "prompt": "close-up of the bare dirty feet and lower legs of a young man walking over sharp rocks with patches of snow in the mountains, seen from behind, ragged deerskin at the knees, cold blue morning light, the feet large in the middle of the frame"
+  },
+  {
+   "nombre": "manada",
+   "semilla": 3221,
+   "prompt": "a young wild man with long dark hair and a deerskin runs through tall dry golden grass at dusk together with exactly three grey wolves running at his side, all seen from behind, no face visible, only one person in the whole image, dust and motion, oak trees and dark mountains, figures large in the middle of the frame"
+  },
+  {
+   "nombre": "aulla",
+   "semilla": 3222,
+   "prompt": "black silhouettes on the top of a rocky hill against a huge pale full moon: a young man with long matted hair crouches with his head thrown back howling, and next to him two wolves howl with their muzzles up, only one person in the whole image, side view, dark blue night, the silhouettes in the middle of the frame"
+  },
+  {
+   "nombre": "guardias",
+   "semilla": 3223,
+   "prompt": "Spain, 1965, three rural Civil Guard officers on horseback seen from behind, long dark green capes and shiny black tricorn hats, they ride slowly through an open oak forest on a mountainside; far ahead of them, under a big oak tree, a lonely crouching figure with long hair and a deerskin; dusty golden light, no faces visible, the riders large in the middle of the frame"
+  },
+  {
+   "nombre": "amarrado",
+   "semilla": 32241,
+   "prompt": "Spain, 1965, seen from behind, two figures go away from the viewer up a dusty mountain path at sunset: on the left a rural Civil Guard officer with a dark green cape and a shiny black tricorn hat rides a brown horse; on the right, walking on foot after the horse, one barefoot young man seen only from the back, very long matted dark hair covering his whole back, a ragged goatskin tied with a cord around his waist, both arms stretched forward toward the horse, his wrists tied with a long rope that goes up to the saddle; both of them turn their backs to the viewer, no faces visible, exactly two people in the whole image, mountains and an amber sky"
+  },
+  {
+   "nombre": "monja",
+   "semilla": 3225,
+   "prompt": "Spain, 1966, a plain convent classroom, a nun in a black and white habit seen from the side points with her hand at a large empty blackboard, her face hidden by the white veil; in front of the blackboard a young man with very short dark hair and a white shirt too big for him sits on a small wooden school chair, seen from behind, no faces visible, the empty blackboard large in the upper half of the frame, soft window light"
+  },
+  {
+   "nombre": "radio",
+   "semilla": 3226,
+   "prompt": "an old 1960s wooden table radio with a glowing yellow round dial and a big cloth loudspeaker grille stands on a small bedside table in a dark plain room at night, straight front view, the radio very large and centered in the upper half of the frame, nobody in the image"
+  },
+  {
+   "nombre": "radio_rota",
+   "semilla": 3227,
+   "prompt": "seen from above, an old wooden table radio smashed into many pieces on a tiled floor, splintered wooden panels, torn cloth, a loose round loudspeaker cone, wires, broken glass and a cracked round dial scattered around, dark room, one beam of light, the pieces in the upper half of the frame, nobody in the image"
+  },
+  {
+   "nombre": "monedas",
+   "semilla": 32281,
+   "prompt": "1970s, seen from above, a dark worn wooden tavern table under one warm lamp: from the upper right corner a man's hand with a grey suit sleeve and a white shirt cuff grabs a thick stack of old worn banknotes and pulls it away; on the bare wood in the middle of the frame are left only three small old coins, one next to the other; only one hand in the whole image, the hand, the banknotes and the coins all in the upper half of the frame, below them only empty dark wooden planks, deep shadows, nobody's face"
+  },
+  {
+   "nombre": "bar",
+   "semilla": 3229,
+   "prompt": "a smoky Spanish bar at night in the 1970s, a group of four men at the counter laugh and point, their faces in dark shadow and out of focus; in the foreground a lonely young man with short dark hair and a worn shirt sits at a small table seen from behind, his head down, warm yellow light, the lonely man large in the middle of the frame"
+  },
+  {
+   "nombre": "chaqueta",
+   "semilla": 3230,
+   "prompt": "a small old child's brown corduroy jacket, torn and faded by the years, hangs from the bare branch of an oak tree on a misty mountainside at dawn, the jacket large and centered in the upper half of the frame, soft cold light, fog, nobody in the image"
+  },
+  {
+   "nombre": "viejo",
+   "semilla": 3231,
+   "prompt": "an old man with white hair, a thick dark jacket and a walking stick stands alone on a rocky mountain ridge at dusk, seen from behind, no face visible, only one person in the whole image, one hand raised to his mouth as he calls toward a dark forested valley, full body in the middle of the frame about one third of the picture height, a wide purple and amber sky"
+  },
+  {
+   "nombre": "ladera",
+   "semilla": 3232,
+   "prompt": "a steep dark mountainside covered with black oak trees and rocks at night, seen from across a valley, very faint blue moonlight, low mist between the trees, nobody, no animals, no lights, the whole frame filled with the dark forested slope and a thin strip of night sky at the top"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "nino_cerca",
+   "de": "nino",
+   "zoom": 1.5,
+   "ox": 0.49,
+   "oy": 0.05,
+   "nota": "la chaqueta enorme, con la cabeza por debajo del rótulo"
+  },
+  {
+   "nombre": "cabras_cerca",
+   "de": "cabras",
+   "zoom": 1.6,
+   "ox": 0.42,
+   "oy": 0.75,
+   "nota": "el pastor y el niño, de espaldas"
+  },
+  {
+   "nombre": "grabadora_cerca",
+   "de": "grabadora",
+   "zoom": 2.0,
+   "ox": 0.01,
+   "oy": 0.89,
+   "nota": "la grabadora, por encima del subtítulo"
+  },
+  {
+   "nombre": "viejo_cerca",
+   "de": "viejo",
+   "zoom": 1.9,
+   "ox": 0.52,
+   "oy": 0.5,
+   "nota": "de cintura para arriba, con la cabeza por debajo del rótulo"
+  }
+ ]
+}

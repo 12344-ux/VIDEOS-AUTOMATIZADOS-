@@ -1,0 +1,45 @@
+<template>
+  <!-- Dónde está Martinica (mapa.py, Natural Earth): del norte de Suramérica a la isla, en el Caribe. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .mar { fill: url(#mar-{{ID}}); }
+    #{{ID}} .resto { fill: #3a352c; stroke: #8d8571; stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .cerca { fill: #4a4437; stroke: #b9b09a; stroke-width: 1.8px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .isla { fill: #ff5e1a; stroke: #ffd9c6; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .nom { font: 800 50px "Barlow Condensed", sans-serif; letter-spacing: 0.1em; text-anchor: middle; fill: #d9d1bf; }
+    #{{ID}} .nom.agua { fill: #7fa6bb; }
+    #{{ID}} .onda { fill: none; stroke: #ff5e1a; stroke-width: 7px; }
+    #{{ID}} .grande { position: absolute; left: 76px; top: 206px; font: 800 206px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 50px rgba(0, 0, 0, 0.75); transform-origin: 0 50%; }
+    #{{ID}} .sello { position: absolute; left: 76px; top: 398px; font: 800 118px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; transform-origin: 0 50%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <defs><radialGradient id="mar-{{ID}}" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#1d3d52" /><stop offset="1" stop-color="#0d1a23" /></radialGradient></defs>
+        <rect class="mar" x="0" y="0" width="1080" height="1920" />
+        <g class="mundo"><path class="resto" d="{{p:resto}}" /><path class="cerca" d="{{p:colombia}}" /><path class="isla" d="{{p:isla}}" /></g>
+        <text class="nom co">COLOMBIA</text><text class="nom ve">VENEZUELA</text><text class="nom agua">MAR CARIBE</text>
+        <circle class="onda" r="0" />
+      </svg>
+      <div class="grande">Martinica</div>
+      <div class="sello">en el Caribe</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const P = {{p:pierre}}, ES = [[".co", {{p:et_colombia}}], [".ve", {{p:et_venezuela}}], [".agua", {{p:et_caribe}}]], mundo = $(".mundo"), onda = $(".onda");
+      gsap.set(mundo, { svgOrigin: "0 0" });
+      const C0 = [560, 850, 1.0], C1 = [P[0] + 1.5, P[1] + 1, 13];
+      alBuscar((t) => {
+        const u = paso(t, 0.1, DUR + 0.1, "power2.inOut"), k = Math.exp(Math.log(C0[2]) + (Math.log(C1[2]) - Math.log(C0[2])) * u), v = (k - C0[2]) / (C1[2] - C0[2]) * C1[2] / k;
+        const x = C0[0] + (C1[0] - C0[0]) * v, y = C0[1] + (C1[1] - C0[1]) * v, en = (p) => [540 + k * (p[0] - x), 800 + k * (p[1] - y)], o0 = en([0, 0]), b = en(P);
+        gsap.set(mundo, { x: o0[0], y: o0[1], scale: k }); ES.forEach(([s, p]) => { const q = en(p), e = $(s); e.setAttribute("x", q[0]); e.setAttribute("y", q[1]); e.style.opacity = 1 - paso(t, 0.8, 0.4); });
+        const s = (Math.max(0, t) * 1.6) % 1; onda.setAttribute("cx", b[0]); onda.setAttribute("cy", b[1]); onda.setAttribute("r", 16 + 120 * s); onda.style.opacity = 1 - s;
+      });
+      entra($(".grande"), w("Martinica", 1) - 0.1, 0.3); tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "power4.in" }, w("Martinica", 1) + 0.14);
+      fin();
+    })();
+  </script>
+</template>

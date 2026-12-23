@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Son la 3 y la 4 del segundo lote (con las del corto 34).",
+ "semilla": 325,
+ "candidatas": [
+  "documentary music, solo piano and high strings, light and dreamy waltz, a man floating up into the sky, wonder and foreboding, steady and continuous, no drums, 78 bpm",
+  "documentary music, solo piano and high strings, sad hymn-like melody, faith, the sea at night, slow and sparse, steady and continuous, no drums, 64 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 86.2,
+  "entrada": 0,
+  "recorte": 0.69,
+  "comprimir": 3,
+  "umbral": -34,
+  "inicio": 0,
+  "_por_que": "4 % bajo 150 Hz y el 67 % entre 400 y 2.000 Hz. Suena más baja que la 1, pero se repite mejor: compás de 3,75 s, siete por vuelta (26,3 s)."
+ }
+}

@@ -93,6 +93,25 @@ privada: la escaladora de los selfies.
   antes de la pregunta.
 - Se alternan con las de supervivencia: el canal sigue siendo el de quien vuelve.
 
+## En prueba: el arranque «A este hombre…» (23-dic-2026)
+
+El usuario vio en sus estadísticas que «los vídeos que empiezan como "A este hombre" tienen mejor recepción» y pidió cuatro para comprobarlo: los cortos 32 a 35.
+**El dataset de TikTok no lo confirma ni lo desmiente** (con esas palabras justas hay 3 vídeos en español en dos meses), pero sus parientes sí ganan. De 4,6 millones de
+vídeos orgánicos de 7 a 31 días, el 3,92 % pasa de 100.000 vistas; de los que empiezan con «la historia de…», el 9,3 %; «este niño / este joven…», el 9,4 %; «un hombre…», el 7,4 %; «este hombre…»,
+el 6,1 %, y «el hombre que…», el 5,1 %.
+
+| Corto | Primera frase | Lo que se tapa | Por qué esta |
+| --- | --- | --- | --- |
+| 32 | «A este hombre lo criaron los lobos» (Marcos Rodríguez Pantoja, Sierra Morena, 1953) | lo único que le reclamó su padre al verlo, doce años después | demanda: murió en agosto de 2026 y salió en toda la prensa; vuelve |
+| 33 | «A este hombre lo operaron en la Antártida. El cirujano… era él mismo» (Leonid Rógozov, 1961) | lo que lo traicionó en plena operación | demanda, y la Antártida mide ×3,1; vuelve |
+| 34 | «A este hombre lo salvó un calabozo» (Ludger Sylbaris, Martinica, 1902) | por qué lo habían encerrado | hueco: en español, casi 0; vuelve |
+| 35 | «A este hombre se lo llevaron mil globos. Era un cura. Y no volvió» (Adelir de Carli, Brasil, 2008) | lo último que pidió | hueco, con la fórmula de los que se arriesgaron; no vuelve |
+
+**La plantilla:** «A este hombre» en pequeño y, debajo, el golpe en grande, que es lo que nadie espera (LO CRIARON / LOS LOBOS, LO SALVÓ / UN CALABOZO, MIL GLOBOS); en la
+primera imagen, lo que hace a «este» uno solo; una segunda frase que sube la apuesta («El cirujano… era él mismo», «Afuera murieron casi treinta mil personas»), el secreto tachado antes del
+segundo 10 y su nombre, después. Cierra una pregunta que mete al espectador en la historia («¿Tú lo habrías dejado subir?», «¿habrías sostenido el espejo?»). **Al publicarlos, comparar los cuatro con los 24–31** (retención a los 3 s y comentarios) antes de seguir por aquí.
+En reserva, medidas o contrastadas: William Rankin (el piloto que cayó por dentro de una tormenta) y Rodney Fox (el tiburón blanco). Descartado Roy Sullivan, el de los siete rayos: se suicidó.
+
 ## Nombre (a elegir; comprobar que está libre en YouTube y Facebook)
 
 (Con la línea nueva, «Los que Volvieron» y «Sobrevivientes» se quedan cortos: no todos vuelven.)
@@ -154,6 +173,6 @@ canales/preparar-corto.sh supervivencia cortos/01-juliane                      #
 python3 canales/supervivencia/cortos/01-juliane/mapa.py
 python3 canales/businessformen/kit/montar.py --canal canales/supervivencia cortos/01-juliane
 python3 audio/revisar_mezcla.py canales/supervivencia/cortos/01-juliane/proyecto   # 0 avisos
-(cd canales/supervivencia/cortos/01-juliane/proyecto && ../../../../../video/hf.sh check --json)
+python3 canales/revisar-corto.py supervivencia cortos/01-juliane check                 # al final de cada escena: 0 errores, ningún rótulo fuera
 canales/entregar-corto.sh supervivencia cortos/01-juliane juliane              # render, entrega y comprobaciones
 ```

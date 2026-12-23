@@ -1,0 +1,336 @@
+{
+ "_nota": "Los planos en 3D del corto 34 (video/maqueta/paisaje.c): la Montagne Pelée y Saint-Pierre, con el relieve de Copernicus y el color de Sentinel-2 de hoy (pelee.py). La columna de ceniza y la nube ardiente son una reconstrucción. El domo de la cumbre es el de 1929: en 1902 no estaba.",
+ "motor": "paisaje",
+ "datos": "salidas/supervivencia/cortos/34-sylbaris/pelee",
+ "puntos": {
+  "ciudad": [
+   26,
+   -34,
+   12
+  ],
+  "calabozo": [
+   46,
+   176,
+   12
+  ],
+  "cumbre": [
+   900,
+   7300,
+   1376
+  ],
+  "costa": [
+   -300,
+   -300,
+   2
+  ]
+ },
+ "planos": {
+  "anticipo": {
+   "dur": 2.9,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      220,
+      1500,
+      170
+     ],
+     "d": 3700,
+     "az": -24,
+     "el": 9,
+     "fov": 42
+    },
+    {
+     "t": 2.9,
+     "c": [
+      180,
+      1100,
+      150
+     ],
+     "d": 3200,
+     "az": -27,
+     "el": 10,
+     "fov": 42
+    }
+   ],
+   "pistas": {
+    "bocax": 880,
+    "bocay": 7230,
+    "bocaz": 1240,
+    "flurum": 186.7,
+    "solaz": 82,
+    "solel": 30,
+    "plumag": 1.5,
+    "plumac": 2.0,
+    "brasa": 1.4,
+    "tizne": 0.45,
+    "cenizal": 0.6,
+    "pluma": 8000,
+    "flujo": [
+     [
+      0,
+      5300
+     ],
+     [
+      2.9,
+      8300,
+      "lineal"
+     ]
+    ]
+   }
+  },
+  "llega": {
+   "dur": 1.8,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      500,
+      3600,
+      420
+     ],
+     "d": 8600,
+     "az": -4,
+     "el": 12,
+     "fov": 34
+    },
+    {
+     "t": 1.8,
+     "c": [
+      440,
+      3300,
+      330
+     ],
+     "d": 7100,
+     "az": -10,
+     "el": 9,
+     "fov": 34
+    }
+   ],
+   "pistas": {
+    "bocax": 880,
+    "bocay": 7230,
+    "bocaz": 1240,
+    "flurum": 186.7,
+    "solaz": 250,
+    "solel": 34,
+    "pluma": 3200,
+    "plumag": 0.8,
+    "plumac": 1.2,
+    "cenizal": 0.55
+   }
+  },
+  "humo": {
+   "dur": 3.0,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      380,
+      1900,
+      60
+     ],
+     "d": 8400,
+     "az": -8,
+     "el": 14,
+     "fov": 34
+    },
+    {
+     "t": 1.0,
+     "c": [
+      385,
+      2080,
+      110
+     ],
+     "d": 8150,
+     "az": -9,
+     "el": 13,
+     "fov": 34
+    },
+    {"t":3.0,"c":[470,2200,-100],"d":7000,"az":-12,"el":12}
+   ],
+   "pistas": {
+    "bocax": 880,
+    "bocay": 7230,
+    "bocaz": 1240,
+    "flurum": 186.7,
+    "solaz": 250,
+    "solel": 34,
+    "pluma": 3200,
+    "plumag": 0.8,
+    "plumac": 1.6,
+    "cenizal": 0.55
+   }
+  },
+  "estalla": {
+   "dur": 6.9,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      420,
+      3300,
+      300
+     ],
+     "d": 6900,
+     "az": -12,
+     "el": 8,
+     "fov": 34
+    },
+    {
+     "t": 2.2,
+     "c": [
+      380,
+      3000,
+      330
+     ],
+     "d": 6300,
+     "az": -15,
+     "el": 8,
+     "fov": 34
+    },
+    {
+     "t": 5.0,
+     "c": [
+      180,
+      900,
+      150
+     ],
+     "d": 2700,
+     "az": -27,
+     "el": 9,
+     "fov": 42
+    },
+    {
+     "t": 6.9,
+     "c": [
+      180,
+      900,
+      150
+     ],
+     "d": 2600,
+     "az": -28,
+     "el": 9,
+     "fov": 42
+    }
+   ],
+   "pistas": {
+    "bocax": 880,
+    "bocay": 7230,
+    "bocaz": 1240,
+    "flurum": 186.7,
+    "solaz": 82,
+    "solel": 30,
+    "plumag": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.62,
+      0.8
+     ],
+     [
+      1.5,
+      1.5
+     ]
+    ],
+    "plumac": [
+     [
+      0,
+      1.2
+     ],
+     [
+      0.62,
+      1.2
+     ],
+     [
+      1.25,
+      2.0
+     ]
+    ],
+    "brasa": [
+     [
+      0,
+      0
+     ],
+     [
+      0.62,
+      0
+     ],
+     [
+      0.75,
+      2.4
+     ],
+     [
+      2.1,
+      1.4
+     ]
+    ],
+    "tizne": [
+     [
+      0,
+      0
+     ],
+     [
+      0.62,
+      0
+     ],
+     [
+      1.7,
+      0.3
+     ],
+     [
+      5.1,
+      0.55
+     ]
+    ],
+    "cenizal": 0.6,
+    "pluma": [
+     [
+      0,
+      3200
+     ],
+     [
+      0.62,
+      3400
+     ],
+     [
+      2.9,
+      8000,
+      "sale"
+     ],
+     [
+      6.9,
+      9500
+     ]
+    ],
+    "flujo": [
+     [
+      0,
+      0
+     ],
+     [
+      0.62,
+      0
+     ],
+     [
+      1.2,
+      1500,
+      "sale"
+     ],
+     [
+      4.95,
+      7300,
+      "lineal"
+     ],
+     [
+      5.9,
+      10500,
+      "lineal"
+     ]
+    ]
+   }
+  }
+ }
+}

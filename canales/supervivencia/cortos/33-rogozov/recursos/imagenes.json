@@ -1,0 +1,154 @@
+{
+ "_nota": "FLUX.3 Image Klein, 720 × 1280, ampliadas a 1080 × 1920. Rogozov y sus compañeros, siempre de espaldas, en sombra o solo las manos (son personas reales). Nada de sangre ni de heridas: sábanas limpias, manos, lámpara, espejo y aguja.",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 3301,
+   "prompt": "seen from directly behind and slightly above the head of a man who lies half raised on a narrow operating bed: at the bottom of the frame only the back of his white cloth cap and his bare shoulders, no face visible; his own two arms stretch forward and up into the middle of the frame, both hands in white rubber gloves, the right hand holds one small shining scalpel in the light; a clean smooth white sheet covers his whole body and his legs; above him one bright round enamel lamp hangs in the dark; wooden walls of a small polar hut, one little window covered with frost, night, only one person in the whole image"
+  },
+  {
+   "nombre": "medico",
+   "semilla": 3302,
+   "prompt": "Antarctica, 1961, a young man in a long dark sheepskin coat and a fur hat stands on hard snow seen from behind, his back to the camera, no face visible, a small old brown leather doctor's bag with a white cross in his right hand, only one person in the whole image, full body in the middle of the frame about half of the picture height; in front of him three small dark wooden huts, a radio mast and an endless white ice plain, low cold sun"
+  },
+  {
+   "nombre": "dolor",
+   "semilla": 3323,
+   "prompt": "Antarctica, 1961, night, a young man in a thick grey wool sweater sits on the edge of a narrow wooden bunk bed in a small wooden polar hut, bent far forward in pain, both arms wrapped tightly around his own belly, seen from behind and slightly from the side, his head hangs down, no face visible, only one person in the whole image, his back large in the upper half of the frame, a weak oil lamp on a small shelf, a frosted window with blue light, deep shadows"
+  },
+  {
+   "nombre": "barco",
+   "semilla": 3304,
+   "prompt": "Antarctica, 1961, an old black hulled icebreaker ship with one tall funnel sails away between broken ice floes toward the horizon under a huge pale sky, seen from far behind from the ice edge, long dark trail of smoke, the ship in the middle of the frame about one quarter of the picture width, nobody in the image"
+  },
+  {
+   "nombre": "avion",
+   "semilla": 3305,
+   "prompt": "a small old propeller airplane from the 1950s with skis parked on the snow, half buried by a snowdrift, tied down with ropes, in a violent Antarctic blizzard at dusk, snow flying sideways, seen from the side, the airplane large in the middle of the frame, nobody in the image"
+  },
+  {
+   "nombre": "diario",
+   "semilla": 3306,
+   "prompt": "seen from directly above, a dark wooden desk at night with one open old notebook with two completely blank cream pages, large in the upper half of the frame, a fountain pen on it, a small oil lamp with warm light at the top left corner, a glass thermometer and a pair of fur mittens at the edge; the lower half of the frame is only empty dark wooden planks, nobody in the image"
+  },
+  {
+   "nombre": "chofer",
+   "semilla": 3324,
+   "prompt": "Antarctica, 1961, a tractor driver seen from behind, full body in the middle distance, no face visible, wearing a dirty padded khaki work jacket, padded trousers and a fur hat with ear flaps, a big wrench in one gloved hand, standing in front of an old 1950s olive green soviet tracked snow tractor, a small boxy riveted steel cab with two tiny flat windows and two round headlights on the hood, caterpillar tracks covered in snow, blowing snow, cold low sun"
+  },
+  {
+   "nombre": "meteorologo",
+   "semilla": 3308,
+   "prompt": "Antarctica, 1961, a thin man in a long dark coat and a fur hat seen from behind, no face visible, he reaches up to a small white wooden weather box with slatted sides on a pole, a wind vane on a mast beside it, blowing snow, pale blue light, only one person in the whole image, the man large in the middle of the frame"
+  },
+  {
+   "nombre": "ensena",
+   "semilla": 3326,
+   "prompt": "inside a dark wooden polar hut at night, 1961, a man in a grey wool sweater seen from behind holds up one old glass syringe with a long needle in his right hand under a hanging lamp, in front of him two other men in dark wool sweaters stand side by side on the other side of a wooden table and watch, their faces in deep shadow, small glass ampoules on a white cloth on the table, exactly three men in the whole image, the raised hand with the syringe bright and sharp in the upper middle of the frame"
+  },
+  {
+   "nombre": "jeringa",
+   "semilla": 3310,
+   "prompt": "close-up of two hands in white rubber gloves holding an old metal and glass syringe upright against a bright round lamp, one drop shining at the tip of the needle, dark background with wooden planks, clean white cloth below, no faces visible, the syringe large in the upper half of the frame"
+  },
+  {
+   "nombre": "lampara",
+   "semilla": 3311,
+   "prompt": "1961, in a dark wooden room a man in a long white surgical gown and a white cap, seen from behind, no face visible, holds up with his raised right arm a bright round metal reflector lamp with a cable, strong warm light and long shadows, only one person in the whole image, the lamp and the man large in the middle of the frame"
+  },
+  {
+   "nombre": "espejo",
+   "semilla": 3312,
+   "prompt": "close-up of two hands in white rubber gloves holding one big round mirror with a thin metal frame straight toward the camera, the glass of the mirror is empty and shows only a soft grey light, behind it in the dark a white surgical gown, no face visible, the round mirror very large and centered in the upper half of the frame, dark wooden background"
+  },
+  {
+   "nombre": "aguja",
+   "semilla": 3313,
+   "prompt": "close-up of a hand in a white rubber glove holding a steel needle holder with a small curved surgical needle and a long black thread that curves through the light, completely dark background, clean white cloth below, the needle and the thread large in the upper half of the frame, no blood"
+  },
+  {
+   "nombre": "guantes",
+   "semilla": 3314,
+   "prompt": "seen from directly above, on a dark wooden floor lie one pair of thin white rubber gloves, crumpled and empty, and beside them one round mirror with a metal frame that reflects a bright lamp, both large in the upper half of the frame, the lower half of the frame is only empty dark wooden planks, no blood, nobody in the image"
+  },
+  {
+   "nombre": "techo",
+   "semilla": 3327,
+   "prompt": "looking straight up at a dark wooden ceiling, the view of a patient lying on his back, one round bright surgical lamp in the upper middle of the ceiling, at the left edge and at the right edge of the frame two dark blurred silhouettes of heads in surgical caps and masks leaning in, backlit by the lamp, their faces in black shadow, the whole lower half of the frame is only the dark empty wooden ceiling boards, nobody else in the image"
+  },
+  {
+   "nombre": "lavar",
+   "semilla": 3316,
+   "prompt": "1961, close-up of the two bare hands of a man with white sleeves rolled up washing steel surgical instruments, scissors and forceps, in a white enamel basin of clean steaming water, warm lamp light, a white towel beside it, wooden table, no faces visible, no blood, the basin large in the upper half of the frame"
+  },
+  {
+   "nombre": "vuelve",
+   "semilla": 3317,
+   "prompt": "Antarctica, 1961, bright clear day after the storm, a young man in a white doctor's coat over a thick sweater and a fur hat walks out of the open door of a small wooden hut into deep clean snow, seen from behind, no face visible, a stethoscope in his hand, only one person in the whole image, the man in the middle of the frame about half of the picture height, deep blue sky"
+  },
+  {
+   "nombre": "villa",
+   "semilla": 3318,
+   "prompt": "a tiny village in Antarctica today, two rows of small prefabricated houses painted red, orange and blue on dark ground with patches of snow, a little wooden chapel, behind them a grey bay with icebergs and snowy hills, soft cloudy light, seen from a low hill, two tiny figures in red parkas walking between the houses, natural wide landscape"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "gancho_cerca",
+   "de": "gancho",
+   "zoom": 1.8,
+   "ox": 0.53,
+   "oy": 0.228,
+   "nota": "solo las manos: que son las suyas se descubre al alejarse"
+  },
+  {
+   "nombre": "medico_cerca",
+   "de": "medico",
+   "zoom": 2.2,
+   "ox": 0.674,
+   "oy": 0.9885,
+   "nota": "el maletín, por encima del subtítulo"
+  },
+  {
+   "nombre": "diario_cerca",
+   "de": "diario",
+   "zoom": 2.2,
+   "ox": 0.237,
+   "oy": 0.249,
+   "nota": "la página en blanco, para escribir encima"
+  },
+  {
+   "nombre": "lampara_cerca",
+   "de": "lampara",
+   "zoom": 1.7,
+   "ox": 0.54,
+   "oy": 0.41,
+   "nota": "la cabeza y la lámpara: palidecen"
+  },
+  {
+   "nombre": "lavar_cerca",
+   "de": "lavar",
+   "zoom": 1.6,
+   "ox": 0.51,
+   "oy": 0.33,
+   "nota": "las pinzas, por encima del subtítulo"
+  },
+  {
+   "nombre": "villa_alta",
+   "de": "villa",
+   "zoom": 1.25,
+   "ox": 0.5,
+   "oy": 1.0,
+   "nota": "el pueblo, por encima del subtítulo"
+  },
+  {
+   "nombre": "villa_cerca",
+   "de": "villa",
+   "zoom": 2.0,
+   "ox": 0.47,
+   "oy": 0.95,
+   "nota": "las dos personas entre las casas"
+  }
+ ]
+}

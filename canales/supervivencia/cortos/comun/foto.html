@@ -1,18 +1,20 @@
 <template>
   <!-- Plantilla común del canal: una imagen a sangre con su cámara y lo que pasa encima, anclado a las palabras de la voz.
        Todo va en el parámetro conf (JSON) de montaje.py:
-         foto, camara [escala0, escala1, x1, y1], origen, brillo, techo (oscurece el cielo), lluvia, destellos [ancla…],
+         foto, camara [escala0, escala1, x1, y1], origen, brillo, techo (oscurece el cielo), suave (sobre algo claro: una sombra redonda tras el subtítulo, sin la franja; con un número, su opacidad), lluvia, destellos [ancla…],
+         filtros [[ancla, duración, "brightness(0.1)"]…] (la imagen se apaga, palidece, pierde el color…), niebla {en, hasta, alfa, tono [centro, borde]} (se la traga la niebla),
          fogonazos [[ancla, x, y]…] (el flash de una cámara de la foto, en ese punto de la plancha), temblores [ancla…], nieve {n, vx, vy, alfa} (ventisca.js), agua {en, hasta, y} (el agua sube hasta y), haz {en} (una linterna que entra),
-         cuenta {etiqueta, x, y, pasos [[valor, ancla]…]} y textos [{html, clase, x, y, ancho, tam, centro, en, modo, sale}…]
+         cuenta {etiqueta, x, y, pasos [[valor, ancla]…]} y textos [{html, clase, x, y, ancho, tam, color, centro, en, modo, sale}…]
        Un ancla es un número (segundos desde que empieza la escena) o ["palabra", n, desfase] (["palabra", n, d, "fin"]:
        desde que acaba). La palabra, una sola (el w() de JavaScript no acepta dos).
        Clases de texto: diario (máquina de escribir), golpe, grande, sello (bloque naranja), etiqueta (rótulo con fondo).
-       Modos: entra, aparece, sello, escribe (a máquina), grande. -->
+       Modos: entra, aparece, sello, escribe (a máquina), grande, borra (ya está y se borra letra a letra). -->
   <style>
 /*MARCA*/
 /*CORTO*/
     #{{ID}} .foto { transform-origin: 50% 50%; }
     #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.8) 0%, rgba(11, 10, 9, 0.45) 13%, rgba(11, 10, 9, 0) 27%); display: none; }
+    #{{ID}} .suave { display: none; background: radial-gradient(ellipse 560px 150px at 50% 1212px, rgba(11, 10, 9, 0.62) 0%, rgba(11, 10, 9, 0.5) 42%, rgba(11, 10, 9, 0.16) 76%, rgba(11, 10, 9, 0) 100%); }
     #{{ID}} .lluvia { position: absolute; inset: -200px; opacity: 0.32; display: none;
       background: repeating-linear-gradient(102deg, rgba(220, 230, 240, 0) 0 22px, rgba(220, 230, 240, 0.5) 22px 24px); }
     #{{ID}} .agua { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; visibility: hidden;
@@ -20,6 +22,7 @@
       border-top: 3px solid rgba(190, 220, 220, 0.55); }
     #{{ID}} .haz { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; visibility: hidden; mix-blend-mode: screen;
       background: radial-gradient(ellipse 420px 560px at 50% 45%, rgba(235, 245, 255, 0.42) 0%, rgba(200, 225, 240, 0.16) 45%, rgba(0, 0, 0, 0) 75%); }
+    #{{ID}} .niebla { opacity: 0; background: radial-gradient(ellipse 900px 1100px at 50% 45%, rgba(214, 216, 214, 1) 0%, rgba(196, 199, 198, 0.96) 55%, rgba(150, 154, 154, 0.85) 100%); }
     #{{ID}} .flash { background: #f4f6ff; opacity: 0; }
     #{{ID}} .fogonazo { position: absolute; left: -600px; top: -600px; width: 1200px; height: 1200px; opacity: 0; mix-blend-mode: screen; pointer-events: none;
       background: radial-gradient(circle, #fffdf6 0%, rgba(255, 246, 226, 0.75) 7%, rgba(255, 228, 188, 0.3) 20%, rgba(255, 214, 160, 0.09) 40%, rgba(0, 0, 0, 0) 60%); }
@@ -39,7 +42,9 @@
   <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
     <div id="{{ID}}" class="esc">
       <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+      <div class="capa niebla"></div>
       <div class="capa velo"></div>
+      <div class="capa suave"></div>
       <div class="capa techo"></div>
       <div class="agua"></div>
       <div class="haz"></div>
@@ -57,8 +62,16 @@
       const cam = C.camara || [1.0, 1.08, 0, 0];
       const foto = $(".foto");
       if (C.origen) foto.style.transformOrigin = C.origen;
+      if (C.suave) { $(".velo").style.display = "none"; $(".suave").style.display = "block"; if (C.suave !== true) $(".suave").style.opacity = C.suave; }
       if (C.brillo != null) foto.style.filter = `brightness(${C.brillo})`;
       tl.fromTo(foto, { scale: cam[0], x: 0, y: 0 }, { scale: cam[1], x: cam[2], y: cam[3], duration: DUR, ease: "none" }, 0);
+      if (C.filtros) {
+        const base = `brightness(${C.brillo != null ? C.brillo : 1}) saturate(1) contrast(1)`; foto.style.filter = base;
+        C.filtros.forEach(([a, d, css], i) => tl.fromTo(foto, { filter: i ? C.filtros[i - 1][2] : base }, { filter: css, duration: d, ease: "power2.inOut", immediateRender: false }, A(a)));
+      }
+      if (C.niebla) { const n = C.niebla, t0 = A(n.en);
+        if (n.tono) $(".niebla").style.background = `radial-gradient(ellipse 900px 1100px at 50% 45%, rgb(${n.tono[0]}) 0%, rgb(${n.tono[1]}) 100%)`;
+        tl.fromTo($(".niebla"), { opacity: 0 }, { opacity: n.alfa || 0.9, duration: A(n.hasta) - t0, ease: "power1.in" }, t0); }
       if (C.techo) $(".techo").style.display = "block";
       if (C.lluvia) {
         $(".lluvia").style.display = "block";
@@ -98,6 +111,7 @@
         el.style.left = (s.x ?? 80) + "px"; el.style.top = (s.y ?? 236) + "px";
         if (s.ancho) el.style.width = s.ancho + "px";
         if (s.tam) el.style.fontSize = s.tam + "px";
+        if (s.color) { el.style.color = s.color; el.style.textShadow = "none"; }   // p. ej., negro sobre una luna llena
         if (s.centro) { el.style.textAlign = "center"; el.style.left = "0px"; el.style.width = "1080px"; }
         $(".textos").appendChild(el);
         const t = A(s.en), modo = s.modo || "entra";
@@ -105,6 +119,10 @@
           const txt = s.html, d = s.duracion || txt.length * 0.045;
           el.style.visibility = "visible";
           alBuscar((x) => { el.textContent = txt.slice(0, Math.round(txt.length * Math.min(1, Math.max(0, (x - t) / d)))); });
+        } else if (modo === "borra") {
+          const txt = s.html, d = s.duracion || 0.8;
+          el.style.visibility = "visible";
+          alBuscar((x) => { el.textContent = txt.slice(0, Math.round(txt.length * (1 - Math.min(1, Math.max(0, (x - t) / d))))); });
         } else {
           el.innerHTML = s.clase === "sello" || s.clase === "etiqueta" ? `<span>${s.html}</span>` : s.html;
           if (modo === "sello") {

@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Son la 3 y la 4 del primer lote (con las del corto 32).",
+ "semilla": 321,
+ "candidatas": [
+  "documentary music, solo piano and high strings, slow, tense and hushed, a polar night with a blizzard outside, a held breath, steady and continuous, no drums, 66 bpm",
+  "documentary music, solo piano and high strings, cold and intimate, deep concentration and quiet courage, repeating piano pattern, steady and continuous, no drums, 72 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 88.6,
+  "entrada": 0,
+  "recorte": 0.28,
+  "comprimir": 3,
+  "umbral": -30,
+  "inicio": 0,
+  "_por_que": "7 % bajo 150 Hz y el 55 % entre 400 y 2.000 Hz (la 1, el 40 %). Compás de 3,33 s: a los 26,7 s, ocho justos, es igual a sí misma."
+ }
+}

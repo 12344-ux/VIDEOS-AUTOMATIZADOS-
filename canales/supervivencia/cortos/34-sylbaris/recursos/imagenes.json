@@ -1,0 +1,112 @@
+{
+ "_nota": "FLUX.3 Image Klein, 720 × 1280, ampliadas a 1080 × 1920. Sylbaris, siempre de espaldas o solo las manos (es una persona real). Ni un cuerpo: la ciudad destruida sale vacía. El volcán y la nube van en 3D con el relieve real (maqueta).",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 3401,
+   "prompt": "inside a small dark stone prison cell with a low vaulted ceiling, a dark-skinned man in a torn white shirt and rolled up trousers sits on the stone floor seen from behind, his back to the camera, no face visible, only one person in the whole image; in front of him a heavy old wooden door with exactly one narrow horizontal opening with iron bars, through which a fierce orange glow and floating ash shine into the darkness; thick rough stone walls; the man and the door large in the middle of the frame, black shadows at the top"
+  },
+  {
+   "nombre": "ruinas",
+   "semilla": 3402,
+   "prompt": "1902, a completely destroyed French Caribbean colonial city after a volcanic eruption seen from a low hill, hundreds of broken stone walls without roofs covered with thick grey ash, thin columns of smoke, nobody, completely empty; in the middle of the frame one small intact stone building with a rounded stone roof and one low dark door, half buried in ash; behind the city a huge bare grey volcano under dark clouds, natural wide landscape, one single scene"
+  },
+  {
+   "nombre": "preso",
+   "semilla": 3403,
+   "prompt": "1902, inside a dim French colonial jail, a strong dark-skinned man in a loose white shirt and rolled up trousers stands seen from behind and holds the iron bars of a tall window with both hands, bright tropical light and palm trees outside, no face visible, only one person in the whole image, the man large in the middle of the frame"
+  },
+  {
+   "nombre": "ceniza",
+   "semilla": 3404,
+   "prompt": "1902, a steep cobblestone street of a French Caribbean colonial town with wooden balconies and tiled roofs, everything covered with grey volcanic ash like dirty snow, women in long dresses and men in straw hats seen from behind walk uphill holding umbrellas, ash falling, at the end of the street a huge volcano with a tall dark column of smoke, grey daylight, no faces visible"
+  },
+  {
+   "nombre": "pajaros",
+   "semilla": 3405,
+   "prompt": "seen from above, exactly three small dead birds lying on a cobblestone street covered with thick grey volcanic ash, soft sad light, the birds in the upper half of the frame, the lower half of the frame is only smooth grey ash with a few footprints, nobody in the image"
+  },
+  {
+   "nombre": "carros",
+   "semilla": 34061,
+   "prompt": "1902, Caribbean island, a family of four seen from behind walks away along a dirt road between sugar cane fields, their backs to the camera, no faces visible: a man with a straw hat pulls a small two-wheeled wooden handcart loaded with a trunk, a rolled mattress and baskets, a woman carries a big bundle on her head and holds the hand of a child, grey ash falls from a dark sky, the Caribbean sea far ahead, natural wide landscape"
+  },
+  {
+   "nombre": "guardia",
+   "semilla": 3407,
+   "prompt": "1902, night in a stone prison courtyard, a guard in a dark blue uniform and a white pith helmet holds up a lantern in front of the low heavy wooden door of a small thick stone cell half buried in the ground, beside him stands a dark-skinned man in a white shirt with his head bowed, both seen from behind, no faces visible, exactly two people in the whole image, full body in the middle distance"
+  },
+  {
+   "nombre": "celda",
+   "semilla": 3408,
+   "prompt": "inside a small dark vaulted stone cell, one single thin ray of morning light enters through a narrow horizontal opening with iron bars in a heavy old wooden door and falls on the rough stone floor, an empty tin plate and a tin cup on the floor in the light, thick rough stone walls, deep darkness, nobody in the image"
+  },
+  {
+   "nombre": "tapa",
+   "semilla": 3409,
+   "prompt": "close-up inside a dark stone cell, two dark-skinned hands press a wet crumpled white cloth into a narrow horizontal opening with iron bars in a heavy old wooden door, a fierce orange glow and sparks escape around the edges of the cloth, smoke, no face visible, the hands and the cloth large in the upper half of the frame"
+  },
+  {
+   "nombre": "lluvia",
+   "semilla": 3410,
+   "prompt": "close-up of two cupped dark-skinned hands in the darkness catching bright drops of rain water that fall from a crack between rough black stones, thin cold blue light, no face visible, the hands large in the upper half of the frame, dark stone below"
+  },
+  {
+   "nombre": "rescate",
+   "semilla": 3411,
+   "prompt": "seen from inside a dark stone cell toward the open low door, exactly three men with straw hats stand outside in the bright dusty light as black silhouettes and lean in, no faces visible; in the dark foreground the back of a man sitting on the floor who raises one hand toward the light, seen from behind, strong light beams with floating ash"
+  },
+  {
+   "nombre": "escapa",
+   "semilla": 3416,
+   "prompt": "1902, a clear moonlit night, seen from the ground outside, a dark-skinned man in a loose white shirt and dark trousers sits astride the top of a high old stone prison wall and is about to jump down, seen from behind, no face visible, only one person in the whole image, the man in the upper half of the frame about one quarter of the picture height, tall palm trees and a few warm lights of a distant village in the background, one single scene, cinematic blue moonlight"
+  },
+  {
+   "nombre": "fiesta",
+   "semilla": 3412,
+   "prompt": "1902, a joyful night party in a small French Caribbean village, couples in white dresses and straw hats dance under many warm paper lanterns, a violin player and a drummer on the side, in the foreground a dark-skinned man in a white shirt dances with both arms raised, seen from behind, no face visible, golden light, palm trees, dust and movement"
+  },
+  {
+   "nombre": "vuelve",
+   "semilla": 3413,
+   "prompt": "1902, dawn, a dark-skinned man in an open white shirt and a straw hat walks alone along an empty cobblestone street toward the big open wooden gate of a stone prison, seen from behind, no face visible, only one person in the whole image, long shadow, pale golden light, full body in the middle of the frame about half of the picture height"
+  },
+  {
+   "nombre": "circo",
+   "semilla": 34152,
+   "prompt": "1903, inside a big old canvas circus tent held up by two tall wooden poles and thick ropes, lit only by many hanging oil lanterns, seen from behind the audience: rows of men in bowler hats and women in feathered hats sit as dark silhouettes in the foreground, in the middle distance on a round sawdust ring stands a small square replica of a stone prison cell made of grey blocks, its door wide open, and inside the doorway stands the dark silhouette of one man seen against the warm glow of a lantern behind him, one single scene"
+  },
+  {
+   "nombre": "hoy",
+   "semilla": 3415,
+   "prompt": "today, a small very old prison cell made of thick dark stones with a rounded stone roof and one low open doorway stands alone among low ruined walls with green moss and tropical plants, soft morning sun, in the background a big green volcano with a small white cloud on its top, nobody in the image, natural landscape, the stone cell large in the middle of the frame"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "preso_cerca",
+   "de": "preso",
+   "zoom": 1.5,
+   "ox": 0.49,
+   "oy": 0.32,
+   "nota": "la cabeza y las manos en los barrotes, por debajo de los rótulos"
+  },
+  {
+   "nombre": "rescate_cerca",
+   "de": "rescate",
+   "zoom": 1.6,
+   "ox": 0.5,
+   "oy": 0.42,
+   "nota": "los tres hombres en la puerta y la mano levantada"
+  },
+  {
+   "nombre": "circo_cerca",
+   "de": "circo",
+   "zoom": 1.8,
+   "ox": 0.52,
+   "oy": 0.72,
+   "nota": "la copia de la celda y la silueta en la puerta, por encima del subtítulo"
+  }
+ ]
+}

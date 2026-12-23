@@ -38,6 +38,9 @@ abajo» (John Jones, la cueva Nutty Putty, 2009, 86 s), «Isla prohibida» (John
 (Timothy Treadwell en Katmai, 2003, 87 s), y, de los que volvieron, «410 metros, sin red» (Philippe Petit entre las Torres Gemelas, 1974, 85 s), «900 metros,
 sin cuerda» (Alex Honnold en El Capitán, 2017, 81 s) y «29 años en guerra» (Hiroo Onoda en Lubang, 1974, 88 s): los seis con maquetas en 3D a escala
 (`video/maqueta/`), y las de los cuatro últimos, el sitio real con su relieve y su color.
+Y desde el 23-dic, cuatro más para probar el arranque «A este hombre…», que según las estadísticas del usuario se recibe mejor (cortos 32 a 35, ver
+[CANAL.md](canales/supervivencia/CANAL.md)): «Lo criaron los lobos» (Marcos Rodríguez Pantoja, Sierra Morena, 1953, 90 s), «Lo operaron en la Antártida» (Leonid Rógozov, el médico que se
+quitó su propio apéndice, 1961, 88 s), «Lo salvó un calabozo» (Ludger Sylbaris y el volcán de la Martinica, 1902, 84 s) y «Mil globos» (el padre Adelir de Carli, Brasil, 2008, 85 s).
 
 **Un tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`): casos reales que nadie ha explicado, como
 expedientes numerados, con su marca (negro, blanco frío y el verde de una pantalla de radar), la voz M5 y el visor en cada
@@ -64,7 +67,7 @@ idea difícil (engranajes, órbita, espirales, mapa, línea de tiempo). Todo se 
 | Tiempo de cada palabra | Alineación forzada en español (wav2vec2), o la de fonemas de Piper | ✅ `voz/alinear.py` |
 | Música de fondo | MusicGen estéreo (uso no comercial); antes, síntesis con numpy | ✅ `audio/musica_ia.py` |
 | Música para uso comercial | ACE-Step 1.5 (MIT) en C++ para la CPU (acestep.cpp), opcional | ✅ `./instalar.sh musica` |
-| Efectos de sonido | Grabaciones CC0 de BigSoundBank y la biblioteca de HyperFrames | ✅ `audio/efectos.py`, `audio/tecleo.py` |
+| Efectos de sonido | Grabaciones CC0 de BigSoundBank y la biblioteca de HyperFrames; un latido sintetizado que se oye en un móvil | ✅ `audio/efectos.py`, `audio/tecleo.py`, `audio/latido.py` |
 | Mezcla de audio | Agache de la música bajo la voz, −14 LUFS | ✅ `audio/mezclar.py` |
 | Animaciones en canvas | Canvas en Chromium → MP4 con desenfoque de movimiento | ✅ `video/renderizar_canvas.mjs` |
 | Relieve real en 3D | Copernicus DEM GLO-30 y un trazador de rayos propio en C | ✅ `video/relieve/` |
@@ -198,7 +201,8 @@ video/revisar_entrega.py    comprueba el MP4 entregado (volumen, pico, silencios
 video/renderizar_canvas.mjs escena HTML animada → MP4
 video/plantilla_titulo.html plantilla de título animado
 video/relieve/              vuelos en 3D sobre el relieve real de cualquier sitio (Copernicus DEM), dibujados en la CPU
-video/maqueta/              maquetas en 3D a escala, dibujadas en la CPU: una cueva por dentro (cueva.c), las Torres Gemelas (torres.c) y lugares reales con su relieve (paisaje.c)
+video/maqueta/              maquetas en 3D a escala, dibujadas en la CPU: una cueva por dentro (cueva.c), las Torres Gemelas (torres.c), lugares reales con su relieve y, si hace falta,
+                            su volcán en erupción (paisaje.c) y mil globos sobre un mar de nubes (globos.c)
 estilos/                    las tres pruebas de estilo en HyperFrames y su preparar.sh
 videos/anticitera/          el primer vídeo: guion, prompts, preparar-apertura.sh y la apertura en HyperFrames
 canales/businessformen/     el primer canal: marca, kit de montaje (montar.py, también para los demás canales), vídeos y cortos
@@ -207,7 +211,7 @@ canales/supervivencia/      canal de prueba de historias reales de supervivencia
                             (con sus plantillas comunes en cortos/comun/)
 canales/RETENCION.md        cómo se escribe y se monta un corto para que se vea entero
 canales/preparar-corto.sh   fuentes, texturas, voz, música e imágenes de un corto de cualquier canal
-canales/revisar-corto.py    mientras se monta: escenas y anclas, ancho de los rótulos, hoja de fotogramas (con imágenes provisionales), check y cortes
+canales/revisar-corto.py    mientras se monta: escenas y anclas, ancho de los rótulos, hoja de fotogramas (con imágenes provisionales), check al final de cada escena y cortes
 canales/entregar-corto.sh   render, entrega con los ajustes de los cortos y todas las comprobaciones, en un comando
 rastreador/                 nichos y vídeos que funcionan: tiktok.py (dataset), youtube.py (Shorts), desmontar.py; informes/
 docs/                       bitácora, investigaciones (imagen, edición y rastreador de nichos), estilo, entorno y resultados

@@ -1,0 +1,57 @@
+<template>
+  <!-- La Montagne Pelée y Saint-Pierre en 3D (recursos/pelee.json, video/maqueta/paisaje.c) y, encima, lo que cuenta la voz. Modos: anticipo
+       (los muertos), llega (1902), humo (el volcán, a 7 km) y estalla (la nube baja y se traga la cámara). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .maqueta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.6) 0%, rgba(11, 10, 9, 0.4) 20%, rgba(11, 10, 9, 0) 36%); }
+    #{{ID}} .suave { background: radial-gradient(ellipse 640px 165px at 50% 1212px, rgba(11, 10, 9, 0.43) 0%, rgba(11, 10, 9, 0.34) 38%, rgba(11, 10, 9, 0.11) 74%, rgba(11, 10, 9, 0) 100%),
+      linear-gradient(180deg, rgba(11, 10, 9, 0) 70%, rgba(11, 10, 9, 0.3) 100%); }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 200px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); visibility: hidden; transform-origin: 0 60%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 150px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .sitio { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #{{ID}} .sitio > div { position: absolute; visibility: hidden; white-space: nowrap; }
+    #{{ID}} .rotulo { font: 800 66px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.88); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; }
+    #{{ID}} .num { font-variant-numeric: tabular-nums; }
+    #{{ID}} .num i { font-style: normal; font-size: 0.55em; margin-left: 0.1em; }
+    #{{ID}} .guia { stroke: #ff5e1a; stroke-width: 6; fill: none; }
+    #{{ID}} .guia.puntos { stroke: #f2ede4; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 20; }
+    #{{ID}} .foco { fill: #ff5e1a; stroke: #0b0a09; stroke-width: 6; }
+    #{{ID}} .negro { background: #0b0a09; opacity: 0; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <video id="{{ID}}-maqueta" class="maqueta clip" muted playsinline src="assets/video/{{p:clip}}.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video>
+      <div class="capa suave"></div>
+      <div class="capa techo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"></svg>
+      <div class="capa negro"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+/*INCLUYE:maqueta.js*/
+      const cae = (el, t, k = 1.4) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      if (MODO === "anticipo") {
+        aparece(pon('<div class="grande" style="top:204px;font-size:130px">casi</div>'), 0.05, 0.15); const n = pon('<div class="grande num" style="top:306px;font-size:280px">0</div>'); aparece(n, 0.05, 0.15); cuenta(n, 0, 30000, 0.05, w("mil", 1) + 0.1, { ease: "power2.in" });
+        cae(pon('<div class="sello" style="top:562px;font-size:180px">muertos</div>'), w("personas", 1) - 0.05);
+      } else if (MODO === "llega") {
+        cae(pon('<div class="grande" style="top:204px;font-size:330px">1902</div>'), w("novecientos", 1) - 0.1, 1.2); entra(sitio("ciudad", "rotulo", "Saint-Pierre", 34, -40), w("dos", 1) - 0.25, 0.3); aparece(sigue(dibuja("circle", "foco", { r: 15 }), "ciudad"), w("dos", 1) - 0.3, 0.15);
+      } else if (MODO === "humo") {
+        const g = dibuja("path", "guia"), t = w("volcán", 1) - 0.15; alBuscar((x) => { const c = donde("cumbre", x), u = paso(x, t, 0.35, "power2.out"); g.setAttribute("d", `M${c[0]},${c[1] - 14}V${c[1] - 14 - 66 * u}`); }); aparece(g, t, 0.05);
+        const v = sitio("cumbre", "rotulo", "Volcán Pelée", -190, -176); v.style.fontSize = "84px"; entra(v, t + 0.15, 0.3); aparece(sigue(dibuja("circle", "foco", { r: 15 }), "ciudad"), 0.1, 0.15); const lc = sitio("ciudad", "rotulo", "La ciudad", 34, -64); entra(lc, 0.1, 0.3); sale(lc, w("volcán", 1) - 0.14, 0.12);
+        // La distancia: una línea de puntos que sube de la ciudad a la cumbre.
+        const q = dibuja("path", "guia puntos"), tq = w("ciudad", 1) - 0.05; aparece(q, tq, 0.05); alBuscar((x) => { const c = donde("cumbre", x), k = donde("ciudad", x), u = paso(x, tq, 0.4, "power2.inOut"); q.setAttribute("d", `M${k[0]},${k[1]}L${k[0] + (c[0] - k[0]) * u},${k[1] + (c[1] - k[1]) * u}`); });
+        const a = pon('<div class="sello" style="top:210px;font-size:170px">a 7 km</div>'); cae(a, w("ciudad", 1) + 0.1);
+      } else if (MODO === "estalla") {
+        const r = pon('<div class="grande num" style="top:204px;font-size:250px">1.000<i>°C</i></div>'), c = pon('<div class="grande num" style="top:204px;font-size:290px">0:00</div>'), tb = w("ciudad", 2) - 0.1, t1 = f("minuto", 1) - 0.1;
+        cae(r, w("mil", 3)); sale(r, tb - 0.05, 0.12); aparece(c, tb + 0.05, 0.1); alBuscar((x) => { const s = Math.round(58 * Math.min(1, Math.max(0, (x - tb) / (t1 - tb)))); c.textContent = "0:" + String(s).padStart(2, "0"); });
+        cae(pon('<div class="sello" style="top:470px;font-size:124px">menos de 1 minuto</div>'), w("Tarda", 1) + 0.05, 1.2); tl.to([c, $(".sello")], { autoAlpha: 0, duration: 0.25 }, t1 + 0.35); tl.to($(".negro"), { opacity: 1, duration: 0.35, ease: "power2.in" }, t1 + 0.3);
+        tl.fromTo($(".maqueta"), { x: 0, y: 0 }, { keyframes: [{ x: 16, y: -12, duration: 0.05 }, { x: -14, y: 10, duration: 0.05 }, { x: 10, y: 8, duration: 0.05 }, { x: -7, y: -6, duration: 0.05 }, { x: 4, y: 3, duration: 0.05 }, { x: 0, y: 0, duration: 0.05 }] }, w("revienta", 1)); gsap.set($(".maqueta"), { scale: 1.03 });
+      }
+      fin();
+    })();
+  </script>
+</template>

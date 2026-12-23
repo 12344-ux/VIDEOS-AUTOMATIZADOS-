@@ -6,6 +6,7 @@
          revela  en (vuelve la ficha, ya escrita y tapada), quita (la barra se va), fondo_en (aparece la imagen)
                  fondo_ya (en vez de fondo_en): la escena de antes era esa misma imagen, y aquí sigue con esa escala y se oscurece, sin pasar por negro
                  fondo_zoom, fondo_origen, fondo_luz (opcionales) y sube (px que sube la ficha): para que la imagen se vea por debajo de ella
+                 fondo_fijo (en vez de fondo_en): la escena de antes era esta misma ficha: la imagen ya está, oscura y con esa escala, y no se mueve
        Un ancla es un número (segundos desde que empieza la escena) o ["palabra", n, desfase]. -->
   <style>
 /*MARCA*/
@@ -44,6 +45,7 @@
       if (C.fondo_luz) $(".fondo").style.filter = `brightness(${C.fondo_luz})`;
       if (C.sube) $(".ficha").style.top = 330 - C.sube + "px";
       if (C.fondo_ya) tl.fromTo($(".fondo"), { autoAlpha: 1, scale: C.fondo_ya, filter: "brightness(1)" }, { scale: C.fondo_ya * 1.03, filter: "brightness(0.45)", duration: 0.5, ease: "power2.out" }, 0);
+      if (C.fondo_fijo) tl.set($(".fondo"), { autoAlpha: 1, scale: C.fondo_fijo * ZF }, 0);
       if (C.fondo_en != null) tl.fromTo($(".fondo"), { autoAlpha: 0, scale: 1.08 * ZF }, { autoAlpha: 1, scale: ZF, duration: C.modo === "oculta" ? 0.4 : 1.2, ease: "power2.out" }, A(C.fondo_en));
       if (C.modo === "oculta") {
         tl.fromTo($(".ficha"), { autoAlpha: 0, y: 60, rotation: -2 }, { autoAlpha: 1, y: 0, rotation: -1, duration: 0.45, ease: "expo.out" }, A(C.en));

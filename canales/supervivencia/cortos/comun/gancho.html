@@ -1,6 +1,7 @@
 <template>
   <!-- Plantilla común del canal: el gancho (el final contado en el fotograma 0) y la vuelta al principio para el bucle.
-       Parámetros (conf): foto, camara [escala1, x1, y1] (desde escala 1), cifra (admite <br>), tam (px de la cifra), interlinea, y,
+       Parámetros (conf): foto, camara [escala1, x1, y1] (desde escala 1), cifra (admite <br> y, delante, <small>A este hombre</small><br>, la línea
+       pequeña de la serie de los cortos 32 a 35), tam (px de la cifra), interlinea, y, late (ancla: el bloque naranja da un golpe con su palabra),
        unidad, linea (vacía: sin ella), nieve {n, vx, vy, alfa} (ventisca.js), modo y:
          inicio  todo a la vista en el fotograma 0; sonda {en, prof} (opcional: la profundidad baja de 0 a prof metros)
          vuelta  la imagen y los textos vuelven (en_cifra, en_linea) y el último fotograma es el primero del vídeo
@@ -16,6 +17,7 @@
     #{{ID}} .cifra { font: 800 300px/0.84 "Barlow Condensed", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap;
       text-shadow: 0 6px 44px rgba(0, 0, 0, 0.75); }
     #{{ID}} .cifra .u { font-size: 0.46em; margin-left: 0.12em; letter-spacing: 0; }
+    #{{ID}} .cifra small { display: inline-block; font-size: 0.56em; line-height: 1; letter-spacing: 0; margin-bottom: 0.06em; }
     #{{ID}} .linea { margin-top: 18px; font: 800 92px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; }
     #{{ID}} .linea span { display: inline-block; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.16em 0; }
     #{{ID}} .sonda { position: absolute; left: 880px; top: 660px; width: 60px; height: 340px; visibility: hidden; }
@@ -50,12 +52,14 @@
       const A = (a) => (typeof a === "number" ? a : (a[3] === "fin" ? f(a[0], a[1] || 1) : w(a[0], a[1] || 1)) + (a[2] || 0));
       // cifra admite <br> (unas palabras en dos renglones, «Dado por<br>muerto») y tam, su tamaño en px (300 por defecto).
       if (C.tam) $(".cifra").style.fontSize = C.tam + "px";
-      if (C.interlinea) $(".cifra").style.lineHeight = C.interlinea;   // 0,84 por defecto; con una tilde en el segundo renglón, 0,98
+      if (C.interlinea) $(".cifra").style.lineHeight = C.interlinea;   // 0,84 por defecto; con una tilde en el segundo renglón, 0,98, y si la cifra abre con «¿», 0,99 (si no, la caja naranja le corta la base)
       if (C.y) $(".bloque-g").style.top = C.y + "px";   // más arriba (290 por defecto) si la imagen deja ahí el sitio
       $(".cifra .g")[String(C.cifra).includes("<br>") ? "innerHTML" : "textContent"] = C.cifra;
       $(".cifra .u").textContent = C.unidad || "";
       $(".linea span").textContent = C.linea;
       if (!C.linea) $(".linea").style.display = "none";   // la vuelta puede acabar en una pregunta (corto 24), sin el bloque naranja
+      if (C.tam_linea) $(".linea").style.fontSize = C.tam_linea + "px";
+      if (C.late != null) tl.fromTo($(".linea span"), { scale: 1, transformOrigin: "left center" }, { keyframes: [{ scale: 1.09, duration: 0.09 }, { scale: 1, duration: 0.2 }], immediateRender: false }, A(C.late));
       const cam = C.camara || [1.12, 0, -40];
       if (C.nieve) ventisca(C.nieve, C.modo === "vuelta" ? DUR : 0);   // en la vuelta, los copos acaban donde empiezan
       if (C.modo === "vuelta") {

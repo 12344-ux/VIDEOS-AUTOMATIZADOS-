@@ -1,0 +1,53 @@
+<template>
+  <!-- El GPS que no sabía usar: sobre la pantalla en blanco de la plancha, las coordenadas en cristal líquido. Las cifras corren sin fijarse y, en
+       «dónde está», se quedan en guiones que parpadean: el aparato lo sabe, pero él no sabe leerlo (qué ponía de verdad no lo cuenta ninguna fuente). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .plano { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 44%; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.62) 0%, rgba(11, 10, 9, 0.42) 18%, rgba(11, 10, 9, 0) 34%); }
+    #{{ID}} .suave { background: linear-gradient(180deg, rgba(11, 10, 9, 0) 57%, rgba(11, 10, 9, 0.4) 62%, rgba(11, 10, 9, 0) 69%); }
+    #{{ID}} .lcd { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; mix-blend-mode: multiply; }
+    #{{ID}} .lcd text { font: 700 40px "Barlow Condensed", sans-serif; letter-spacing: 0.08em; fill: #0f3322; }
+    #{{ID}} .lcd path { stroke: #0f3322; stroke-width: 6.5; stroke-linecap: square; fill: none; }
+    #{{ID}} .golpe-g { position: absolute; left: 76px; top: 210px; font: 800 180px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); visibility: hidden; transform-origin: 0 60%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="plano">
+        <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+        <svg class="lcd" viewBox="0 0 1080 1920"><text x="424" y="746">LAT</text><text x="424" y="864">LON</text></svg>
+      </div>
+      <div class="capa suave"></div>
+      <div class="capa techo"></div>
+      <div class="golpe-g">Tiene un GPS</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const lcd = $(".lcd"), SEG = { a: "M3 0H23", b: "M26 4V22", c: "M26 32V50", d: "M3 54H23", e: "M0 32V50", f: "M0 4V22", g: "M3 27H23" };
+      const CIFRA = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"];
+      const azar = (i, j) => { const x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); };
+      const digitos = [];
+      [790, 908].forEach((y, fila) => [0, 1, 2, 3, 4].forEach((k) => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("transform", `translate(${424 + k * 42 + (k > 1 ? 16 : 0)} ${y - 26}) scale(0.92)`);
+        const p = {}; Object.entries(SEG).forEach(([s, d]) => { p[s] = document.createElementNS("http://www.w3.org/2000/svg", "path"); p[s].setAttribute("d", d); g.appendChild(p[s]); });
+        lcd.appendChild(g); digitos.push([p, fila * 5 + k, g]);
+      }));
+      const t1 = w("dónde", 1) - 0.05;
+      alBuscar((t) => {
+        lcd.style.opacity = 0.92;
+        digitos.forEach(([p, n, g]) => {
+          const quieto = t >= t1, ver = quieto ? "g" : CIFRA[Math.floor(10 * azar(n + 1, Math.floor(t / 0.1)))];
+          Object.keys(p).forEach((s) => { p[s].style.opacity = ver.includes(s) ? 1 : 0.06; });
+          g.style.opacity = quieto && Math.floor((t - t1) / 0.28) % 2 ? 0.12 : 1;
+        });
+      });
+      const g = $(".golpe-g"), t = w("ge", 1) - 0.05;
+      tl.fromTo(g, { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      tl.fromTo($(".plano"), { scale: 1.0 }, { scale: 1.16, duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>

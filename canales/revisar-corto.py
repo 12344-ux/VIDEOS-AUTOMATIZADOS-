@@ -9,7 +9,7 @@ Para mirar un corto mientras se monta, antes de renderizar (el MP4 ya entregado 
                                   (las clases de supervivencia/marca/marca.css y las plantillas de cortos/comun/)
   planchas HOJA.png [NOMBRE…]     las planchas de FLUX en una hoja; sin nombres, todas las que haya
   mira 3.2,8.5,40 HOJA.png [COL]  monta, pone imágenes provisionales donde falten y saca esos fotogramas en una hoja (1 min)
-  check                           el check de HyperFrames, en unas líneas (1 min)
+  check [1/2]                     el check de HyperFrames al final de cada escena, en unas líneas (1 min; 1/2 y 2/2, por mitades)
   cortes MP4 HOJA.png             el fotograma de antes y los dos de después de cada corte de un MP4
   ficha                           lo que YouTube rechaza de PUBLICACION.md: un título de más de 100 letras, una descripción de más de 5.000 o con < >
 
@@ -78,7 +78,8 @@ def rotulos(v, limite=1005):
             for s in r['html'].split('<br>'):
                 mide(s, clase, r.get('x', 80), r.get('tam', TAMANOS.get(clase, 76)), e['id'])
         if e['plantilla'] == 'gancho':
-            for s, clase, tam in [(s, 'golpe', c.get('tam', 300)) for s in c['cifra'].split('<br>')] + [(c['linea'], 'sello', 92)]:
+            t = c.get('tam', 300)
+            for s, clase, tam in [(s, 'golpe', round(t * 0.56) if '<small>' in s else t) for s in c['cifra'].split('<br>')] + [(c['linea'], 'sello', c.get('tam_linea', 92))]:
                 mide(s, clase, 80, tam, e['id'])
         if e['plantilla'] == 'ficha':
             for s, clase, tam in [(c['linea'], 'diario', 62)] + [(s, 'golpe', c.get('tam', 128)) for s in c['tapada'].split('<br>')]:
@@ -153,15 +154,25 @@ def mira(v, tiempos, ruta, col=6):
         hoja([(re.sub(r'frame-\d+-at-|\.png', '', os.path.basename(f)), Image.open(f)) for f in fs], ruta, min(int(col), len(fs)), 270)
 
 
-def check(v):
-    s = hf(v, 'check', '--json').stdout
-    j = json.loads(s[s.index('{'):])
+def check(v, parte='1/1'):
+    """Cada escena, 0,2 s antes de que acabe, con todos sus rótulos puestos: el check de serie mira 9 momentos y, en un corto de 40 escenas, no ve
+    los rótulos que se salen de la pantalla (los da como «info») ni los que se enciman."""
+    i, n = map(int, parte.split('/'))
+    ts = [f"{e['hasta'] - 0.2:.2f}" for e in v.escenas]
+    s = hf(v, 'check', '--json', '--at', ','.join(ts[(i - 1) * len(ts) // n:i * len(ts) // n])).stdout
+    j, vistos = json.loads(s[s.index('{'):]), set()
     print('sin errores' if j.get('ok') else 'CON ERRORES')
 
     def busca(o):
         if isinstance(o, dict) and ('severity' in o or 'code' in o):
-            if o.get('severity') != 'info' and o.get('code') != 'container_overflow':
-                print(f"{o.get('severity')} {o.get('code')} {o.get('time', '')} {str(o.get('message', ''))[:240]}")
+            k, donde, texto = o.get('code'), str(o.get('selector') or ''), str(o.get('text') or '')
+            # Una foto o un plano en 3D que se acerca se sale del cuadro a propósito, y el lienzo de la nieve también.
+            if k == 'canvas_content_at_edge' or 'img' in donde or 'maqueta' in donde or k == 'container_overflow' and not texto:
+                return
+            if (k, donde, texto) not in vistos:
+                vistos.add((k, donde, texto))
+                fuera = ', '.join(f'{lado} {px:.0f} px' for lado, px in (o.get('overflow') or {}).items() if px)
+                print(f"{o.get('severity')} {k} {o.get('time') or 0:.2f} {donde[-40:]} «{texto[:40]}» {fuera or str(o.get('message', ''))[:200]}")
         elif isinstance(o, (dict, list)):
             for x in (o.values() if isinstance(o, dict) else o):
                 busca(x)
