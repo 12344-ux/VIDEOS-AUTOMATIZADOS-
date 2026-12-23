@@ -1,6 +1,7 @@
-"""Retoques de las planchas del corto 42 (Krikaliov): el cristal de la ventana del gancho, recortado, para que detrás gire la Tierra en 3D (gancho_frente.png).
+"""Retoques de las planchas del corto 42 (Krikaliov): el cristal de la ventana del gancho, recortado, para que detrás gire la Tierra en 3D (gancho_frente.png); y, en la
+radio, una marca grabada en el auricular que parecía media esvástica, las letras inventadas de una etiqueta y su pegatina (radio.png; la original, en crudas/).
 
-  ~/herramientas-videos/fastsdcpu/env/bin/python canales/supervivencia/cortos/42-krikaliov/recortes.py
+  ~/herramientas-videos/fastsdcpu/env/bin/python canales/supervivencia/cortos/42-krikaliov/recortes.py [radio]   # radio, antes de ampliar; sin nada, la ventana, después
 
 Lee las planchas de salidas/supervivencia/cortos/42-krikaliov/img/ (la ampliada si ya está; si no, la cruda) y escribe ahí. Unos segundos.
 """
@@ -43,5 +44,28 @@ def ventana():
     print('gancho_frente.png', f'cristal: {a.mean() * 100:.1f} % de la plancha')
 
 
+def radio():
+    """Sobre la plancha cruda (720 × 1280): lo oscuro y fino (letras, líneas grabadas) se rellena con lo de al lado, con su grano."""
+    os.makedirs(I + 'crudas', exist_ok=True)
+    if not os.path.exists(I + 'crudas/radio.png'):
+        cv2.imwrite(I + 'crudas/radio.png', cv2.imread(I + 'radio.png'))
+    im = cv2.imread(I + 'crudas/radio.png')
+    gris = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (3, 3), 0)
+    fino = cv2.morphologyEx(gris, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+    masc = np.zeros(gris.shape, np.uint8)
+    for x0, y0, x1, y1, umbral in ((508, 708, 566, 765, 7), (94, 210, 156, 240, 9), (176, 216, 246, 258, 9), (196, 262, 258, 308, 7)):
+        masc[y0:y1, x0:x1] = (fino[y0:y1, x0:x1] > umbral).astype(np.uint8) * 255
+    masc = cv2.dilate(masc, np.ones((5, 5), np.uint8))
+    limpio = cv2.inpaint(im, masc, 5, cv2.INPAINT_TELEA).astype(np.float32)
+    ruido = cv2.GaussianBlur(np.random.default_rng(42).normal(0, 1, gris.shape).astype(np.float32), (0, 0), 0.8)
+    limpio[masc > 0] += (ruido / ruido.std() * 2.6)[masc > 0][:, None]
+    cv2.imwrite(I + 'radio.png', np.clip(limpio, 0, 255).astype(np.uint8))
+    print('radio.png', f'borrado: {(masc > 0).sum()} píxeles')
+
+
 if __name__ == '__main__':
-    ventana()
+    import sys
+    if 'radio' in sys.argv[1:]:   # antes de ampliar las planchas
+        radio()
+    else:
+        ventana()

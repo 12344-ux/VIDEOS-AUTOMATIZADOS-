@@ -4,8 +4,8 @@
   <style>
 /*MARCA*/
 /*CORTO*/
-    #{{ID}} .tarjeta { position: absolute; width: 300px; margin-left: -150px; background: rgba(11, 10, 9, 0.9); border-top: 9px solid #ff5e1a; padding: 18px 0 14px; text-align: center; visibility: hidden; }
-    #{{ID}} .tarjeta b { display: block; font: 800 62px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; }
+    #{{ID}} .tarjeta { position: absolute; width: 272px; margin-left: -136px; background: rgba(11, 10, 9, 0.9); border-top: 9px solid #ff5e1a; padding: 18px 0 14px; text-align: center; visibility: hidden; }
+    #{{ID}} .tarjeta b { display: block; font: 800 60px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; }
     #{{ID}} .tarjeta svg { display: block; margin: 0 auto 14px; }
     #{{ID}} .hueco { fill: rgba(255, 94, 26, 0.16); stroke: #ff5e1a; stroke-width: 9; }
     #{{ID}} .arriba { position: absolute; left: 76px; top: 206px; font: 800 150px/0.95 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.9); visibility: hidden; transform-origin: 0 60%; }
@@ -27,7 +27,7 @@
       const pon = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); const e = d.firstChild; RAIZ.appendChild(e); return e; };
       const hueco = S.map(([x, y]) => { const r = document.createElementNS(NS, "rect"); Object.entries({ class: "hueco", x: x - AN / 2, y: y - AL / 2, width: AN, height: AL, rx: 34 }).forEach(([k, v]) => r.setAttribute(k, v)); r.style.visibility = "hidden"; svg.appendChild(r); return r; });
       const AUSTRIA = '<svg width="132" height="88" viewBox="0 0 132 88"><rect width="132" height="88" fill="#d8202f"/><rect y="29" width="132" height="30" fill="#f4f1ea"/></svg>';
-      const tarjeta = (i, txt, ban, t) => { const e = pon(`<div class="tarjeta" style="left:${S[i][0]}px;top:${S[i][1] - 150}px">${ban}<b>${txt}</b></div>`); if (txt.length > 11) e.querySelector("b").style.fontSize = "50px"; tl.fromTo(e, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power3.out" }, t); return e; };
+      const tarjeta = (i, txt, ban, t) => { const e = pon(`<div class="tarjeta" style="left:${S[i][0]}px;top:${S[i][1] - 150}px">${ban}<b>${txt}</b></div>`); if (txt.length > 11) e.querySelector("b").style.fontSize = "46px"; tl.fromTo(e, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power3.out" }, t); return e; };
       const luce = (i, t) => tl.fromTo(hueco[i], { autoAlpha: 0 }, { keyframes: [{ autoAlpha: 1, duration: 0.08 }, { autoAlpha: 0.45, duration: 0.12 }, { autoAlpha: 1, duration: 0.12 }] }, t);
       const cae = (el, t) => tl.fromTo(el, { autoAlpha: 0, scale: 1.35 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
       if (suben) {

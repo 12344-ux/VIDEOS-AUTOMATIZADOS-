@@ -120,7 +120,7 @@ static V brillo_agua(V o, V d, float t0, float t) {   // el agua que se enciende
     return s;
 }
 static V cordon(float s) { V p = mix3(CA, CB, s); float a = 4 * s * (1 - s); return mas(p, v3(COMBA * 0.10f * sinf(s * 9 + 0.8f * Q->t) * a, -0.5f * COMBA * 0.35f * a, -COMBA * a * (0.75f + 0.25f * sinf(s * 6.28f)))); }
-static void hilo(V a, V b, float ancho, float px, V c) { V g = luz(mix3(a, b, 0.5f), v3(0, 0, 0)), am = ambiente(0.5f * (a.z + b.z)); linea(a, b, ancho, px, mul(c, mas(por(am, 3.2f), por(g, 0.9f)))); }
+static void hilo(V a, V b, float ancho, float px, V c) { V g = luz(mix3(a, b, 0.5f), v3(0, 0, 0)), am = ambiente(0.5f * (a.z + b.z)); tramo(a, b, ancho, px, mul(c, mas(por(am, 4.6f), por(g, 0.9f))), 0, 0); }
 static void buzo(int quien, int pose, V b, float mira) {   // b: dónde apoya; mira: +1, hacia la derecha
     Cuerpo *c = G + NGE; memset(c, 0, sizeof *c); const float s = mira; float t = Q->t;
     #define B(x, y_, z_) mas(b, v3((x) * s, (y_), (z_)))

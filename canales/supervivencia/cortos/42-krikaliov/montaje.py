@@ -33,7 +33,7 @@ DESPEGA, ATERRIZA = w('Mayo', mas=-0.12), w('En marzo', mas=-0.12)
 encima('dias', 'dias', DESPEGA, ATERRIZA, rep=REP, fin=w('Trescientos', fin=True, mas=0.1),
        pasos=[[w('despega'), 0], [w('tanques'), 92], [w('ir', fin=True), 98], [w('octubre'), 138], [w('vuelta'), 145], [w('dieciséis'), 146], [APAGA['Kazajistan'], 212], [w('diciembre'), 221],
               [w('Podía'), 250], [w('sola', fin=True), 300], [w('Trescientos', fin=True), 311]],
-       tapa=[[w('Abajo', mas=-0.12), w('En agosto', mas=-0.12)], [SEVAN, w('En octubre', mas=-0.12)], [w('Y un kazajo', mas=-0.12), w('De vuelta', mas=-0.12)], [VUELTAS, w('Hasta', mas=-0.12)], [w('El veinticinco', mas=-0.12), w('Y él sigue', mas=-0.12)]],
+       tapa=[[w('Abajo', mas=-0.12), w('En agosto', mas=-0.12)], [SEVAN, w('En octubre', mas=-0.12)], [w('Pero adentro', mas=-0.12), w('Ya se lo', mas=-0.12)], [VUELTAS, w('Y él sigue', mas=-0.12)]],
        calla=[[w('Pero esto', mas=-0.12), w('Él y su', mas=-0.12)]])
 
 # 0–7 s. EL GANCHO.
@@ -57,16 +57,16 @@ escena('s10', 'globo', SEVAN, clip='sevan', puntos=PTS('sevan', ('Estonia', 'Let
 
 # 24–38 s. LA NAVE QUE VENÍA POR ÉL.
 escena('s11', 'foto', w('En octubre', mas=-0.12), foto='soyuz', conf=dict(camara=[0.96, 1.24, 0, 0], textos=[dict(html='Octubre', clase='golpe', x=76, y=206, tam=150, en=['octubre', 1, 0.0], modo='grande')]))
-escena('s12', 'asientos', w('Pero adentro', mas=-0.12), foto='asientos', modo='suben', sitio=[[208, 800], [540, 800], [872, 800]], hueco=[290, 640], brillo=0.72, no=0)
+escena('s12', 'asientos', w('Pero adentro', mas=-0.12), foto='asientos', modo='suben', sitio=[[265, 830], [549, 830], [828, 830]], hueco=[264, 610], brillo=0.72, no=0)
 escena('s13', 'globo', w('Y un kazajo', mas=-0.12), clip='base', puntos=PTS('base', ('Kazajistan', 'Baikonur')), van=[])
-escena('s14', 'asientos', w('De vuelta', mas=-0.12), foto='asientos', modo='bajan', sitio=[[208, 800], [540, 800], [872, 800]], hueco=[290, 640], brillo=0.6, no=1)
+escena('s14', 'asientos', w('De vuelta', mas=-0.12), foto='asientos', modo='bajan', sitio=[[265, 830], [549, 830], [828, 830]], hueco=[264, 610], brillo=0.6, no=1)
 
 # 38–46 s. QUÉDATE. Y LAS VUELTAS.
 escena('s15', 'foto', w('Ya se lo', mas=-0.12), foto='radio', conf=dict(camara=[1.0, 1.12, 0, 0], techo=True, textos=[dict(html='«Quédate»', clase='golpe', x=70, y=214, tam=150, en=['quédate', 1, 0.0], modo='grande'), dict(html='Aceptó', clase='sello', x=76, y=372, tam=140, en=['aceptó', 1, 0.0], modo='sello')]))
 escena('s16', 'globo', VUELTAS, clip='vueltas', puntos=[], van=[round(APAGA[n] - VUELTAS, 2) for n in ('Kirguistan', 'Uzbekistan', 'Tayikistan', 'Armenia', 'Azerbaiyan', 'Turkmenistan', 'Kazajistan')])
 
 # 46–58 s. SU CIUDAD, LA BANDERA Y QUINCE PAÍSES.
-escena('s17', 'senal', w('Hasta', mas=-0.12), foto='ciudad', caja=[250, 560, 700, 380, 0], letras=LETRAS)
+escena('s17', 'senal', w('Hasta', mas=-0.12), foto='ciudad', caja=[156, 458, 806, 736, 0], letras=LETRAS)
 escena('s18', 'bandera', w('El veinticinco', mas=-0.12), foto='bandera', asta=[540, 420, 900], ancho=330, tapa=960)
 escena('s19', 'globo', QUINCE, clip='quince', puntos=[], van=[])
 escena('s20', 'foto', w('Y él sigue', mas=-0.12), foto='afuera', conf=dict(camara=[1.28, 1.02, 0, 0]))

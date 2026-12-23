@@ -300,6 +300,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
 - En el JS de una plantilla no se puede llamar `f` a nada (`const f = $(".fecha")`): `f()` es de `ayuda.js`, la escena entera
   deja de funcionar y el `check` lo da como `invalid_inline_script_syntax`. Lo mismo que `L`, `traza`, `W`, `tl`, `aparece`,
   `entra`, `sale`, `sube`, `cuenta`, `paso`, `fin`… (todo lo que declara `ayuda.js`: mirarlo antes de nombrar una función).
+- En los parámetros de una plantilla, una lista `[texto, número]` la toma `revisar-corto.py` por un ancla (`["palabra", n]`) y dice que la palabra no está: `[número, texto]`.
 - Los parámetros de `escena()` no pueden llamarse como los suyos: un camino del mapa llamado `entrada` se tomó por la
   transición de entrada (`KeyError` en `montar.py`), y `desde` es el segundo en que entra.
 - `fondo_ya` de `cortos/comun/ficha.html` es un número (la escala con la que acabó la imagen de la escena de antes): con `True`, el fondo sale negro. Si la escena de antes es la misma ficha, `fondo_fijo: 1.0`.
@@ -352,6 +353,9 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   (`sigue()`, `capitan.py` del corto 28). Y cada punto que use la plantilla se pasa en el montaje: con uno que falte se cae el dibujo entero (`maqueta.js` ya dice cuál).
   Con mar hasta el horizonte, la imagen del satélite se elige de un día sin nubes ni nieve, y el agua de fuera del recorte sigue con el color de su esquina (lo hace solo desde el 23-dic).
   `maqueta.py --mueve` cambia un punto de sitio sin volver a dibujar el plano.
+- **La Tierra entera, el mar en corte y una grieta en el hielo** (`orbita.c`, `mar.c` y `grieta.c`, cortos 42 a 45). Un polígono que cruza los 180° (Rusia) se dibuja tres veces, a −360, 0 y +360. `powf` de un negativo da NaN: rayas negras
+  (`fmaxf(0, …)`). La luz del agua o de la niebla, calculada con el rayo entero: con la posición del último paso salen anillos. En un `Cuerpo` no se toca `fre` después de `ajusta()` (el torso se retuerce). Una escena que se mira a lo largo
+  (una grieta, un fondo) va un 30 % más rápida con `previo()` y `salida()` de `base.h`. Un plano nuevo se prueba con cuatro o cinco fotogramas a escala 0,3: varias cámaras nacían metidas en la pared.
 - **Si la voz dice un número, contarlo en el fotograma**: con «tres soldados» se veían dos (el otro, detrás de un rótulo), y «unos treinta vecinos» iba sobre cientos de sombreros (corto 31). Más aún si son muertes.
 - **El sonido de la entrega, en AAC a 320 kb/s** (`video/entregar.sh`, desde el 23-dic): a 192, el codificador de ffmpeg se inventó un pico de +0,5 dBTP en un solo canal, con la mezcla a −2 clavado.
 - **Un silencio dentro de una frase** (antes de una revelación, o para que se oiga un efecto): `python3 voz/pausas.py recursos/voz.json …/voz.wav "el fusil"+0.5` alarga la pausa que la

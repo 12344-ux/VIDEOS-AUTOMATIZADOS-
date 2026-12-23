@@ -205,7 +205,8 @@ video/renderizar_canvas.mjs escena HTML animada → MP4
 video/plantilla_titulo.html plantilla de título animado
 video/relieve/              vuelos en 3D sobre el relieve real de cualquier sitio (Copernicus DEM), dibujados en la CPU
 video/maqueta/              maquetas en 3D a escala, dibujadas en la CPU: una cueva por dentro (cueva.c), las Torres Gemelas (torres.c), lugares reales con su relieve y, si hace falta,
-                            su volcán en erupción (paisaje.c) y un hombre en el cielo, con mil globos o cayendo de un avión en llamas (globos.c)
+                            su volcán en erupción (paisaje.c), un hombre en el cielo, con mil globos o cayendo de un avión en llamas (globos.c), la Tierra entera con sus países y
+                            una ruta (orbita.c), el mar en corte, del barco al fondo (mar.c), y una grieta en el hielo (grieta.c)
 estilos/                    las tres pruebas de estilo en HyperFrames y su preparar.sh
 videos/anticitera/          el primer vídeo: guion, prompts, preparar-apertura.sh y la apertura en HyperFrames
 canales/businessformen/     el primer canal: marca, kit de montaje (montar.py, también para los demás canales), vídeos y cortos

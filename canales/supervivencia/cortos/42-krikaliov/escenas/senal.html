@@ -7,7 +7,7 @@
     #{{ID}} .cartel { position: absolute; overflow: hidden; }
     #{{ID}} .cara { position: absolute; inset: 0; }
     #{{ID}} .cara svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-    #{{ID}} .cara .es { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; font: 800 100px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #17181b; white-space: nowrap; }
+    #{{ID}} .cara .es { position: absolute; left: 0; right: 0; text-align: center; font: 800 100px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #17181b; white-space: nowrap; }
     #{{ID}} .cara path { fill: #17181b; }
     #{{ID}} .tacha { stroke: #d4141f; stroke-width: 26; stroke-linecap: butt; }
   </style>
@@ -22,9 +22,11 @@
 /*AYUDA*/
       const [X, Y, A2, H2, GI] = {{p:caja}}, LE = {{p:letras}}, c = $(".cartel"), v = $(".vieja"), n = $(".nueva");
       Object.assign(c.style, { left: X + "px", top: Y + "px", width: A2 + "px", height: H2 + "px", transform: `rotate(${GI}deg)`, transformOrigin: "0 0" });
-      [[v, LE.vieja, 0.84], [n, LE.nueva, 0.9]].forEach(([e, l, k]) => { const s = e.querySelector("svg"), esc = Math.min(A2 * k / l.ancho, H2 * 0.36 / l.alto); s.setAttribute("viewBox", `0 0 ${A2} ${H2}`); s.innerHTML = `<path d="${l.d}" transform="translate(${(A2 - l.ancho * esc) / 2} ${H2 * 0.13}) scale(${esc})"/>`; });
+      [[v, LE.vieja, 0.84, 4.75], [n, LE.nueva, 0.9, 6.7]].forEach(([e, l, k, em]) => {   // los dos renglones, centrados en el cartel (un poco por encima: debajo va el subtítulo)
+        const s = e.querySelector("svg"), es = e.querySelector(".es"), esc = Math.min(A2 * k / l.ancho, H2 * 0.36 / l.alto), fs = Math.min(H2 * 0.3, A2 * k / em), hu = Math.min(H2 * 0.13, 84), y0 = (H2 - l.alto * esc - hu - fs * 0.74) / 2 - H2 * 0.04;
+        s.setAttribute("viewBox", `0 0 ${A2} ${H2}`); s.innerHTML = `<path d="${l.d}" transform="translate(${(A2 - l.ancho * esc) / 2} ${y0}) scale(${esc})"/>`; es.style.fontSize = fs + "px"; es.style.top = y0 + l.alto * esc + hu - fs * 0.14 + "px";
+      });
       v.querySelector("svg").innerHTML += `<line class="tacha" x1="${A2 * 0.03}" y1="${H2 * 0.95}" x2="${A2 * 0.97}" y2="${H2 * 0.05}" stroke-dasharray="1200 1200"/>`;
-      v.querySelector(".es").style.fontSize = H2 * 0.3 + "px"; n.querySelector(".es").style.fontSize = Math.min(H2 * 0.3, A2 * 0.9 / 6.6) + "px";
       tl.fromTo($(".plano"), { scale: 1, transformOrigin: `${X + A2 / 2}px ${Y + H2 / 2}px` }, { scale: 1.13, duration: DUR, ease: "none" }, 0);
       tl.fromTo($(".tacha"), { strokeDashoffset: 1200, autoAlpha: 0 }, { strokeDashoffset: 1200 - A2 * 1.2, autoAlpha: 1, duration: 0.3, ease: "power3.inOut" }, w("Leningrado", 1) + 0.12);
       const t = w("San", 1) - 0.12;

@@ -88,8 +88,8 @@ static void prepara(Cuadro *q) {
     for (unsigned i = 0; i < sizeof SITIO / sizeof *SITIO; i++) punto(SITIO[i].n, mundo(SITIO[i].lon, SITIO[i].lat, RT));
     if (q->ruta >= 0) {
         const int n = 280; V z = enruta(0);
-        for (int i = 1; i <= n; i++) { float k = (float)i / n; V e = enruta(k); int va = k <= q->ruta; if (!tapado(e) && !tapado(z)) { if (va) { tramo(z, e, 0, 5.5f, v3(1.0f, 0.30f, 0.05f), 0, 0); } else if (q->falta > 0 && i % 4 < 2) tramo(z, e, 0, 3.0f, por(v3(0.95f, 0.92f, 0.86f), q->falta), 0, 0); } z = e; }
-        V p = enruta(q->ruta); punto("barquito", p); if (!tapado(p)) { halo(p, por(v3(1.0f, 0.97f, 0.90f), 3.0f), 30, 9); halo(p, por(v3(1.0f, 0.42f, 0.12f), 0.7f), 130, 34); }
+        for (int i = 1; i <= n; i++) { float k = (float)i / n; V e = enruta(k); int va = k <= q->ruta; if (!tapado(e) && !tapado(z)) { if (va) { tramo(z, e, 0, 8.0f, v3(1.0f, 0.30f, 0.05f), 0, 0); } else if (q->falta > 0 && i % 4 < 2) tramo(z, e, 0, 4.2f, por(v3(0.95f, 0.92f, 0.86f), q->falta), 0, 0); } z = e; }
+        V p = enruta(q->ruta); punto("barquito", p); if (!tapado(p)) { halo(p, por(v3(1.0f, 0.97f, 0.90f), 3.0f), 30, 9); halo(p, por(v3(1.0f, 0.42f, 0.12f), 0.7f), 62, 34); }
     }
     if (q->vuelta >= 0) {
         V p = estacion(q, q->vuelta), z = p; punto("mir", p); int n = 240;

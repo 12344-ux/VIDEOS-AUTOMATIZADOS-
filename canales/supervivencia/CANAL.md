@@ -124,8 +124,12 @@ de la ballena; en el 39, la caída por la catarata dura lo que dura, 3,2 s; y el
 en el dataset de TikTok (cuota de vídeos en español que pasa de 100.000 vistas, frente al 3,92 % de media): Segunda Guerra Mundial, 8,9 %; Revolución mexicana, 9,1 %; ballenas, 3,4 % (pero 4,8 compartidos por cada 1.000
 vistas, frente a 2,4); Niágara, 1,3 %.
 
-En reserva, medidas o contrastadas: William Rankin (el piloto que cayó por dentro de una tormenta), Rodney Fox (el tiburón blanco), John Colter (la carrera, desnudo, delante de los pies negros, 1809), Douglas Mawson (la
-Antártida, 1912), John «Babbacombe» Lee (el hombre al que no pudieron ahorcar, 1885) y Gonzalo Guerrero (el náufrago español que se hizo maya). Descartados: Roy Sullivan, el de los siete rayos, que se suicidó;
+**La tercera tanda** (42 a 45, «vamos con otros 4 como esos») añade otra: algo que **cuenta encima** casi todo el vídeo y dice, de un vistazo, cómo va la historia. En el 42, los días en órbita y el país que encoge; en el 43, los 33
+minutos en casillas, cinco de aire; en el 44, los kilómetros que faltan hasta su papá, y en el 45, tres siluetas que se apagan. Y en los cuatro el secreto le da la vuelta a lo que uno cree (podía bajar; lo salvó lo que lo mataba).
+
+En reserva, medidas o contrastadas: William Rankin (el piloto que cayó por dentro de una tormenta), Rodney Fox (el tiburón blanco), John Colter (la carrera, desnudo, delante de los pies negros, 1809), John «Babbacombe» Lee (el
+hombre al que no pudieron ahorcar, 1885), Gonzalo Guerrero (el náufrago español que se hizo maya), Vasili Arjípov (el submarinista que dijo que no, 1962), Alcides Moreno (cayó 47 pisos y vivió, 2007), Shavarsh Karapetian (el
+nadador del trolebús, 1976), Hugh Glass, como leyenda, y Anatoli Bugorski (el haz de protones, 1978). Descartados: Roy Sullivan, el de los siete rayos, que se suicidó;
 Garry Hoy, por ser una persona privada, y Vladímir Komarov (Soyuz 1): lo que más llama la atención de su historia, que maldijera al caer, es un mito.
 
 ## Nombre (a elegir; comprobar que está libre en YouTube y Facebook)

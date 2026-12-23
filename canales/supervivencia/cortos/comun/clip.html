@@ -1,6 +1,6 @@
 <template>
   <!-- Plantilla común del canal: un plano de una maqueta en 3D (video/maqueta) con lo que va encima. clip: el MP4 (salidas/…/video/); puntos: dónde cae cada punto en
-       cada cuadro (su JSON); conf (JSON): techo (oscurece arriba), suave (la sombra del subtítulo: su opacidad), textos [{html, clase golpe|grande|sello|diario, x, y, tam, en, sale}…],
+       cada cuadro (su JSON); conf (JSON): techo (oscurece arriba), suave (la sombra del subtítulo: su opacidad), textos [{html, clase golpe|grande|sello|diario, x, y, tam, en, sale, tacha}…] (tacha: el ancla en que una raya lo tacha),
        sitios [{punto, html, clase, dx, dy, tam, en, sale, derecha}…] (un rótulo pegado a su punto; <small>, en su segunda línea), anillos [{punto, r, en}…] (se cierra sobre su punto),
        medida {de, a, texto, dy, en} (una cota entre dos puntos), temblores [ancla…], negro [ancla, duración] (se apaga). Un ancla: segundos o ["palabra", n, desfase]. -->
   <style>
@@ -15,6 +15,7 @@
     #{{ID}} .t.sello { font: 800 130px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; }
     #{{ID}} .t.diario { font: 400 54px/1.28 "Special Elite", monospace; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.95); }
     #{{ID}} .t i { font-style: normal; text-transform: none; font-size: 0.6em; }
+    #{{ID}} .t .raya { position: absolute; left: -0.08em; right: -0.08em; top: 42%; height: 0.1em; background: #ff5e1a; transform-origin: 0 50%; }
     #{{ID}} .sitio { position: absolute; left: 0; top: 0; }
     #{{ID}} .rot { position: absolute; font: 800 78px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95), 0 0 5px rgba(0, 0, 0, 0.8); visibility: hidden; }
     #{{ID}} .rot.caja { background: rgba(11, 10, 9, 0.9); border-left: 9px solid #ff5e1a; padding: 10px 20px 6px; text-shadow: none; }
@@ -41,6 +42,7 @@
         const el = pon(`<div class="t ${s.clase || "golpe"}">${s.html}</div>`); el.style.left = (s.x ?? 76) + "px"; el.style.top = (s.y ?? 206) + "px"; if (s.tam) el.style.fontSize = s.tam + "px";
         if (s.clase === "diario") entra(el, A(s.en), 0.3, 16); else cae(el, A(s.en), s.clase === "sello" ? 1.2 : 1.3);
         if (s.sale) sale(el, A(s.sale), 0.15);
+        if (s.tacha) { const b = document.createElement("b"); b.className = "raya"; el.appendChild(b); tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power3.out" }, A(s.tacha)); }
       });
       (C.sitios || []).forEach((s) => {
         const el = sitio(s.punto, "rot " + (s.clase || ""), s.html, s.dx || 0, s.dy || 0, s.derecha); if (s.tam) el.style.fontSize = s.tam + "px";
