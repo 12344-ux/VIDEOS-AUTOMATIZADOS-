@@ -92,7 +92,7 @@ sin_subtitulos(w('Y tú', mas=-0.14), DURACION)            # la pregunta
 
 # --- Música: 16–20 LU bajo la voz (CANAL.md). Se aparta en el secreto y cuando la estación se queda sola.
 musica('lecho', 0, DURACION, vol=0.085, fi=0.05, fo=0.1,
-       puntos=[(w('sigue', mas=0.0), 0.085), (w('arriba', fin=True, mas=0.1), 0.05), (w('cuenta', 2, fin=True, mas=0.0), 0.06), (w('Podía', mas=-0.3), 0.032), (w('quisiera', fin=True, mas=0.0), 0.03), (w('nave', 2, mas=0.0), 0.085),
+       puntos=[(w('sigue', mas=0.0), 0.085), (w('arriba', fin=True, mas=0.1), 0.05), (w('cuenta', 2, fin=True, mas=0.0), 0.06), (w('Podía', mas=-0.3), 0.047), (w('quisiera', fin=True, mas=0.0), 0.03), (w('nave', 2, mas=0.0), 0.085),
                (w('quedaba', mas=0.0), 0.085), (w('sola', fin=True, mas=0.05), 0.04), (w('Trescientos', mas=0.0), 0.085), (DURACION - 0.1, 0.085)])
 
 # --- Efectos: pocos y fuertes, en las pausas de la voz (se ajustan con audio/revisar_mezcla.py). La ventilación de la estación abre y cierra el corto.
@@ -103,7 +103,7 @@ sonido('0631', w('En agosto', mas=-0.3), vol=0.16, ini=12.0, dur=w('Moscú', fin
 for n in ('Lituania', 'Estonia', 'Letonia', 'Ucrania', 'Bielorrusia', 'Moldavia'):
     sonido('0321', APAGA[n], vol=0.34, ini=0.2, dur=0.2, fo=0.06)                                     # un interruptor por cada una que se va
 sonido('0313', w('él', 1, fin=True, mas=0.02), vol=0.106, dur=0.75, fi=0.03, fo=0.15)                  # la radio
-sonido('1023', w('roja', fin=True, mas=-0.02), vol=0.32, dur=0.9, fo=0.5)                             # la bandera
+sonido('1023', w('roja', fin=True, mas=-0.02), vol=0.29, dur=0.9, fo=0.5)                             # la bandera
 sonido('1501', w('quisiera', fin=True, mas=0.02), vol=0.135, dur=0.6, fo=0.2)                          # la escotilla de la nave
 sonido('3061', w('sola', fin=True, mas=-0.04), vol=0.213, dur=0.7, fo=0.3)                             # la estación se apaga
 sonido('1023', w('aterriza', fin=True, mas=-0.02), vol=0.291, dur=0.8, fo=0.4)                         # la cápsula toca tierra

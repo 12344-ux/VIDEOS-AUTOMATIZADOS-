@@ -38,7 +38,7 @@
       } else {
         tarjeta(0, "austríaco", AUSTRIA, 0.05); tarjeta(1, "kazajo", "", 0.05);
         luce(2, w("solo", 1) - 0.05); cae(pon('<div class="arriba">Queda uno</div>'), w("solo", 1));
-        const t = w("no", 1 + {{p:no}}); tarjeta(2, "el comandante", "", t - 0.05); cae(pon('<div class="arriba sello" style="top:360px;font-size:108px">No es para él</div>'), t + 0.1);
+        const t = w("no", 1 + {{p:no}}); tarjeta(2, "el comandante", "", t - 0.05); cae(pon('<div class="arriba sello" style="top:360px;font-size:108px">No es para él</div>'), t);
       }
       fin();
     })();
