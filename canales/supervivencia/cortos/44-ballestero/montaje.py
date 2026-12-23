@@ -24,14 +24,14 @@ encima('bajada', 'bajada', SALE, w('Tres días', mas=-0.12), fin=w('puerto', mas
        pasos=[[SALE, 0, 8980], [w('Verde', 1), 0.232, 6980], [w('Esa noche'), 0.24, 6910], [w('Y luego'), 0.27, 6740], [w('viento', fin=True), 0.275, 6700], [w('Y qué'), 0.302, 6550], [w('Cuarenta'), 0.302, 6550], [w('Una ola'), 0.73, 2800],
               [w('Lo arregla'), 0.751, 2580], [LLEGA, 0.97, 260], [w('puerto', fin=True), 1, 0]],
        marcas=[[0.232, 'Cabo Verde', w('Cabo', 1)], [1, 'su papá', SALE], [0.751, 'Brasil', w('Brasil')]],
-       calla=[[w('Y qué', mas=-0.12), w('Cuarenta', mas=-0.12)]])
+       calla=[[w('Y luego', mas=-0.12), w('Cada noche', mas=-0.12)], [w('Y qué', mas=-0.12), w('Cuarenta', mas=-0.12)]])
 
 # 0–7 s. EL GANCHO Y EL SECRETO TACHADO.
 escena('s01', 'gancho', 0, foto='gancho', conf=dict(modo='inicio', cifra='<small>A este hombre</small><br>le cancelaron', tam=152, interlinea=0.98, y=112, linea='el vuelo', tam_linea=204, late=['vuelo', 1, 0.0]))
 clip('s02', w('Y cruzó', mas=-0.10), 'cruza', textos=[dict(html='9.000<i> km</i>', clase='grande', x=70, y=150, tam=250, en=['cruzó', 1, 0.12])])
 clip('s03', w('solo', 1, mas=-0.10), 'solo', textos=[dict(html='Solo', clase='grande', x=70, y=150, tam=330, en=['solo', 1, 0.05])])
 escena('s04', 'foto', w('Su papá', 1, mas=-0.12), foto='padre', conf=dict(camara=[1.0, 1.12, 0, 0], techo=True, textos=[dict(html='90', clase='grande', x=70, y=196, tam=400, en=['noventa', 1, 0.0], modo='grande'), dict(html='años', clase='sello', x=76, y=546, tam=150, en=['años', 1, 0.0], modo='sello')]))
-escena('s05', 'ficha', w('Y en el', mas=-0.12), fondo='pecio', conf=dict(cab='EN EL FONDO DE ESA RUTA', linea='Hay algo de su papá:', tapada='su barco', tam=230, modo='oculta', en=0.03, fondo_en=0.0, escribe=[['fondo', 1, -0.05], ['papá', 2, 0.0]], barra=['algo', 1, 0.0], late=['papá', 2, 0.1]))
+escena('s05', 'ficha', w('Y en el', mas=-0.12), fondo='abismo', conf=dict(cab='EN EL FONDO DE ESA RUTA', linea='Hay algo de su papá:', tapada='su barco', tam=230, modo='oculta', en=0.03, fondo_en=0.0, escribe=[['fondo', 1, -0.05], ['papá', 2, 0.0]], barra=['algo', 1, 0.0], late=['papá', 2, 0.1]))
 
 # 10–21 s. EL MUNDO SE ENCIERRA: ÉL EN UNA ISLA Y SU PAPÁ AL OTRO LADO.
 escena('s06', 'vuelos', w('Marzo', mas=-0.12), foto='cierra', modo='caen', paso=0.13, n=1)
@@ -48,9 +48,9 @@ clip('s13', SALE, 'cabo', ('CaboVerde',), sitios=[dict(punto='CaboVerde', html='
 escena('s14', 'foto', w('la policía', mas=-0.12), foto='patrulla', conf=dict(camara=[1.0, 1.14, 0, 0], filtros=[[0.35, 0.12, 'brightness(1.35) saturate(1.5) contrast(1)'], [0.55, 0.3, 'brightness(0.95) saturate(1) contrast(1)'], [1.05, 0.12, 'brightness(1.35) saturate(1.5) contrast(1)'], [1.25, 0.3, 'brightness(0.95) saturate(1) contrast(1)']],
        textos=[dict(html='Prohibido<br>entrar', clase='golpe', x=76, y=206, tam=140, en=['no', 3, 0.0], modo='grande')]))
 escena('s15', 'luz', w('Esa noche', mas=-0.12), foto='luz', sitio=[190, 850])
-escena('s16', 'foto', w('Y luego', mas=-0.12), foto='calma', conf=dict(camara=[1.18, 1.0, 0, 0], suave=0.9, textos=[dict(html='Nada', clase='grande', x=70, y=200, tam=300, en=['nada', 1, 0.0], modo='grande')]))
+escena('s16', 'foto', w('Y luego', mas=-0.12), foto='calma', conf=dict(camara=[1.18, 1.0, 0, 0], suave=0.9, techo=True, textos=[dict(html='Nada', clase='grande', x=70, y=200, tam=300, en=['nada', 1, 0.0], modo='grande')]))
 DIAS = [w('Siete', 1), w('viento', fin=True)]
-escena('s17', 'foto', w('Siete', 1, mas=-0.12), foto='calma', conf=dict(camara=[1.5, 1.62, 0, 40], suave=0.9, cuenta=dict(etiqueta='días quieto', x=80, y=214, pasos=[[i + 1, round(0.12 + i * (DIAS[1] - DIAS[0]) / 7, 2)] for i in range(7)])))
+escena('s17', 'foto', w('Siete', 1, mas=-0.12), foto='calma', conf=dict(camara=[1.5, 1.62, 0, 40], suave=0.9, techo=True, cuenta=dict(etiqueta='<span style="color:#f2ede4">días quieto</span>', x=80, y=214, pasos=[[i + 1, round(0.12 + i * (DIAS[1] - DIAS[0]) / 7, 2)] for i in range(7)])))
 
 # 36–45 s. LA RADIO, Y LO QUE SE IMAGINA.
 escena('s18', 'foto', w('Cada noche', mas=-0.12), foto='radio', conf=dict(camara=[1.0, 1.12, 0, 0], textos=[dict(html='«Murieron mil»', clase='diario', x=80, y=230, tam=66, en=['Murieron', 1, 0.0], modo='escribe')]))
@@ -59,7 +59,10 @@ escena('s20', 'foto', w('Llega', mas=-0.12), foto='pasto', conf=dict(camara=[1.0
 escena('s21', 'foto', w('Solo el', mas=-0.12), foto='pasto', conf=dict(camara=[1.4, 1.52, 0, 0], filtros=[[0.0, 0.8, 'brightness(0.75) saturate(0.5) contrast(1)']]))
 
 # 45–59 s. EL SECRETO: EN EL FONDO, EL BARCO DE SU PAPÁ.
-clip('s22', w('Y qué', mas=-0.12), 'fondo', techo=False, textos=[dict(html='El barco de', clase='golpe', x=76, y=1176, tam=150, en=['barco', 1, 0.0]), dict(html='su papá', clase='sello', x=76, y=1326, tam=190, en=['papá', 4, 0.0])])
+# La bajada en 3D llega a oscuras, y ahí se enciende el pecio (una plancha: el del 3D se quedaba corto al lado)
+clip('s22', w('Y qué', mas=-0.12), 'fondo', techo=False)
+escena('s22b', 'foto', w('El barco', mas=-0.10), foto='pecio', conf=dict(camara=[1.0, 1.12, 0, 0], brillo=0.05, filtros=[[['barco', 1, -0.12], 0.4, 'brightness(1.12) saturate(1) contrast(1)']],
+       textos=[dict(html='El barco de', clase='golpe', x=76, y=206, tam=150, en=['barco', 1, 0.0], modo='grande'), dict(html='su papá', clase='sello', x=76, y=356, tam=190, en=['papá', 4, 0.0], modo='sello')]))
 escena('s23', 'foto', w('En mil', mas=-0.12), foto='incendio', conf=dict(camara=[1.0, 1.14, 0, 0], pulso=5, textos=[dict(html='1977', clase='grande', x=70, y=196, tam=340, en=['novecientos', 1, 0.0], modo='grande')]))
 clip('s24', w('ahí', mas=-0.12), 'ahi', ('Pecio', 'CaboVerde'), sitios=[dict(punto='CaboVerde', html='Cabo Verde', dx=-430, dy=-40, en=['Cabo', 2, 0.0]), dict(punto='Pecio', html='ahí', clase='caja', tam=110, dx=90, dy=-60, en=['ahí', 1, 0.0])], anillos=[dict(punto='Pecio', r=60, en=['ahí', 1, 0.0])])
 escena('s25', 'foto', w('Él y veinte', mas=-0.12), foto='bote', conf=dict(camara=[1.0, 1.14, 0, 0], techo=True, suave=0.9, pulso=6, textos=[dict(html='2 días', clase='golpe', x=76, y=206, tam=200, en=['dos', 2, 0.0], modo='grande'), dict(html='en un bote', clase='sello', x=76, y=410, tam=130, en=['dos', 2, 0.26], modo='sello')]))
