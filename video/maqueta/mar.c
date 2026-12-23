@@ -172,10 +172,19 @@ static void prepara(Cuadro *q) {
     }
 }
 static const V TINTE[] = {{0, 0, 0}, {0.030f, 0.075f, 0.17f}, {0.36f, 0.055f, 0.035f}, {0.80f, 0.82f, 0.82f}, {0.88f, 0.28f, 0.05f}, {0.30f, 0.31f, 0.32f}, {0.06f, 0.20f, 0.13f}, {0.30f, 0.29f, 0.24f}, {0.62f, 0.44f, 0.11f}, {0.30f, 0.30f, 0.28f}, {0.86f, 0.88f, 0.86f}, {0.86f, 0.17f, 0.035f}, {1.0f, 0.76f, 0.08f}, {0.06f, 0.06f, 0.065f}, {0.34f, 0.20f, 0.12f}, {0.92f, 0.91f, 0.86f}, {0.02f, 0.03f, 0.04f}, {0.50f, 0.30f, 0.20f}};
+static float sobre_el_mar(V o, V d, float t0, float tope, float t, float a) {   // dónde toca el rayo las olas, desde el aire: avanza lo que deja su pendiente y, al cruzarlas, parte el tramo en dos
+    const float k = 0.32f * a * hypotf(d.x, d.y) - d.z; float s = t0, s0 = t0; if (k < 1e-4f) return 1e9f; if (o.z + d.z * s > a) { if (d.z > -1e-4f) return 1e9f; s = s0 = (a - o.z) / d.z; }
+    for (int i = 0; i < 90 && s < tope; i++) {
+        V p = mas(o, por(d, s)); float h = p.z - olah(p.x, p.y, t, a);
+        if (h < 0) { for (int j = 0; j < 8; j++) { float m = 0.5f * (s0 + s); p = mas(o, por(d, m)); if (p.z < olah(p.x, p.y, t, a)) s = m; else s0 = m; } return s; }
+        s0 = s; s += fmaxf(h / k, 0.01f + 0.006f * (s - t0));
+    }
+    return s < tope ? s : 1e9f;   // si se le acaban los pasos rozando una cresta, es agua
+}
 static V color(const Cuadro *q, V o, V d, float pix, float *prof) {
     float t0 = 0; if (o.y < -12 && d.y > 1e-4f) t0 = (-12 - o.y) / d.y; V p = mas(o, por(d, t0)); const float h = olah(p.x, p.y, q->t, q->ola); int agua = p.z < h, m = 0; float raya = lim(1.15f - fabsf(p.z - h) / fmaxf(0.16f, 1.3f * pix * t0), 0, 1);
     float t = fmaxf(t0 + 0.001f, salida(d)), dm = 0, FIN = t0 + (agua ? 62 + 60 * q->foco : 130), tm = 1e9f;
-    if (!agua && d.z < -1e-4f) { tm = (0 - o.z) / d.z; for (int i = 0; i < 4; i++) { V s = mas(o, por(d, tm)); tm += (olah(s.x, s.y, q->t, q->ola) - s.z) / fminf(d.z, -0.05f) * 0.8f; } if (tm < t0) tm = t0; } else if (agua && d.z > 1e-4f) tm = t0 + fmaxf(0, fmaxf(h, 0) - p.z) / d.z;   // la superficie, desde el aire o desde abajo
+    if (!agua) tm = sobre_el_mar(o, d, t0, FIN, q->t, q->ola); else if (d.z > 1e-4f) tm = t0 + fmaxf(0, fmaxf(h, 0) - p.z) / d.z;   // la superficie, desde el aire o desde abajo
     if (tm < FIN) FIN = tm; int dio = 0;
     for (int i = 0; i < 150 && t < FIN; i++) { p = mas(o, por(d, t)); dm = mapa(p, &m); if (dm < fmaxf(0.0015f, 0.55f * pix * t)) { dio = 1; break; } t += fmaxf(dm * 0.92f, 0.003f); }
     if (t > FIN) t = FIN; *prof = t; V c;

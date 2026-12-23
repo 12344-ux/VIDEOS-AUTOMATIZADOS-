@@ -81,6 +81,9 @@ static const V COL[NMAT] = {{0.10f, 0.075f, 0.055f}, {0.32f, 0.19f, 0.13f}, {0.3
 static inline float claridad(V p) {   // la luz que baja por el agujero hasta p
     float dx = p.x - GANCHO.x, dy = p.y, h = fmaxf(0.05f, -p.z), r2 = dx * dx + dy * dy + h * h; return RA * RA * h / sqrtf(r2) / (r2 + 0.5f * RA * RA);
 }
+static inline V ambiente(float h) {   // la luz que le queda al hielo a h metros: cuanto más hondo, más azul (el hielo se come el rojo primero) y, al final, negro
+    return mix3(por(v3(0.36f, 0.66f, 0.90f), 0.55f * expf(-h / 5.0f)), por(v3(0.020f, 0.150f, 0.330f), 1.0f * expf(-(h - 3) / 7.5f)), 0.25f + 0.75f * paso(0, 1, h / 16));
+}
 static V color(const Cuadro *q, V o, V d, float pix, float *prof) {
     float t = salida(d), dm = 0; int mat = 0, mh = 0, da = 0; V p = o; const float FIN = 60; int hay = q->hombre > 0;
     for (int i = 0; i < 170 && t < FIN; i++) {
@@ -94,7 +97,10 @@ static V color(const Cuadro *q, V o, V d, float pix, float *prof) {
         float s = fminf(t, 14) * (i + azar((int)(d.x * 9000), (int)(d.z * 9000), 3)) / 14; V a = mas(o, por(d, s)); if (a.z > -0.1f) continue; float r = hypotf(a.x - GANCHO.x, a.y), w = RA * (0.9f - 0.10f * a.z); haz += expf(-1.6f * r * r / (w * w)) * expf(a.z / 4.5f) * RA * RA / (w * w);
     }
     V bruma = por(v3(0.62f, 0.84f, 1.0f), 0.055f * haz * q->haz * q->luz * fminf(t, 14) / 14 * 2.2f);
-    if (t >= FIN) { if (d.z > 0) { c = mix3(v3(0.80f, 0.86f, 0.92f), v3(0.60f, 0.70f, 0.82f), lim(d.z, 0, 1)); return c; } return bruma; }   // el cielo, cubierto y blanco
+    if (t >= FIN) {
+        if (p.z > 1.0f) return mix3(v3(0.80f, 0.86f, 0.92f), v3(0.60f, 0.70f, 0.82f), lim(d.z, 0, 1));   // el cielo, cubierto y blanco
+        float h = fmaxf(0, -p.z); return mas(por(mul(v3(0.68f, 0.84f, 0.92f), ambiente(h)), 0.55f * q->luz * mezcla(q->fondo, 1, expf(-h / 14))), bruma);   // lo hondo de la grieta, a lo largo: hielo que se pierde de vista
+    }
     const float e = fmaxf(0.004f, 1.0f * pix * t); V n; int m_;
     #define DI(x) (da ? persona(x, &H, NULL) : escena(x, &m_))
     { float dd = DI(p); n = uni(v3(DI(mas(p, v3(e, 0, 0))) - dd, DI(mas(p, v3(0, e, 0))) - dd, DI(mas(p, v3(0, 0, e))) - dd)); }
@@ -108,8 +114,7 @@ static V color(const Cuadro *q, V o, V d, float pix, float *prof) {
         float s = 0.75f + 0.25f * n.z + 0.35f * n.x; return por(v3(0.80f, 0.87f, 0.95f), s * (0.85f + 0.15f * lim((hypotf(p.x - GANCHO.x, p.y) - RA) * 3, 0, 1)));
     }
     float capas = 0.5f + 0.5f * sinf(p.z * 5.5f + 3 * fbm(p.y * 0.4f, p.z * 0.5f, 5, 3)), bur = fbm(p.y * 2.6f + 9, p.z * 2.0f, p.x, 3); V a = mix3(v3(0.55f, 0.76f, 0.88f), v3(0.82f, 0.92f, 0.96f), 0.55f * capas + 0.45f * bur);
-    float pro = paso(0, 1, h / 16);   // cuanto más hondo, más azul: el hielo se come el rojo primero
-    V amb = mix3(por(v3(0.36f, 0.66f, 0.90f), 0.55f * expf(-h / 5.0f)), por(v3(0.020f, 0.150f, 0.330f), 1.0f * expf(-(h - 3) / 7.5f)), 0.25f + 0.75f * pro);
+    const V amb = ambiente(h);
     if (mat == 1) { float fino = expf(-3.0f * fmaxf(0, hypotf(p.x - GANCHO.x, p.y) - RA)); c = mas(por(mul(a, amb), 1.2f), por(v3(0.45f, 0.74f, 0.95f), (0.16f + 0.60f * fino) * q->luz)); float so = (p.y - q->sombra) / 1.25f, sx = (p.x - GANCHO.x) / 0.42f, gr = fbm(p.x * 1.3f + 3, p.y * 0.8f, 5, 4), sh = 1 - 0.38f * paso(0.1f, 0.7f, so); so *= so; so *= so; sx /= sh; sx *= sx; c = por(c, (0.55f + 0.85f * gr) * (1 - 0.82f * expf(-so - sx * sx))); }   // la tapa, por debajo, deja pasar la luz
     else { c = mul(a, mas(por(v3(0.92f, 0.98f, 1.0f), 1.9f * E), por(amb, (0.55f + 0.45f * fmaxf(0, n.z + 0.4f)) * q->luz))); float br = powf(fmaxf(0, pe(uni(men(lu, d)), n)), 60); c = mas(c, por(v3(0.8f, 0.92f, 1.0f), 0.9f * br * claridad(p) * q->luz)); }
     c = por(c, ao * mezcla(q->fondo, 1, expf(-h / 14))); return mas(c, bruma);
