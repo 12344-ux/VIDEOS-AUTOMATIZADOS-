@@ -1,0 +1,52 @@
+<template>
+  <!-- La torreta de cola por dentro (un esquema): la burbuja donde va sentado y, detrás de las dos puertas, el paracaídas en su sitio. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .noche { background: radial-gradient(ellipse 900px 1000px at 60% 38%, #22384a 0%, #0b1219 78%); }
+    #{{ID}} .tubo { fill: #2f3b44; stroke: #a9bcc8; stroke-width: 9; stroke-linejoin: round; }
+    #{{ID}} .dentro { fill: #161d23; }
+    #{{ID}} .costilla { fill: none; stroke: #46555f; stroke-width: 7; }
+    #{{ID}} .bola { fill: rgba(143, 188, 210, 0.16); stroke: #cfe3ec; stroke-width: 9; }
+    #{{ID}} .marco { fill: none; stroke: #cfe3ec; stroke-width: 5; opacity: 0.6; }
+    #{{ID}} .arma { stroke: #c3cfd6; stroke-width: 9; stroke-linecap: round; }
+    #{{ID}} .hombre { fill: none; stroke: #ff8a55; stroke-width: 54; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .cab { fill: #ff8a55; }
+    #{{ID}} .puerta { fill: #7f919c; stroke: #0b1219; stroke-width: 5; }
+    #{{ID}} .bolsa { fill: #d8cba6; stroke: #0b0a09; stroke-width: 5; }
+    #{{ID}} .correa { fill: none; stroke: #7a6a45; stroke-width: 9; }
+    #{{ID}} .anilla { fill: none; stroke: #0b0a09; stroke-width: 7; }
+    #{{ID}} .rotulo { position: absolute; font: 800 64px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.02em; background: rgba(11, 10, 9, 0.9); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; visibility: hidden; }
+    #{{ID}} .sello { position: absolute; left: 76px; top: 214px; font: 800 200px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; white-space: nowrap; visibility: hidden; transform-origin: 0 50%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="capa noche"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><g class="mundo">
+        <path class="tubo" d="M-900 470H560V1010L-900 1050Z" /><path class="dentro" d="M-900 494H548V988L-900 1026Z" /><path class="costilla" d="M-420 494V1012M-200 494V1006M20 494V1000M240 494V994M440 494V990" />
+        <circle class="bola" cx="735" cy="742" r="205" /><path class="marco" d="M735 537V947M530 742H940M590 597Q735 660 880 597M590 887Q735 824 880 887" />
+        <path class="arma" d="M850 700H1000M850 728H1000M850 780H1000M850 808H1000" />
+        <path class="hombre" d="M676 694L668 806L772 812L782 900M680 716L752 766L826 752" /><circle class="cab" cx="690" cy="634" r="42" />
+        <g class="pack"><rect class="bolsa" x="-74" y="-52" width="148" height="104" rx="18" /><path class="correa" d="M-74 -14H74M-74 20H74M-40 -52V52M42 -52V52" /><path class="anilla" d="M-14 -18h28v30h-28z" /></g>
+        <path class="puerta sup" d="" /><path class="puerta inf" d="" />
+      </g></svg><div class="sello">No cabe</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const mundo = $(".mundo"), pack = $(".pack"), pon = (txt, x, y, t) => { const e = document.createElement("div"); e.className = "rotulo"; e.textContent = txt; e.style.cssText = `left:${x}px;top:${y}px`; RAIZ.appendChild(e); entra(e, t, 0.25, 14); return e; };
+      const bu = w("burbuja", 1), pa = w("paracaídas", 2), no = w("no", 2), ca = w("cabe", 1), de = w("detrás", 1), pu = w("puerta", 1);
+      alBuscar((t) => {
+        const v = paso(t, de - 0.35, 0.8, "power3.inOut"), z = 1.12 - 0.12 * paso(t, 0, 0.9, "power2.out"); mundo.setAttribute("transform", `translate(${540 - 540 * z + 250 * v} ${740 - 740 * z})  scale(${z})`);   // la cámara retrocede por el fuselaje
+        let x = -260, y = 742; if (t >= pa - 0.25) { const u = paso(t, pa - 0.25, no - pa + 0.25, "power2.in"); x = -260 + 690 * u; } if (t >= no) { const u = paso(t, no, 0.5, "power3.out"); x = 430 - 170 * u; y = 742 + 60 * Math.sin(Math.PI * Math.min(1, u)) * -0.6; }
+        if (t >= de - 0.2) { const u = paso(t, de - 0.2, 0.55, "power3.inOut"); x = 260 - 200 * u; y = 742 - 60 * u; } pack.setAttribute("transform", `translate(${x} ${y}) rotate(${t >= no && t < de ? -14 * paso(t, no, 0.2, "power2.out") : t >= de ? -14 * (1 - paso(t, de, 0.4, "power2.out")) : 0})`);
+        const a = 1 - paso(t, pu - 0.12, 0.2, "power4.in"); $(".sup").setAttribute("d", `M548 494H580V${742 - 216 * a}H548Z`); $(".inf").setAttribute("d", `M548 ${742 + 216 * a}H580V988H548Z`);
+      });
+      tl.fromTo($(".bola"), { strokeWidth: 9 }, { keyframes: [{ strokeWidth: 26, duration: 0.12 }, { strokeWidth: 9, duration: 0.4 }] }, bu); const b = pon("Su cabina", 640, 986, bu); sale(b, de - 0.3, 0.2);
+      tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, ca - 0.1); sale($(".sello"), de - 0.3, 0.2);
+      [no, pu + 0.06].forEach((t) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: 11, y: -4, duration: 0.05 }, { x: -8, y: 3, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }], immediateRender: false }, t));
+      pon("Paracaídas", 190, 566, de + 0.45); pon("Puerta", 700, 1040, pu);
+      fin();
+    })();
+  </script>
+</template>

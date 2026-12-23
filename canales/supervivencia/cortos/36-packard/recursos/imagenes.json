@@ -1,0 +1,96 @@
+{
+ "_nota": "FLUX.3 Image Klein, 720 × 1280, ampliadas a 1080 × 1920. Michael Packard y Adrián Simancas, siempre de espaldas o de lejos (son personas reales). La ballena jorobada, con sus bultos en la cabeza, los pliegues blancos de la garganta y las barbas (no tiene dientes).",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 3601,
+   "prompt": "view from deep inside the enormous open mouth of a humpback whale looking out to the sea, above the huge dark ribbed roof of the mouth, on both sides long hanging curtains of dark bristly baleen plates, in the lower middle of the frame the small black silhouette of one scuba diver with fins and an air tank floats against pale green-blue light that comes in through the open mouth, bubbles, only one person in the whole image, the upper half of the frame is only dark ribbed flesh"
+  },
+  {
+   "nombre": "dentro",
+   "semilla": 3602,
+   "prompt": "almost dark tight wet space inside the closed mouth of a giant whale, one scuba diver in a black drysuit seen from behind is squeezed between a huge grey pink wet tongue below him and a dark ridged palate above him, dark baleen bristles at the sides, weak greenish light, a few silver bubbles, only one person in the whole image, no other people, no face visible, the diver in the middle of the frame"
+  },
+  {
+   "nombre": "buzo",
+   "semilla": 3603,
+   "prompt": "underwater in the murky green Atlantic, a lobster diver in a black drysuit with one steel air tank on his back, seen from behind, kneels on a sandy bottom with dark rocks and seaweed and reaches toward one large dark lobster, a yellow mesh bag beside him, soft light rays from above, only one person in the whole image, no other people, no face visible, the diver large in the middle of the frame"
+  },
+  {
+   "nombre": "baja",
+   "semilla": 3604,
+   "prompt": "underwater, one scuba diver in a black drysuit with a steel air tank sinks slowly feet first through murky dark green water toward a pale sandy bottom, seen from behind and slightly above, a long column of silver bubbles rises to the surface, only one person in the whole image, no other people, no face visible, the diver in the middle of the frame"
+  },
+  {
+   "nombre": "ataque",
+   "semilla": 3605,
+   "prompt": "underwater, a gigantic humpback whale with its huge mouth wide open rushes out of the dark green depth right behind one small scuba diver in a black suit, the diver seen from behind tiny in front of the enormous open jaws, white pleated throat, dark knobbly upper jaw with baleen, small silver fish scatter, bubbles, terrifying scale, only one person in the whole image, the open mouth in the middle of the frame"
+  },
+  {
+   "nombre": "regulador",
+   "semilla": 3606,
+   "prompt": "extreme close-up underwater in the dark, a loose black scuba regulator mouthpiece on a black rubber hose floats and releases a thick stream of silver bubbles, almost black water, weak greenish side light, nobody in the image, the regulator large in the middle of the frame"
+  },
+  {
+   "nombre": "mano",
+   "semilla": 3607,
+   "prompt": "extreme close-up underwater in the dark, one hand in a thick black neoprene glove closes around a black scuba regulator with a rubber hose, silver bubbles escape between the fingers, almost black water, weak greenish side light, no face visible, the hand large in the middle of the frame"
+  },
+  {
+   "nombre": "tiburon",
+   "semilla": 3608,
+   "prompt": "underwater, a great white shark comes straight at the viewer out of dark murky green water with its jaws wide open, rows of white triangular teeth, seen from the front, large in the middle of the frame, ominous, nobody in the image"
+  },
+  {
+   "nombre": "familia",
+   "semilla": 3609,
+   "prompt": "a wide sandy beach at sunset, exactly three people standing in one horizontal row seen from behind with their backs to the camera: one woman with long hair in the middle, one tall teenage boy on her left and one shorter boy on her right, barefoot on the wet sand, they look out at the calm sea, warm golden light, no faces visible, full body in the middle distance"
+  },
+  {
+   "nombre": "escupe",
+   "semilla": 3610,
+   "prompt": "the grey Atlantic ocean on a cloudy morning, the huge dark knobbly head of a humpback whale bursts out of a white explosion of foam with its mouth open, and one small scuba diver in a black suit with fins flies through the air out of the mouth with his legs up, water drops everywhere, seen from a boat at a distance, only one person in the whole image, the whale and the diver in the middle of the frame"
+  },
+  {
+   "nombre": "barco",
+   "semilla": 3611,
+   "prompt": "seen from behind, a fisherman in orange waterproof overalls stands on the deck of a small white fishing boat and looks at a sudden explosion of white water on the calm grey sea in front of him, cloudy morning, a low sandy coast with dunes on the horizon, only one person in the whole image, no other people, no face visible, the man large in the middle of the frame"
+  },
+  {
+   "nombre": "muelle",
+   "semilla": 3612,
+   "prompt": "a man in a black wetsuit with a grey wool blanket over his shoulders sits on the edge of a wooden pier seen from behind, his fins and a steel air tank lie next to him on the planks, small fishing boats in a quiet harbor, soft morning light, only one person in the whole image, no other people, no face visible, the man large in the middle of the frame"
+  },
+  {
+   "nombre": "ballena",
+   "semilla": 3613,
+   "prompt": "a humpback whale seen exactly from the side in clear dark blue-green water, its whole body visible from the head on the left to the tail on the right, mouth closed, knobbly head, white pleated throat, one long white pectoral fin, the whale fills the whole width of the frame at the middle height, above and below only empty dark blue water, light rays from above, nobody in the image"
+  },
+  {
+   "nombre": "puno",
+   "semilla": 3614,
+   "prompt": "one closed human fist held upright in front of a plain almost black background, seen from the front, four knuckles toward the viewer and the thumb folded across the fingers, warm side light, realistic skin, only one hand in the whole image, the fist large in the middle of the frame"
+  },
+  {
+   "nombre": "kayak",
+   "semilla": 3615,
+   "prompt": "the cold grey sea of Patagonia seen from a small boat, just ahead a young man in an orange life jacket and a dark cap paddles a small bright yellow inflatable kayak, seen from behind, dark mountains with patches of snow and low clouds on the horizon, calm water, only one person in the whole image, no other people, no face visible, the yellow kayak in the middle of the frame"
+  },
+  {
+   "nombre": "traga",
+   "semilla": 3616,
+   "prompt": "the cold grey sea of Patagonia, the gigantic open mouth of a humpback whale rises out of the water around a small bright yellow inflatable kayak, the dark knobbly upper jaw on one side and the white pleated lower jaw on the other side, white foam explodes, the yellow kayak tilts between the jaws, seen from another boat nearby, dark mountains with low clouds behind, the whale in the middle of the frame"
+  },
+  {
+   "nombre": "vacio",
+   "semilla": 3617,
+   "prompt": "the cold grey sea of Patagonia seen from a small boat, a big round patch of white foam and ripples on empty water, no boat, nobody in the image, dark mountains with patches of snow and low clouds on the horizon, eerie calm, the foam in the middle of the frame"
+  },
+  {
+   "nombre": "flota",
+   "semilla": 3618,
+   "prompt": "the cold grey sea of Patagonia, a young man in an orange life jacket floats in the water up to his chest and holds on to a small bright yellow inflatable kayak, seen from behind, ripples and a little foam, dark mountains with low clouds behind, only one person in the whole image, no other people, no face visible, the man and the kayak in the middle of the frame"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+<template>
+  <!-- «Treinta segundos»: el cronómetro se para en 0:30 y se viene al centro. Los que ha contado son de verdad. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .n { position: absolute; left: 76px; top: 262px; font: 800 190px/0.9 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; transform-origin: 0 0; }
+    #{{ID}} .sello { position: absolute; left: 0; width: 1080px; top: 900px; text-align: center; font: 800 124px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; visibility: hidden; }
+    #{{ID}} .sello span { display: inline-block; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.16em 0; }
+    #{{ID}} .foto { filter: brightness(0.16) saturate(0.6); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="n">0:30</div><div class="sello"><span>Así de largos</span></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const t = 0.06, s = 2.62, n = $(".n"), a = n.offsetWidth || 330;
+      tl.fromTo(n, { x: 0, y: 0, scale: 1 }, { x: 540 - 76 - a * s / 2, y: 190, scale: s, duration: 0.42, ease: "expo.out" }, t);
+      tl.fromTo(n, { color: "#f2ede4" }, { color: "#ff5e1a", duration: 0.12 }, t);
+      tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t + 0.1);
+      tl.fromTo($(".foto"), { scale: 1.08 }, { scale: 1, duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>

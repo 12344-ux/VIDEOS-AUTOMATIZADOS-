@@ -1,0 +1,32 @@
+<template>
+  <!-- «En internet lo llamaron mentiroso»: los comentarios se le van poniendo encima. Las palabras son las de la voz, no citas de nadie. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .foto { filter: brightness(0.5) saturate(0.5) blur(3px); }
+    #{{ID}} .bocadillo { position: absolute; padding: 0.16em 0.42em 0.1em; border-radius: 0.42em; font: 800 100px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #e9e4da; color: #141210; visibility: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); }
+    #{{ID}} .bocadillo.b { background: #2b2824; color: #f2ede4; }
+    #{{ID}} .bocadillo.c { background: #ff5e1a; }
+    #{{ID}} .bocadillo::after { content: ""; position: absolute; bottom: -0.2em; left: 0.5em; border: 0.17em solid transparent; border-top-color: #e9e4da; border-left-color: #e9e4da; }
+    #{{ID}} .bocadillo.b::after { border-top-color: #2b2824; border-left-color: #2b2824; }
+    #{{ID}} .bocadillo.c::after { border-top-color: #ff5e1a; border-left-color: #ff5e1a; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="capa velo"></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const t0 = w("internet", 1) - 0.2, t1 = w("mentiroso", 1), pon = (x, y, s, c, h, t, g) => {
+        const e = document.createElement("div"); e.className = "bocadillo " + c; e.textContent = h; e.style.cssText = `left:${x}px;top:${y}px;font-size:${s}px`; RAIZ.appendChild(e);
+        tl.fromTo(e, { autoAlpha: 0, scale: 0.4, rotation: g * 3, transformOrigin: "20% 100%" }, { autoAlpha: 1, scale: 1, rotation: g, duration: 0.2, ease: "back.out(2.2)" }, t); return e;
+      };
+      const chicos = [[80, 236, 92, "", "jajaja"], [560, 330, 86, "b", "imposible"], [110, 430, 104, "b", "¿una ballena?"], [600, 560, 92, "", "jajaja"], [80, 900, 92, "c", "pura mentira"], [560, 1010, 88, "b", "sí, claro"]].map(([x, y, s, c, h], i) => pon(x, y, s, c, h, t0 + (t1 - t0) * 0.78 * i / 6, (i % 3 - 1) * 2));
+      const g = pon(80, 664, 194, "", "Mentiroso", t1 - 0.04, -3); g.style.zIndex = 5;
+      tl.to(chicos, { opacity: 0.45, duration: 0.2 }, t1);
+      tl.fromTo(RAIZ, { x: 0 }, { keyframes: [{ x: -9, duration: 0.05 }, { x: 6, duration: 0.05 }, { x: 0, duration: 0.06 }] }, t1 + 0.12);
+      tl.fromTo($(".foto"), { scale: 1.08 }, { scale: 1.18, duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>

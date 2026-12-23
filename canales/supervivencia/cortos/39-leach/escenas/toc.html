@@ -1,0 +1,33 @@
+<template>
+  <!-- Los golpes, para quien mira sin sonido: un martillazo por cada TOC (modo fuera) y los que contestan desde dentro (modo dentro). golpes: en qué segundos del vídeo; centro [x, y]. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .plano { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .aro { fill: none; stroke: #f2ede4; }
+    #{{ID}} .dentro .aro { stroke: #ff5e1a; }
+    #{{ID}} .toc { position: absolute; font: 800 196px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; text-shadow: 0 6px 44px rgba(0, 0, 0, 0.8); visibility: hidden; }
+    #{{ID}} .dentro .toc { color: #ff5e1a; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.66) 0%, rgba(11, 10, 9, 0.36) 18%, rgba(11, 10, 9, 0) 34%); }
+    #{{ID}} .luz { background: #fff; opacity: 0; mix-blend-mode: soft-light; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="caja {{p:modo}}"><div class="plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /></div><div class="capa velo"></div><div class="capa techo"></div><svg class="mapa" viewBox="0 0 1080 1920"></svg><div class="tocs"></div></div><div class="capa luz"></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const NS = "http://www.w3.org/2000/svg", G = {{p:golpes}}.map((t) => t - T0), [x, y] = {{p:centro}}, [z0, z1] = {{p:zoom}}, plano = $(".plano"), FUERA = "{{p:modo}}" === "fuera", br = {{p:brillo}};
+      plano.style.transformOrigin = `${x}px ${y}px`; $(".foto").style.filter = `brightness(${br})`;
+      alBuscar((t) => { let k = 0; G.forEach((g) => { const d = t - g; if (d >= 0) k += Math.exp(-d * 11) * Math.cos(d * 40); }); plano.style.transform = `scale(${z0 + (z1 - z0) * paso(t, 0, DUR, "none") + (FUERA ? 0.035 : 0.014) * k})`; });
+      G.forEach((g, i) => {
+        for (let j = 0; j < 3; j++) { const c = document.createElementNS(NS, "circle"); c.setAttribute("class", "aro"); c.setAttribute("cx", x); c.setAttribute("cy", y); $("svg.mapa").appendChild(c); alBuscar((t) => { const d = t - g - 0.06 * j, u = Math.min(1, Math.max(0, d / 0.62)); c.setAttribute("r", d < 0 ? 0 : 40 + 520 * (1 - Math.pow(1 - u, 2.2))); c.setAttribute("stroke-width", 16 * (1 - u) + 1); c.style.opacity = d < 0 ? 0 : 0.85 * (1 - u); }); }
+        const e = document.createElement("div"); e.className = "toc"; e.textContent = "toc"; e.style.cssText = `left:${76 + 312 * i}px;top:212px`; $(".tocs").appendChild(e);
+        tl.fromTo(e, { autoAlpha: 0, scale: 1.4, transformOrigin: "30% 60%" }, { autoAlpha: 1, scale: 1, duration: 0.09, ease: "power4.out" }, g);
+        tl.fromTo($(".luz"), { opacity: 0 }, { keyframes: [{ opacity: 0.6, duration: 0.03 }, { opacity: 0, duration: 0.2 }], immediateRender: false }, g);
+        if (FUERA) tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -8, y: 5, duration: 0.04 }, { x: 6, y: -3, duration: 0.05 }, { x: 0, y: 0, duration: 0.07 }], immediateRender: false }, g);
+      });
+      fin();
+    })();
+  </script>
+</template>

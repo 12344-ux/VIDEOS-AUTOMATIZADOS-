@@ -1,0 +1,40 @@
+<template>
+  <!-- La boca se cierra: la mandíbula de arriba, con sus barbas, y la de abajo se juntan en «negro», y ya no se ve nada. Con «burbujas», solo la oscuridad. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .arriba, #{{ID}} .abajo { fill: #0b0a09; }
+    #{{ID}} .filo { fill: none; stroke: #57504a; stroke-width: 7; }
+    #{{ID}} .barba { stroke: #3a332b; stroke-width: 7; stroke-linecap: round; }
+    #{{ID}} .bur { fill: none; stroke: #cfe0e4; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <g class="burbujas"></g>
+        <g class="abajo"><path d="M-200 3200V1010C120 1090 330 1120 540 1120C750 1120 960 1090 1280 1010V3200Z" /><path class="filo" d="M-200 1010C120 1090 330 1120 540 1120C750 1120 960 1090 1280 1010" /></g>
+        <g class="arriba"><g class="barbas"></g><path d="M-200 -1500V930C120 1010 330 1040 540 1040C750 1040 960 1010 1280 930V-1500Z" /><path class="filo" d="M-200 930C120 1010 330 1040 540 1040C750 1040 960 1010 1280 930" /></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const NS = "http://www.w3.org/2000/svg", azar = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+      const crea = (donde, tipo, at) => { const e = document.createElementNS(NS, tipo); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); $(donde).appendChild(e); return e; };
+      const borde = (x) => 1040 - 110 * Math.pow(Math.abs(x - 540) / 740, 2);
+      for (let x = -60; x < 1150; x += 17) crea(".barbas", "path", { class: "barba", d: `M${x} ${borde(x) - 20}V${(borde(x) + 70 + 46 * azar(x, 2)).toFixed(0)}` });
+      const c = {{p:cierra}}, t1 = typeof c === "number" ? c : w(c[0], c[1]) + (c[2] || 0);
+      tl.fromTo($(".arriba"), { y: -1250 }, { y: 30, duration: t1, ease: "power3.in" }, 0);
+      tl.fromTo($(".abajo"), { y: 1150 }, { y: -110, duration: t1, ease: "power3.in" }, 0);
+      tl.fromTo($(".foto"), { scale: {{p:zoom0}} }, { scale: {{p:zoom1}}, duration: t1, ease: "power2.in" }, 0);
+      tl.fromTo($$(".filo, .barba"), { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.out" }, t1 + 0.05);
+      tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ y: 14, x: -8, duration: 0.05 }, { y: -9, x: 6, duration: 0.05 }, { y: 4, x: 0, duration: 0.06 }, { x: 0, y: 0, duration: 0.08 }] }, t1);
+      const B = Array.from({ length: 26 }, (_, i) => ({ e: crea(".burbujas", "circle", { class: "bur", r: 4 + 15 * azar(i, 1), "stroke-width": 3 }), x: 220 + 640 * azar(i, 2), v: 240 + 260 * azar(i, 3), f: azar(i, 4) }));
+      $("svg.mapa").appendChild($(".burbujas"));
+      alBuscar((t) => B.forEach((b, i) => { const y = 1900 - ((t * b.v + b.f * 2100) % 2100); b.e.setAttribute("cy", y); b.e.setAttribute("cx", b.x + 26 * Math.sin(t * 3 + i)); b.e.style.opacity = 0.34 * Math.max(0, Math.min(1, (t - t1) / 0.5)); }));
+      fin();
+    })();
+  </script>
+</template>

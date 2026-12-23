@@ -1,0 +1,40 @@
+<template>
+  <!-- La pierna, como en una radiografía (un esquema): se rompe en «rompe» y, en «amputan», se apaga de la mitad del muslo hacia abajo. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .fondo { background: radial-gradient(ellipse 700px 950px at 50% 38%, #17303d 0%, #070b0e 78%); }
+    #{{ID}} .carne { fill: #6fa3ba; opacity: 0.13; }
+    #{{ID}} .hueso { fill: #d8ecf4; stroke: #8fb9cb; stroke-width: 5; stroke-linejoin: round; }
+    #{{ID}} .corte { fill: none; stroke: #ff5e1a; stroke-width: 10; stroke-dasharray: 26 18; stroke-linecap: round; }
+    #{{ID}} .grieta { fill: none; stroke: #ff5e1a; stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }
+    #{{ID}} .halo { fill: none; stroke: #ff5e1a; stroke-width: 9; }
+    #{{ID}} .cont { fill: none; stroke: #8fb9cb; stroke-width: 5; stroke-dasharray: 6 16; stroke-linecap: round; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="capa fondo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><g class="mundo">
+        <g class="arriba"><path class="carne" d="M400 -40H760L716 470H440Z" /><path class="hueso" d="M560 -60H620L606 420L604 470H562L564 420Z" /></g>
+        <path class="cont" d="M440 470L456 640Q440 690 452 780L486 1040Q488 1090 440 1112L300 1140Q290 1168 330 1172H620Q650 1160 640 1100L664 820Q690 700 700 640L716 470" />
+        <g class="abajo"><path class="carne" d="M440 470H716L700 640Q690 700 664 820L640 1100Q650 1160 620 1172H330Q290 1168 300 1140L440 1112Q488 1090 486 1040L452 780Q440 690 456 640Z" />
+          <path class="hueso" d="M562 470H604L612 560Q646 584 640 622Q620 650 584 634Q546 652 524 624Q518 584 554 560Z" /><ellipse class="hueso" cx="508" cy="604" rx="24" ry="38" />
+          <g class="rota1"><path class="hueso" d="M524 664Q584 648 640 664Q646 700 612 724L604 846L588 858L574 842L566 726Q530 704 524 664Z" /><path class="hueso" d="M634 720Q656 716 658 740L650 846L636 852L632 742Z" /></g>
+          <g class="rota2"><path class="hueso" d="M572 856L588 870L604 858L600 1040Q612 1068 604 1088H560Q552 1068 566 1040Z" /><path class="hueso" d="M634 866L650 860L640 1064Q636 1084 622 1082Q618 1064 624 1046Z" /><path class="hueso" d="M622 1096Q640 1130 616 1152H568L330 1160Q306 1156 322 1142L468 1118Q540 1100 556 1096Z" /></g></g>
+        <path class="grieta" d="M548 868L572 846L590 866L608 844L628 864L664 842" /><circle class="halo" cx="604" cy="856" r="0" /><path class="corte" d="M392 470H764" />
+      </g></svg></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const t = w("rompe", 1), a = w("amputan", 1), g = $(".grieta"), h = $(".halo");
+      tl.fromTo($(".mundo"), { scale: 1.0, svgOrigin: "560 700" }, { scale: 1.1, duration: DUR, ease: "none" }, 0);
+      tl.fromTo(g, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04 }, t); gsap.set($(".rota2"), { svgOrigin: "588 860" });
+      tl.fromTo($(".rota2"), { x: 0, rotation: 0 }, { x: -20, rotation: 9, duration: 0.12, ease: "power4.out" }, t);
+      alBuscar((x) => { const s = x < t ? -1 : ((x - t) * 1.6) % 1; h.setAttribute("r", s < 0 ? 0 : 30 + 130 * s); h.style.opacity = s < 0 || x > a ? 0 : 1 - s; });
+      tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 9, duration: 0.05 }, { x: 10, y: -6, duration: 0.05 }, { x: -4, y: 2, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }] }, t);
+      tl.fromTo($(".corte"), { clipPath: "inset(-20px 100% -20px 0px)" }, { clipPath: "inset(-20px 0% -20px 0px)", duration: 0.22, ease: "power2.out" }, a - 0.12);
+      tl.fromTo([$(".abajo"), g], { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: "power2.in", immediateRender: false }, a + 0.12); tl.fromTo($(".cont"), { autoAlpha: 0 }, { autoAlpha: 0.8, duration: 0.3 }, a + 0.2);
+      fin();
+    })();
+  </script>
+</template>

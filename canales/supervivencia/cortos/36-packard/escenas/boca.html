@@ -1,0 +1,81 @@
+<template>
+  <!-- La cabeza de una ballena jorobada, en corte y a escala (233 px por metro: la boca, 3 m; el buzo, 1,75 m; la garganta, un puño).
+       Modos: aprieta (la lengua lo empuja contra el paladar) y garganta (el camino hasta la garganta: por ahí no cabe). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .agua { fill: url(#agua-{{ID}}); }
+    #{{ID}} .piel { fill: url(#piel-{{ID}}); stroke: #a9bcc4; stroke-width: 7; }
+    #{{ID}} .bulto { fill: #5b7280; stroke: #a9bcc4; stroke-width: 3; }
+    #{{ID}} .surco { fill: none; stroke: #9db1ba; stroke-width: 5; opacity: 0.55; }
+    #{{ID}} .hueco { fill: #35100f; stroke: #d98f7d; stroke-width: 6; }
+    #{{ID}} .barba { stroke: #b79d6c; stroke-width: 6; stroke-linecap: round; }
+    #{{ID}} .lengua { fill: #b5574c; stroke: #e9a596; stroke-width: 6; }
+    #{{ID}} .tubo { fill: #35100f; stroke: #d98f7d; stroke-width: 5; }
+    #{{ID}} .flecha { fill: none; stroke: #ff5e1a; stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .camino { fill: none; stroke: #f2ede4; stroke-width: 11; stroke-linecap: round; stroke-dasharray: 2 26; }
+    #{{ID}} .cruz { fill: none; stroke: #ff5e1a; stroke-width: 26; stroke-linecap: round; }
+    #{{ID}} .aro { fill: none; stroke: #ff5e1a; stroke-width: 9; }
+    #{{ID}} .rotulo { position: absolute; font: 800 66px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.9); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; visibility: hidden; }
+    #{{ID}} .sello { position: absolute; left: 76px; top: 250px; font: 800 190px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="agua-{{ID}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174050" /><stop offset="0.55" stop-color="#0c222d" /><stop offset="1" stop-color="#060d12" /></linearGradient>
+          <linearGradient id="piel-{{ID}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a44" /><stop offset="0.55" stop-color="#3d4f5a" /><stop offset="1" stop-color="#8496a0" /></linearGradient>
+          <clipPath id="boca-{{ID}}"><path d="M96 764C230 690 420 640 620 610C720 596 800 620 836 690C858 734 858 800 836 850C780 970 660 1040 520 1020C340 990 180 890 96 790Z" /></clipPath>
+        </defs>
+        <rect class="agua" x="0" y="0" width="1080" height="1920" />
+        <g class="mundo">
+          <path class="piel" d="M30 742C60 690 150 640 300 600C470 556 640 520 800 480C920 452 1040 440 1260 436V1380C1000 1360 840 1310 660 1236C430 1150 190 990 60 830C34 800 24 765 30 742Z" />
+          <g class="surcos"></g><g class="bultos"></g>
+          <circle cx="930" cy="640" r="21" fill="#0b0a09" stroke="#a9bcc4" stroke-width="6" />
+          <path class="tubo" d="M824 758C900 752 1000 764 1270 760V784C1000 788 900 776 824 782Z" />
+          <path class="hueco" d="M96 764C230 690 420 640 620 610C720 596 800 620 836 690C858 734 858 800 836 850C780 970 660 1040 520 1020C340 990 180 890 96 790Z" />
+          <path d="M826 762H862V780H826Z" fill="#35100f" />
+          <g clip-path="url(#boca-{{ID}})"><g class="barbas"></g><path class="camino" d="M640 786C720 792 780 772 850 771H1080" /><g class="buzo"></g><path class="lengua" d="M120 880C230 886 320 862 430 842C560 820 700 836 850 900V1130H120Z" /></g>
+        </g>
+        <path class="flecha a" d="M470 1072V972M432 1008L470 966L508 1008" /><path class="flecha b" d="M560 520V612M522 578L560 620L598 578" />
+        <circle class="aro" cx="850" cy="771" r="0" /><path class="cruz" d="M806 727L894 815M894 727L806 815" />
+      </svg>
+      <div class="rotulo pal" style="left:560px;top:452px">El paladar</div><div class="rotulo len" style="left:76px;top:1050px">La lengua</div>
+      <div class="sello">No puede</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+/*INCLUYE:buzo.js*/
+      const MODO = "{{p:modo}}", NS = "http://www.w3.org/2000/svg", azar = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+      const crea = (donde, tipo, at) => { const e = document.createElementNS(NS, tipo); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); $(donde).appendChild(e); return e; };
+      const PAL = [[96, 764], [230, 703], [420, 650], [620, 612], [760, 618], [836, 690]], pal = (x) => { const i = Math.max(0, PAL.findIndex((q) => q[0] >= x) - 1), [a, b] = [PAL[i], PAL[i + 1]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
+      for (let x = 150; x < 790; x += 13) crea(".barbas", "path", { class: "barba", d: `M${x} ${pal(x).toFixed(0)}v${(26 + 74 * Math.sin(Math.PI * (x - 150) / 640) + 12 * azar(x, 1)).toFixed(0)}` });
+      for (let i = 0; i < 8; i++) crea(".surcos", "path", { class: "surco", d: `M${120 + 26 * i} ${878 + 22 * i}C${330 + 14 * i} ${1040 + 16 * i} ${620 + 8 * i} ${1130 + 18 * i} 1240 ${1150 + 27 * i}` });
+      [[120, 692, 13], [205, 654, 15], [300, 626, 14], [392, 604, 15], [486, 578, 13], [584, 556, 14], [690, 532, 13], [96, 846, 12], [150, 900, 13]].forEach(([x, y, r]) => crea(".bultos", "circle", { class: "bulto", cx: x, cy: y, r }));
+      const b = $(".buzo"), len = $(".lengua"); b.innerHTML = BUZO;
+      const nada = [".flecha.a", ".flecha.b", ".cruz", ".camino"].map($); gsap.set(nada, { autoAlpha: 0 });
+      if (MODO === "aprieta") {
+        const t = w("aprieta", 1);
+        tl.fromTo($(".mundo"), { scale: 1.12, svgOrigin: "470 800" }, { scale: 1.0, duration: 0.5, ease: "expo.out" }, 0);
+        tl.fromTo(b, { x: 470, y: 800 }, { x: 470, y: 744, duration: 0.55, ease: "power3.inOut" }, t - 0.05);
+        tl.fromTo(len, { y: 52 }, { y: -58, duration: 0.55, ease: "power3.inOut" }, t - 0.05);
+        [0.55, 0.95, 1.35, 1.75].forEach((d) => tl.fromTo(b, { x: 470 }, { keyframes: [{ x: 462, duration: 0.05 }, { x: 477, duration: 0.05 }, { x: 470, duration: 0.05 }], immediateRender: false }, t + d));
+        entra($(".len"), w("lengua", 1) - 0.08, 0.25); entra($(".pal"), w("paladar", 1) - 0.08, 0.25);
+        tl.fromTo($(".flecha.a"), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "expo.out" }, t); tl.fromTo($(".flecha.b"), { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "expo.out" }, w("paladar", 1));
+      } else {
+        const t = w("tragó", 2), n = w("Porque", 1);
+        gsap.set(len, { y: 26 });
+        tl.fromTo($(".mundo"), { scale: 1.0, svgOrigin: "850 771" }, { scale: 1.05, duration: DUR, ease: "none" }, 0);
+        tl.fromTo(b, { x: 440, y: 776 }, { x: 566, y: 780, duration: n - t + 0.1, ease: "power1.in" }, t - 0.1);
+        tl.to(b, { keyframes: [{ x: 520, duration: 0.14, ease: "power2.out" }, { x: 534, duration: 0.2 }] }, n + 0.06);
+        aparece($(".camino"), t - 0.2, 0.25);
+        tl.fromTo($(".aro"), { attr: { r: 0 } }, { attr: { r: 74 }, duration: 0.3, ease: "back.out(2)" }, w("todo", 2) - 0.05);
+        tl.fromTo($(".cruz"), { autoAlpha: 0, scale: 1.8, svgOrigin: "850 771" }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "power4.in" }, n);
+        tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, w("puede", 1) - 0.1);
+      }
+      fin();
+    })();
+  </script>
+</template>

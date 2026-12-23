@@ -1,0 +1,144 @@
+{
+ "_nota": "FLUX.3 Image Klein, 720 × 1280, ampliadas a 1080 × 1920. Bobby Leach y Annie Taylor, siempre de espaldas (son personas reales). El barril, siempre descrito igual: un cilindro de acero remachado con un aro de madera en cada punta (así era; no un tonel de madera como el de Annie Taylor).",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 3931,
+   "prompt": "the brink of the gigantic Horseshoe Falls of Niagara seen from the side, an enormous curtain of green and white water, a long cylindrical barrel made of riveted grey steel, like a small sealed boiler, both ends closed by flat round riveted steel lids, a thick wooden ring around each end, tips over the edge of the waterfall and begins to fall, huge clouds of white mist rise from below, dramatic grey sky, nobody in the image, the flat closed steel lid at the front end of the barrel faces the viewer, the barrel clearly visible in the middle of the lower half of the frame, the upper half of the frame is dark stormy sky and mist"
+  },
+  {
+   "nombre": "barril",
+   "semilla": 3902,
+   "prompt": "1911, on the grassy bank of a wide river a long cylindrical barrel made of riveted grey steel, like a small sealed boiler, both ends closed by flat round riveted steel lids, a thick wooden ring around each end lies on its side, next to it one stocky man of fifty in a dark suit and a bowler hat stands with one hand on it, seen from behind, only one person in the whole image, no other people, no face visible, misty morning, the barrel and the man in the middle of the frame"
+  },
+  {
+   "nombre": "puente",
+   "semilla": 3903,
+   "prompt": "1908, a huge steel arch bridge over a deep river gorge, one man hangs in the air under an open white round parachute just below the bridge, seen from far below, mist, only one person in the whole image, no other people, no face visible, the parachute in the middle of the frame, each part clearly visible"
+  },
+  {
+   "nombre": "globo",
+   "semilla": 3904,
+   "prompt": "around 1900, seen from below, one big striped hot air balloon in a bright cloudy sky, a man hangs by his hands from a wooden bar on ropes under it, dark silhouette against the light, only one person in the whole image, no other people, no face visible, the balloon and the man in the middle of the frame"
+  },
+  {
+   "nombre": "circo",
+   "semilla": 3905,
+   "prompt": "inside a big circus tent around 1900 lit only by many hanging oil lanterns, one man in a dark striped bathing suit stands on a tiny wooden platform at the top of a very tall ladder, seen from behind and from above, far below him one small round wooden tub full of water and the circular rows of the audience, no faces visible, the man in the middle of the frame"
+  },
+  {
+   "nombre": "annie",
+   "semilla": 3906,
+   "prompt": "1901, one elderly woman in a long dark dress with long sleeves and a big black hat with feathers, seen from behind, stands on the bank of a wide misty river next to one big wooden barrel with iron hoops as tall as her chest, only one person in the whole image, no other people, no face visible, full body in the middle of the frame"
+  },
+  {
+   "nombre": "canon",
+   "semilla": 3907,
+   "prompt": "the round black mouth of one huge old iron cannon points straight at the viewer, seen exactly from the front, wooden wheels at both sides, grey smoke, dark stormy sky, nobody in the image, the black muzzle very large in the middle of the frame"
+  },
+  {
+   "nombre": "rio",
+   "semilla": 3908,
+   "prompt": "1911, a very wide fast grey river, two men in white shirts and caps in one wooden rowing boat seen from behind push a long cylindrical barrel made of riveted grey steel, like a small sealed boiler, both ends closed by flat round riveted steel lids, a thick wooden ring around each end away from the boat, the barrel floats low in the water, far away a long line of white mist rises where the river suddenly ends, no faces visible, the barrel in the middle of the frame"
+  },
+  {
+   "nombre": "roca",
+   "semilla": 3909,
+   "prompt": "wild white river rapids, a long cylindrical barrel made of riveted grey steel, like a small sealed boiler, both ends closed by flat round riveted steel lids, a thick wooden ring around each end crashes against one big dark wet rock, the wooden ring at its front end breaks into splinters, white water explodes, nobody in the image, the barrel and the rock large in the middle of the frame"
+  },
+  {
+   "nombre": "publico",
+   "semilla": 3910,
+   "prompt": "1911, a dense crowd of people in dark suits and straw boater hats and women in long white dresses with parasols stands at a stone railing on a cliff, all seen from behind, they look at the gigantic Horseshoe Falls of Niagara in front of them, mist, grey light, no faces visible, the crowd in the lower half and the waterfall in the middle of the frame"
+  },
+  {
+   "nombre": "caida1",
+   "semilla": 3911,
+   "prompt": "flat frontal view of the top edge of a gigantic waterfall, in the upper third of the frame smooth dark green water bends over the edge, below it a high white and pale green curtain of falling water fills the frame, vertical streaks, no sky, nobody in the image"
+  },
+  {
+   "nombre": "caida2",
+   "semilla": 3912,
+   "prompt": "flat frontal view of the middle of a gigantic waterfall, only falling water, a curtain of white and pale green vertical streaks fills the whole frame from top to bottom, no sky, no rocks, nobody in the image"
+  },
+  {
+   "nombre": "caida3",
+   "semilla": 3913,
+   "prompt": "flat frontal view of the foot of a gigantic waterfall, a curtain of white and pale green falling water fills the upper half of the frame and crashes into a boiling dark green pool full of white foam and dense white mist in the lower half, no sky, nobody in the image"
+  },
+  {
+   "nombre": "espuma",
+   "semilla": 3914,
+   "prompt": "seen straight from above, a long cylindrical barrel made of riveted grey steel, like a small sealed boiler, both ends closed by flat round riveted steel lids, a thick wooden ring around each end floats on its side in the center of a huge round whirlpool, spiral streaks of white foam on dark green water, nobody in the image, the barrel small in the exact middle of the frame, no horizon"
+  },
+  {
+   "nombre": "cuerda",
+   "semilla": 3915,
+   "prompt": "1911, on a rocky shore at the foot of a gigantic waterfall a group of men in white shirts, suspenders and caps seen from behind pull one thick rope, at the other end of the rope a long cylindrical barrel made of riveted grey steel, like a small sealed boiler, both ends closed by flat round riveted steel lids, a thick wooden ring around each end floats in the foaming water close to the rocks, mist, no faces visible, the barrel in the middle of the frame"
+  },
+  {
+   "nombre": "martillo",
+   "semilla": 3941,
+   "prompt": "1911, side view, one simple blacksmith hammer with a plain square iron head and a long straight wooden handle, the iron head rests on the wet riveted grey steel side of a big metal barrel, the fist of a man with a rolled-up white sleeve holds the end of the wooden handle at the right side of the frame, water drops, misty background, only one hammer and one hand in the whole image, no face visible, the iron head in the middle of the frame"
+  },
+  {
+   "nombre": "acero",
+   "semilla": 3917,
+   "prompt": "extreme close-up, flat frontal view of the wet riveted grey steel side of a big metal barrel with one round closed hatch with a thick rim and bolts, drops of water, dark, nobody in the image, the round hatch large in the middle of the frame"
+  },
+  {
+   "nombre": "sale",
+   "semilla": 3942,
+   "prompt": "1911, on the pebble shore at the foot of a gigantic waterfall one older man wrapped in a brown wool blanket sits on a low rock seen from behind, a thin line of cigar smoke rises above his shoulder, some steps to his right one single closed barrel made of riveted grey steel, like a small sealed boiler, lies on its side on the pebbles, only one person and only one barrel in the whole image, no face visible, mist, the man in the middle of the frame, full body"
+  },
+  {
+   "nombre": "hospital",
+   "semilla": 3943,
+   "prompt": "a simple hospital room in 1911, one empty white iron bed with crumpled white sheets, a tall window with soft grey light, two old wooden crutches lean side by side against the bare white wall next to the bed, nobody in the image, the bed and the two crutches in the middle of the frame"
+  },
+  {
+   "nombre": "gira",
+   "semilla": 3944,
+   "prompt": "around 1912, on a small outdoor wooden stage at night lit by strings of small light bulbs one long narrow straight cylindrical barrel made of riveted grey steel lies on its side across two wooden trestles, like a small sealed boiler, both ends closed by flat round riveted steel lids, a thick wooden ring around each end, dented and scratched, in front of the stage a crowd of people in old hats seen from behind looks at it, no faces visible, the barrel large in the middle of the frame"
+  },
+  {
+   "nombre": "calle",
+   "semilla": 3945,
+   "prompt": "a sunny shopping street in 1922, an old wooden electric tram, only two small tall square black cars of 1915 with thin wooden spoked wheels and folding canvas roofs, shops with striped awnings and blank signs, one older man in a long grey wool overcoat and a grey felt hat walks along the wide stone pavement seen from behind, no face visible, the man in the middle of the frame, full body, other people only far away and small, women in long skirts and wide hats"
+  },
+  {
+   "nombre": "resbala",
+   "semilla": 3922,
+   "prompt": "extreme low angle at pavement level, one old black leather shoe and the grey trouser leg of a man slide forward on wet stone pavement, the shoe tilted up with its sole visible, blurred old street with a tram behind, no face visible, the shoe large in the middle of the frame"
+  },
+  {
+   "nombre": "naranja",
+   "semilla": 3946,
+   "prompt": "extreme close-up at ground level, one thin strip of orange peel curled in a loose spiral like a ribbon lies on wet dark grey stone pavement, its outer side bright orange with small pores, its inner side pale white and spongy, tiny drops of water on it, blurred old street far behind, nobody in the image, the orange peel very large and sharp in the middle of the frame"
+  },
+  {
+   "nombre": "tumba",
+   "semilla": 3924,
+   "prompt": "one simple old grey concrete grave with one small blank white marble plaque on a green grassy hillside above a calm blue bay, late afternoon light, wind in the grass, nobody in the image, the grave in the middle of the frame, wide landscape"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "annie_cerca",
+   "de": "annie",
+   "zoom": 1.5,
+   "ox": 0.2,
+   "oy": 0.42,
+   "nota": "ella, a la derecha: a la izquierda va el 63"
+  },
+  {
+   "nombre": "rio_cerca",
+   "de": "rio",
+   "zoom": 1.9,
+   "ox": 0.5,
+   "oy": 0.18,
+   "nota": "solo el barril y, al fondo, la niebla"
+  }
+ ]
+}

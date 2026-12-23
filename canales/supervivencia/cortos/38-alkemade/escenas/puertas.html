@@ -1,0 +1,28 @@
+<template>
+  <!-- Las dos puertas de la torreta: por la rendija se ve la luz; se abren del todo en «Está en llamas». foto: lo que hay detrás. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .detras { transform-origin: 50% 46%; }
+    #{{ID}} .hoja { position: absolute; top: -40px; width: 580px; height: 2000px; background: linear-gradient(90deg, #232b31 0%, #39444c 50%, #20272c 100%); }
+    #{{ID}} .hoja svg { position: absolute; inset: 0; width: 580px; height: 2000px; }
+    #{{ID}} .izq { left: -40px; box-shadow: 0 0 60px rgba(0, 0, 0, 0.7); }
+    #{{ID}} .der { left: 540px; transform: scaleX(-1); }
+    #{{ID}} .filo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; mix-blend-mode: screen; background: linear-gradient(90deg, rgba(255, 106, 30, 0) 28%, rgba(255, 140, 50, 0.75) 50%, rgba(255, 106, 30, 0) 72%); opacity: 0; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><img class="foto detras" src="assets/img/{{p:foto}}.jpg" alt="" />
+      <div class="hoja izq"><svg viewBox="0 0 580 2000"></svg></div><div class="hoja der"><svg viewBox="0 0 580 2000"></svg></div><div class="filo"></div><div class="capa velo"></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      let s = '<rect x="40" y="70" width="500" height="560" rx="26" fill="none" stroke="#151a1e" stroke-width="10"/><rect x="40" y="690" width="500" height="640" rx="26" fill="none" stroke="#151a1e" stroke-width="10"/><rect x="40" y="1390" width="500" height="560" rx="26" fill="none" stroke="#151a1e" stroke-width="10"/><rect x="470" y="930" width="34" height="190" rx="17" fill="#7f919c" stroke="#151a1e" stroke-width="6"/>';
+      for (let i = 0; i < 26; i++) s += `<circle cx="${i % 2 ? 562 : 18}" cy="${60 + i * 74}" r="8" fill="#5d6b75"/>`; $$(".hoja svg").forEach((e) => { e.innerHTML = s; });
+      const a = w("abre", 1), p = w("paracaídas", 3), z = w("Está", 1) - 0.06, X = (t) => 26 * paso(t, a - 0.05, 0.4, "power3.out") + 46 * paso(t, p - 0.2, 0.6, "power2.out") + 640 * paso(t, z, 0.34, "power3.in");
+      alBuscar((t) => { const x = X(t), v = 0.8 + 0.2 * Math.sin(t * 31) * Math.sin(t * 17); $(".izq").style.transform = `translateX(${-x}px)`; $(".der").style.transform = `translateX(${x}px) scaleX(-1)`; $(".filo").style.opacity = Math.min(1, x / 60) * v * (1 - 0.75 * paso(t, z + 0.1, 0.4, "none")); $(".detras").style.transform = `scale(${1.3 - 0.2 * paso(t, z, DUR - z, "power2.out")})`; $(".detras").style.filter = `brightness(${0.75 + 0.35 * paso(t, z, 0.3, "none") * v})`; });
+      tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 9, duration: 0.05 }, { x: 10, y: -6, duration: 0.05 }, { x: -4, y: 3, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }] }, z + 0.3);
+      fin();
+    })();
+  </script>
+</template>

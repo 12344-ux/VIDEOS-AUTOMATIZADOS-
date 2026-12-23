@@ -1,0 +1,89 @@
+{
+ "_nota": "FLUX.3 Image Klein, 720 × 1280, ampliadas a 1080 × 1920. Nicholas Alkemade, siempre de espaldas, de lejos o tapado por la máscara (es una persona real). La caída, el avión y la nieve se completan con maqueta en 3D y dibujos a escala.",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 3801,
+   "prompt": "night sky full of stars seen from below, one airman in a thick brown leather flight suit, leather helmet and boots falls through the air on his back with his arms and legs spread, we see his back, far above him a four-engine bomber on fire leaves a long trail of orange flames and black smoke, thin dark clouds, only one person in the whole image, no other people, no face visible, the falling man large in the middle of the lower half of the frame, the upper half of the frame is dark sky with the burning plane"
+  },
+  {
+   "nombre": "bombarderos",
+   "semilla": 3802,
+   "prompt": "night, 1944, seen from behind and slightly above, one big dark British four-engine bomber with two oval tail fins and a small glass turret at the very end of its tail flies over a sea of moonlit clouds under a starry sky, several more bombers far away in the distance, the nearest bomber large in the middle of the frame"
+  },
+  {
+   "nombre": "torreta",
+   "semilla": 3803,
+   "prompt": "night, close view from outside of the rear end of a British bomber of 1944, a small round gun turret made of glass panels in a metal frame with four thin machine guns, inside it the dark figure of one gunner in a leather helmet, goggles and a black rubber oxygen mask, moonlit clouds far below, the glass turret large in the middle of the frame"
+  },
+  {
+   "nombre": "caza",
+   "semilla": 3804,
+   "prompt": "night, 1944, seen from below, in the foreground one dark twin-engine German fighter plane climbs and fires a line of orange tracer bullets upward at the black belly of a big four-engine bomber that flies above it, thin clouds, stars, both planes in the middle of the frame"
+  },
+  {
+   "nombre": "arde",
+   "semilla": 3805,
+   "prompt": "night, 1944, a big British four-engine bomber with two oval tail fins flies burning through the dark sky, long orange flames cover its fuselage up to the tail, sparks and black smoke, seen from the side and slightly below, clouds lit orange, the plane large in the middle of the frame"
+  },
+  {
+   "nombre": "puerta",
+   "semilla": 3806,
+   "prompt": "inside the narrow dark metal fuselage of a bomber of 1944, two small metal doors stand open in the foreground and behind them a tunnel full of fierce orange flames, a square canvas parachute pack with straps hangs on the wall and burns, sparks, smoke, nobody in the image, the burning pack in the middle of the frame"
+  },
+  {
+   "nombre": "mascara",
+   "semilla": 3807,
+   "prompt": "extreme close-up of one black rubber aviator oxygen mask with a hose and round flying goggles hanging in front of orange flames, the rubber melts and drips, sparks, dark background, nobody in the image, the mask large in the middle of the frame"
+  },
+  {
+   "nombre": "hueco",
+   "semilla": 3808,
+   "prompt": "view straight up from the ground of a dense pine forest at night, tall dark pine trees covered with snow seen from below in a circle, in the middle between the treetops one round gap with broken branches through which many bright stars shine, a little snow dust falls, nobody in the image"
+  },
+  {
+   "nombre": "calcetines",
+   "semilla": 3821,
+   "prompt": "night in a snowy pine forest, first person view of a man who sits on deep snow and looks down at his own stretched out legs, brown leather flight trousers in the lower half of the frame, and at their far end, in the upper middle of the frame, exactly two feet in thick grey wool socks without shoes, the toes point up at the sky, behind the feet only deep blue snow and a few broken pine branches, blue starlight, only one person in the whole image"
+  },
+  {
+   "nombre": "cigarro",
+   "semilla": 3809,
+   "prompt": "night in a snowy pine forest, one airman in a thick brown leather flight suit sits on deep snow seen from behind, he wears no boots, only thick grey wool socks, a thin line of cigarette smoke rises above his shoulder, broken pine branches lie on the snow around him, blue starlight, only one person in the whole image, no other people, no face visible, the man in the middle of the frame"
+  },
+  {
+   "nombre": "gestapo",
+   "semilla": 3810,
+   "prompt": "1944, a bare dark interrogation room with one lamp hanging over a table, a young prisoner in a worn blue-grey uniform sits on a chair seen from behind, on the other side of the table two men in long black leather coats and dark hats stand with their faces in black shadow, exactly three people in the whole image, the group in the middle of the frame"
+  },
+  {
+   "nombre": "restos",
+   "semilla": 3811,
+   "prompt": "a grey winter morning, the burnt wreck of a big four-engine bomber lies in pieces on a snowy field next to a dark pine forest, twisted black metal, one broken oval tail fin stands up, thin smoke, two soldiers in long grey coats seen from behind walk toward it, no faces visible, the wreck in the middle of the frame"
+  },
+  {
+   "nombre": "argolla",
+   "semilla": 3822,
+   "prompt": "extreme close-up, one charred square dark canvas parachute pack lies on ashes and snow among burnt black metal, on the middle of its front hangs one single plain thick shiny steel ring, a perfect circle, held by one short canvas strap, cold morning light, nobody in the image, the steel ring large and sharp in the upper middle of the frame"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "gestapo_cerca",
+   "de": "gestapo",
+   "zoom": 1.6,
+   "ox": 0.5,
+   "oy": 0.36,
+   "nota": "los dos de los abrigos"
+  },
+  {
+   "nombre": "restos_cerca",
+   "de": "restos",
+   "zoom": 1.6,
+   "ox": 0.5,
+   "oy": 0.45,
+   "nota": "el metal retorcido"
+  }
+ ]
+}

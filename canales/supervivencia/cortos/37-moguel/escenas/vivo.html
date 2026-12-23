@@ -1,0 +1,21 @@
+<template>
+  <!-- «Pero sigue vivo»: todo negro, una línea plana y, en «vivo», el corazón. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .linea { fill: none; stroke: #ff5e1a; stroke-width: 13; stroke-linejoin: round; stroke-linecap: round; }
+    #{{ID}} .foto { filter: brightness(0.13) saturate(0.6); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><svg class="mapa" viewBox="0 0 1080 1920"><path class="linea" d="" /><circle class="p" r="18" cx="860" cy="800" fill="#ffd9c6" /></svg></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const L0 = [w("sigue", 1) - 0.04, w("vivo", 1) - 0.02], onda = (d) => (d < 0 || d > 0.42 ? 0 : d < 0.05 ? -0.12 * d / 0.05 : d < 0.1 ? -0.12 + 1.12 * (d - 0.05) / 0.05 : d < 0.16 ? 1 - 1.4 * (d - 0.1) / 0.06 : d < 0.21 ? -0.4 + 0.4 * (d - 0.16) / 0.05 : d < 0.28 ? 0 : 0.17 * Math.sin(Math.PI * (d - 0.28) / 0.14));
+      const y = (t) => 800 - 330 * L0.reduce((m, q) => m + onda(t - q), 0);
+      alBuscar((t) => { let d = ""; for (let x = 0; x <= 860; x += 4) d += `${x ? "L" : "M"}${x} ${y(t - (860 - x) / 620).toFixed(1)}`; $(".linea").setAttribute("d", d); $(".p").setAttribute("cy", y(t)); });
+      fin();
+    })();
+  </script>
+</template>

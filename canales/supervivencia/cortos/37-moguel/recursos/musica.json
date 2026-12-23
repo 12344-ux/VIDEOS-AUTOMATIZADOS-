@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Son la 3 y la 4 del primer lote (con las del corto 36).",
+ "semilla": 361,
+ "candidatas": [
+  "documentary music, solo piano and high strings, solemn and dusty, an old mexican village at dusk before an execution, slow minor melody, steady and continuous, no drums, 62 bpm",
+  "documentary music, solo piano and high strings, mournful prayer in an empty church by candlelight, fragile hope, slow, steady and continuous, no drums, 66 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_1",
+  "duracion": 84.0,
+  "entrada": 0,
+  "recorte": 0.3,
+  "comprimir": 3,
+  "umbral": -30,
+  "inicio": 0,
+  "_por_que": "11 % bajo 150 Hz y muy pareja (−16 a −17 dB); la 2 se apaga a los 10 s. A los 26,6 s, igual a sí misma."
+ }
+}

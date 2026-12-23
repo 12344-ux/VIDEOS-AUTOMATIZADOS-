@@ -1,0 +1,27 @@
+<template>
+  <!-- La orden que llegó después: a máquina, con las palabras de la voz (el texto original no se conserva en las fuentes). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .foto { filter: brightness(0.34) saturate(0.6) blur(5px); }
+    #{{ID}} .hoja { position: absolute; left: 70px; top: 330px; width: 940px; height: 700px; padding: 62px 64px; background: #ebe4d6; color: #141210; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65); }
+    #{{ID}} .hoja::after { content: ""; position: absolute; inset: 0; background: url("assets/img/grano.png"); opacity: 0.18; mix-blend-mode: multiply; }
+    #{{ID}} .cab { font: 400 44px/1.2 "Special Elite", monospace; letter-spacing: 0.1em; color: #8a3b14; border-bottom: 4px solid #141210; padding-bottom: 22px; }
+    #{{ID}} .r { font: 400 104px/1.16 "Special Elite", monospace; margin-top: 30px; min-height: 122px; white-space: nowrap; }
+    #{{ID}} .sello { position: absolute; left: 520px; top: 946px; font: 800 170px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; white-space: nowrap; visibility: hidden; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="hoja"><div class="cab">Orden del general</div><div class="r a"></div><div class="r b"></div><div class="r c"></div></div><div class="sello">Tarde</div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const R = [[".a", "Que no", w("no", 2) - 0.12, 0.2], [".b", "fusilen", w("fusilen", 1), 0.4], [".c", "a nadie más.", w("nadie", 1) - 0.1, 0.46]];
+      R.forEach(([s, txt, t, d]) => alBuscar((x) => { $(s).textContent = txt.slice(0, Math.round(txt.length * Math.min(1, Math.max(0, (x - t) / d)))); }));
+      tl.fromTo($(".hoja"), { y: 90, rotation: -5, autoAlpha: 0 }, { y: 0, rotation: -1.5, autoAlpha: 1, duration: 0.32, ease: "expo.out" }, 0.02);
+      tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.5, rotation: -6 }, { autoAlpha: 1, scale: 1, rotation: -6, duration: 0.18, ease: "power4.in" }, f("más", 2) - 0.12);
+      tl.fromTo(RAIZ, { x: 0 }, { keyframes: [{ x: -8, duration: 0.05 }, { x: 5, duration: 0.05 }, { x: 0, duration: 0.06 }] }, f("más", 2) + 0.06);
+      fin();
+    })();
+  </script>
+</template>

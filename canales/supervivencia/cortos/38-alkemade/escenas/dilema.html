@@ -1,0 +1,26 @@
+<template>
+  <!-- Quemarse o saltar: la pantalla partida en dos; cada mitad se enciende con su palabra. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .m { position: absolute; left: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .m img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .arriba { clip-path: polygon(0 0, 100% 0, 100% 590px, 0 720px); }
+    #{{ID}} .abajo { clip-path: polygon(0 730px, 100% 600px, 100% 100%, 0 100%); }
+    #{{ID}} .t { position: absolute; left: 76px; font: 800 204px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 50px rgba(0, 0, 0, 0.85); visibility: hidden; }
+    #{{ID}} .linea { position: absolute; left: -60px; top: 650px; width: 1200px; height: 12px; background: #ff5e1a; transform: rotate(-6.9deg); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="m arriba"><img src="assets/img/{{p:arriba}}.jpg" alt="" /></div><div class="m abajo"><img src="assets/img/{{p:abajo}}.jpg" alt="" /></div><div class="linea"></div><div class="t a" style="top:300px">Quemarse</div><div class="t b" style="top:800px">o saltar</div><div class="capa velo" style="opacity:.6"></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const a = w("quemarse", 1) - 0.06, b = w("o", 1) - 0.05, A = $(".arriba img"), B = $(".abajo img");
+      alBuscar((t) => { const u = paso(t, a, 0.2, "power2.out"), v = paso(t, b, 0.25, "power2.out"), q = 0.9 + 0.1 * Math.sin(t * 27) * Math.sin(t * 13); A.style.filter = `brightness(${(0.28 + 0.92 * u * (1 - 0.62 * v)) * q}) saturate(${1 - 0.5 * v})`; B.style.filter = `brightness(${0.16 + 1.0 * v})`; A.style.transform = `translateY({{p:ya}}px) scale(${1.1 + 0.04 * t})`; B.style.transform = `translateY({{p:yb}}px) scale(${1.0 + 0.05 * Math.max(0, t - b)})`; });
+      tl.fromTo($(".a"), { autoAlpha: 0, scale: 1.2, transformOrigin: "0 60%" }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: "power4.in" }, a - 0.08); tl.to($(".a"), { opacity: 0.35, duration: 0.25 }, b);
+      tl.fromTo($(".b"), { autoAlpha: 0, y: -60 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "expo.out" }, b); tl.fromTo($(".linea"), { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 0);
+      fin();
+    })();
+  </script>
+</template>

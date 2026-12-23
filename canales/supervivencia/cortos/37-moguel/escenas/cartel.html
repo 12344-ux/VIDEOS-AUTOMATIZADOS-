@@ -1,0 +1,36 @@
+<template>
+  <!-- El cartel de «El Fusilado» (inventado para el corto: del de verdad no hay copia en las fuentes, y lo dice abajo). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .foto { filter: brightness(0.4) saturate(0.7) blur(4px); }
+    #{{ID}} .cartel { position: absolute; left: 130px; top: 196px; width: 820px; height: 1190px; background: #e6d8b8; color: #1b120c; box-shadow: 0 50px 110px rgba(0, 0, 0, 0.75); text-align: center; }
+    #{{ID}} .cartel::after { content: ""; position: absolute; inset: 0; background: url("assets/img/grano.png"); opacity: 0.24; mix-blend-mode: multiply; }
+    #{{ID}} .marco { position: absolute; inset: 26px; border: 8px solid #1b120c; outline: 3px solid #1b120c; outline-offset: 8px; }
+    #{{ID}} .l1 { position: absolute; left: 0; right: 0; top: 76px; font: 800 74px/1 "Barlow Condensed", sans-serif; letter-spacing: 0.14em; }
+    #{{ID}} .l2 { position: absolute; left: 0; right: 0; top: 178px; font: 800 118px/0.9 "Barlow Condensed", sans-serif; }
+    #{{ID}} .l3 { position: absolute; left: 0; right: 0; top: 272px; font: 800 212px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.02em; color: #b8330f; }
+    #{{ID}} .l4 { position: absolute; left: 0; right: 0; top: 1040px; font: 800 58px/1 "Barlow Condensed", sans-serif; letter-spacing: 0.06em; }
+    #{{ID}} .l5 { position: absolute; left: 0; right: 0; top: 1110px; font: 400 30px/1 "Special Elite", monospace; }
+    #{{ID}} svg.dib { position: absolute; left: 60px; top: 520px; width: 700px; height: 490px; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+      <div class="cartel"><div class="marco"></div><div class="l1">NUEVA YORK</div><div class="l2">EL</div><div class="l3">FUSILADO</div>
+        <svg class="dib" viewBox="0 0 700 490"><rect x="0" y="0" width="700" height="490" fill="#b8330f" /><g class="rayos"></g><g class="hoyos"></g>
+          <g fill="#1b120c"><path d="M196 120C240 98 290 94 306 94C308 46 326 30 352 30C378 30 394 46 398 94C414 94 464 98 508 120C450 140 254 140 196 120Z" /><path d="M300 124H404V170C404 214 384 232 352 232C320 232 300 214 300 170Z" /><path d="M326 224H378V262H326Z" /><path d="M164 490C168 360 232 280 326 254H378C472 280 536 360 540 490Z" /></g></svg>
+        <div class="l4">SOBREVIVIÓ AL PELOTÓN</div><div class="l5">(cartel recreado)</div></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const NS = "http://www.w3.org/2000/svg", crea = (donde, tipo, at) => { const e = document.createElementNS(NS, tipo); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); $(donde).appendChild(e); return e; };
+      for (let i = 0; i < 24; i += 2) { const a = Math.PI * 2 * i / 24, b = a + Math.PI / 12; crea(".rayos", "path", { d: `M350 190L${350 + 800 * Math.cos(a)} ${190 + 800 * Math.sin(a)}L${350 + 800 * Math.cos(b)} ${190 + 800 * Math.sin(b)}Z`, fill: "#e6d8b8", opacity: 0.32 }); }
+      [[92, 90], [610, 70], [70, 260], [634, 246], [142, 176], [560, 160], [118, 380], [590, 372], [520, 44]].forEach(([x, y], i) => { const c = crea(".hoyos", "circle", { cx: x, cy: y, r: 17, fill: "#1b120c" }); tl.fromTo(c, { attr: { r: 0 } }, { attr: { r: 17 }, duration: 0.06 }, w("Fusilado", 1) + 0.05 * i); });
+      tl.fromTo($(".cartel"), { y: 260, rotation: 7, scale: 1.18, autoAlpha: 0 }, { y: 0, rotation: -2, scale: 1, autoAlpha: 1, duration: 0.34, ease: "expo.out" }, 0);
+      tl.fromTo($(".l3"), { scale: 1.3, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.18, ease: "power4.in" }, w("Fusilado", 1) - 0.06);
+      tl.fromTo($(".foto"), { scale: 1.05 }, { scale: 1.12, duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>

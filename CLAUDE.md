@@ -46,8 +46,8 @@ cuerpo ni burla, y se cierra con una pregunta («¿Valió la pena?»). Hechos: G
 McCandless (corto 25, la demanda probada), John Jones en la cueva Nutty Putty (corto 26), John Allen Chau en Sentinel del Norte (corto 29), Timothy Treadwell entre
 osos (corto 30) y, de los que volvieron, Philippe Petit entre las Torres Gemelas (corto 27), Alex Honnold en El Capitán (corto 28) y Hiroo Onoda, el soldado que siguió
 en guerra 29 años (corto 31); reglas y candidatas, en su `CANAL.md`.
-**En prueba, el arranque «A este hombre…»** (23-dic, el usuario vio que se recibe mejor): cortos 32 a 35, con su plantilla y lo medido en `CANAL.md` (los 36 a 39, con el mismo arranque, los hace otra sesión
-a la vez, en la rama `claude/epic-ramanujan-up1ow1`). Y, para confirmarlo, el 40 («A este hombre…», Louis Slotin y el núcleo del demonio) y el 41 («A esta gente…», el vuelo 243 de Aloha). Al publicarlos, compararlos con los
+**En prueba, el arranque «A este hombre…»** (23-dic, el usuario vio que se recibe mejor): cortos 32 a 39, con su plantilla y lo medido en `CANAL.md`; los
+cuatro primeros le gustaron («quedaron muy bien») y pidió otros cuatro. Y, para confirmarlo, el 40 («A este hombre…», Louis Slotin y el núcleo del demonio) y el 41 («A esta gente…», el vuelo 243 de Aloha). Al publicarlos, compararlos con los
 24–31, y «hombre» con «gente», antes de seguir por ahí. **Con dos sesiones a la vez, antes de numerar un corto se mira la otra rama** (`git fetch origin`): los 40 y 41 se empezaron como 36 y 37.
 
 **Tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`, voz M5): lo pidió el usuario para «atraer a más
@@ -170,6 +170,11 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   Una comparación también la dibuja: «lie flat on the water like wet leaves» llenó el mar de hojas de otoño. Y unos globos «on the water» salieron volando: «shrunken wrinkled deflated… half submerged».
   Las manos, a tamaño real: una palma abierta con monedas salió con un dedo partido en dos y una mano alzada, con tres (mejor las monedas en la mesa). A contraluz también viste: el que aullaba a la luna llevaba camiseta,
   vaqueros y zapatillas («descalzo», decía la voz), y se dejó en silueta negra (`silueta()`, `recortes.py` del corto 32). Y si tiene cara, se la inventa: «his head thrown back» giró hacia la cámara a quien iba de espaldas.
+  Un barril de acero «like a small boiler» salió abierto, como un tubo: «like a small sealed boiler, both ends closed by flat round riveted steel lids». Una cáscara de naranja, de naranja por los dos lados, como un plástico: «its outer side bright orange with small pores, its inner side pale white and spongy».
+  Un martillo solo, deforme y con dos mangos: descrito pieza a pieza («a plain square iron head and a long straight wooden handle») y con el sitio de la mano. Y en 1911 una mujer salió mirando un teléfono móvil (`recortes.py` del corto 39). Unos pies «seen straight from above», con cuatro piernas: en primera persona
+  («first person view of a man who sits on deep snow and looks down at his own stretched out legs»), bien. Una argolla, un mosquetón: «one single plain thick shiny steel ring, a perfect circle».
+  También salió un buzo con tres piernas, el mismo hombre con mangas en una plancha y sin ellas en la siguiente, y una plancha con dos franjas negras, como una película: los tres se arreglan en 1 s (`recortes.py`
+  del corto 36), sin volver a generar.
   Las letras que inventa en un aparato (la marca, la fecha) se borran en 1 s con `borra_letras()` (`recortes.py` del corto 35), y la pantalla en blanco se rellena en la plantilla.
   Un objeto a medio abrir lo rompe: «a metal ball made of two halves that do not touch» salió con boquetes en cuatro de seis; mejor «cut exactly in two equal halves by one straight clean horizontal cut, like an open clam», y lo
   que falte se rehace en segundos (`rellena()` de `cortos/comun/retoque.py`: el hueco, con los colores de su borde; ver `gancho()` y `manos()`, `recortes.py` del corto 40). Un avión sin techo, visto desde dentro, sacó un mástil y su propia cola al final del pasillo, y otra vez, el techo puesto: el cielo se pinta después (`techo()` y
@@ -190,7 +195,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   empezar su comando: con FLUX en marcha, un vuelo del Everest siguió avanzando con 1 núcleo de los 4.
   Y al revés: con otra cosa pesada a prioridad normal, FLUX pierde mucho más que su parte (de 110 a 220–250 s por plancha). Lo pesado, de uno en uno. Ni con autogroup 19: ampliando
   con EDSR de fondo, cada plancha pasó de 115 a 165 s (sus hilos van clavados uno por núcleo y se esperan entre sí). A veces la máquina va así de lenta sin nada más en marcha.
-  Para parar FLUX un rato sin perder el lote: `kill -STOP` al PID de `servidor.py` y `kill -CONT` al acabar (el lote espera hasta una hora).
+  Para parar FLUX un rato sin perder el lote: `imagen/en-pausa.sh <comando>` (lo para, ejecuta el comando y lo reanuda; el lote espera hasta una hora).
+  No lanzar otro lote mientras está parado: `generar.py` cree que no hay servidor, intenta arrancar otro y acaba en segundos sin una sola imagen.
 - Para esperar a procesos largos, usar tareas en segundo plano y Monitor, no `sleep`. Una tarea en segundo plano sin
   plazo se corta a los 30 min (cortó un lote de FLUX en la sesión 11): para lotes y renders largos, plazo de 2 h.
 - No cargar otro modelo (BiRefNet, MusicGen, dos pasadas seguidas de EDSR) con el servidor de imágenes encendido: se acaba
@@ -224,6 +230,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
 - Para esperar a que acabe un proceso, no usar `pgrep -f` con un texto que también aparece en el propio
   bucle de espera: se encuentra a sí mismo y no termina nunca.
 - Cargar cada modelo una vez por trabajo: voz y música antes que FLUX, o después de todo el lote de planchas.
+- Para mirar otra rama, `git fetch origin <rama>` a secas: con `--depth 1`, el historial local se queda recortado (`git log` pasó de 93 a 10 commits; vuelve con
+  `git fetch --unshallow origin <tu rama>`).
 - No editar un guion de bash mientras se ejecuta: bash lo lee sobre la marcha y falla (pasó con
   `preparar-apertura.sh`). Esperar a que acabe, o escribir el nuevo aparte y ponerlo con `mv` (el que corre sigue con el viejo).
 - Supertonic da ya siempre la misma voz (semilla por frase en `voz/supertonic_frases.py`). Para encajar una toma
@@ -235,7 +243,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   su escena: «Años después» cogía «29 años» y se montaba encima de otro rótulo. De los `w()` escritos dentro de una plantilla no
   avisaba nadie: con una palabra repetida, la escena entera sale a destiempo (`tres_km.html`, corto 23). Y si cae **antes** de la escena, el tiempo es
   negativo y GSAP corre todas las animaciones ya puestas: no se ve ninguna (el «6» del corto 26). Desde el 22-dic, `ayuda.js` lo avisa y el
-  `check` lo enseña (`console_warning`). Las etiquetas en versalitas
+  `check` lo enseña (`console_warning`). Al rehacer la voz con otra frase, las apariciones cambian de número: la ballena del corto 36 se veía dos
+  segundos antes de «boca», y lo cazó el `check` con las planchas provisionales, antes de renderizar. Las etiquetas en versalitas
   ocupan unos 46 px por letra: junto a un dibujo, de 16 letras como mucho.
 - HyperFrames toma cada HTML con `data-composition-id` de la raíz de un proyecto por otra composición
   (`multiple_root_compositions`): las plantillas, fuera (ver `canales/businessformen/marca/plantillas/`).
@@ -285,6 +294,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   corto 7, salía con el hielo entero y sin ella): lo que deba seguir hecho en una escena repetida va en `alBuscar`.
 - `tl.fromTo` pinta su origen al crearse (`immediateRender`): un segundo `fromTo` sobre el mismo elemento, o uno que
   empieza visible, lo enseña antes de tiempo. `immediateRender: false` o empezar oculto con CSS.
+- `sale()` de `ayuda.js` esconde con `autoAlpha` (la opacidad y la visibilidad): lo que deba volver, con `autoAlpha: 1`; con `opacity: 1` sigue sin verse.
+- Un `radialGradient` con `url(#id)` dentro de una plantilla no se aplicó en la composición (los impactos de bala del corto 37, invisibles): formas llenas.
 - El lint de GSAP de HyperFrames rechaza animar `left`/`top` (`gsap_non_transform_motion`): mover con `x`/`y`.
 - **Un trazo que «se dibuja» en un mapa con `vector-effect: non-scaling-stroke`**: Chrome mide `stroke-dasharray` y
   `stroke-dashoffset` en píxeles de pantalla, no en las unidades del dibujo. Con el largo de `getTotalLength()` tal cual, en
@@ -341,6 +352,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   degradados de la plantilla lo oscurecen más). Mirarlo ya montado, en pequeño, y medirlo: con 30 de 255 de brillo medio no se veía el túnel del corto 26;
   «revelado», en el JSON de la maqueta, aclara solo la luminancia. Y en el plano que cierra el bucle, la última clave de la cámara va antes del final de
   **la escena**, no del clip (se quedó a 36 px del primer encuadre; ahora lo mide `video/revisar_entrega.py`).
+  Quien sale en ella va vestido como en las planchas, y con detalle: el que caía en el 38 iba de azul en vez de cuero y, teñido de un solo marrón, parecía desnudo (`ropa` 3 de `base.h`: arrugas, correas, cuello y casco).
 - **Un lugar real en 3D** (`video/maqueta/paisaje.c`; El Capitán, Sentinel del Norte, la costa de Katmai y la isla de Lubang, cortos 28 a 31): el relieve, del láser del USGS (1 m por punto, solo EE. UU.) o de Copernicus
   (30 m, todo el mundo), y el color, de Sentinel-2 (10 m). La malla gruesa, siempre unos metros por debajo de la fina: si asoma, sale una segunda pared. Una plancha pegada en la roca
   trae su propia luz: de noche, fuera (`pega: 0`). Si se queda corta, no se alarga en espejo (al alejarse la cámara hace un caleidoscopio): con la roca del otro lado y el borde irregular

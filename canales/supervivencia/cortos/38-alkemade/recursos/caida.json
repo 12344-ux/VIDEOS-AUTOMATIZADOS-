@@ -1,0 +1,11 @@
+{"_nota": "La caída en 3D del corto 38 (video/maqueta/globos.c, pose 1): Nicholas Alkemade, de espaldas, sin paracaídas; el Lancaster en llamas se aleja y él baja hacia las nubes. Él está en el origen: lo que cambia es la altura, la del altímetro del corto (de unos 2.900 a 2.300 m).", 
+ "motor": "globos", 
+ "puntos": {"hombre": [0, 0, 0.1]}, 
+ "revelado": {"gamma": 0.7, "negros": 0.03, "color": 1.2}, 
+ "planos": {
+  "cae": {"dur": 8.5, 
+   "camara": [{"t": 0, "c": [0, 0.1, -0.75], "d": 5.2, "az": -38, "el": -24, "fov": 40}, {"t": 2.3, "c": [0, 0.1, -0.6], "d": 3.7, "az": -62, "el": -9, "fov": 40}, {"t": 4.6, "c": [0, 0.1, -0.5], "d": 3.15, "az": -92, "el": 3, "fov": 40}, {"t": 6.7, "c": [0, 0.1, -0.75], "d": 4.6, "az": -118, "el": 18, "fov": 40}, {"t": 8.5, "c": [0, 0.1, -3.2], "d": 19, "az": -132, "el": 38, "fov": 40}], 
+   "pistas": {"solaz": 200, "solel": 40, "alto": [[0, 2950], [8.5, 2330, "lineal"]], "dx": 0, "dy": [[0, 0], [8.5, 260, "lineal"]], "nubes": 0.62, "nubez": 1250, "nubeh": 1050, "noche": 1, "globos": 0, "cuerdas": 0, "pose": 1, "talla": 1, "expo": 2.1, "avion": 1, "avx": [[0, 15.556349186104047], [8.5, 388.2, "lineal"]], "avy": [[0, 15.556349186104047], [8.5, 388.2, "lineal"]], "avz": [[0, 30], [8.5, 353.0, "lineal"]], "avr": 45, "fuego": [[0, 1.1], [1.2, 0.45, "sale"], [3.2, 0.06, "sale"], [6, 0.0, "sale"]]}}, 
+  "salta": {"dur": 1.4, 
+   "camara": [{"t": 0, "c": [0, 0.1, -0.2], "d": 2.7, "az": -64, "el": 57, "fov": 44}, {"t": 1.4, "c": [0, 0.1, -1.6], "d": 24, "az": -78, "el": 66, "fov": 44}], 
+   "pistas": {"solaz": 200, "solel": 40, "alto": [[0, 5400], [1.4, 5380, "lineal"]], "dx": 0, "dy": [[0, 0], [1.4, 90, "lineal"]], "nubes": 0.62, "nubez": 1500, "nubeh": 1200, "noche": 1, "globos": 0, "cuerdas": 0, "pose": 1, "talla": 1, "expo": 2.1, "avion": 0, "avx": [[0, 15.556349186104047], [8.5, 388.2, "lineal"]], "avy": [[0, 15.556349186104047], [8.5, 388.2, "lineal"]], "avz": [[0, 30], [8.5, 353.0, "lineal"]], "avr": 45, "fuego": [[0, 0.42], [1.4, 0.12, "sale"]]}}}}

@@ -1,0 +1,60 @@
+<template>
+  <!-- El Lancaster de perfil, a escala (21,2 m; 42 px por metro) y sus siete tripulantes. Modos: cola (la cámara va a la torreta de atrás, la suya),
+       orden (los siete, cuando el piloto ordena saltar) y vuelven (se apagan los cuatro que no volvieron: piloto, bombardero, mecánico y artillero de arriba). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .noche { background: radial-gradient(ellipse 900px 1000px at 50% 36%, #22384a 0%, #0b1219 78%); }
+    #{{ID}} .estrella { fill: #dfe8ee; }
+    #{{ID}} .chapa { fill: #5d6f7c; stroke: #a9bcc8; stroke-width: 3.4; stroke-linejoin: round; }
+    #{{ID}} .ala { fill: #465662; stroke: #a9bcc8; stroke-width: 3; stroke-linejoin: round; }
+    #{{ID}} .vidrio { fill: #9fc4d6; stroke: #dbe9f0; stroke-width: 2.4; opacity: 0.85; }
+    #{{ID}} .junta { fill: none; stroke: #33414b; stroke-width: 2; }
+    #{{ID}} .helice { stroke: #cfdbe2; stroke-width: 3; opacity: 0.5; }
+    #{{ID}} .humo { fill: #ff7a2a; }
+    #{{ID}} .rotulo { position: absolute; font: 800 150px/0.95 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; visibility: hidden; transform-origin: 0 50%; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.8); left: 76px; top: 214px; }
+    #{{ID}} .rotulo.sello { background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; text-shadow: none; line-height: 1; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="capa noche"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><g class="cielo"></g><g class="mundo"><g class="fuego"></g>
+        <path class="chapa" d="M756 -44Q764 -120 800 -122Q838 -120 842 -44Q838 30 800 32Q764 30 756 -44Z" />
+        <path class="chapa" d="M2 -4Q4 -40 40 -52L92 -54L128 -64Q150 -98 196 -100L262 -98Q290 -92 312 -76L600 -64L868 -46V-8L560 58Q360 72 150 64L70 54Q10 44 2 -4Z" />
+        <path class="vidrio" d="M4 2Q14 40 62 48L66 14Q34 10 26 -6Z" /><path class="vidrio" d="M22 -44Q40 -70 74 -66Q92 -64 94 -54L40 -52Z" /><path class="vidrio" d="M132 -64Q152 -94 196 -96L258 -94Q280 -90 298 -78L262 -72Z" /><path class="vidrio" d="M506 -68Q512 -100 540 -100Q568 -100 574 -66Z" />
+        <path class="junta" d="M160 -92V-70M196 -96V-72M230 -96V-73M312 -76V66M600 -64V50M700 -58V28M150 20H520M150 40H500" /><path class="vidrio" d="M868 -52Q908 -50 912 -26Q908 -4 868 -4Z" /><path class="junta" d="M884 -51V-5M898 -45V-11" /><path d="M910 -32H944M910 -22H944" stroke="#cfdbe2" stroke-width="3.5" />
+        <path class="ala" d="M226 14Q300 -8 420 4L520 24Q440 40 300 36Z" /><path class="ala" d="M150 8Q190 -6 300 -2Q352 4 366 18Q300 46 190 40Q152 34 150 8Z" /><path class="helice" d="M146 -62V98" /><path class="ala" d="M740 -58Q770 -66 838 -56L842 -46H744Z" />
+        <g class="gente"></g>
+      </g></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const MODO = "{{p:modo}}", NS = "http://www.w3.org/2000/svg", mundo = $(".mundo"), azar = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+      const crea = (donde, tipo, at) => { const e = document.createElementNS(NS, tipo); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); $(donde).appendChild(e); return e; };
+      const pon = (html, clase, css) => { const e = document.createElement("div"); e.className = "rotulo " + clase; e.innerHTML = html; e.style.cssText = css || ""; RAIZ.appendChild(e); return e; };
+      const cae = (e, t) => tl.fromTo(e, { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      const S = []; for (let i = 0; i < 70; i++) S.push([crea(".cielo", "circle", { class: "estrella", r: 1.4 + 2.2 * azar(i, 1), opacity: 0.25 + 0.6 * azar(i, 2) }), 1200 * azar(i, 3), 1150 * azar(i, 4)]);
+      alBuscar((t) => S.forEach(([e, x, y], i) => { e.setAttribute("cx", (x + (T0 + t) * (14 + 22 * azar(i, 5))) % 1200 - 60); e.setAttribute("cy", y); }));   // el avión vuela hacia la izquierda
+      // Bombardero (de bombas), piloto, mecánico, navegante, radio, artillero de arriba y artillero de cola
+      const G = [[44, 14], [172, -66], [216, -62], [266, -52], [326, -40], [540, -72], [888, -28]].map(([x, y], i) => ({ x, y, h: crea(".gente", "circle", { cx: x, cy: y, r: 0, fill: "none", stroke: "#ff5e1a", "stroke-width": 5 }), c: crea(".gente", "circle", { cx: x, cy: y, r: 0, fill: i === 6 ? "#ff5e1a" : "#fff3dd", stroke: "#0b0a09", "stroke-width": 4 }) }));
+      const FU = MODO === "cola" ? [] : Array.from({ length: 34 }, (_, i) => [crea(".fuego", "circle", { class: "humo" }), azar(i, 6), azar(i, 7), azar(i, 8)]);
+      alBuscar((t) => FU.forEach(([e, a, b, c]) => { const p = (a + (T0 + t) * (0.9 + 0.5 * b)) % 1; e.setAttribute("cx", 330 + 760 * p); e.setAttribute("cy", -20 - 96 * p * c + 26 * Math.sin((T0 + t) * 9 + a * 20) * p); e.setAttribute("r", (12 + 44 * c) * (0.5 + p)); e.style.fill = p < 0.4 ? "#ffb14a" : p < 0.7 ? "#ff6a1e" : "#7a2a10"; e.style.opacity = 0.62 * (1 - p); }));
+      const pinta = (k, y) => mundo.setAttribute("transform", `translate(${k.x} ${y}) scale(${k.s})`);
+      if (MODO === "cola") {
+        const t = w("cola", 1), g = G[6];
+        alBuscar((x) => { const u = paso(x, t - 0.45, 0.75, "power3.inOut"), s = 1.02 + 1.55 * u; pinta({ x: 66 * (1 - u) + (560 - 888 * s) * u, s }, 700 + 8 * Math.sin(x * 2.1) + 50 * u); const r = Math.max(0, x - t); g.c.setAttribute("r", 14 * paso(x, t, 0.15, "power2.out") + 0.01); g.h.setAttribute("r", x < t ? 0 : 14 + 60 * ((r * 1.4) % 1)); g.h.style.opacity = 1 - (r * 1.4) % 1; });
+        cae(pon("En la cola", "sello", "font-size:158px"), t);
+      } else if (MODO === "orden") {
+        const t = w("piloto", 1) - 0.1, z = w("saltar", 1);
+        alBuscar((x) => { pinta({ x: 58 + 16 * paso(x, 0, DUR, "none"), s: 1.02 }, 730 + 7 * Math.sin(x * 7) + 14 * paso(x, 0, DUR, "none")); G.forEach((g, i) => { const v = x - t - 0.07 * i, r = v < 0 ? 0 : (v * 2) % 1; g.c.setAttribute("r", 13 * Math.min(1, Math.max(0, v / 0.12)) + 0.01); g.h.setAttribute("r", v < 0 ? 0 : 13 + 34 * r); g.h.style.opacity = 1 - r; }); });
+        entra(pon("7 a bordo", "", "font-size:170px"), t, 0.3); cae(pon("¡A saltar!", "sello", "top:384px;font-size:140px"), z);
+      } else {
+        const MUERE = [0, 1, 2, 5], t = w("compañeros", 1) - 0.1, d = (w("volvieron", 1) + 0.1 - t) / 3;
+        alBuscar((x) => { pinta({ x: 58, s: 1.02 }, 730 + 6 * Math.sin(x * 2)); G.forEach((g, i) => { const k = MUERE.indexOf(i), off = k >= 0 && x >= t + d * k; g.c.setAttribute("r", 14); g.c.style.fill = off ? "#1b232a" : "#ff5e1a"; g.c.style.stroke = off ? "#7d8f9a" : "#0b0a09"; const v = k >= 0 ? x - t - d * k : -1; g.h.setAttribute("r", v > 0 && v < 0.6 ? 14 + 90 * v : 0); g.h.style.opacity = v > 0 ? 1 - v / 0.6 : 0; g.h.style.stroke = "#dfe8ee"; }); });
+        cae(pon("4 de 7", "", "font-size:250px;top:206px"), w("cuatro", 2)); cae(pon("no volvieron", "sello", "top:446px;font-size:140px"), w("volvieron", 1) - 0.1);
+      }
+      fin();
+    })();
+  </script>
+</template>

@@ -2430,6 +2430,90 @@ otra sesión a la vez, en su rama: esta trabajó en la suya, a partir de aquella
 **Tiempos de los cuatro:** 5 h 5 min desde el primer mensaje (05:45 UTC), instalación incluida, hasta el último MP4: el 33 a las 07:29, el 35 a las 08:18, el 34 a las 09:17 y el 32 a las 10:49, cada uno enviado en
 cuanto pasó la revisión. Lo que más pesa es FLUX: 77 planchas buenas y 14 repetidas, de 96 a 125 s cada una con la máquina en calma y de 146 a 176 con otra cosa a la vez.
 
+### 7. La segunda tanda: cortos 36 a 39
+
+- **Pedido del usuario,** al ver la primera: «los vídeos quedaron muy bien, vamos con otros 4 y me los entregas terminados como esos». Mismo arranque, misma receta.
+- **Cómo se eligieron:** primero el tema, medido en el dataset de TikTok (español, agosto y septiembre de 2026; el 3,92 % de los vídeos pasa de 100.000 vistas): Revolución mexicana, 9,1 % (×2,3); Segunda
+  Guerra Mundial, 8,9 % (×2,3); ballenas, 3,4 % (×0,9), pero 4,8 compartidos por cada 1.000 vistas frente a 2,4; Niágara, 1,3 % (×0,3). Después, el hueco: de Packard, Moguel y Alkemade no salió ningún vídeo en
+  español. Leach va por el gancho («Lo mató algo que quizá tienes en tu cocina»), sabiendo que el tema mide mal: así se separa lo que pesa la forma de lo que pesa el tema.
+- **Lo nuevo en la forma: el tiempo real.** Un cronómetro que corre de verdad los treinta segundos dentro de la ballena (la voz está medida para que sean 30,03 s), una caída por la catarata de 3,2 s y un vídeo entero
+  que dura lo que la caída que cuenta. Da un motivo para no deslizar y otro para volver a verlo.
+- **En reserva,** en `CANAL.md`: William Rankin, Rodney Fox, John Colter, Douglas Mawson, John «Babbacombe» Lee y Gonzalo Guerrero. Descartado Vladímir Komarov: su frase más famosa es un mito.
+
+### 8. Lo nuevo en el kit
+
+- **`encima()`** (`canales/businessformen/kit/montar.py`): un dibujo que sigue en pantalla mientras debajo cambian las escenas (el cronómetro del 36, el altímetro del 38).
+- **Un hombre que cae de un bombardero en llamas, en 3D** (`video/maqueta/globos.c`, campos `pose`, `avion`, `avx…avr` y `fuego`): es la maqueta de los globos con otra figura; a cero, el corto 35 sale igual que antes.
+- **`cortos/comun/mapa.html`** (un mapa con cámara, capas, puntos y rutas, todo desde `montaje.py`) y **`cortos/comun/parpados.html`** (despertar: los ojos se abren sobre una plancha). En `comun/foto.html`,
+  `pulso`: la cámara, en la mano.
+- **`canales/geografia/kit/geo.py`:** `objeto='land'` da la tierra sin fronteras, para mapas de otra época (en el de 1944 no valen las de hoy), y `foco` deja el detalle solo donde acaba la cámara (Estados Unidos pasó de
+  382 a 20 kB).
+- **La fila del `check`, resuelta antes:** con las planchas a medias, `revisar-corto.py … mira` pone provisionales y el `check` ya corre. Así salió antes de renderizar que la ballena del 36 se veía dos segundos antes de que la
+  voz dijera «boca» (la palabra sale antes en el guion y el ancla cogía esa).
+
+### 9. El corto 36: «Se lo tragó una ballena» (Michael Packard, 11 de junio de 2021)
+
+- 83 s, 39 escenas, voz M2. Datos del Boston Globe, NBC, GBH y Smithsonian, y de 24 Horas, CBS y La Nación para el de Chile; lo que cambia, en su `PUBLICACION.md`.
+- **El hilo:** «Lo salvó algo del tamaño de tu puño», tachado en el segundo 6 y contestado al 76 %: la garganta de la ballena. La zona de dentro va con el cronómetro en tiempo real y a oscuras, y termina con la luz.
+- **El dato para quien no lo cree:** cuatro años después, en Chile, un padre venezolano grabó cómo una ballena se tragaba y soltaba a su hijo. No se usa su vídeo: se dice «recreación» y se enlaza la noticia.
+- **Lo que encontró la revisión:** FLUX dibujó un buzo con tres piernas (una, borrada con la bruma de al lado), otro con la cabeza debajo del subtítulo en el gancho y en la embestida (las planchas suben 150 y 130 px) y
+  una plancha con dos franjas negras, como una película (`recortes.py`).
+- **También:** el mismo hombre salió con mangas en la plancha del kayak y con los brazos al aire en la siguiente (se le tiñeron las mangas, `flota()` en `recortes.py`), y seis rótulos duraban menos de lo que se
+  tarda en leerlos.
+- **Render y entrega:** 3 min 17 s de render, con FLUX en pausa, y 56 s de entrega y revisión. MP4 de 1080 × 1920, h264, 30 fps, 2.477 fotogramas, 82,58 s y 64 MB; −14,8 LUFS, LRA 2,3, pico −1,8 dBTP, sin avisos; el bucle
+  vuelve al mismo encuadre (2 de 255 de mediana). Lo muy oscuro (de 17,5 a 50 s, a ratos) es la boca de la ballena. Transcritas a ciegas, las 43 frases, con un parecido medio de 0,99.
+
+### 10. El corto 37: «El Fusilado» (Wenceslao Moguel, Halachó, Yucatán, marzo de 1915)
+
+- 82 s, 39 escenas, voz M2. Datos de Zócalo (el más detallado), Infobae, Mérida de Yucatán, México Desconocido y Wikipedia; casi nada coincide (el día, las balas, quién lo escondió) y está en su `PUBLICACION.md`.
+- **El hilo:** «Esa noche lo escondieron debajo de algo sagrado», tachado en el segundo 6 y contestado al 66 %: el manto del santo del pueblo. Lo que no coincide se dice en voz alta: «Unos cuentan tres; otros, nueve».
+- **Un fusilamiento sin sangre ni cuerpos:** los grupos son figuras que se apagan (`grupos.html`), la descarga es un corte a la pared con los impactos (`pared.html`), y después, sombreros en el suelo. Lo que ve al
+  despertar se ve desde sus párpados.
+- **La pregunta, sin burla:** «¿Milagro… o mala puntería?».
+- **Lo que encontró la revisión:** en la plancha del pelotón FLUX puso a otro hombre de uniforme con un cañón en la nuca, y en la del coronel, un arma mitad revólver y mitad bayoneta: las dos, repetidas con el número de gente
+  y el arma descritos («exactly four soldiers… in one horizontal row», «one small old revolver with a short thin barrel… ends above his knee»). Al del escenario le inventó una cara: en silueta (`recortes.py`). Los impactos de
+  bala no se veían (un `radialGradient` de una plantilla no se aplicó en la composición): dibujados con formas llenas. Y las figuras que caían, giradas, parecían decapitadas: solo se apagan.
+- **Aprovechado de la plancha:** el letrero de Broadway salió en blanco, como se pidió, y «Nueva York» se enciende en él con la palabra (`marquesina.html`).
+- **Render y entrega:** 3 min 27 s de render y 54 s de entrega y revisión. 2.458 fotogramas, 81,94 s, 64 MB; −14,5 LUFS, LRA 2,1, pico −1,9 dBTP, sin avisos; el bucle, 2 de 255 de mediana. A ciegas, las 36 frases, con un
+  parecido medio de 1,00.
+
+### 11. El corto 38: «Saltó sin paracaídas» (Nicholas Alkemade, 24 de marzo de 1944)
+
+- 88 s, 39 escenas, voz M2. Datos del Royal Air Force Museum, Smithsonian Air & Space, Control Towers y Wikipedia; lo que cambia, en su `PUBLICACION.md`.
+- **El vídeo dura lo que la caída:** 88 segundos desde 5.486 metros, con la gravedad y el aire (más fino arriba) y una velocidad límite de 201 km/h a nivel del mar (`caida()` en `montaje.py`). Un altímetro baja en el
+  borde todo el vídeo sin que nadie lo explique y, al 95 %, la voz lo dice: «lo mismo que este video». Es un cálculo propio, y así se avisa.
+- **El hilo:** «una sola cosa probó que no mentía», tachado en el segundo 7 y contestado al 86 %: la argolla de su paracaídas, sin jalar, entre los restos del avión.
+- **El dilema, partido en dos:** arriba, el fuego; abajo, el vacío. Y se elige.
+- **Los cuatro que no volvieron:** siete siluetas en el avión y cuatro que se apagan, en silencio; sus nombres, en la descripción.
+- **Lo que encontró la revisión:** el hombre de la caída en 3D iba de azul y gris, y en las planchas, de cuero marrón. Teñido de marrón y sin más detalle parecía desnudo: ahora lleva un traje de aviador modelado (arrugas,
+  cuello de borrego, arnés y casco; `ropa` 3 en `video/maqueta/base.h`), y el bombardero, alas que se estrechan hacia la punta (`tramo2()`). FLUX dibujó unas piernas dobles en la nieve (repetidas en primera persona: «looks down
+  at his own stretched out legs»), una argolla que parecía un mosquetón («a perfect circle») y un prisionero rubio que en el bosque era moreno (`recortes.py`). Y en el gancho el avión en llamas quedaba detrás del título: la
+  plancha baja 105 px.
+- **Render y entrega:** 3 min 31 s de render y 55 s de entrega y revisión. 2.648 fotogramas, 88,28 s, 62 MB; −14,5 LUFS, LRA 2,1, pico −1,8 dBTP, sin avisos; el bucle, 2 de 255 de mediana. A ciegas, las 44 frases, con un
+  parecido medio de 0,99.
+
+### 12. El corto 39: «No lo mató el Niágara» (Bobby Leach, 25 de julio de 1911)
+
+- 87 s, 40 escenas, voz M2. Datos de Radio New Zealand, Niagara Falls Exchange, Niagara Falls Info, Cornish Bird y Wikipedia; lo que cambia, en su `PUBLICACION.md`.
+- **El hilo:** «Lo mató algo que quizá tienes en tu cocina», tachado en el segundo 6 y contestado al 82 %: una cáscara de naranja. La catarata va en medio y se sale vivo de ella, así que la pregunta del principio crece.
+- **La caída, en tiempo real** (`caida.py`): 51 metros en 3,2 s, con tres planchas que la cámara recorre siguiendo el barril.
+- **El golpe que se oye:** el hombre del martillo da en el acero, silencio, y desde dentro contestan. Es el momento más callado del vídeo.
+- **Lo que no cuadra se dice:** todas las fuentes cuentan la cáscara y la amputación, pero el certificado de defunción habla de una enfermedad de los huesos. El vídeo no nombra la causa médica.
+- **El gancho, con el barril cayendo:** el segundo plano era una foto de la catarata vacía, y con la cámara desplazada dejaba una franja negra abajo. Ahora es un clip (`caida.py --borde`): de cerca, el barril llega
+  flotando al borde y se va, con el agua corriendo (cada fila de la imagen viene de más arriba, en dos turnos que se funden).
+- **El remolino:** al girar la plancha en anillos, el barril, que ocupa media pantalla, se partía. Se recorta (`barril_frente.png`) y gira entero sobre el agua, que por debajo se rellena con la misma agua girada un cuarto de
+  vuelta (`remolino()`, `recortes.py`). Ese recorte es también el barril de la caída: el mismo en todo el vídeo.
+- **Lo que encontró la revisión:** ocho planchas de 24 se repitieron. Un barril abierto por los dos lados, otro doble, un martillo con dos mangos, unas muletas que parecían un taburete, una calle de 1926 con coches de los años
+  cuarenta y una cáscara de naranja que, naranja también por dentro, parecía un plástico (es la imagen que resuelve el vídeo: con la parte blanca se entiende en un segundo). Y en 1911 una mujer del público miraba un teléfono
+  móvil: borrado (`publico()`, `recortes.py`). El cronómetro de la caída tapaba el barril: el borde baja 330 px.
+- **Render y entrega:** 3 min 17 s de render y 49 s de entrega y revisión. 2.602 fotogramas, 86,74 s, 85 MB (el agua pesa); −14,5 LUFS, LRA 2,4, pico −1,9 dBTP, sin avisos; el bucle, 3 de 255 de mediana. A ciegas,
+  las 36 frases, con un parecido medio de 1,00.
+- **Un render repetido:** en el primero, el contador de la caída se quedaba en 50 m en su último fotograma (llega a 51 justo cuando empieza la escena siguiente). Ahora acaba en 51 y la cifra se queda 1,4 s sobre la
+  espuma: «51 m, en 3,2 segundos».
+
+**Tiempos de la segunda tanda:** 4 h 59 min desde el pedido (11:48 UTC) hasta el último MP4: el 36 a las 13:26, el 37 a las 14:28, el 38 a las 15:20 y el 39 a las 16:47, cada uno enviado en cuanto pasó la revisión. Lo que
+manda es FLUX: 86 planchas (12 repetidas), a unos 95–120 s cada una con la máquina libre y al doble si se cruza con otra cosa pesada. Lo demás: EDSR, 8 s por plancha; un render, 3 min 15–31 s; entrega y revisión, 49–56 s.
+
 ## Sesión 16 (sigue) — 23 de diciembre de 2026, tarde
 
 Dos cortos más para supervivencia, para confirmar el arranque: el 40, «A este hombre…», y el 41, «A esta gente…». Se partió de los cortos 32 a 35 del otro Claude, que ya están en esta rama. Se empezaron como 36 y 37; a mitad de
@@ -2490,19 +2574,21 @@ planos, 843 cuadros con caminos de luz, al 72 % del tamaño y 16 rayos por punto
 
 ## Siguiente paso
 
-- **La prueba «A este hombre…» / «A esta gente…»** (supervivencia, cortos 32 a 41, 23-dic): Marcos Rodríguez Pantoja (`salidas/supervivencia/cortos/32-pantoja/entrega/pantoja.mp4`), Leonid Rógozov
-  (`33-rogozov/entrega/rogozov.mp4`), Ludger Sylbaris (`34-sylbaris/entrega/sylbaris.mp4`), el padre Adelir de Carli (`35-carli/entrega/carli.mp4`) y, para confirmarlo, Louis Slotin
-  (`40-slotin/entrega/slotin.mp4`, «A este hombre…») y el vuelo 243 de Aloha (`41-aloha/entrega/aloha.mp4`, «A esta gente…»), entregados, cada uno con su `PUBLICACION.md`. El usuario ve en sus estadísticas que
-  se reciben mejor y quiere confirmarlo: que los publique y dé las cifras a las 48 h y a los 7 días de todos ellos, de los 24–31 y, entre sí, del 40 y el 41 (qué mirar, en `CANAL.md`). Los 36 a 39 los termina la otra sesión (`claude/epic-ramanujan-up1ow1`). Las siguientes, ya medidas: el lago
-  Peigneur («A esta gente se le vació un lago encima», el hueco más grande) y Anatoli Bugorski («A este hombre…», la demanda); en reserva, William Rankin. **La clave de YouTube depende del entorno** (secretos de red,
-  `www.googleapis.com`, cabecera `X-Goog-Api-Key`): la sesión de los 40 y 41 la tenía y la de los 32 a 35, no.
+- **La prueba «A este hombre…» / «A esta gente…»** (supervivencia, cortos 32 a 41, 23-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien»): Marcos Rodríguez
+  Pantoja (`salidas/supervivencia/cortos/32-pantoja/entrega/pantoja.mp4`), Leonid Rógozov (`33-rogozov/entrega/rogozov.mp4`), Ludger Sylbaris (`34-sylbaris/entrega/sylbaris.mp4`) y el padre Adelir de Carli
+  (`35-carli/entrega/carli.mp4`); los cuatro siguientes: Michael Packard (`36-packard/entrega/packard.mp4`), Wenceslao Moguel (`37-moguel/entrega/moguel.mp4`), Nicholas Alkemade (`38-alkemade/entrega/alkemade.mp4`) y
+  Bobby Leach (`39-leach/entrega/leach.mp4`); y, para confirmarlo, Louis Slotin (`40-slotin/entrega/slotin.mp4`, «A este hombre…») y el vuelo 243 de Aloha (`41-aloha/entrega/aloha.mp4`, «A esta gente…»). El usuario ve en
+  sus estadísticas que se reciben mejor y quiere confirmarlo: que los publique y dé las cifras a las 48 h y a los 7 días de todos ellos, de los 24–31 y, entre sí, del 40 y el 41 (qué mirar, en `CANAL.md`). Las siguientes, ya
+  medidas: el lago Peigneur («A esta gente se le vació un lago encima», el hueco más grande) y Anatoli Bugorski («A este hombre…», la demanda); en reserva, los de `CANAL.md`. **La clave de YouTube depende del entorno** (secretos
+  de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): la sesión de los 40 y 41 la tenía y la de los 32 a 39, no.
+- **El repositorio sigue público** (23-dic): el usuario quiere ponerlo en privado; desde la sesión no se puede (403) y lo hace él, en Settings → General → Danger Zone → Change visibility.
 - **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24 a 29 (George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex
   Honnold y John Allen Chau) le gustaron («Buen trabajo», «Exelente trabajo»); el 30, Timothy Treadwell (`salidas/supervivencia/cortos/30-treadwell/entrega/treadwell.mp4`), y el 31, Hiroo
   Onoda (`salidas/supervivencia/cortos/31-onoda/entrega/onoda.mp4`), entregados el 23-dic, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare los comentarios
   por cada 1.000 vistas de los ocho con los de los de siempre, y los de los que no vuelven (24, 25, 26, 29 y 30) con los de los que vuelven (27, 28 y 31). De las medidas quedan Anatoli
   Bugorski (muchas vistas, pocos comentarios) y, con hueco, Dave Shaw; Louis Slotin ya es el corto 40. Se alternan con las de supervivencia: Ewa Wiśnierska, también medida.
-- **Dos Claudes con lo mismo** (23-dic): los cortos 30, 31, 40 y 41 los hizo la sesión de la rama `claude/serene-dirac-35vd10`; los 32 a 39, la de `claude/epic-ramanujan-up1ow1`, que salió de aquella. En `claude/serene-dirac-35vd10`
-  están juntos todos menos los 36 a 39, que la otra sesión tenía a medias el 23-dic por la tarde: **al acabar, juntar las dos ramas** (chocarán los párrafos de esta prueba en `CLAUDE.md`, `README.md`, `CANAL.md` y aquí). `main` se quedó en el 29 de octubre, sin ningún canal.
+- **Dos Claudes con lo mismo** (23-dic): los cortos 30, 31, 40 y 41 los hizo la sesión de la rama `claude/serene-dirac-35vd10`; los 32 a 39, la de `claude/epic-ramanujan-up1ow1`. Se separaron después del 35 (`e2340b8`) y se
+  juntaron ese mismo día, por la tarde, en `claude/serene-dirac-35vd10`: **es la que lo lleva todo**. `main` se quedó en el 29 de octubre, sin ningún canal.
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
 0. **Incidentes:** que el usuario vea «No es un avión» (`salidas/incidentes/cortos/01-valentich/entrega/valentich.mp4`),

@@ -1,0 +1,55 @@
+<template>
+  <!-- Dónde está: de él solo, a oscuras, a la ballena entera. Modos: revela (la cámara se aleja y se enciende la ballena) y sube (la ballena sube a la superficie).
+       boca [x, y]: el punto de la plancha donde está la boca; talla: la escala del buzo (408 px son 1,75 m) sobre la plancha. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .mundo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .sube { background: {{p:mar}}; }
+    #{{ID}} .bur { fill: none; stroke: #cfe0e4; stroke-width: 3; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.75) 0%, rgba(11, 10, 9, 0.35) 20%, rgba(11, 10, 9, 0) 34%); }
+    #{{ID}} .sello { position: absolute; left: 76px; top: 460px; font: 800 150px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .prof { position: absolute; left: 76px; top: 220px; font: 800 230px/0.9 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.8); visibility: hidden; }
+    #{{ID}} .prof i { font-style: normal; font-size: 0.5em; }
+    #{{ID}} .luz { background: linear-gradient(180deg, rgba(190, 230, 235, 0.95) 0%, rgba(120, 190, 200, 0.55) 22%, rgba(60, 120, 135, 0) 55%); opacity: 0; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa sube"></div><div class="mundo"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><svg class="mapa" viewBox="0 0 1080 1920"><g class="buzo"></g></svg></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><g class="burbujas"></g></svg>
+      <div class="capa luz"></div><div class="capa velo"></div><div class="capa techo"></div>
+      <div class="sello">Una ballena</div><div class="prof"><b></b><i> m</i></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+/*INCLUYE:buzo.js*/
+      const MODO = "{{p:modo}}", [BX, BY] = {{p:boca}}, K = {{p:talla}}, m = $(".mundo"), foto = $(".foto"), b = $(".buzo"), NS = "http://www.w3.org/2000/svg";
+      const azar = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+      b.innerHTML = BUZO; b.setAttribute("transform", `translate(${BX} ${BY}) scale(${K})`);
+      m.style.transformOrigin = `${BX}px ${BY}px`; $(".prof b").style.fontWeight = "inherit";
+      const B = Array.from({ length: 24 }, (_, i) => { const e = document.createElementNS(NS, "circle"); e.setAttribute("class", "bur"); e.setAttribute("r", 4 + 13 * azar(i, 1)); $(".burbujas").appendChild(e); return { e, x: 200 + 680 * azar(i, 2), v: 260 + 300 * azar(i, 3), f: azar(i, 4) }; });
+      // La cámara y la luz, en función del tiempo: con dos tweens seguidos sobre lo mismo, x e y se quedaban a medio camino.
+      const camara = (k, x, y, g, luz) => { m.style.transform = `translate(${x}px, ${y}px) rotate(${g}deg) scale(${k})`; foto.style.filter = `brightness(${luz})`; };
+      if (MODO === "revela") {
+        const t = w("boca", 2) - 0.12, fuera = w("ballena", 2) - t + 0.05, Z = {{p:zoom}};
+        tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, w("ballena", 2) + 0.12);
+        alBuscar((x) => {
+          const u = paso(x, t, fuera, "expo.inOut"), k = Math.exp(Math.log(Z * (1.12 - 0.12 * Math.min(1, Math.max(0, x) / t))) * (1 - u)) * (1 + 0.04 * u * Math.max(0, x - t - fuera) / Math.max(0.1, DUR - t - fuera));
+          camara(k, (540 - BX) * (1 - u), (760 - BY) * (1 - u), 0, 1.12 * paso(x, t + fuera * 0.3, fuera * 0.6, "power2.in"));
+          B.forEach((q, i) => { const y = 1900 - ((x * q.v + q.f * 2100) % 2100); q.e.setAttribute("cy", y); q.e.setAttribute("cx", q.x + 24 * Math.sin(x * 3 + i)); q.e.style.opacity = 0.34 * (1 - paso(x, t, 0.4)); });
+        });
+      } else {   // la ballena sube: inclinada, con los bordes de la plancha fundidos en el agua
+        foto.style.maskImage = "radial-gradient(ellipse 58% 40% at 50% 47%, #000 60%, transparent 100%)";
+        tl.fromTo($(".luz"), { opacity: 0.15 }, { opacity: 1, duration: DUR, ease: "power2.in" }, 0);
+        aparece($(".prof"), 0, 0.12); cuenta($(".prof b"), 14, 0, 0.05, DUR - 0.1, { ease: "power1.in", crudo: true });
+        alBuscar((x) => {
+          const u = paso(x, 0, DUR, "power2.in"); camara(1.16 + 0.14 * u, 40, 260 - 620 * u, 8 + 20 * u, 1.05 + 0.25 * u);
+          B.forEach((q) => { const y = ((x * q.v * 5 + q.f * 2100) % 2100) - 80; q.e.setAttribute("cy", y); q.e.setAttribute("cx", q.x * 1.3 - 100); q.e.style.opacity = 0.5; });
+        });
+      }
+      fin();
+    })();
+  </script>
+</template>

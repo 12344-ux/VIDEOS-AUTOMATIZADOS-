@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Son la 1 y la 2 del primer lote (las ocho de los cortos 36 a 39 salieron en una llamada, en lotes de cuatro).",
+ "semilla": 361,
+ "candidatas": [
+  "documentary music, solo piano and high strings, deep ocean, dark and suspended, slow repeating piano notes like drops, held breath, wonder, steady and continuous, no drums, 68 bpm",
+  "documentary music, solo piano and high strings, mysterious and tense underwater scene, shimmering high strings, hypnotic piano pattern, steady and continuous, no drums, 72 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_1",
+  "duracion": 84.6,
+  "entrada": 0,
+  "recorte": 2.11,
+  "comprimir": 3,
+  "umbral": -30,
+  "inicio": 0,
+  "_por_que": "0 % bajo 150 Hz y el 97 % entre 400 y 2.000 Hz: gotas de piano. Compás de 3,54 s, siete por vuelta (24,8 s), donde mejor casa consigo misma."
+ }
+}

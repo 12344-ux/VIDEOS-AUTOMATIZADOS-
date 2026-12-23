@@ -28,6 +28,9 @@ En montaje.py hay disponibles:
                                          "cortina" (el rojo de la marca la cruza y la descubre), "barrido" (de derecha a
                                          izquierda, con un filo rojo), "subida" (de abajo arriba) o {"tipo": "iris",
                                          "x": 540, "y": 700} (un círculo que se abre desde ese punto)
+  encima(id, plantilla, desde, hasta, **p)   un dibujo que sigue en pantalla mientras debajo cambian las escenas (un cronómetro, una
+                                         regla de altura): va sobre ellas y bajo los subtítulos, con fondo transparente (clase «encima»,
+                                         no «esc», en su contenedor)
   sonido(nombre, t, vol=1, dur=None, ini=0, fi=0, fo=0, puntos=[(t, v)])   efectos: los de la biblioteca de HyperFrames
                                          (SFX) o un WAV propio, <trabajo>/sfx/<nombre>.wav o su carpeta de al lado
                                          (BigSoundBank, CC0). Con puntos (tiempos del vídeo y volúmenes absolutos), el
@@ -105,7 +108,7 @@ class Video:
         self.voz_dir = os.path.join(self.trabajo, 'voz-' + VARIANTE if VARIANTE else 'voz')
         self.voz = json.load(open(os.path.join(self.voz_dir, 'voz.json')))
         self.palabras = [p for f in self.voz['frases'] for p in f['palabras']]
-        self.escenas, self.sonidos, self.musicas = [], [], []
+        self.escenas, self.encimas, self.sonidos, self.musicas = [], [], [], []
         self.ancho, self.alto, self.voz0, self.desenfoque = 1920, 1080, VOZ0, False
         self.dur = r3(self.voz0 + self.voz['duracion'] + COLA)
         self.subs, self.sin_subs = None, []
@@ -145,6 +148,9 @@ def cargar(vid):
             entrada.setdefault('d', ENTRADAS[entrada['tipo']])
         v.escenas.append(dict(id=id, plantilla=plantilla, desde=r3(desde), p=p, entrada=entrada))
 
+    def encima(id, plantilla, desde, hasta, **p):
+        v.encimas.append(dict(id=id, plantilla=plantilla, desde=r3(desde), hasta=r3(hasta), p=p, entrada=None, solape=0))
+
     def sonido(nombre, t, vol=1.0, dur=None, ini=0, fi=0, fo=0, puntos=None):
         v.sonidos.append(dict(nombre=nombre, t=r3(t), vol=vol, dur=dur, ini=ini, fi=fi, fo=fo, puntos=puntos or []))
 
@@ -162,7 +168,7 @@ def cargar(vid):
     def sin_subtitulos(desde, hasta):
         v.sin_subs.append((r3(desde), r3(hasta)))
 
-    nombres = dict(w=v.w, VOZ0=VOZ0, VARIANTE=VARIANTE, escena=escena, sonido=sonido, musica=musica, AQUI=v.dir, TRABAJO=v.trabajo,
+    nombres = dict(w=v.w, VOZ0=VOZ0, VARIANTE=VARIANTE, escena=escena, encima=encima, sonido=sonido, musica=musica, AQUI=v.dir, TRABAJO=v.trabajo,
                    formato=formato,
                    subtitulos=subtitulos, sin_subtitulos=sin_subtitulos)
     ruta = os.path.join(v.dir, 'montaje.py')
@@ -175,6 +181,8 @@ def cargar(vid):
         # Si la siguiente entra con una transición, esta sigue debajo mientras dura.
         sig = v.escenas[i + 1]['entrada'] if i + 1 < len(v.escenas) else None
         e['solape'] = sig['d'] if sig else 0
+    for e in v.encimas:
+        e['hasta'] = min(e['hasta'], v.dur)
     v.fuera = anclas_fuera(v)
     return v
 
@@ -197,7 +205,7 @@ def anclas_fuera(v):
             for y in x:
                 yield from anclas(y)
 
-    for e in v.escenas:
+    for e in v.escenas + v.encimas:
         dura = e['hasta'] - e['desde']
         for a in anclas(e['p']):
             l = m.get(limpia(a[0]))
@@ -418,6 +426,12 @@ def escribir(v):
         anfitriones.append(f'<div id="h-{e["id"]}" data-composition-id="{e["id"]}" data-composition-src="compositions/{e["id"]}.html" '
                            f'data-start="{e["desde"]}" data-duration="{r3(min(e["hasta"] + e["solape"], v.dur) - e["desde"])}" '
                            f'data-track-index="{1 + 2 * (i % 2)}" data-track-kind="graphics" style="z-index: {1 + i}"></div>')
+    for i, e in enumerate(v.encimas):
+        open(os.path.join(p, 'compositions', e['id'] + '.html'), 'w').write(comp_escena(v, e, marca_css, ayuda_js))
+        anfitriones.append(f'<div id="h-{e["id"]}" data-composition-id="{e["id"]}" data-composition-src="compositions/{e["id"]}.html" '
+                           f'data-start="{e["desde"]}" data-duration="{r3(e["hasta"] - e["desde"])}" '
+                           f'data-track-index="{4 + i}" data-track-kind="graphics" style="z-index: {encima + i}"></div>')
+    encima += len(v.encimas)
     if v.subs is not None:
         open(os.path.join(p, 'compositions', 'subs.html'), 'w').write(comp_subtitulos(v))
         anfitriones.append(f'<div id="h-subs" data-composition-id="subs" data-composition-src="compositions/subs.html" '

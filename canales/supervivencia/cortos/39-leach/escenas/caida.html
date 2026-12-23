@@ -1,0 +1,29 @@
+<template>
+  <!-- La caída de 51 metros en tiempo real (caida.py): encima del clip, la regla pegada a la catarata, los metros y los segundos que lleva. datos: recursos/caida.json. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .maqueta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.7) 0%, rgba(11, 10, 9, 0.42) 20%, rgba(11, 10, 9, 0) 36%); }
+    #{{ID}} .regla { stroke: #ff5e1a; stroke-width: 9; fill: none; stroke-linecap: square; }
+    #{{ID}} .cifra { font: 800 64px "Barlow Condensed", sans-serif; fill: #f2ede4; paint-order: stroke; stroke: rgba(11, 10, 9, 0.85); stroke-width: 12px; text-anchor: end; }
+    #{{ID}} .n { position: absolute; left: 76px; top: 206px; font: 800 320px/0.84 "Barlow Condensed", sans-serif; letter-spacing: -0.02em; white-space: nowrap; text-shadow: 0 6px 44px rgba(0, 0, 0, 0.75); }
+    #{{ID}} .n i, #{{ID}} .s i { font-style: normal; text-transform: none; font-size: 0.5em; margin-left: 0.1em; letter-spacing: 0; }
+    #{{ID}} .s { position: absolute; left: 82px; top: 486px; font: 800 92px/1 "Barlow Condensed", sans-serif; white-space: nowrap; background: rgba(11, 10, 9, 0.88); padding: 0.1em 0.3em 0.04em; border-left: 8px solid #ff5e1a; }
+    #{{ID}} .s b { font-weight: 800; color: #ff8a55; text-transform: uppercase; font-size: 0.62em; margin-left: 0.5em; letter-spacing: 0.03em; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><video id="{{ID}}-maqueta" class="maqueta clip" muted playsinline src="assets/video/caida.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video><div class="capa techo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><g class="tira"></g></svg><div class="n num">0<i>m</i></div><div class="s num"><span>0,0</span><i>s</i><b>tiempo real</b></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const D = {{p:datos}}, NS = "http://www.w3.org/2000/svg", g = $(".tira"), n = $(".n"), s = $(".s span");
+      let h = `<path class="regla" d="M1000 0V${51 * D.pm}"/>`; for (let m = 0; m <= 51; m += m === 50 ? 1 : 10) h += `<path class="regla" d="M960 ${m * D.pm}H1000"/>` + (m === 50 ? "" : `<text class="cifra" x="938" y="${m * D.pm + 22}">${m} m</text>`);
+      for (let m = 5; m < 50; m += 10) h += `<path class="regla" d="M976 ${m * D.pm}H1000"/>`; g.innerHTML = h;
+      alBuscar((t) => { const i = Math.min(D.borde.length - 1.001, Math.max(0, t * 30)), j = Math.floor(i), y = D.borde[j] * (1 - i + j) + D.borde[j + 1] * (i - j), u = Math.min(D.cae, Math.max(0, t - D.antes)); g.setAttribute("transform", `translate(0 ${y})`); n.firstChild.data = String(Math.min(51, Math.round(4.905 * u * u * 1.022))); s.textContent = u.toFixed(1).replace(".", ","); });
+      fin();
+    })();
+  </script>
+</template>

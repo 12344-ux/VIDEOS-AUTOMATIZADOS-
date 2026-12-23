@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Son la 1 y la 2 del segundo lote (con las del corto 39).",
+ "semilla": 361,
+ "candidatas": [
+  "documentary music, solo piano and high strings, night sky over a snowy forest, weightless and cold, stars, quiet awe, slow arpeggios, steady and continuous, no drums, 70 bpm",
+  "documentary music, solo piano and high strings, tense and hushed wartime night, falling slowly through the dark, suspended high strings, steady and continuous, no drums, 64 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_1",
+  "duracion": 90.6,
+  "entrada": 0,
+  "recorte": 0.37,
+  "comprimir": 3,
+  "umbral": -30,
+  "inicio": 0,
+  "_por_que": "0 % bajo 150 Hz y muy pareja (−18 dB); la 2 crece y al repetirse daría un salto. Pulso de 0,86 s, 31 por vuelta (26,6 s)."
+ }
+}

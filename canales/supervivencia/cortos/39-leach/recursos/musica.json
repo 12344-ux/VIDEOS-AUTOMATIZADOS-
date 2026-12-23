@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Son la 3 y la 4 del segundo lote (con las del corto 38).",
+ "semilla": 361,
+ "candidatas": [
+  "documentary music, solo piano and high strings, early twentieth century daredevil, nostalgic and ironic waltz, bittersweet, steady and continuous, no drums, 76 bpm",
+  "documentary music, solo piano and high strings, a wide river before a great waterfall, growing tension, repeating piano pattern, fate, steady and continuous, no drums, 72 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_1",
+  "duracion": 88.8,
+  "entrada": 0,
+  "recorte": 0.82,
+  "comprimir": 3,
+  "umbral": -30,
+  "inicio": 0,
+  "_por_que": "0 % bajo 150 Hz y el 78 % entre 400 y 2.000 Hz: un vals, que es lo que pide la historia (la 2, el 45 % bajo 150 Hz, no suena en un móvil). A los 26,1 s, igual a sí misma."
+ }
+}

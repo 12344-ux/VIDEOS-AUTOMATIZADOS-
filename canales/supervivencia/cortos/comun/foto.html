@@ -3,7 +3,7 @@
        Todo va en el parámetro conf (JSON) de montaje.py:
          foto, camara [escala0, escala1, x1, y1], origen, brillo, techo (oscurece el cielo), suave (sobre algo claro: una sombra redonda tras el subtítulo, sin la franja; con un número, su opacidad), lluvia, destellos [ancla…],
          filtros [[ancla, duración, "brightness(0.1)"]…] (la imagen se apaga, palidece, pierde el color…), niebla {en, hasta, alfa, tono [centro, borde]} (se la traga la niebla),
-         fogonazos [[ancla, x, y]…] (el flash de una cámara de la foto, en ese punto de la plancha), temblores [ancla…], nieve {n, vx, vy, alfa} (ventisca.js), agua {en, hasta, y} (el agua sube hasta y), haz {en} (una linterna que entra),
+         fogonazos [[ancla, x, y]…] (el flash de una cámara de la foto, en ese punto de la plancha), temblores [ancla…], nieve {n, vx, vy, alfa} (ventisca.js), pulso (px: la cámara, en la mano), agua {en, hasta, y} (el agua sube hasta y), haz {en} (una linterna que entra),
          cuenta {etiqueta, x, y, pasos [[valor, ancla]…]} y textos [{html, clase, x, y, ancho, tam, color, centro, en, modo, sale}…]
        Un ancla es un número (segundos desde que empieza la escena) o ["palabra", n, desfase] (["palabra", n, d, "fin"]:
        desde que acaba). La palabra, una sola (el w() de JavaScript no acepta dos).
@@ -73,6 +73,7 @@
         if (n.tono) $(".niebla").style.background = `radial-gradient(ellipse 900px 1100px at 50% 45%, rgb(${n.tono[0]}) 0%, rgb(${n.tono[1]}) 100%)`;
         tl.fromTo($(".niebla"), { opacity: 0 }, { opacity: n.alfa || 0.9, duration: A(n.hasta) - t0, ease: "power1.in" }, t0); }
       if (C.techo) $(".techo").style.display = "block";
+      if (C.pulso) alBuscar((t) => { const x = t + T0, p = C.pulso; foto.style.translate = `${(p * (Math.sin(x * 2.3) + 0.5 * Math.sin(x * 5.1 + 1))).toFixed(1)}px ${(p * (Math.sin(x * 1.7 + 2) + 0.4 * Math.sin(x * 6.3))).toFixed(1)}px`; });   // aparte del transform de GSAP
       if (C.lluvia) {
         $(".lluvia").style.display = "block";
         alBuscar((t) => { $(".lluvia").style.transform = `translate(${-(t * 260) % 120}px, ${(t * 900) % 240}px)`; });

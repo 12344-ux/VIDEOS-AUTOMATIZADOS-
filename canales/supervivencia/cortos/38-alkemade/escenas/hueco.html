@@ -1,0 +1,32 @@
+<template>
+  <!-- El hueco entre los pinos: el aro lo rodea y, en «lo hizo él», algo cae por él hacia la cámara. centro [x, y] y radio: el hueco en la plancha. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .plano { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .aro { fill: none; stroke: #ff5e1a; stroke-width: 13; stroke-linecap: round; }
+    #{{ID}} .cae { fill: #ff5e1a; }
+    #{{ID}} .ramita { stroke: #1a120b; stroke-width: 9; stroke-linecap: round; }
+    #{{ID}} .negro { background: #050608; opacity: 0; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /></div><div class="capa velo"></div><svg class="mapa" viewBox="0 0 1080 1920"><path class="aro" d="" /><g class="ramas"></g><g class="cae"><path d="M0 -34C22 -34 24 -8 20 8L58 -40L68 -30L26 40L40 98L22 102L0 56L-22 102L-40 98L-26 40L-68 -30L-58 -40L-20 8C-24 -8 -22 -34 0 -34Z" /><circle cx="0" cy="-54" r="21" /></g></svg><div class="capa negro"></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const [cx, cy] = {{p:centro}}, R = {{p:radio}}, plano = $(".plano"), azar = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+      const a = w("hueco", 1) - 0.05, b = w("Ese", 1), c = w("lo", 1), g = f("él", 1) - 0.08, z = (t) => 1.0 + 0.10 * paso(t, 0, b, "none") + 0.32 * paso(t, b - 0.1, 0.9, "power2.inOut"), AR = $(".aro"), NS = "http://www.w3.org/2000/svg", RA = [];
+      for (let i = 0; i < 26; i++) { const e = document.createElementNS(NS, "path"); e.setAttribute("class", "ramita"); $(".ramas").appendChild(e); RA.push([e, 6.283 * azar(i, 1), 0.5 + azar(i, 2), 24 + 60 * azar(i, 3), azar(i, 4)]); }
+      plano.style.transformOrigin = `${cx}px ${cy}px`;
+      alBuscar((t) => {
+        const k = z(t), dy = -90 * paso(t, b - 0.1, 0.9, "power2.inOut"), v = paso(t, a, 0.55, "power2.inOut"), n = 72 * v; plano.style.transform = `translateY(${dy}px) scale(${k})`;
+        let d = ""; for (let i = 0; i <= n; i++) { const q = -1.57 + 6.35 * i / 72, r = R * k * (1 + 0.035 * Math.sin(q * 3 + 1) + 0.0012 * i); d += `${i ? "L" : "M"}${(cx + r * Math.cos(q)).toFixed(1)} ${(cy + dy + r * Math.sin(q)).toFixed(1)}`; } AR.setAttribute("d", n > 1 ? d : ""); AR.style.opacity = 1 - paso(t, g, 0.15, "none");
+        const u = Math.min(1, Math.max(0, (t - c) / (g - c))), s = u <= 0 ? 0 : 0.02 + 9 * Math.pow(u, 5); $(".cae").setAttribute("transform", `translate(${cx} ${cy + dy + 60 * u * u}) rotate(${20 + 60 * u}) scale(${s})`);
+        const w0 = g - 0.24; RA.forEach(([e, q, r, l, p]) => { const m = t - w0; if (m < 0) { e.setAttribute("d", ""); return; } const x = cx + Math.cos(q) * (R * k + 900 * r * m), y = cy + dy + Math.sin(q) * (R * k + 900 * r * m) + 500 * m * m, h = q + p * 9 + m * 7; e.setAttribute("d", `M${x - l * Math.cos(h)} ${y - l * Math.sin(h)}L${x + l * Math.cos(h)} ${y + l * Math.sin(h)}`); });
+      });
+      tl.fromTo($(".negro"), { opacity: 0 }, { opacity: 1, duration: 0.05 }, g); tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -16, y: 14, duration: 0.05 }, { x: 12, y: -9, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }] }, g - 0.02);
+      fin();
+    })();
+  </script>
+</template>

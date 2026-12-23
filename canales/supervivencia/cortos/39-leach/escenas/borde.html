@@ -1,0 +1,19 @@
+<template>
+  <!-- El plano del gancho (caida.py --borde): el barril llega flotando al borde de la catarata y se va. Detrás del subtítulo, una sombra redonda: la franja de siempre se ve gris sobre el agua clara. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .maqueta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .suave { background: radial-gradient(ellipse 660px 175px at 50% 1212px, rgba(11, 10, 9, 0.6) 0%, rgba(11, 10, 9, 0.46) 38%, rgba(11, 10, 9, 0.15) 74%, rgba(11, 10, 9, 0) 100%); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><video id="{{ID}}-maqueta" class="maqueta clip" muted playsinline src="assets/video/borde.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video><div class="capa suave"></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      tl.fromTo($(".maqueta"), { scale: 1 }, { scale: 1.05, transformOrigin: "50% 45%", duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>
