@@ -167,7 +167,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   Duplica a quien acompaña (el padre salió con dos hijos delante y el pastor, con dos niños): «exactly two people in the whole image: one old man and one single small boy», y el sitio de cada uno. El animal
   que tira de un carro que se aleja sale mirando a la cámara (que tire una persona), y un circo de 1903 llevaba altavoces, focos y un hombre con polo: «lit only by many hanging oil lanterns» y la silueta a contraluz.
   Una comparación también la dibuja: «lie flat on the water like wet leaves» llenó el mar de hojas de otoño. Y unos globos «on the water» salieron volando: «shrunken wrinkled deflated… half submerged».
-  Las manos, a tamaño real: una palma abierta con monedas salió con un dedo partido en dos y una mano alzada, con tres (mejor las monedas en la mesa). A contraluz también viste: el que aullaba a la luna llevaba camiseta,
+  Las manos, a tamaño real: una palma abierta con monedas salió con un dedo partido en dos y una mano alzada, con tres (mejor las monedas en la mesa); dos guantes que se buscan bajo el agua, con siete y seis dedos (lo que sobra, por el agua de al lado: `agua()`, `recortes.py` del corto 43). A contraluz también viste: el que aullaba a la luna llevaba camiseta,
   vaqueros y zapatillas («descalzo», decía la voz), y se dejó en silueta negra (`silueta()`, `recortes.py` del corto 32). Y si tiene cara, se la inventa: «his head thrown back» giró hacia la cámara a quien iba de espaldas.
   Un barril de acero «like a small boiler» salió abierto, como un tubo: «like a small sealed boiler, both ends closed by flat round riveted steel lids». Una cáscara de naranja, de naranja por los dos lados, como un plástico: «its outer side bright orange with small pores, its inner side pale white and spongy».
   Un martillo solo, deforme y con dos mangos: descrito pieza a pieza («a plain square iron head and a long straight wooden handle») y con el sitio de la mano. Y en 1911 una mujer salió mirando un teléfono móvil (`recortes.py` del corto 39). Unos pies «seen straight from above», con cuatro piernas: en primera persona
@@ -192,6 +192,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   con EDSR de fondo, cada plancha pasó de 115 a 165 s (sus hilos van clavados uno por núcleo y se esperan entre sí). A veces la máquina va así de lenta sin nada más en marcha.
   Para parar FLUX un rato sin perder el lote: `imagen/en-pausa.sh <comando>` (lo para, ejecuta el comando y lo reanuda; el lote espera hasta una hora).
   No lanzar otro lote mientras está parado: `generar.py` cree que no hay servidor, intenta arrancar otro y acaba en segundos sin una sola imagen.
+  Al cortar un lote (las 2 h de plazo), el servidor acaba y guarda la plancha que tenía a medias: esperar a su PNG antes de relanzarlo, o se hace dos veces.
 - Para esperar a procesos largos, usar tareas en segundo plano y Monitor, no `sleep`. Una tarea en segundo plano sin
   plazo se corta a los 30 min (cortó un lote de FLUX en la sesión 11): para lotes y renders largos, plazo de 2 h.
 - No cargar otro modelo (BiRefNet, MusicGen, dos pasadas seguidas de EDSR) con el servidor de imágenes encendido: se acaba
