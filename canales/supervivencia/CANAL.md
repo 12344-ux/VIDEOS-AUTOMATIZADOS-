@@ -110,6 +110,10 @@ el 6,1 %, y «el hombre que…», el 5,1 %.
 | 37 | «A este hombre lo fusilaron. Le dieron hasta el tiro de gracia» (Wenceslao Moguel, Yucatán, 1915) | debajo de qué lo escondieron esa noche | la Revolución mexicana mide ×2,3, y a él casi nadie lo ha contado en corto; vuelve |
 | 38 | «A este hombre se le quemó el paracaídas. Y saltó igual» (Nicholas Alkemade, 1944) | lo que probó que no mentía | la Segunda Guerra Mundial mide ×2,3; en español, cero vídeos suyos; vuelve |
 | 39 | «A este hombre no lo mató el Niágara» (Bobby Leach, 1911) | lo que lo mató, y que quizá tienes en tu cocina | por el gancho: el Niágara solo mide ×0,3; vuelve de la catarata y muere en tierra |
+| 42 | «A este hombre le desapareció su país… mientras estaba en el espacio» (Serguéi Krikaliov, 1991) | lo que casi nadie cuenta: podía bajar cuando quisiera | la Unión Soviética mide ×2,0, y el 26 de diciembre se cumplen 35 años; vuelve |
+| 43 | «A este hombre le quedaban cinco minutos de aire. Tardaron treinta y tres» (Chris Lemons, mar del Norte, 2012) | lo que lo salvó, que era lo que iba a matarlo | «Último aliento», la película (2025), mide ×2,8 y se comparte seis veces más que la media; vuelve |
+| 44 | «A este hombre le cancelaron el vuelo. Y cruzó el Atlántico solo» (Juan Manuel Ballestero, 2020) | por encima de qué pasó en mitad del océano | «por su padre» mide ×2,4, y la pandemia, ×2,2; latino, y vuelve |
+| 45 | «A este hombre se le cayeron las plantas de los pies. Y siguió caminando» (Douglas Mawson, Antártida, 1913) | lo primero que le preguntaron al verlo | la Antártida es el tema que mejor mide (×3,4); vuelve |
 
 **La plantilla:** «A este hombre» en pequeño y, debajo, el golpe en grande, que es lo que nadie espera (LO CRIARON / LOS LOBOS, LO SALVÓ / UN CALABOZO, MIL GLOBOS); en la
 primera imagen, lo que hace a «este» uno solo; una segunda frase que sube la apuesta («El cirujano… era él mismo», «Afuera murieron casi treinta mil personas»), el secreto tachado antes del
