@@ -68,7 +68,7 @@ escena('s31', 'ficha', w('Cómo', mas=-0.12), fondo='hielo', conf=dict(cab='LO Q
 escena('s32', 'frio', w('El agua', mas=-0.12), foto='hielo', ntres=2)
 
 # 79–87 s. VUELVE A BAJAR, SE CASA, Y LA PREGUNTA.
-escena('s33', 'foto', w('Tres semanas', mas=-0.12), foto='baja', conf=dict(camara=[1.0, 1.14, 0, 0], techo=True, textos=[dict(html='3 semanas', clase='golpe', x=76, y=210, tam=180, en=['Tres', 3, 0.0], modo='grande'), dict(html='después', clase='sello', x=76, y=392, tam=130, en=['después', 1, 0.0], modo='sello')]))
+escena('s33', 'foto', w('Tres semanas', mas=-0.12), foto='baja', conf=dict(camara=[1.0, 1.14, 0, 0], techo=True, textos=[dict(html='3 semanas', clase='golpe', x=76, y=196, tam=150, en=['Tres', 3, 0.0], modo='grande'), dict(html='después', clase='sello', x=76, y=338, tam=104, en=['después', 1, 0.0], modo='sello')]))
 escena('s34', 'foto', w('Y se casó', mas=-0.12), foto='boda', conf=dict(camara=[1.1, 1.0, 0, 0], suave=0.9))
 escena('s35', 'gancho', w('Si te', mas=-0.12), foto='gancho', conf=dict(modo='vuelta', cifra='¿A quién le<br>hablarías?', tam=206, interlinea=0.99, y=196, linea='', en_cifra=['quién', 1, -0.14], en_linea=['quién', 1, 0.0]))
 DURACION = w('hablarías', fin=True, mas=1.3)

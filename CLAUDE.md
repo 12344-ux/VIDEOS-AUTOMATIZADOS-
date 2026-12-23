@@ -174,6 +174,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   («first person view of a man who sits on deep snow and looks down at his own stretched out legs»), bien. Una argolla, un mosquetón: «one single plain thick shiny steel ring, a perfect circle».
   También salió un buzo con tres piernas, el mismo hombre con mangas en una plancha y sin ellas en la siguiente, y una plancha con dos franjas negras, como una película: los tres se arreglan en 1 s (`recortes.py`
   del corto 36), sin volver a generar.
+  Bajo el agua asoma la superficie, con olas y luz de día, aunque la escena esté a cien metros (cinco de 19 planchas del corto 43): se apaga en 1 s (`sin_superficie()`, y `a_oscuras()` si por arriba baja un
+  cable, `recortes.py` de ese corto). Y antes de borrar un brazo de más, mirar si sirve: el tercero del buzo de la pantalla se recortó y se mueve justo cuando la voz dice que mueve la mano (`escenas/pantalla.html`).
   Las letras que inventa en un aparato (la marca, la fecha) se borran en 1 s con `borra_letras()` (`recortes.py` del corto 35), y la pantalla en blanco se rellena en la plantilla.
 - **En vertical, el sujeto de la plancha va por encima del subtítulo** (que ocupa del 61 al 69 % del alto): en el corto 25, cinco de 18 lo
   tenían justo detrás (el autobús, el arroz, las cabezas). FLUX hace caso de «all of them in the upper half of the frame … the whole lower half
