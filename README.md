@@ -216,7 +216,7 @@ videos/anticitera/          el primer vídeo: guion, prompts, preparar-apertura.
 canales/businessformen/     el primer canal: marca, kit de montaje (montar.py, también para los demás canales), vídeos y cortos
 canales/geografia/          canal de prueba de geografía: marca, kit de mapas (geo.py) y cortos
 canales/supervivencia/      canal de prueba de historias reales de supervivencia: marca, reglas de sonido y cortos
-                            (con sus plantillas comunes en cortos/comun/, donde también están corriente.py, que mueve el agua de una plancha, y tierra.py, que le echa paladas encima)
+                            (con sus plantillas comunes en cortos/comun/, donde también están corriente.py, que mueve el agua de una plancha, y tierra.py, que le echa paladas encima o hace saltar el suelo)
 canales/RETENCION.md        cómo se escribe y se monta un corto para que se vea entero
 canales/preparar-corto.sh   fuentes, texturas, voz, música e imágenes de un corto de cualquier canal
 canales/revisar-corto.py    mientras se monta: escenas y anclas, ancho de los rótulos, hoja de fotogramas (con imágenes provisionales), check al final de cada escena y cortes

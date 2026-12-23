@@ -2572,14 +2572,62 @@ camino la otra sesión subió los suyos, del 36 al 39 (la ballena de Packard, Mo
 **Tiempos:** las 29 planchas de FLUX, 1 h 45 min (de 2 a 2,8 min cada una, con tres repetidas aparte); ampliarlas, 5 min las del 41 y 11 las del 40, con un render a la vez. El 3D del 41 (siete planos, 597 cuadros, sombras), 13 min; el del 40 (doce
 planos, 843 cuadros con caminos de luz, al 72 % del tamaño y 16 rayos por punto), 62 min: de 3,2 a 5,9 s por cuadro, los más lentos los primeros planos del metal. De principio a fin, los dos, unas cuatro horas y cuarto.
 
+### 5. La segunda pareja: el 46 («A esta gente…») y el 47 («A este hombre…»)
+
+- **Pedido del usuario:** «Vamos con otros 2». Uno de cada frase, otra vez, para que la palabra no dependa de una sola historia. Lo medido, en `CANAL.md`: el lago Peigneur, el hueco más grande encontrado hasta ahora (19,2 M en
+  inglés, 43.000 en español), y Joe Burrus, la demanda (13,2 M en inglés; en español, 1,78 M en un vídeo de 7 segundos).
+- **Los números:** se empezaron como 42 y 43. La otra sesión reservó del 42 al 45 en su rama once minutos después de mirarla, y estos pasaron a 46 y 47. Esta vez la reserva se subió en cuanto el primero estuvo listo.
+
+**Lo nuevo en el kit:**
+
+- **Planchas que se mueven** (`cortos/comun/corriente.py`): el agua de una imagen corre de verdad. Se le dice por dónde (una zona, hacia dónde y a qué velocidad) y cada punto se trae de más arriba, en tres copias que se turnan. La cascada del
+  gancho, el río de barro, el remolino del agujero y la cascada del canal son planchas de FLUX con cuatro líneas de JSON y unos 15 s de cálculo cada una. En el montaje, `clip="x"` en las plantillas de siempre (`foto`, `gancho`).
+- **Paladas de tierra sobre una plancha** (`cortos/comun/tierra.py`): caen desde el borde, se rompen en terrones y se quedan encima, con la textura de la tierra de la propia imagen.
+- **Tres motores más de maquetas:** el lago (`lago.c`: la torre de 45 m con su barcaza, que se inclina y se hunde; el remolino, y las barcazas que vuelven a salir), la mina (`mina.c`: los túneles de 24 m, los apagones, el ascensor) y la
+  fosa (`fosa.c`: la caja transparente vista desde dentro, con la tierra que la va tapando; las capas, con sus cotas; el derrumbe, el salto y los ochenta hombres).
+- **Un mapa con el satélite de verdad** (`mapa.py` del corto 46): el lago y el canal, en una imagen de Sentinel-2 de un 20 de noviembre (el de 2024); encima, el agua que corre al revés.
+- **Subtítulos:** «un treinta y uno de octubre» salía como **«32 de octubre»**: el que pasa los números a cifras (`kit/subtitulos.py`) le sumaba el «un» de delante. Arreglado y pasado por las 1.330 frases de todos los cortos y vídeos: solo
+  cambia una más, la de la pizza de BusinessForMen (corto 06), donde la voz dice «un catorce por ciento» y se escribía «15 %». Ese vídeo ya está entregado: si está publicado, el subtítulo lleva el error.
+
+### 6. El corto 46: «Se le vació un lago encima» (el lago Peigneur, Luisiana, 20 de noviembre de 1980)
+
+- 90,4 s, 34 escenas, voz M2. En español todos lo cuentan desde el lago, mirando el remolino. Este lo cuenta **desde abajo**, por la gente de la mina: el electricista que apaga y enciende las luces tres veces (1, 2, 3, en la pausa
+  de la voz, con su golpe), el capataz que se mete más adentro a buscar a los que no veían la señal y el único ascensor. Salieron todos, y se dice al 83 %.
+- **El hilo es el tamaño del agujero**, tachado en el segundo 8 y leído al 86 %: como una pizza. La pregunta: «Y tú… ¿trabajarías debajo de un lago?».
+- **Lo que encontró la revisión:** la franja roja de arriba del mapa era el mapa dibujado de debajo, que asomaba al alejarse la cámara (se calcula con los kilómetros de la ventana). En el primer MP4, cuadro a cuadro: ponía «1 horas»,
+  «Llega la señal» salía antes que «Aquí no», y el bloque naranja cortaba el pie de la «¿». Y en el agua que se mueve: una roca del borde de la cascada **se deslizaba con la corriente** y, detrás de cada barril, viajaba una mancha
+  oscura (el agua copiada de al lado traía otra luz). Ahora lo que no corre se dibuja como «quieto», con la orilla incluida, y el agua copiada toma el tono de la de su sitio. La gota del techo era una canica blanca: ahora se ve
+  a través de ella.
+- **Render y entrega:** dos renders de unos 4 min y medio; el segundo, con la entrega, 5 min 18 s. MP4 de 1080 × 1920, h264, 30 fps, 2.712 fotogramas, 90,41 s y 105 MB; −14,5 LUFS, LRA 2,2, pico −1,8 dBTP, sin avisos; lo que se oye
+  coincide con el guion (44 frases, parecido medio 1,00).
+
+### 7. El corto 47: «Lo enterraron vivo… y lo pidió él» (Joe Burrus, Fresno, California, 31 de octubre de 1990)
+
+- 89,3 s, 42 escenas, voz M2. De los que se arriesgaron sin necesidad, y no vuelve; va delante, en el segundo 5. Por medio, **los tres avisos, numerados** en pantalla (la caja pegada, la niña que dice «se va a morir», la cadena).
+- **El hilo es cómo probó la caja:** se subió encima y saltó. Y la cuenta que nadie hizo se ve: un hombre encima de la caja, y luego ochenta. Ni el cuerpo ni el rescate: el derrumbe, desde arriba y sin nadie dentro.
+- **El año es 1990, no 1992**, como repiten muchos vídeos: la noticia de Associated Press es del 1 de noviembre de 1990.
+- **Lo que encontró la revisión:** de FLUX, la caja «stands on green grass» salió de pie, como una cabina de ducha («lies flat… as long as a man and only knee high», un ataúd). De las maquetas: las palas parecían bastoncillos (hojas de pala
+  de verdad); el cemento caía como una **columna de mármol** (gris como la capa, con grumos, y desde la canaleta del camión), y el patio de noche parecía de día. Al 25 % del tamaño, el hombre de dentro de la caja desaparecía: los borradores de
+  algo fino, al 40 % como mínimo. La tierra del gancho, al posarse, parecían **galletas**: borde roto por un ruido fino, relieve, la textura en parches al azar (en espejo se repetía el dibujo) y cuatrocientos terrones sueltos encima. Los golpes
+  desde dentro («toc, toc, toc») tenían el 95 % de su energía bajo 150 Hz: rehechos con madera y plástico por encima. De las planchas: la mano que
+  golpeaba la tapa, vista por un hueco de la tierra, parecía **una mano cortada** (ahora se cuenta desde arriba: los que palean, quietos, y la tierra que salta con cada golpe); en la de Houdini había coches de ahora aparcados junto al río
+  de 1912; una pareja caía justo debajo de «Se va a morir», y la caja de la que sale la mano parecía un organizador de cocina. De los rótulos: el subtítulo tapaba la cabeza del hijo pequeño, «¿Aguantaba?» rozaba el borde y cuatro duraban menos
+  de lo que se tarda en leerlos (los cazó el `check`). La sombra del mago en la pared de la fosa **parecía un agujero** (más suave cuanto más lejos está quien la hace, `sombra()` de `fosa.c`). El suelo se hunde 0,36 s después de decirlo la voz:
+  encima de ella, el golpe la tapaba. Y ya en el primer MP4, los terrones claros de los golpes, al caer en lo oscuro, parecían **florecitas**: ahora cada uno toma la luz del sitio donde cae (`golpea()`, `comun/tierra.py`).
+- **Render y entrega:** dos renders de unos 4 min y medio (el segundo, por las «florecitas»); el segundo, con la entrega, 5 min 27 s. MP4 de 1080 × 1920, h264, 30 fps, 2.680 fotogramas, 89,34 s y 89 MB; −14,6 LUFS, LRA 2,2, pico −1,7 dBTP, sin
+  avisos; el bucle, a 3,2 de 255 de media entre el último fotograma y el primero; lo que se oye coincide con el guion (50 frases, parecido medio 1,00, el peor 0,91).
+
+**Tiempos:** las 19 planchas del 46, 63 min (con las pausas para el 3D), y las 26 del 47, 107 min con dos que se descartaron, las pausas y la ampliación (a 117 s cada una sin nada más en marcha). El 3D del 46 (doce planos), 7 min 20 s; el del 47 (ocho planos, 669 cuadros), 10 min.
+
 ## Siguiente paso
 
-- **La prueba «A este hombre…» / «A esta gente…»** (supervivencia, cortos 32 a 41, 23-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien»): Marcos Rodríguez
+- **La prueba «A este hombre…» / «A esta gente…»** (supervivencia, cortos 32 a 41, 46 y 47, 23-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien»): Marcos Rodríguez
   Pantoja (`salidas/supervivencia/cortos/32-pantoja/entrega/pantoja.mp4`), Leonid Rógozov (`33-rogozov/entrega/rogozov.mp4`), Ludger Sylbaris (`34-sylbaris/entrega/sylbaris.mp4`) y el padre Adelir de Carli
   (`35-carli/entrega/carli.mp4`); los cuatro siguientes: Michael Packard (`36-packard/entrega/packard.mp4`), Wenceslao Moguel (`37-moguel/entrega/moguel.mp4`), Nicholas Alkemade (`38-alkemade/entrega/alkemade.mp4`) y
-  Bobby Leach (`39-leach/entrega/leach.mp4`); y, para confirmarlo, Louis Slotin (`40-slotin/entrega/slotin.mp4`, «A este hombre…») y el vuelo 243 de Aloha (`41-aloha/entrega/aloha.mp4`, «A esta gente…»). El usuario ve en
-  sus estadísticas que se reciben mejor y quiere confirmarlo: que los publique y dé las cifras a las 48 h y a los 7 días de todos ellos, de los 24–31 y, entre sí, del 40 y el 41 (qué mirar, en `CANAL.md`). Las siguientes, ya
-  medidas: el lago Peigneur («A esta gente se le vació un lago encima», el hueco más grande) y Anatoli Bugorski («A este hombre…», la demanda); en reserva, los de `CANAL.md`. **La clave de YouTube depende del entorno** (secretos
+  Bobby Leach (`39-leach/entrega/leach.mp4`); y, para confirmarlo, dos parejas: Louis Slotin (`40-slotin/entrega/slotin.mp4`, «A este hombre…») con el vuelo 243 de Aloha (`41-aloha/entrega/aloha.mp4`, «A esta gente…»), y
+  el lago Peigneur (`46-peigneur/entrega/peigneur.mp4`, «A esta gente…») con Joe Burrus (`47-burrus/entrega/burrus.mp4`, «A este hombre…»). El usuario ve en sus estadísticas que se reciben mejor y quiere confirmarlo: que los
+  publique y dé las cifras a las 48 h y a los 7 días de todos ellos, de los 24–31 y, entre sí, de «hombre» (40 y 47) y «gente» (41 y 46): qué mirar, en `CANAL.md`. La siguiente, ya medida: Anatoli Bugorski («A este
+  hombre…», la demanda); en reserva, los de `CANAL.md`. **La clave de YouTube depende del entorno** (secretos
   de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): la sesión de los 40 y 41 la tenía y la de los 32 a 39, no.
 - **El repositorio sigue público** (23-dic): el usuario quiere ponerlo en privado; desde la sesión no se puede (403) y lo hace él, en Settings → General → Danger Zone → Change visibility.
 - **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24 a 29 (George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex
@@ -2587,8 +2635,10 @@ planos, 843 cuadros con caminos de luz, al 72 % del tamaño y 16 rayos por punto
   Onoda (`salidas/supervivencia/cortos/31-onoda/entrega/onoda.mp4`), entregados el 23-dic, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare los comentarios
   por cada 1.000 vistas de los ocho con los de los de siempre, y los de los que no vuelven (24, 25, 26, 29 y 30) con los de los que vuelven (27, 28 y 31). De las medidas quedan Anatoli
   Bugorski (muchas vistas, pocos comentarios) y, con hueco, Dave Shaw; Louis Slotin ya es el corto 40. Se alternan con las de supervivencia: Ewa Wiśnierska, también medida.
-- **Dos Claudes con lo mismo** (23-dic): los cortos 30, 31, 40 y 41 los hizo la sesión de la rama `claude/serene-dirac-35vd10`; los 32 a 39, la de `claude/epic-ramanujan-up1ow1`. Se separaron después del 35 (`e2340b8`) y se
-  juntaron ese mismo día, por la tarde, en `claude/serene-dirac-35vd10`: **es la que lo lleva todo**. `main` se quedó en el 29 de octubre, sin ningún canal.
+- **Dos Claudes con lo mismo** (23-dic): los cortos 30, 31, 40, 41, 46 y 47 los hizo la sesión de la rama `claude/serene-dirac-35vd10`; los 32 a 39 y los 42 a 45, la de `claude/epic-ramanujan-up1ow1`. Se separaron después del 35
+  (`e2340b8`), se juntaron esa tarde en `claude/serene-dirac-35vd10` y siguieron cada una por su lado: esta tiene además el 46 y el 47, y la otra, los
+  42 a 45 (a las 23:20 había entregado el 42 y el 43 y seguía con el 44 y el 45). **Ninguna de las dos lo lleva todo: al acabar la otra, juntarlas** (`git merge origin/claude/epic-ramanujan-up1ow1` desde esta, o al revés). Ensayado en
+  seco (`git merge-tree`): solo chocan CLAUDE.md, README.md, `CANAL.md` y esta bitácora. El siguiente corto libre es el 48. `main` se quedó en el 29 de octubre, sin ningún canal.
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
 0. **Incidentes:** que el usuario vea «No es un avión» (`salidas/incidentes/cortos/01-valentich/entrega/valentich.mp4`),
@@ -2600,9 +2650,9 @@ planos, 843 cuadros con caminos de luz, al 72 % del tamaño y 16 rayos por punto
    Alexander Selkirk, los Andes, Yossi Ghinsberg, Poon Lim, Shackleton, Violet Jessop, el vuelo 5390, la familia Belón, Jan
    Baalsrud, Tsutomu Yamaguchi, George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex Honnold,
    John Allen Chau, Timothy Treadwell, Hiroo Onoda, Marcos Rodríguez Pantoja, Leonid Rógozov, Ludger Sylbaris, Adelir de Carli,
-   Louis Slotin y el vuelo 243 de Aloha en supervivencia),
+   Louis Slotin, el vuelo 243 de Aloha, el lago Peigneur y Joe Burrus en supervivencia),
    elija los nombres y cree los dos canales de YouTube y las dos páginas de Facebook. Supervivencia: los dos colombianos no
-   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–41 (historias conocidas en todo el mundo, una con hueco
+   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–47 (historias conocidas en todo el mundo, una con hueco
    y otra con demanda probada en español, medidas en inglés y en español). **Antes de medir, la clave de YouTube en el
    entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): en las sesiones 12 a 14 no
    estaba y en la 16 ya responde; el 17 y el 18 salieron de las candidatas ya medidas, y del 19 al 22, del dataset de

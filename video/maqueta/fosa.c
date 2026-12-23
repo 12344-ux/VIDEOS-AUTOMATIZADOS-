@@ -102,7 +102,8 @@ static int da_terron(V o, V d, float tm, float *t, V *n, int *cual) { int s = 0;
 static V F1, F2, K1, K2, AMB, REB, K3; static int SOLAR;
 static float sombra(V p, V l, float tm) {
     float r = 1, t = 0.03f; int m; for (int i = 0; i < 46 && t < tm; i++) { V s = mas(p, por(l, t)); if (LUGAR == 0 && s.z > 0.35f) break; const float h = LUGAR == 0 ? solido(s, &m) : 9; if (h < 0.002f) return 0; r = fminf(r, 9 * h / t); t += lim(h, 0.02f, 0.35f); }
-    ToqueG g; if (NGE && LUGAR != 2 && da_gente(mas(p, por(l, 0.05f)), l, tm, &g)) return 0; return lim(r, 0, 1);
+    ToqueG g; if (NGE && LUGAR != 2 && da_gente(mas(p, por(l, 0.05f)), l, tm, &g)) r = fminf(r, 0.78f * paso(0.45f, 1.9f, g.t));   // de lejos, más suave: negra y con ese borde, la del mago parecía un agujero en la pared
+    return lim(r, 0, 1);
 }
 static V luz(V p, V n, int con_sombra) {
     V s = por(mix3(REB, AMB, 0.5f + 0.5f * n.z), 1); if (SOLAR) { const float c = pe(n, F1); if (c > 0) s = mas(s, por(K1, c * (con_sombra ? sombra(p, F1, 8) : 1))); return s; }

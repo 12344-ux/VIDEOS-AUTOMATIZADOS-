@@ -172,6 +172,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   Una comparación también la dibuja: «lie flat on the water like wet leaves» llenó el mar de hojas de otoño. Y unos globos «on the water» salieron volando: «shrunken wrinkled deflated… half submerged».
   Las manos, a tamaño real: una palma abierta con monedas salió con un dedo partido en dos y una mano alzada, con tres (mejor las monedas en la mesa). A contraluz también viste: el que aullaba a la luna llevaba camiseta,
   vaqueros y zapatillas («descalzo», decía la voz), y se dejó en silueta negra (`silueta()`, `recortes.py` del corto 32). Y si tiene cara, se la inventa: «his head thrown back» giró hacia la cámara a quien iba de espaldas.
+  Una caja transparente que «stands on green grass» salió de pie, como una ducha: «lies flat on short green grass… only knee high». Y un puño visto por un hueco de la tierra, como una mano cortada: los golpes desde dentro se cuentan
+  desde fuera (los de arriba, quietos con las palas, y la tierra que salta).
   Un barril de acero «like a small boiler» salió abierto, como un tubo: «like a small sealed boiler, both ends closed by flat round riveted steel lids». Una cáscara de naranja, de naranja por los dos lados, como un plástico: «its outer side bright orange with small pores, its inner side pale white and spongy».
   Un martillo solo, deforme y con dos mangos: descrito pieza a pieza («a plain square iron head and a long straight wooden handle») y con el sitio de la mano. Y en 1911 una mujer salió mirando un teléfono móvil (`recortes.py` del corto 39). Unos pies «seen straight from above», con cuatro piernas: en primera persona
   («first person view of a man who sits on deep snow and looks down at his own stretched out legs»), bien. Una argolla, un mosquetón: «one single plain thick shiny steel ring, a perfect circle».
@@ -308,6 +310,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   deja de funcionar y el `check` lo da como `invalid_inline_script_syntax`. Lo mismo que `L`, `traza`, `W`, `tl`, `aparece`,
   `entra`, `sale`, `sube`, `cuenta`, `paso`, `fin`… (todo lo que declara `ayuda.js`: mirarlo antes de nombrar una función).
 - Un temblor que mueve la escena entera enseña una franja negra en el borde durante uno o dos cuadros (en el golpe del techo, corto 41): la raíz se mueve **y se acerca a la vez** (`scale` 1 + 2 × píxeles / 1.080 y algo más), y vuelve a 1.
+- En una plantilla, un comentario `//` en medio de una línea larga apaga todo lo que sigue en ella, sin ningún error: el temblor del salto del corto 47 llevaba así tres montajes.
 - Los parámetros de `escena()` no pueden llamarse como los suyos: un camino del mapa llamado `entrada` se tomó por la
   transición de entrada (`KeyError` en `montar.py`), y `desde` es el segundo en que entra.
 - `fondo_ya` de `cortos/comun/ficha.html` es un número (la escala con la que acabó la imagen de la escena de antes): con `True`, el fondo sale negro. Si la escena de antes es la misma ficha, `fondo_fijo: 1.0`.
@@ -357,8 +360,10 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   Quien sale en ella va vestido como en las planchas, y con detalle: el que caía en el 38 iba de azul en vez de cuero y, teñido de un solo marrón, parecía desnudo (`ropa` 3 de `base.h`: arrugas, correas, cuello y casco).
 - **Un borrador de maqueta, a escala 0,4 como mínimo si hay algo fino o metido en otra cosa**: a 0,25, el hombre de dentro de la caja transparente del corto 47 desaparecía (la tolerancia del rayo crece con el tamaño del píxel), y a 0,6 estaba.
   Y lo que se sostiene con la mano necesita su forma: unas palas hechas con un palo y un óvalo parecían bastoncillos de algodón (`hoja_pala()` de `fosa.c`: la hoja curva, con su filo).
+- **Una sombra negra y con el borde duro parece un agujero** (la del mago en la pared de la fosa, corto 47): más suave cuanto más lejos está quien la hace (`sombra()` de `fosa.c`). Y sobre el cemento claro, igual: tapaba lo que había que ver.
 - **Una plancha que se mueve** (cortos 46 y 47): `cortos/comun/corriente.py` hace correr el agua, el barro o el humo de una imagen de FLUX (unas líneas de `recursos/corrientes.json`: por dónde baja, con qué ancho y a qué velocidad), y
-  `cortos/comun/tierra.py` le echa paladas de tierra encima. En el montaje, `clip="x"` en `foto` o `gancho`. Unos quince segundos de cálculo por clip y parece un vídeo: gasta mejor el tiempo que otra plancha.
+  `cortos/comun/tierra.py` le echa paladas de tierra encima, o hace saltar el suelo con golpes desde debajo. En el montaje, `clip="x"` en `foto` o `gancho`. Unos quince segundos de cálculo por clip y parece un vídeo: gasta mejor el tiempo que otra plancha.
+  Lo que no corre (la orilla, el metal de una canaleta) va en «quietos», y su «con», más corto que el ancho de la corriente: con 110 px en una canaleta de 90 copió la otra orilla dentro del cemento.
 - **Una cámara sobre una imagen de satélite no puede enseñar más de lo que hay**: al alejarse, arriba asomaba el mapa dibujado de debajo, como una franja roja. Se calcula con los kilómetros de la ventana (`canal.html`, corto 46).
 - **Un lugar real en 3D** (`video/maqueta/paisaje.c`; El Capitán, Sentinel del Norte, la costa de Katmai y la isla de Lubang, cortos 28 a 31): el relieve, del láser del USGS (1 m por punto, solo EE. UU.) o de Copernicus
   (30 m, todo el mundo), y el color, de Sentinel-2 (10 m). La malla gruesa, siempre unos metros por debajo de la fina: si asoma, sale una segunda pared. Una plancha pegada en la roca

@@ -31,9 +31,9 @@
       const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);   // golpea en su palabra
       const G = (h, y, tam) => pon(`<div class="grande num" style="top:${y}px;font-size:${tam}px">${h}</div>`), S = (h, y, tam) => pon(`<div class="sello num" style="top:${y}px;font-size:${tam}px">${h}</div>`);
       const tiembla = (t, k = 1, n = 3) => { const q = []; for (let i = 0; i < n * 2; i++) q.push({ x: (i % 2 ? 1 : -1) * 13 * k * (1 - i / (n * 2)), y: (i % 3 ? -1 : 1) * 9 * k * (1 - i / (n * 2)), scale: 1 + 0.027 * k * (1 - i / (n * 2)), duration: 0.05 }); q.push({ x: 0, y: 0, scale: 1, duration: 0.06 }); tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: q, immediateRender: false }, t); };
-      const cota = (a, b, x, h, t0, d, k) => {   // una cota vertical en x, del punto a al b, con su letrero a la derecha (k: a qué altura, de b a a)
+      const cota = (a, b, x, h, t0, d, k, ya = 0) => {   // una cota vertical en x, del punto a al b, con su letrero a la derecha (k: a qué altura, de b a a; «ya»: donde va a estar en ese segundo)
         const l = [0, 1, 2].map(() => dibuja("path", "cota")), r = pon(`<div class="rotulo num">${h}</div>`); l.forEach((e) => { e.style.visibility = "visible"; });
-        alBuscar((t) => { const p = donde(a, t)[1], q = donde(b, t)[1], u = paso(t, t0, d, "power2.inOut"), y = p + (q - p) * u; l[0].setAttribute("d", `M${x},${p}L${x},${y}`); l[1].setAttribute("d", `M${x - 24},${p}L${x + 24},${p}`); l[2].setAttribute("d", `M${x - 24},${y}L${x + 24},${y}`); l.forEach((e) => { e.style.opacity = u > 0.01 ? 1 : 0; }); r.style.left = x + 40 + "px"; r.style.top = q + (p - q) * k - 54 + "px"; });
+        alBuscar((t) => { const p = donde(a, t)[1], q = donde(b, t)[1], u = paso(t, t0, d, "power2.inOut"), y = p + (q - p) * u; l[0].setAttribute("d", `M${x},${p}L${x},${y}`); l[1].setAttribute("d", `M${x - 24},${p}L${x + 24},${p}`); l[2].setAttribute("d", `M${x - 24},${y}L${x + 24},${y}`); l.forEach((e) => { e.style.opacity = u > 0.01 ? 1 : 0; }); r.style.left = x + 40 + "px"; const P = donde(a, Math.max(t, ya))[1], Q = donde(b, Math.max(t, ya))[1]; r.style.top = Q + (P - Q) * k - 54 + "px"; });
         aparece(r, t0 + 0.15, 0.15); return r;
       };
 
@@ -44,7 +44,7 @@
       } else if (MODO === "otra") {
         cae(S("¡Otra vez!", 214, 200), w("otra", 1));
       } else if (MODO === "capas") {
-        cota("fondo", "tierra0", 128, "1<i>m</i> de tierra", 0.35, 0.7, 0.24); cota("tierra0", "cemento0", 128, "1<i>m</i> de cemento", w("cemento", 2) - 0.75, 0.9, 0.5);
+        cota("fondo", "tierra0", 128, "1<i>m</i> de tierra", 0.35, 0.7, 0.22, 1.25); cota("tierra0", "cemento0", 128, "1<i>m</i> de cemento", w("cemento", 2) - 0.75, 0.9, 0.5);
       } else if (MODO === "cae") {
         $(".noche").style.visibility = "visible"; tiembla({{p:golpe}}, 1.7, 7);   // sin rótulo: taparía a los que se echan atrás
       } else if (MODO === "salta") {

@@ -128,9 +128,9 @@ prueba diga algo, todo lo demás va igual: voz, estilo, 88 segundos, el secreto 
 | 40 | «A este hombre se le resbaló un destornillador. Nueve días después, estaba muerto» (Louis Slotin, Los Álamos, 1946) | el error que cometieron en el hospital | demanda: 19,9 M en español, y 1,37 M en 18 días en un canal de 2.440 suscriptores; no vuelve |
 | 41 | «A esta gente se le voló el techo… del avión» (el vuelo 243 de Aloha, Hawái, 1988) | lo que una pasajera vio al subir, y no dijo | hueco: 10,2 M en inglés y 3,24 M en 12 días; en español, lo más visto son 257.000; vuelven 94 de 95 |
 
-**Qué comparar, a las 48 h y a los 7 días:** «visto frente a deslizado» (YouTube) o la retención a los 3 s (TikTok, Facebook), el porcentaje medio visto y los comentarios por cada 1.000 vistas. Primero, los nuevos (del 32 al 41)
-con los ocho de antes (24–31): si ganan los nuevos, es el arranque. Después, el 40 con el 41: si «gente» va igual que «hombre», valen los dos y caben historias de grupo; si no, se sigue con uno solo. Con un solo corto de
-cada, una historia más fuerte que la otra pesa más que la palabra: para darlo por bueno, al menos dos de «gente».
+**Qué comparar, a las 48 h y a los 7 días:** «visto frente a deslizado» (YouTube) o la retención a los 3 s (TikTok, Facebook), el porcentaje medio visto y los comentarios por cada 1.000 vistas. Primero, los nuevos (del 32 en adelante)
+con los ocho de antes (24–31): si ganan los nuevos, es el arranque. Después, «hombre» con «gente»: el 40 y el 47 con el 41 y el 46. Si van igual, valen los dos y caben historias de grupo; si no, se sigue con uno solo. Con dos
+de cada, la palabra ya no depende de que una historia sea más fuerte que la otra.
 
 **Y la segunda pareja** (23-dic, cortos 46 y 47: «Vamos con otros 2»), otra vez uno de cada, para que la palabra no dependa de una sola historia:
 

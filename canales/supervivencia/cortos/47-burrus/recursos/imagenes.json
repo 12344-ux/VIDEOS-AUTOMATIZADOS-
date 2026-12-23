@@ -9,8 +9,13 @@
   },
   {
    "nombre": "caja",
-   "semilla": 4302,
-   "prompt": "Daylight in a simple backyard: one empty long transparent plastic box like a coffin, clear plexiglass panels with thin metal edges and small screws, stands on green grass, nobody in the image, seen from the side and slightly from above, the box in the upper half of the frame, a wooden fence behind, one single scene, vertical composition"
+   "semilla": 4402,
+   "prompt": "Daylight in a simple backyard: one long low empty coffin made of clear transparent plastic panels with thin metal edges and small screws lies flat on short green grass, two meters long and only knee high, seen from the side and slightly from above, its long side goes across the picture from left to right, the grass shows through its clear walls, nobody in the image, the coffin in the upper half of the frame, only short grass in the foreground, a wooden fence behind, one single scene, vertical composition"
+  },
+  {
+   "nombre": "caja_cerca",
+   "semilla": 4403,
+   "prompt": "Daylight in a simple backyard: one long low empty coffin made of clear transparent plastic lies flat on short green grass like a long glass aquarium with a flat closed lid, as long as a man and only knee high, thin metal edges and small screws, seen from one corner and from above, it goes diagonally from the lower left to the upper right, nobody in the image, the coffin in the upper half of the frame, only short grass in the foreground, a wooden fence behind, one single scene, vertical composition"
   },
   {
    "nombre": "parque",
@@ -78,9 +83,9 @@
    "prompt": "The back of one man in a white tuxedo wrapped crosswise several times in thick heavy steel chains with one big steel padlock in the middle, short dark brown hair, seen from directly behind from the waist up, two hands of helpers in dark sleeves pull the chain tight from the left and from the right, night, white floodlight, no faces visible, one single scene, vertical composition"
   },
   {
-   "nombre": "mano",
-   "semilla": 4316,
-   "prompt": "Seen straight from above at night: a transparent plastic lid covered with loose brown earth and small stones, only in the middle a clear gap in the earth, and through it one closed fist in a white sleeve with a steel handcuff around the wrist pushes against the plastic from below, cold white floodlight, no face visible, the fist large in the upper half of the frame, one single scene, vertical composition"
+   "nombre": "golpes",
+   "semilla": 4416,
+   "prompt": "Night, very low camera close to the ground: a fresh flat layer of loose brown earth with small clods fills the whole foreground and the middle of the frame, at its far edge stand exactly four men side by side in work boots and blue jeans, only their legs from the knees down are visible, all of them stand completely still, two shovels are stuck upright in the earth between them, cold white floodlight behind the men throws long shadows over the earth toward the viewer, thin dust in the light, above the knees only black night, one single scene, vertical composition"
   },
   {
    "nombre": "cadena",
@@ -128,5 +133,7 @@
    "prompt": "Seen straight from above on a dark wooden table under a warm lamp: one open notebook with two completely blank pages of plain cream paper that fills almost the whole picture, one yellow pencil lies below it, nothing written on the paper, nobody in the image, one single scene, vertical composition"
   }
  ],
- "cercas": []
+ "cercas": [
+  {"nombre": "mago_cerca", "de": "mago", "zoom": 1.6, "ox": 1.0, "oy": 0.35, "nota": "la mano con la cadena y el público"}
+ ]
 }

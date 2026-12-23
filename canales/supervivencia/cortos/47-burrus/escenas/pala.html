@@ -51,7 +51,7 @@
         const u = paso(t, tA + 0.06, ABRE - 0.09, "power3.in"), z0 = 1 + 0.05 * paso(t, 0, DUR - ABRE, "none"), z = z0 * Math.exp(Math.log(K0) * u), s = $(".cielo img");
         // La cámara cae hacia la caja: el punto (X, Y) va al centro mientras crece.
         const px = X + (540 - X) * u, py = Y + (960 - Y) * u; s.style.transformOrigin = "0 0"; s.style.transform = `translate(${px - X * z}px, ${py - Y * z}px) scale(${z})`;
-        const m = M0 * z, on = t >= tA + 0.06, k = $(".tras"); k.style.visibility = on ? "visible" : "hidden"; k.style.opacity = paso(t, tA + 0.20, 0.24, "power1.inOut");
+        const m = M0 * z, on = t >= tA + 0.06, k = $(".tras"); k.style.visibility = on ? "visible" : "hidden"; k.style.opacity = paso(t, tA + 0.14, 0.22, "power1.inOut"); const v = Math.max(0, (m - 0.8) / 0.2), e = 47 + 62 * v * v, q = 42 + 54 * v; k.style.maskImage = m > 0.99 ? "none" : `radial-gradient(ellipse ${e}% ${e}% at 50% 54%, #000 ${q}%, transparent 100%)`;   // el borde, difuminado: en seco, parecía una tarjeta
         k.style.transform = u > 0.999 ? "none" : `translate(${px - 540 * m}px, ${py - 960 * m}px) scale(${m})`;
         trozos.forEach((q) => { const v = (t - tA - q.t + 0.16) / q.v, h = v > 0 && v < 1; q.e.style.opacity = h ? Math.min(1, v * 9) : 0; if (!h) return; const c = 1 / (1 + 3.2 * v * v), x = px + (q.x - X + Math.cos(q.a) * q.d * v) * c, y = py + (q.y - Y + Math.sin(q.a) * q.d * v) * c; q.e.style.transform = `translate(${x - q.s / 2}px, ${y - q.s / 2}px) rotate(${q.g * v}deg) scale(${1.25 * c * (1 + 0.8 * u)})`; });
         $(".textos").style.opacity = 1 - paso(t, tA + 0.06, 0.2); $(".arriba").style.opacity = 1 - paso(t, tA, 0.25);
