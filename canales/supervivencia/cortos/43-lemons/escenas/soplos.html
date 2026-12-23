@@ -15,7 +15,7 @@
   <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
     <div id="{{ID}}" class="esc"><div class="negro"></div><div class="luz"></div>
       <svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs><path id="{{ID}}-p" d="M-58 -150C-150 -330 -250 -230 -285 -40C-318 130 -300 250 -262 268C-200 292 -110 240 -72 196C-46 164 -44 20 -58 -150Z" /><clipPath id="{{ID}}-c"><use href="#{{ID}}-p" /></clipPath></defs>
-        <g class="pecho"><path class="borde" d="M-30 -168L-30 -340L30 -340L30 -168L62 -128M-30 -168L-62 -128" fill="none" /><path class="bl traq" d="M0 -330L0 -180" style="stroke-width:26px" /><g class="p"></g></g></svg>
+        <g class="pecho"><path class="borde" d="M-30 -168L-30 -340L30 -340L30 -168L62 -128M-30 -168L-62 -128" fill="none" /><g class="traq"><path class="bl" d="M0 -326L0 -200" style="stroke-width:26px" /><path class="bl" d="M-74 -118L0 -202L74 -118" style="stroke-width:17px;stroke-linejoin:round" /></g><g class="p"></g></g></svg>
       <div class="n uno">1</div><div class="n dos">2</div>
     </div>
   </div>
@@ -24,7 +24,7 @@
 /*AYUDA*/
       const g = $(".p"), NS = "http://www.w3.org/2000/svg", d = document.getElementById("{{ID}}-p").getAttribute("d"), LL = [], RAM = [], LUZ = [];
       const rama = (x, y, an, l, n) => { if (!n) return; const x2 = x + Math.sin(an) * l, y2 = y + Math.cos(an) * l, s = 0.44 + 0.07 * ((RAM.length * 7) % 5 - 2); RAM.push([x, y, x2, y2, n]); rama(x2, y2, an - s, l * 0.8, n - 1); rama(x2, y2, an + s * 0.95, l * 0.77, n - 1); };
-      rama(-40, -150, -0.86, 104, 6);
+      rama(-52, -143, -0.60, 122, 6);
       const lineas = (q, cl) => RAM.forEach(([x1, y1, x2, y2, n]) => { const e = document.createElementNS(NS, "line"); Object.entries({ x1, y1, x2, y2, class: cl, "stroke-width": 1.5 + n * 2.3 }).forEach(([k, v]) => e.setAttribute(k, v)); q.appendChild(e); if (cl === "bl") LUZ.push([e, 6 - n]); });
       [1, -1].forEach((s) => { const q = document.createElementNS(NS, "g"); q.setAttribute("transform", `scale(${s},1)`); ["borde", "lleno"].forEach((c) => { const e = document.createElementNS(NS, "path"); e.setAttribute("d", d); e.setAttribute("class", c); q.appendChild(e); if (c === "lleno") LL.push(e); }); const r = document.createElementNS(NS, "g"); r.setAttribute("clip-path", "url(#{{ID}}-c)"); lineas(r, "br"); lineas(r, "bl"); q.appendChild(r); g.appendChild(q); });
       const a = w("soplos", 1) - 0.1, b = w("boca", 2) - 0.1, soplo = (t, t0) => { const x = t - t0; return x < 0 ? 0 : x < 0.34 ? Math.sin(x / 0.34 * Math.PI / 2) : Math.max(0, 1 - (x - 0.34) / 0.5); };

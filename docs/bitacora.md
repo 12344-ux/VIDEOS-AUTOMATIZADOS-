@@ -2536,11 +2536,12 @@ manda es FLUX: 86 planchas (12 repetidas), a unos 95–120 s cada una con la má
 
 ## Siguiente paso
 
-- **La prueba «A este hombre…»** (supervivencia, cortos 32 a 39, 23-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien»): Marcos Rodríguez
+- **La prueba «A este hombre…»** (supervivencia, cortos 32 a 39 y 42 a 45, 23-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien»): Marcos Rodríguez
   Pantoja (`salidas/supervivencia/cortos/32-pantoja/entrega/pantoja.mp4`), Leonid Rógozov (`33-rogozov/entrega/rogozov.mp4`), Ludger Sylbaris (`34-sylbaris/entrega/sylbaris.mp4`) y el padre Adelir de Carli
   (`35-carli/entrega/carli.mp4`); y los cuatro nuevos: Michael Packard (`36-packard/entrega/packard.mp4`), Wenceslao Moguel (`37-moguel/entrega/moguel.mp4`), Nicholas Alkemade (`38-alkemade/entrega/alkemade.mp4`) y
-  Bobby Leach (`39-leach/entrega/leach.mp4`). Que el usuario los publique y comparar los ocho con los 24–31 a las 48 h y a los 7 días: retención a los 3 segundos y comentarios por cada 1.000 vistas. Si ganan, seguir
-  con ese arranque; en reserva, los de `CANAL.md` (William Rankin, Rodney Fox, John Colter, Douglas Mawson, John «Babbacombe» Lee y Gonzalo Guerrero). **La clave de YouTube no estaba en este entorno** (secretos de
+  Bobby Leach (`39-leach/entrega/leach.mp4`). Y los cuatro de la tercera tanda: Serguéi Krikaliov (`42-krikaliov/entrega/krikaliov.mp4`, para publicar el 25 de diciembre), Chris Lemons (`43-lemons/entrega/lemons.mp4`),
+  Juan Manuel Ballestero (`44-ballestero/entrega/ballestero.mp4`) y Douglas Mawson (`45-mawson/entrega/mawson.mp4`). Que el usuario los publique y comparar los doce con los 24–31 a las 48 h y a los 7 días: retención a los 3 segundos y comentarios por cada 1.000 vistas. Si ganan, seguir
+  con ese arranque; en reserva, los de `CANAL.md` (William Rankin, Rodney Fox, John Colter, John «Babbacombe» Lee, Gonzalo Guerrero, Vasili Arjípov, Alcides Moreno, Shavarsh Karapetian y Hugh Glass). **La clave de YouTube no estaba en este entorno** (secretos de
   red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): sin ella no se puede medir allí la demanda.
 - **El repositorio sigue público** (23-dic): el usuario quiere ponerlo en privado; desde la sesión no se puede (403) y lo hace él, en Settings → General → Danger Zone → Change visibility.
 - **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24 a 29 (George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex
@@ -2548,9 +2549,9 @@ manda es FLUX: 86 planchas (12 repetidas), a unos 95–120 s cada una con la má
   Onoda (`salidas/supervivencia/cortos/31-onoda/entrega/onoda.mp4`), entregados el 23-dic, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare los comentarios
   por cada 1.000 vistas de los ocho con los de los de siempre, y los de los que no vuelven (24, 25, 26, 29 y 30) con los de los que vuelven (27, 28 y 31). Las siguientes, ya medidas: Louis
   Slotin y el «núcleo del demonio», y Anatoli Bugorski (muchas vistas, pocos comentarios); con hueco, Dave Shaw. Se alternan con las de supervivencia: Ewa Wiśnierska, también medida.
-- **Dos Claudes con lo mismo** (23-dic): los cortos 30, 31, 40 y 41 los hizo la sesión de la rama `claude/serene-dirac-35vd10`; los 32 a 39, la de `claude/epic-ramanujan-up1ow1`. Se separaron después del 35
+- **Dos Claudes con lo mismo** (23-dic): los cortos 30, 31, 40 y 41 los hizo la sesión de la rama `claude/serene-dirac-35vd10`; los 32 a 39 y los 42 a 45, la de `claude/epic-ramanujan-up1ow1`. Se separaron después del 35
   (`e2340b8`), así que **ninguna de las dos lo lleva todo: hay que unirlas** cuando las dos hayan acabado (`git merge origin/claude/serene-dirac-35vd10` desde esta). Ensayado en seco: solo chocan textos (CLAUDE.md, README, CANAL.md
-  y esta bitácora); los cortos, las plantillas comunes y los motores 3D se juntan solos. El siguiente corto es el 42. `main` se quedó en el 29 de octubre, sin ningún canal.
+  y esta bitácora); los cortos, las plantillas comunes y los motores 3D se juntan solos. El siguiente corto es el 46. `main` se quedó en el 29 de octubre, sin ningún canal.
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
 0. **Incidentes:** que el usuario vea «No es un avión» (`salidas/incidentes/cortos/01-valentich/entrega/valentich.mp4`),

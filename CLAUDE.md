@@ -47,7 +47,7 @@ McCandless (corto 25, la demanda probada), John Jones en la cueva Nutty Putty (c
 osos (corto 30) y, de los que volvieron, Philippe Petit entre las Torres Gemelas (corto 27), Alex Honnold en El Capitán (corto 28) y Hiroo Onoda, el soldado que siguió
 en guerra 29 años (corto 31); reglas y candidatas, en su `CANAL.md`.
 **En prueba, el arranque «A este hombre…»** (23-dic, el usuario vio que se recibe mejor): cortos 32 a 39, con su plantilla y lo medido en `CANAL.md`. Los
-cuatro primeros le gustaron («quedaron muy bien») y pidió otros cuatro (36 a 39). Al publicarlos, comparar los ocho con los 24–31 antes de seguir por ahí.
+cuatro primeros le gustaron («quedaron muy bien») y pidió otros cuatro (36 a 39) y otros cuatro más (42 a 45). Al publicarlos, comparar los doce con los 24–31 antes de seguir por ahí.
 
 **Tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`, voz M5): lo pidió el usuario para «atraer a más
 población»: casos reales y extraños que nadie ha explicado (un avistamiento, una desaparición), como expedientes numerados.

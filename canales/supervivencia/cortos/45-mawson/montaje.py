@@ -98,7 +98,7 @@ sonido('2206', w('grieta', fin=True, mas=0.02), vol=0.22, dur=0.5, fo=0.25)     
 sonido('2205', w('está', 1, fin=True, mas=0.03), vol=0.329, dur=0.8, fo=0.4)                                   # se hunde
 sonido('1023', w('está', 1, fin=True, mas=0.06), vol=0.194, dur=0.9, fo=0.5)
 sonido('0155', w('horas', 1, fin=True, mas=-0.1), vol=0.16, ini=9.0, dur=w('Quedan dos') - w('horas', 1, fin=True) + 0.2, fi=0.2, fo=0.4)      # nadie contesta: el viento
-sonido('latido', w('uno', fin=True, mas=0.02), vol=0.097, dur=0.45, fo=0.1)                                    # queda uno
+sonido('latido', w('uno', fin=True, mas=0.02), vol=0.094, dur=0.45, fo=0.1)                                    # queda uno
 sonido('2205', w('abre', fin=True, mas=-0.03), vol=0.36, dur=0.8, fo=0.35)                                   # el suelo se abre
 sonido('1818', w('abre', fin=True, mas=0.02), vol=0.145, ini=0.5, dur=0.8, fo=0.15)                              # y la cuerda corre
 sonido('3211', w('abismo', fin=True, mas=0.0), vol=0.26, ini=0.2, dur=0.6, fi=0.05, fo=0.15)                  # cuelga: la cuerda cruje

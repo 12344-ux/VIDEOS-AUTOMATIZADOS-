@@ -92,7 +92,7 @@ sonido('0183', 0.0, vol=0.10, ini=6.3, dur=2.6, fi=0.03, fo=0.8)                
 sonido('2570', w('matando', 1, fin=True, mas=0.05), vol=0.097, ini=2.0, dur=w('arregla') - w('matando', 1, fin=True) + 0.4, fi=0.3, fo=0.5)       # la tormenta
 sonido('0183', w('arregla', mas=0.3), vol=0.06, ini=8.0, dur=4.0, fi=0.5, fo=1.0)                              # y abajo
 sonido('2570', w('calor', 1, fin=True, mas=0.05), vol=0.16, ini=6.0, dur=w('Y falla') - w('calor', 1, fin=True) + 0.3, fi=0.15, fo=0.4)
-sonido('0173', w('tormenta', fin=True, mas=0.02), vol=0.038, dur=w('Ocho') - w('tormenta', fin=True), fi=0.02, fo=0.1)                       # la alarma del puente
+sonido('0173', w('tormenta', fin=True, mas=0.02), vol=0.036, dur=w('Ocho') - w('tormenta', fin=True), fi=0.02, fo=0.1)                       # la alarma del puente
 sonido('0303', w('hierro', fin=True, mas=0.0), vol=0.077, dur=0.5, fo=0.15)                                     # el cable cruje
 sonido('1818', w('Cruje', fin=True, mas=0.0), vol=0.4, dur=0.5, fo=0.1)
 sonido('0303', w('tensa', fin=True, mas=0.02), vol=0.174, dur=0.78, fo=0.05)

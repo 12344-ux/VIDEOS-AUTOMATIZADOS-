@@ -101,7 +101,7 @@ sonido('3061', w('país', 1, fin=True, mas=-0.02), vol=0.213, dur=0.6, fo=0.3)  
 sonido('1341', w('uno', 1, fin=True, mas=-0.05), vol=0.203, dur=3.4, fo=1.2)                           # el despegue
 sonido('0631', w('En agosto', mas=-0.3), vol=0.16, ini=12.0, dur=w('Moscú', fin=True, mas=0.5) - w('En agosto', mas=-0.3), fi=0.3, fo=0.3)   # las orugas de los tanques
 for n in ('Lituania', 'Estonia', 'Letonia', 'Ucrania', 'Bielorrusia', 'Moldavia'):
-    sonido('0321', APAGA[n], vol=0.10, ini=0.2, dur=0.2, fo=0.06)                                     # un interruptor por cada una que se va
+    sonido('0321', APAGA[n], vol=0.34, ini=0.2, dur=0.2, fo=0.06)                                     # un interruptor por cada una que se va
 sonido('0313', w('él', 1, fin=True, mas=0.02), vol=0.106, dur=0.75, fi=0.03, fo=0.15)                  # la radio
 sonido('1023', w('roja', fin=True, mas=-0.02), vol=0.32, dur=0.9, fo=0.5)                             # la bandera
 sonido('1501', w('quisiera', fin=True, mas=0.02), vol=0.135, dur=0.6, fo=0.2)                          # la escotilla de la nave

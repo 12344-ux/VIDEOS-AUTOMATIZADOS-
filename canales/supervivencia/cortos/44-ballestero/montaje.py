@@ -84,7 +84,7 @@ sin_subtitulos(w('Y tú', mas=-0.14), DURACION)           # la pregunta
 # --- EL SONIDO. El mar, solo donde hay mar; en la calma («nada») se calla casi todo. La puerta, la sirena de la patrulla, la radio y el fuego, en las pausas de la voz.
 musica('lecho', 0, DURACION, vol=0.085, fi=0.05, fo=0.1,
        puntos=[(w('ruta', mas=0.0), 0.085), (w('papá', 2, fin=True), 0.03), (w('Marzo'), 0.08), (w('volver'), 0.05), (w('sale', fin=True), 0.085), (w('oscuridad'), 0.06), (w('marinero'), 0.05), (w('nada'), 0.024),
-               (w('viento', fin=True), 0.024), (w('radio'), 0.05), (w('nadie', 1, fin=True), 0.05), (w('crecido', fin=True), 0.038), (w('fondo', 2), 0.036), (w('papá', 4), 0.036), (w('papá', 4, fin=True), 0.03), (w('novecientos'), 0.075),
+               (w('viento', fin=True), 0.024), (w('radio'), 0.05), (w('nadie', 1, fin=True), 0.05), (w('crecido', fin=True), 0.038), (w('fondo', 2), 0.046), (w('papá', 4), 0.046), (w('papá', 4, fin=True), 0.03), (w('novecientos'), 0.075),
                (w('bote', fin=True), 0.07), (w('casa', 2, fin=True), 0.04), (w('hijo', 1), 0.06), (w('Cuarenta'), 0.08), (w('él', 3, fin=True), 0.09), (w('sigue', 2, fin=True), 0.08), (w('Ochenta'), 0.085), (w('virus', fin=True), 0.05),
                (w('fin'), 0.05), (w('papá', 5), 0.1), (w('papá', 5, fin=True, mas=0.4), 0.1), (w('tú', fin=True), 0.03), (w('océano', fin=True), 0.085), (DURACION - 0.1, 0.085)])
 sonido('2570', 0.0, vol=0.11, ini=6.0, dur=3.6, fi=0.03, fo=0.6)                                               # el mar
