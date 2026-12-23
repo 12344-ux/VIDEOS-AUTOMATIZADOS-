@@ -2548,6 +2548,22 @@ manda es FLUX: 86 planchas (12 repetidas), a unos 95–120 s cada una con la má
 - **Render y entrega:** 4 min 23 s de render, con FLUX en pausa, y 1 min 17 s de entrega y revisión, en una máquina la mitad de rápida que la de la segunda tanda. 2.575 fotogramas, 85,84 s, 80 MB; −14,5 LUFS, LRA 1,8,
   pico −1,8 dBTP, sin avisos; el bucle, 2 de 255 de mediana. A ciegas, las 39 frases, con un parecido medio de 1,00.
 
+### 16. El corto 43: «Le quedaban cinco minutos de aire» (Chris Lemons, mar del Norte, 18 de septiembre de 2012)
+
+- 87 s, 35 escenas, voz M2. Datos de BBC Future, el estudio médico de 2022 sobre su caso (PMC8956028), CBC y Undercurrent; lo que cambia, en su `PUBLICACION.md`.
+- **El hilo:** «lo salvó justo lo que lo estaba matando», tachado en el segundo 5 y contestado al 83 %: el frío. El agua a tres grados lo mataba, y esa misma agua le bajó tanto el gasto que el aire le duró.
+- **El mar, a escala y en 3D:** del barco en la tormenta al fondo, con una regla cada diez metros. El cable por el que le llega todo se ve en todos los planos hasta que revienta: ahí la imagen se va a negro, y el sonido.
+- **33 minutos en casillas** (`encima()`): cinco azules, de aire, y 28 rojas, sin nada. Es la cuenta que el espectador lleva mientras espera a que vuelva el barco. En los minutos 22 y 25 lo canta ella: el rótulo grande que lo repetía sobraba.
+- **Sin agonía:** el buzo, siempre con el casco puesto y el cristal a oscuras; los dos soplos, un dibujo de los pulmones que se encienden.
+- **«Todavía mueve la mano» se ve** (`escenas/pantalla.html`): FLUX le puso tres brazos al buzo de la pantalla del robot, uno levantado. Se recorta ese, gira por el codo como una mano que saluda, y en el minuto 25 ya
+  no está: el brazo, caído, y la imagen sin color y congelada. Un defecto de la plancha acabó siendo el mejor plano del corto.
+- **«No respira» y «casi no gastaba oxígeno»,** y no «aguantó 28 minutos sin respirar»: el estudio calcula que el gas de emergencia pudo durarle casi hasta el final.
+- **Lo que encontró la revisión.** El `check`: dos escenas sin animar (`temblores`, en `foto.html`, es una lista de anclas y nada más: `[['Cruje', 1]]`; con una fuerza detrás se cae la escena entera) y tres rótulos que
+  duraban menos de lo que se tarda en leerlos. Y las planchas a tamaño real, ocho retoques de 1 s (`recortes.py`): guantes con siete y con seis dedos, guantes marrones donde los demás son negros, letras inventadas en
+  el casco, media cara tras el cristal y **la superficie del mar, con olas y luz de día, en tres planchas que pasan a cien metros** (se borra el dibujo de las olas con un desenfoque muy ancho y se apaga: `sin_superficie()`).
+- **Render y entrega:** 2.621 fotogramas en 3 min 45 s y 1 min más de entrega y comprobación. `lemons.mp4`, 87,38 s, 61 MB, −14,7 LUFS (LRA 2,1), pico −1,7 dBTP; 47 frases, parecido medio 0,99 en la transcripción a
+  ciegas («Se tensa…» se oyó «setenza», y «Dave», «davie»). Sin avisos; los tramos muy oscuros (33–37 s, sin cable; 51 s, sin aire) son a propósito.
+
 ## Siguiente paso
 
 - **La prueba «A este hombre…»** (supervivencia, cortos 32 a 39 y 42 a 45, 23-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien»): Marcos Rodríguez
