@@ -40,7 +40,7 @@ TABLA = caida(DURACION)
 encima('alt', 'altimetro', 0, DURACION, tabla=TABLA, late=[['cinco', 1], ['altura', 1], ['lo', 4]])
 
 # 0–7 s. EL GANCHO.
-escena('s01', 'gancho', 0, foto='gancho', conf=dict(modo='inicio', camara=[1.1, 0, -30], cifra='<small>A este hombre</small><br>se le quemó', tam=178, interlinea=0.98, y=206, linea='el paracaídas', tam_linea=146, late=['paracaídas', 1, 0.0]))
+escena('s01', 'gancho', 0, foto='gancho', conf=dict(modo='inicio', camara=[1.1, 0, 36], cifra='<small>A este hombre</small><br>se le quemó', tam=166, interlinea=0.98, y=112, linea='el paracaídas', tam_linea=146, late=['paracaídas', 1, 0.0]))
 escena('s02', 'foto', w('Iba', mas=-0.12), foto='bombarderos', conf=dict(camara=[1.18, 1.04, 0, 0], techo=True, textos=[
     dict(html='5.500 m', clase='grande', x=70, y=330, tam=280, en=['cinco', 1, -0.05], modo='grande')]))
 escena('s03', 'cae', w('Y saltó', mas=-0.12), clip='salta', apaga='', titulo=[['Saltó', 'saltó'], ['igual', 'igual']])
@@ -61,7 +61,7 @@ escena('s10', 'mapa', w('De noche', mas=-0.12), conf=dict(camara=[[486, 760, 1.0
        nombres=[['INGLATERRA', *MAPA['et_ing']], ['MAR DEL NORTE', MAPA['et_mar'][0], MAPA['et_mar'][1] + 66, 'agua']], puntos=[dict(xy=MAPA['berlin'], en=['Berlín', 1, -0.5], texto='Berlín', lado='abajo')],
        ruta=dict(pts=[MAPA['berlin'], MAPA['cae']], en=['Berlín', 1, -0.3], hasta=['Berlín', 1, 0.5]),
        textos=[dict(html='24 de marzo', y=214, clase='diario', x=80, tam=66, en=0.05), dict(html='de vuelta', clase='sello', y=316, tam=130, en=['volviendo', 1, 0.0], modo='sello')]))
-escena('s11', 'foto', w('un caza', mas=-0.10), foto='caza', conf=dict(camara=[1.24, 1.0, 0, 0], temblores=[['ataca', 1, 0.0], ['ataca', 1, 0.16], ['ataca', 1, 0.32]], destellos=[['ataca', 1, 0.02]]))
+escena('s11', 'foto', w('un caza', mas=-0.10), foto='caza', conf=dict(camara=[1.44, 1.22, 0, 0], origen='50% 72%', temblores=[['ataca', 1, 0.0], ['ataca', 1, 0.16], ['ataca', 1, 0.32]], destellos=[['ataca', 1, 0.02]]))
 escena('s12', 'foto', w('El avión', mas=-0.12), foto='arde', conf=dict(camara=[1.0, 1.14, 0, 0], pulso=12))
 escena('s13', 'avion', w('El piloto', mas=-0.12), modo='orden')
 escena('s14', 'puertas', w('Nícolas abre', mas=-0.12), foto='puerta')
@@ -101,7 +101,7 @@ escena('s35', 'avion', w('Pero cuatro', mas=-0.06), modo='vuelven')
 escena('s36', 'columna', w('Una caída', mas=-0.12), tabla=TABLA)
 escena('s37', 'llevas', w('Lo mismo', mas=-0.12), foto='bombarderos')
 escena('s38', 'foto', w('Y tú', mas=-0.12), foto='puerta', conf=dict(camara=[1.0, 1.1, 0, 0], pulso=10))
-escena('s39', 'gancho', w('habrías', mas=-0.14), foto='gancho', conf=dict(modo='vuelta', cifra='¿Habrías<br>saltado?', tam=236, interlinea=0.99, y=206, linea='', en_cifra=['habrías', 1, -0.14], en_linea=['habrías', 1, 0.0]))
+escena('s39', 'gancho', w('habrías', mas=-0.14), foto='gancho', conf=dict(modo='vuelta', cifra='¿Habrías<br>saltado?', tam=206, interlinea=0.99, y=196, linea='', en_cifra=['habrías', 1, -0.14], en_linea=['habrías', 1, 0.0]))
 
 sin_subtitulos(0, w('Iba', mas=-0.12))                                         # el gancho
 sin_subtitulos(w('Cómo demuestras', mas=-0.14), w('Nícolas les', mas=-0.12))     # la pregunta de la Gestapo
