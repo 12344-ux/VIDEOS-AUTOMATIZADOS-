@@ -1,6 +1,6 @@
 <template>
   <!-- Encima de todo, desde que revienta el cable (encima() en montaje.py): los minutos que van y sus 33 casillas; las cinco de aire se apagan y las demás se
-       encienden en rojo. pasos: [[segundo del vídeo, minuto]…] (entre dos, corre); fin: el segundo en que para. -->
+       encienden en rojo. pasos: [[segundo del vídeo, minuto]…] (entre dos, corre); fin: el segundo en que para; golpes: los segundos en que la voz dice el minuto (el número late). -->
   <style>
 /*MARCA*/
 /*CORTO*/
@@ -28,6 +28,7 @@
         C.forEach((c, i) => { c.style.opacity = i < 5 ? 1 - Math.min(1, Math.max(0, v - i)) : Math.min(1, Math.max(0, v - i)); });
       });
       tl.fromTo($(".caja"), { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      {{p:golpes}}.forEach((g) => tl.to(n, { keyframes: [{ scale: 1.28, duration: 0.09, ease: "power3.out" }, { scale: 1, duration: 0.45, ease: "power2.inOut" }], transformOrigin: "100% 50%" }, g - T0));
       tl.to(n, { keyframes: [{ scale: 1.2, color: "#ff5e1a", duration: 0.12 }, { scale: 1, duration: 0.3 }], transformOrigin: "100% 50%" }, {{p:fin}} - T0);
       fin();
     })();

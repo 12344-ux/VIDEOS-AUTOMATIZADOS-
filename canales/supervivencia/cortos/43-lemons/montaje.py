@@ -52,9 +52,9 @@ escena('s21', 'foto', w('y le pide', mas=-0.10), foto='casa', conf=dict(camara=[
 escena('s22', 'manometro', w('Respira lo', mas=-0.12), foto='botella')
 
 # 51–58 s. EL ROBOT.
-escena('s23', 'foto', w('Minuto veintidós', mas=-0.12), foto='robot', conf=dict(camara=[0.98, 1.22, 0, 0], textos=[dict(html='Minuto 22', clase='golpe', x=76, y=214, tam=150, en=['veintidós', 1, 0.0], modo='grande')]))
-escena('s24', 'foto', w('Todavía', mas=-0.12), foto='pantalla', conf=dict(camara=[1.0, 1.16, 0, 0], textos=[dict(html='Mueve la mano', clase='diario', x=80, y=230, tam=60, en=['mueve', 1, 0.0], modo='escribe')]))
-escena('s25', 'foto', w('Minuto veinticinco', mas=-0.12), foto='pantalla', conf=dict(camara=[1.5, 1.6, 0, 0], brillo=0.8, filtros=[[['no', 3, 0.0], 0.15, 'brightness(0.5) saturate(0.2) contrast(1)']], textos=[dict(html='Minuto 25', clase='golpe', x=76, y=214, tam=150, en=['veinticinco', 1, 0.0], modo='grande'), dict(html='Ya no', clase='sello', x=76, y=372, tam=140, en=['Ya', 2, 0.0], modo='sello')]))
+escena('s23', 'foto', w('Minuto veintidós', mas=-0.12), foto='robot', conf=dict(camara=[0.98, 1.22, 0, 0]))   # el minuto lo canta el contador de encima()
+escena('s24', 'pantalla', w('Todavía', mas=-0.12), foto='pantalla', mano=1, cam=[1.18, 1.46])
+escena('s25', 'pantalla', w('Minuto veinticinco', mas=-0.12), foto='pantalla_quieta', mano=0, cam=[1.62, 1.70])
 
 # 58–69 s. EL BARCO VUELVE. DOS SOPLOS.
 mar('s26', w('Por fin', mas=-0.12), 'vuelve', 'chris')
@@ -75,8 +75,8 @@ DURACION = w('hablarías', fin=True, mas=1.3)
 
 # --- Los 33 minutos, encima: de la botella a la aguja, y del robot al casco
 PARA = w('casco', fin=True, mas=0.05)
-encima('min1', 'minutos', w('Le queda', mas=-0.12), w('Respira lo', mas=-0.12), pasos=[[w('emergencia'), 0], [w('Respira lo'), 4.7]], fin=w('cinco', 2))
-encima('min2', 'minutos', w('Minuto veintidós', mas=-0.12), w('Dos soplos', mas=-0.12), fin=PARA,
+encima('min1', 'minutos', w('Le queda', mas=-0.12), w('Respira lo', mas=-0.12), pasos=[[w('emergencia'), 0], [w('Respira lo'), 4.7]], fin=w('cinco', 2), golpes=[])
+encima('min2', 'minutos', w('Minuto veintidós', mas=-0.12), w('Dos soplos', mas=-0.12), fin=PARA, golpes=[w('veintidós', mas=0.08), w('veinticinco')],
        pasos=[[w('Minuto', 1), 5], [w('veintidós', mas=0.08), 22], [w('Minuto', 2), 24], [w('veinticinco'), 25], [w('Por fin'), 26], [w('vuelve', fin=True), 30], [w('campana', 2), 32], [PARA, 33]])
 
 sin_subtitulos(0, w('Tardaron', mas=-0.14))              # el gancho

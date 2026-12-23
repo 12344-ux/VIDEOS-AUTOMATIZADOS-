@@ -1,11 +1,14 @@
 """Retoques de las planchas del corto 43 (Lemons). Unos segundos.
 
   P=~/herramientas-videos/fastsdcpu/env/bin/python
-  $P canales/supervivencia/cortos/43-lemons/recortes.py manos trepa nada ovillo      # antes de ampliar: sobre la plancha cruda (la original se queda en crudas/)
+  $P canales/supervivencia/cortos/43-lemons/recortes.py manos trepa nada ovillo pantalla robot rescate      # antes de ampliar: sobre la plancha cruda (la original se queda en crudas/)
 
 manos: los dos guantes salieron con dedos de más (siete y seis) y uno, con un colgante. Lo que sobra se cambia por el agua de al lado.
 trepa y ovillo: los guantes, claros, pasan a negros como en las demás; y dos letras inventadas del casco, fuera.
 nada: arriba se veía la superficie, con luz de día, y los hierros, al sol. A cien metros: sin superficie, a oscuras y en frío.
+robot y rescate: arriba asomaban las olas de la superficie, que está a cien metros: a oscuras.
+pantalla: el buzo de la pantalla salió con tres brazos y, en el cristal, media cara. De ahí salen dos planchas: pantalla (sin brazos a la izquierda: el que se levanta va aparte, en
+  pantalla_mano_frente.png, para que se mueva, escenas/pantalla.html) y pantalla_quieta (el brazo, ya caído: el minuto 25).
 """
 import os
 import sys
@@ -119,6 +122,85 @@ def ovillo():
     im = negro(cruda('ovillo'), [(494, 868), (506, 856), (518, 846), (514, 830), (521, 817), (536, 816), (549, 826), (558, 840), (552, 854), (541, 862), (522, 868), (506, 872)], 0.5)
     im = negro(im, [(158, 806), (180, 798), (194, 803), (197, 820), (194, 840), (184, 841), (175, 832), (160, 828)], 0.55)
     cv2.imwrite(I + 'ovillo.png', im)
+
+
+def mascara(forma, contorno, borde=1.0):
+    m = np.zeros(forma[:2], np.uint8)
+    cv2.fillPoly(m, [np.round(np.array(contorno, np.float32) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+    return cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), borde)
+
+
+def funde(im, contorno, dx, dy):
+    """Tapa un contorno con lo que hay a (dx, dy), fundido por gradientes (Poisson), como en el corto 31."""
+    m = np.zeros(im.shape[:2], np.uint8)
+    cv2.fillPoly(m, [np.round(np.array(contorno)).astype(np.int32)], 255)
+    otro = cv2.warpAffine(im, np.float32([[1, 0, -dx], [0, 1, -dy]]), (im.shape[1], im.shape[0]), borderMode=cv2.BORDER_REPLICATE)
+    x, y, w, h = cv2.boundingRect(m)
+    return cv2.seamlessClone(otro, im, m, (x + w // 2, y + h // 2), cv2.NORMAL_CLONE)
+
+
+BRAZO = [(257, 500), (261, 492), (265, 483), (271, 480), (276, 477), (282, 476), (286, 482), (287, 495), (288, 512), (293, 524), (299, 535), (303, 550), (304, 565), (307, 576), (308, 585),
+         (302, 594), (293, 600), (284, 598), (279, 590), (278, 578), (276, 562), (274, 548), (269, 540), (264, 528), (258, 515)]
+
+
+def pantalla():
+    im = cruda('pantalla')
+    f = im.astype(np.float32)
+    H, W = im.shape[:2]
+    y, x = np.mgrid[:H, :W].astype(np.float32)
+    # el cristal, oscuro y con un reflejo: ni ojos ni cara
+    r = np.hypot((x - 376.5) / 33.5, (y - 531) / 33.5)
+    a = np.clip((1.0 - r) / 0.10, 0, 1)[..., None]
+    vidrio = np.array([40, 44, 22], np.float32) * (0.55 + 0.45 * np.clip((y - 500) / 64, 0, 1))[..., None]
+    brillo = np.exp(-(((x - 360) / 9) ** 2 + ((y - 513) / 5) ** 2))[..., None] * np.array([70, 80, 60], np.float32)
+    g = cv2.GaussianBlur(np.random.default_rng(43).normal(0, 1, (H, W)).astype(np.float32), (0, 0), 0.8)[..., None]
+    f = f * (1 - a) + (vidrio + brillo + g / g.std() * 5) * a
+    im = np.clip(f, 0, 255).round().astype(np.uint8)
+    # el brazo levantado, aparte y a 1080 x 1920, con su borde suave
+    al = mascara(im.shape, BRAZO, 0.9)
+    grande = lambda v: cv2.resize(v, (1080, 1920), interpolation=cv2.INTER_CUBIC)
+    cv2.imwrite(I + 'pantalla_mano_frente.png', np.dstack([grande(im), np.clip(grande(al) * 255, 0, 255).astype(np.uint8)]))
+    # sin él: el agua y la viga de detrás
+    ancho = cv2.dilate((al > 0.02).astype(np.uint8), np.ones((9, 9), np.uint8))
+    c = max(cv2.findContours(ancho, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0]
+    quieta = funde(im, c, -55, -37)
+    cv2.imwrite(I + 'pantalla_quieta.png', quieta)
+    # y para el minuto 22, sin el que descansa a la izquierda (si no, serían tres): cada columna pasa del agua de encima al fondo de debajo
+    xs = np.arange(222, 309)
+    arriba = np.interp(xs, [222, 232, 252, 260, 277, 294, 308], [615, 616, 614, 611, 599, 588, 585]) - 2
+    abajo = np.interp(xs, [222, 240, 252, 263, 280, 293, 308], [652, 652, 650, 646, 638, 633, 632]) + 2
+    s = cv2.GaussianBlur(quieta.astype(np.float32), (0, 0), 2.0)
+    viva = quieta.astype(np.float32)
+    ct = np.array([s[int(t) - 7:int(t) - 1, i].mean(0) for i, t in zip(xs, arriba)])
+    cb = np.array([s[int(b) + 1:int(b) + 6, i].mean(0) for i, b in zip(xs, abajo)])
+    ct, cb = [cv2.GaussianBlur(v[None], (0, 0), 6)[0] for v in (ct, cb)]
+    for k, i in enumerate(xs):
+        t, b = arriba[k], abajo[k]
+        j = np.arange(int(t), int(b) + 1)
+        u = np.clip((j - t) / (b - t), 0, 1)
+        u = (u * u * (3 - 2 * u))[:, None]
+        viva[j, i] = ct[k] * (1 - u) + cb[k] * u + (g / g.std() * 6.5)[j, i]
+    al = mascara(im.shape, [(226, 612), (252, 611), (261, 608), (278, 596), (293, 588), (297, 598), (302, 616), (306, 634), (293, 636), (264, 649), (252, 653), (240, 655), (226, 655)], 1.6)[..., None]
+    cv2.imwrite(I + 'pantalla.png', np.clip(quieta * (1 - al) + viva * al, 0, 255).round().astype(np.uint8))
+
+
+def sin_superficie(nombre, hasta):
+    im = cruda(nombre).astype(np.float32)
+    H, W = im.shape[:2]
+    u = np.clip(np.arange(H, dtype=np.float32) / hasta, 0, 1)[:, None, None]
+    u = u * u * (3 - 2 * u)
+    liso = cv2.GaussianBlur(im, (0, 0), 28)                     # sin el dibujo de las olas, y a oscuras
+    r = np.random.default_rng(43).normal(0, 2.2, (H, W, 1)).astype(np.float32)
+    out = (liso * 0.45 + r) * (1 - u) + im * u
+    cv2.imwrite(I + nombre + '.png', np.clip(out, 0, 255).round().astype(np.uint8))
+
+
+def robot():
+    sin_superficie('robot', 300)
+
+
+def rescate():
+    sin_superficie('rescate', 330)
 
 
 if __name__ == '__main__':
