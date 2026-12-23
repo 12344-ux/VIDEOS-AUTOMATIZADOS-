@@ -2531,6 +2531,9 @@ manda es FLUX: 86 planchas (12 repetidas), a unos 95–120 s cada una con la má
 - **El mar en corte** (`video/maqueta/mar.c`): la superficie con olas y tormenta, un barco de 107 m o un velero de nueve, el fondo a 91 m, la campana, los cables, los buzos y un pesquero hundido. Vale para casi cualquier
   historia de mar.
 - **Una grieta en el hielo** (`video/maqueta/grieta.c`): dos paredes azules, el puente de nieve que la tapa y que se rompe, y un hombre colgado de una cuerda que cae y trepa.
+- **Lo que encontró la revisión en grande:** la mar gruesa se comía trozos de la vela (el punto donde la vista toca una ola se sacaba con cuatro iteraciones de Newton, que con olas altas y la cámara a ras no convergen;
+  ahora el rayo avanza lo que deja la pendiente de la ola y, al cruzarla, parte el tramo en dos: `sobre_el_mar()`), y al final de la grieta asomaba una astilla blanca (el cielo, visto a lo largo: ahora es hielo que se pierde
+  de vista). Las miniaturas a 0,06 no lo enseñaban: cada plano se mira a 0,35–0,75 antes de renderizarlo.
 - **`previo()` y `salida()`** (`video/maqueta/base.h`): un rayo por cada 8 × 8 píxeles mira antes hasta dónde está libre el camino, y los demás empiezan ahí. En la grieta, un 30 % menos por fotograma.
 - **`cortos/comun/clip.html`:** cualquier plano de una maqueta con sus rótulos, sitios, anillos, cotas y tachones, todo desde `montaje.py` (antes, una plantilla por corto).
 

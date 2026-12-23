@@ -238,7 +238,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   su escena: «Años después» cogía «29 años» y se montaba encima de otro rótulo. De los `w()` escritos dentro de una plantilla no
   avisaba nadie: con una palabra repetida, la escena entera sale a destiempo (`tres_km.html`, corto 23). Y si cae **antes** de la escena, el tiempo es
   negativo y GSAP corre todas las animaciones ya puestas: no se ve ninguna (el «6» del corto 26). Desde el 22-dic, `ayuda.js` lo avisa y el
-  `check` lo enseña (`console_warning`). Al rehacer la voz con otra frase, las apariciones cambian de número: la ballena del corto 36 se veía dos
+  `check` lo enseña (`console_warning`), pero solo el primero de todo el vídeo: arreglado uno, se pasa otra vez (en el 45 había tres). Al rehacer la voz con otra frase, las apariciones cambian de número: la ballena del corto 36 se veía dos
   segundos antes de «boca», y lo cazó el `check` con las planchas provisionales, antes de renderizar. Las etiquetas en versalitas
   ocupan unos 46 px por letra: junto a un dibujo, de 16 letras como mucho.
 - HyperFrames toma cada HTML con `data-composition-id` de la raíz de un proyecto por otra composición
