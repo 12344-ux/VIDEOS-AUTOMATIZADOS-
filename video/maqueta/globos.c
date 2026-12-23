@@ -136,7 +136,7 @@ static void sienta(const Cuadro *q) {
     c->ci = dobla(hi, c->mi, 0.29f * E, 0.27f * E, v3(-1, 0.2f, -0.6f)); c->cd = dobla(hd, c->md, 0.29f * E, 0.27f * E, v3(1, 0.3f, -0.6f)); c->ri = dobla(mas(c->pel, por(L, 0.09f * E)), c->ti, 0.44f * E, 0.44f * E, v3(0, 0.6f, 1)); c->rd = dobla(mas(c->pel, por(L, -0.09f * E)), c->td, 0.44f * E, 0.44f * E, v3(0, 0.6f, 1)); c->esc = E; ajusta(c);
 }
 static void flota(void) {   // cae de espaldas: la cadera, lo más bajo; los brazos y las piernas, sueltos hacia arriba (boca arriba: la izquierda, al este)
-    Cuerpo *c = &HOM; memset(c, 0, sizeof *c); c->ropa = 2; const float E = ESC, a = sinf(TT * 2.3f), b = sinf(TT * 3.1f + 1), d = sinf(TT * 1.9f + 2); V L = v3(1, 0, 0);
+    Cuerpo *c = &HOM; memset(c, 0, sizeof *c); c->ropa = 3; const float E = ESC, a = sinf(TT * 2.3f), b = sinf(TT * 3.1f + 1), d = sinf(TT * 1.9f + 2); V L = v3(1, 0, 0);
     c->pel = Z(0, 0, 0); c->pec = Z(0.01f * a, 0.45f, 0.07f); c->cab = Z(0.02f * a, 0.69f, 0.10f + 0.01f * b); c->arr = v3(0.05f * a, 1, 0.02f + 0.05f * b); c->lado = L;
     c->mi = Z(0.60f + 0.02f * a, 0.70f + 0.03f * b, 0.40f + 0.05f * d); c->md = Z(-0.62f + 0.02f * b, 0.58f + 0.03f * a, 0.45f - 0.05f * d); c->ti = Z(0.25f + 0.02f * b, -0.60f + 0.03f * a, 0.42f + 0.05f * a); c->td = Z(-0.21f + 0.02f * a, -0.52f + 0.03f * d, 0.55f + 0.05f * b);
     c->pi = mas(c->ti, Z(0.03f, -0.09f, 0.14f)); c->pd = mas(c->td, Z(-0.03f, -0.07f, 0.15f)); V hi = mas(c->pec, por(L, 0.175f * E)), hd = mas(c->pec, por(L, -0.175f * E));
@@ -144,12 +144,17 @@ static void flota(void) {   // cae de espaldas: la cadera, lo más bajo; los bra
 }
 static V AVI;   // hacia dónde está el avión
 static void bombardero(const Cuadro *q) {   // el avión que arde, a escala (21 m de largo, 31 de ala), con el fuego del ala a la cola y su estela
-    const V p = v3(q->avx, q->avy, q->avz); const float K = q->avion, a = q->avr * 0.0174533f; const V F = v3(sinf(a), cosf(a), 0), L = v3(-F.y, F.x, 0), n = v3(0.020f, 0.012f, 0.009f), l = v3(0.36f, 0.13f, 0.035f); AVI = uni(p); punto("avion", p);
+    const V p = v3(q->avx, q->avy, q->avz); const float K = q->avion, a = q->avr * 0.0174533f; const V F = v3(sinf(a), cosf(a), 0), L = v3(-F.y, F.x, 0), n = v3(0.020f, 0.012f, 0.009f), l = v3(0.115f, 0.046f, 0.017f); AVI = uni(p); punto("avion", p);
     #define PA(x, y, z) mas(p, mas(mas(por(F, (x) * K), por(L, (y) * K)), v3(0, 0, (z) * K)))
-    tramo(PA(-13, 0, 0.3f), PA(8, 0, 0), 2.2f * K, 2.0f, n, 1, 1); tramo(PA(1, -15.5f, 0.9f), PA(1.6f, 0, 0), 2.6f * K, 1.5f, n, 1, 0); tramo(PA(1.6f, 0, 0), PA(1, 15.5f, 0.9f), 2.6f * K, 1.5f, n, 0, 1); tramo(PA(-12, -4.6f, 0.8f), PA(-12, 4.6f, 0.8f), 1.4f * K, 1.2f, n, 1, 1);
-    for (int i = -1; i < 2; i += 2) { tramo(PA(-12, 4.6f * i, -0.6f), PA(-12, 4.6f * i, 2.6f), 1.5f * K, 1.4f, l, 1, 1); for (int j = 0; j < 2; j++) tramo(PA(1, (4.2f + 4.4f * j) * i, -0.2f), PA(4.4f, (4.2f + 4.4f * j) * i, -0.2f), 1.2f * K, 1.2f, n, 1, 1); }
+    const V na = v3(0.034f, 0.018f, 0.011f); tramo2(PA(-14, 0, 0.5f), PA(7.4f, 0, 0), 1.2f * K, 2.2f * K, 2.0f, n, 1, 1);
+    for (int i = -1; i < 2; i += 2) {   // cada ala, más estrecha hacia la punta; dos motores que asoman por delante, y las dos derivas de la cola
+        tramo2(PA(1.9f, 0, 0), PA(1.0f, 15.5f * i, 0.9f), 3.6f * K, 1.4f * K, 1.5f, na, 0, 1);
+        for (int j = 0; j < 2; j++) { const float y = (4.1f + 4.3f * j) * i; tramo(PA(1, y, -0.1f), PA(5.0f - 0.5f * j, y, -0.3f), 1.15f * K, 1.2f, n, 1, 1); tramo(PA(5.6f - 0.5f * j, y - 1.7f, -0.3f), PA(5.6f - 0.5f * j, y + 1.7f, -0.3f), 0.12f * K, 0.8f, v3(0.05f, 0.03f, 0.02f), 1, 1); }
+        tramo2(PA(-13, 0, 0.8f), PA(-13, 4.8f * i, 0.8f), 1.8f * K, 1.2f * K, 1.2f, na, 0, 1);
+        tramo(PA(-13.2f, 4.8f * i, -0.9f), PA(-13.2f, 4.8f * i, 2.5f), 1.5f * K, 1.4f, l, 1, 1);
+    }
     for (int i = 0; i < 46; i++) { float u = i / 45.0f, f = 0.72f + 0.5f * ruido3(TT * 9 + i, i * 1.7f, 3.1f), x = 2 - 13 * u - 62 * u * u, y = 1.6f * (ruido3(i * 0.7f + TT * 6, 2.2f, 5) - 0.5f) * (1 + 5 * u), z = 0.9f + 5.5f * u * u + 1.6f * (ruido3(i * 0.9f, TT * 5, 8) - 0.5f) * (1 + 3 * u); V c = mix3(v3(1.0f, 0.60f, 0.20f), v3(0.62f, 0.13f, 0.02f), paso(0, 0.75f, u)); halo(PA(x, y, z), por(c, f * (1 - 0.86f * u) * 0.52f), (0.62f + 2.6f * u) * K, 1.3f); }
-    halo(PA(-5, 0, 1), v3(0.060f, 0.020f, 0.0045f), 11 * K, 8);
+    halo(PA(-5, 0, 1), v3(0.032f, 0.0105f, 0.0024f), 11 * K, 8);
 }
 static void prepara(Cuadro *q) {
     if (!NUB) siembra(); TT = q->t; NO = q->noche; ESC = q->talla; float a = q->solaz * 0.0174533f, e = q->solel * 0.0174533f; SOL = v3(sinf(a) * cosf(e), cosf(a) * cosf(e), sinf(e)); ALBA = 1 - paso(3, 24, q->solel); GR = q->gris;
@@ -184,7 +189,7 @@ static V color(const Cuadro *q, V o, V d, float pix, float *prof) {
     } else if (m >= 0) {
         V p = mas(o, por(d, t)); const float e = 0.004f * ESC; int x_; V n = uni(v3(grupo(mas(p, v3(e, 0, 0)), q, &x_) - grupo(mas(p, v3(-e, 0, 0)), q, &x_), grupo(mas(p, v3(0, e, 0)), q, &x_) - grupo(mas(p, v3(0, -e, 0)), q, &x_), grupo(mas(p, v3(0, 0, e)), q, &x_) - grupo(mas(p, v3(0, 0, -e)), q, &x_)));
         static const float MT[NMAT + 4][4] = {{.72f, .71f, .69f, .25f}, {.45f, .28f, .20f, 0}, {.34f, .355f, .38f, .55f}, {.34f, .355f, .38f, .55f}, {.05f, .05f, .055f, .1f}, {.07f, .07f, .08f, .1f}, {.035f, .035f, .04f, 0}, {.035f, .045f, .075f, .05f}, {.80f, .155f, .014f, .05f}, {.30f, .31f, .33f, .7f}, {.02f, .02f, .024f, .3f}};
-        static const float MA[NMAT][4] = {{.060f, .042f, .030f, .35f}, {.030f, .029f, .028f, .25f}, {.110f, .078f, .052f, .35f}, {.085f, .100f, .128f, .10f}, {.045f, .038f, .032f, .3f}, {.165f, .135f, .095f, .1f}, {.150f, .130f, .092f, 0}};   // el aviador: casco y chaqueta de cuero, máscara negra, pantalón azul gris y arnés de lona
+        static const float MA[NMAT][4] = {{.066f, .034f, .020f, .20f}, {.030f, .029f, .028f, .25f}, {.125f, .056f, .030f, .24f}, {.088f, .044f, .027f, .20f}, {.036f, .026f, .021f, .25f}, {.060f, .031f, .019f, .2f}, {.215f, .165f, .105f, 0}};   // el aviador: casco, cazadora y pantalón de cuero marrón, como en las planchas; máscara negra; borrego y lona, claros
         const float *P = q->pose > 0.5f ? MA[m] : MT[m]; V a = v3(P[0], P[1], P[2]); float ao = 1; for (int i = 1; i <= 3; i++) { float s = 0.05f * i * ESC; ao -= (s - grupo(mas(p, por(n, s)), q, &x_)) / ESC * (i == 1 ? 5 : i == 2 ? 2.5f : 1.5f); } ao = lim(ao, 0.2f, 1);
         if (m == CHAQUETA || m == PANTALON) { float f = fbm(p.x * 7 / ESC, p.y * 7 / ESC, p.z * 16 / ESC, 3) - 0.5f; n = uni(mas(n, v3(0.55f * f, 0.4f * f, 0.65f * f))); a = por(a, 1 + 0.5f * f); }
         const float LU = q->pose > 0.5f ? 3.7f : 1; float nl = fmaxf(0, pe(n, SOL)), so = nl > 0 ? pasa_luz(mas(p, por(n, 0.03f)), SOL) : 0; if (so > 0) { float x = 0.05f * ESC; for (int i = 0; i < 16 && x < 1.4f * ESC; i++) { float y = grupo(mas(p, por(SOL, x)), q, &x_); if (y < 0.003f) { so = 0; break; } x += fmaxf(y, 0.03f); } }

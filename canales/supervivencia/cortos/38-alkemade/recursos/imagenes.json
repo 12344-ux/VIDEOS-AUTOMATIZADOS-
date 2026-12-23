@@ -43,6 +43,11 @@
    "prompt": "view straight up from the ground of a dense pine forest at night, tall dark pine trees covered with snow seen from below in a circle, in the middle between the treetops one round gap with broken branches through which many bright stars shine, a little snow dust falls, nobody in the image"
   },
   {
+   "nombre": "calcetines",
+   "semilla": 3821,
+   "prompt": "night in a snowy pine forest, first person view of a man who sits on deep snow and looks down at his own stretched out legs, brown leather flight trousers in the lower half of the frame, and at their far end, in the upper middle of the frame, exactly two feet in thick grey wool socks without shoes, the toes point up at the sky, behind the feet only deep blue snow and a few broken pine branches, blue starlight, only one person in the whole image"
+  },
+  {
    "nombre": "cigarro",
    "semilla": 3809,
    "prompt": "night in a snowy pine forest, one airman in a thick brown leather flight suit sits on deep snow seen from behind, he wears no boots, only thick grey wool socks, a thin line of cigarette smoke rises above his shoulder, broken pine branches lie on the snow around him, blue starlight, only one person in the whole image, no other people, no face visible, the man in the middle of the frame"
@@ -59,19 +64,11 @@
   },
   {
    "nombre": "argolla",
-   "semilla": 3812,
-   "prompt": "extreme close-up, among burnt black metal and ashes on snow lies one charred square canvas parachute pack, on its front one shiny D-shaped steel ring handle still sits in its pocket, cold morning light, nobody in the image, the steel ring large and sharp in the middle of the frame"
+   "semilla": 3822,
+   "prompt": "extreme close-up, one charred square dark canvas parachute pack lies on ashes and snow among burnt black metal, on the middle of its front hangs one single plain thick shiny steel ring, a perfect circle, held by one short canvas strap, cold morning light, nobody in the image, the steel ring large and sharp in the upper middle of the frame"
   }
  ],
  "cercas": [
-  {
-   "nombre": "cigarro_cerca",
-   "de": "cigarro",
-   "zoom": 1.6,
-   "ox": 0.5,
-   "oy": 0.55,
-   "nota": "los calcetines en la nieve"
-  },
   {
    "nombre": "gestapo_cerca",
    "de": "gestapo",

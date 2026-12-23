@@ -43,7 +43,7 @@ encima('alt', 'altimetro', 0, DURACION, tabla=TABLA, late=[['cinco', 1], ['altur
 escena('s01', 'gancho', 0, foto='gancho', conf=dict(modo='inicio', camara=[1.1, 0, 36], cifra='<small>A este hombre</small><br>se le quemó', tam=166, interlinea=0.98, y=112, linea='el paracaídas', tam_linea=146, late=['paracaídas', 1, 0.0]))
 escena('s02', 'foto', w('Iba', mas=-0.12), foto='bombarderos', conf=dict(camara=[1.18, 1.04, 0, 0], techo=True, textos=[
     dict(html='5.500 m', clase='grande', x=70, y=330, tam=280, en=['cinco', 1, -0.05], modo='grande')]))
-escena('s03', 'cae', w('Y saltó', mas=-0.12), clip='salta', apaga='', titulo=[['Saltó', 'saltó'], ['igual', 'igual']])
+escena('s03', 'cae', w('Y saltó', mas=-0.12), clip='salta', apaga='', pausa=[], titulo=[['Saltó', 'saltó'], ['igual', 'igual']])
 escena('s04', 'foto', w('Cayó vivo', mas=-0.12), foto='cigarro', conf=dict(camara=[1.0, 1.06, 0, 0], techo=True, textos=[dict(html='Cayó vivo', clase='sello', x=76, y=340, tam=190, en=['vivo', 1, -0.05], modo='sello')]))
 # 7–9,5 s. EL SECRETO TACHADO.
 escena('s05', 'ficha', w('Y una sola', mas=-0.12), fondo='restos', conf=dict(cab='LO QUE PROBÓ QUE NO MENTÍA', linea='En los restos del avión:', tapada='la argolla<br>sin jalar', tam=170, modo='oculta',
@@ -70,16 +70,16 @@ escena('s16', 'dilema', w('Puede', mas=-0.12), arriba='puerta', abajo='bombarder
 
 # 39–47 s. LA CAÍDA (8,5 s, sin música: el viento).
 CAE = w('Se tira', mas=-0.12)
-escena('s17', 'cae', CAE, clip='cae', apaga='desmaya', titulo=[])
+escena('s17', 'cae', CAE, clip='cae', apaga='desmaya', pausa=[[['noche', 2], ['hay', 1]]], titulo=[])
 
 # 47–62 s. EL HUECO, LAS RAMAS Y LA NIEVE.
 escena('s18', 'parpados', w('Tres horas', mas=-0.12), foto='hueco', conf=dict(camara=[1.16, 1.06, 0, 0], abre=[[['abre', 2, 0.0], 0.5], [['ojos', 1, 0.0], 0.0], [['ojos', 1, 0.2], 1.0]],
        textos=[dict(html='3 horas después', clase='diario', x=80, y=230, tam=72, en=['Tres', 1, 0.0])]))
-escena('s19', 'hueco', w('Ve estrellas', mas=-0.12), foto='hueco', centro=[540, 700], radio=230)
+escena('s19', 'hueco', w('Ve estrellas', mas=-0.12), foto='hueco', centro=[548, 846], radio=212)
 escena('s20', 'pinos', w('Las ramas', mas=-0.12))
 escena('s21', 'foto', w('No tiene', mas=-0.12), foto='hueco', conf=dict(camara=[1.1, 1.16, 0, 0], brillo=0.34, textos=[
     dict(html='0', clase='grande', x=70, y=214, tam=520, en=0.12, modo='grande'), dict(html='huesos rotos', clase='sello', x=76, y=690, tam=150, en=['hueso', 1, 0.0], modo='sello')]))
-escena('s22', 'foto', w('Perdió', mas=-0.12), foto='cigarro_cerca', conf=dict(camara=[1.1, 1.0, 0, 0]))
+escena('s22', 'foto', w('Perdió', mas=-0.12), foto='calcetines', conf=dict(camara=[1.12, 1.0, 0, 0]))
 escena('s23', 'foto', w('Y enciende', mas=-0.12), foto='cigarro', conf=dict(camara=[1.06, 1.18, 0, 0], brillo=0.72, filtros=[[['cigarrillo', 1, -0.05], 0.18, 'brightness(1.25) saturate(1.1) contrast(1)'], [['cigarrillo', 1, 0.3], 0.4, 'brightness(0.95) saturate(1) contrast(1)']]))
 
 # 62–77 s. NO LE CREEN, Y EL SECRETO.

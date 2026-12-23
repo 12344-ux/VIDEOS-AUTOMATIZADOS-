@@ -50,6 +50,39 @@ enum { CASCO, PIEL, CHAQUETA, PANTALON, BOTA, GUANTE, ARNES, NMAT };
 static inline float elip(V p, V c, V u, V v, V w, float a, float b, float d) {   // elipsoide de ejes u, v, w
     V q = men(p, c); float x = pe(q, u) / a, y = pe(q, v) / b, z = pe(q, w) / d, k = sqrtf(x * x + y * y + z * z); return (k - 1) * fminf(a, fminf(b, d)) * (k > 1 ? 1 : 0.8f);
 }
+static inline float arrugada(V p, V a, V b, float ra, float rb, float s) {   // un brazo o una pierna de cuero grueso, con sus arrugas (solo de cerca: cuestan)
+    float d = cap(p, a, b, ra, rb); if (d > 0.05f) return d; V e = uni(men(b, a)), q = men(p, a); float u = pe(q, e); q = men(q, por(e, u));
+    return d + 0.026f * (ruido3(u * 24 + 6 * q.x + s, q.y * 12, q.z * 12 + s) - 0.5f) + 0.010f * (ruido3(u * 58 + s, q.x * 24 + q.y * 14, q.z * 24) - 0.5f);
+}
+static inline float mano(V p, V m, V c, V E) {   // un guante: manopla, palma y pulgar
+    V a = uni(men(m, c)), u = uni(cruz(a, E)); float d = smin(cap(p, m, mas(m, por(a, 0.082f)), 0.043f, 0.037f), cap(p, mas(m, por(a, 0.015f)), mas(m, mas(por(a, 0.055f), por(u, 0.056f))), 0.024f, 0.017f), 0.015f);
+    return smin(d, cap(p, mas(m, por(a, -0.075f)), mas(m, por(a, 0.004f)), 0.068f, 0.046f), 0.015f);
+}
+static inline float bota(V p, V t, V q, V r) {   // la caña, por fuera del pantalón, y el pie con su talón
+    V d = uni(men(q, t)), n = uni(men(t, r)); float c = cap(p, mix3(t, r, 0.26f), t, 0.090f, 0.066f), f = cap(p, mas(t, mas(por(d, -0.040f), por(n, 0.035f))), mas(q, por(n, 0.012f)), 0.050f, 0.044f);
+    return smin(c, f, 0.045f);
+}
+static void aviador(V p, const Cuerpo *c, float *m) {   // ropa 3: el aviador de 1944, con cazadora y pantalón de cuero grueso, cuello de borrego, el arnés del paracaídas y casco con auriculares
+    const V L = c->lado, E = c->eje, F = c->fre; V q = men(p, c->pel); const float al = c->alto, h = pe(q, E) / al, x = pe(q, L), z = pe(q, F), hh = lim(h, -0.12f, 1.02f);
+    float an = 0.184f + 0.040f * paso(0.3f, 0.9f, hh) - 0.05f * paso(0.9f, 1.05f, hh), fo = 0.136f + 0.018f * paso(0.25f, 0.75f, hh) - 0.02f * paso(0.88f, 1.05f, hh);
+    float dl = (sqrtf(x * x / (an * an) + z * z / (fo * fo)) - 1) * fo, dv = (fabsf(h - 0.47f) - 0.55f) * al, t = fminf(fmaxf(dl, dv + 0.05f), 0) + hypotf(fmaxf(dl, 0), fmaxf(dv + 0.05f, 0)) - 0.012f;
+    if (t < 0.05f) t += 0.024f * (ruido3(x * 8, h * al * 23 + 4 * x, z * 8) - 0.5f) + 0.010f * (ruido3(x * 22, h * al * 52, z * 22) - 0.5f);
+    V hi = mas(c->pec, por(L, 0.180f)), hd = mas(c->pec, por(L, -0.180f)), ki = mas(c->pel, por(L, 0.095f)), kd = mas(c->pel, por(L, -0.095f));
+    t = smin(t, smin(arrugada(p, hi, c->ci, 0.088f, 0.070f, 1), arrugada(p, c->ci, mix3(c->ci, c->mi, 0.78f), 0.070f, 0.056f, 2), 0.03f), 0.04f);
+    t = smin(t, smin(arrugada(p, hd, c->cd, 0.088f, 0.070f, 3), arrugada(p, c->cd, mix3(c->cd, c->md, 0.78f), 0.070f, 0.056f, 4), 0.03f), 0.04f);
+    m[CHAQUETA] = fminf(t, fmaxf(dl - 0.022f, fabsf(h + 0.02f) * al - 0.030f));   // y la cintura elástica
+    float g = smin(arrugada(p, ki, c->ri, 0.112f, 0.084f, 5), arrugada(p, c->ri, mix3(c->ri, c->ti, 0.74f), 0.084f, 0.078f, 6), 0.03f), j = smin(arrugada(p, kd, c->rd, 0.112f, 0.084f, 7), arrugada(p, c->rd, mix3(c->rd, c->td, 0.74f), 0.084f, 0.078f, 8), 0.03f);
+    m[PANTALON] = smin(smin(g, j, 0.02f), elip(p, mas(c->pel, por(E, -0.03f)), L, E, F, 0.176f, 0.13f, 0.132f), 0.03f);
+    m[BOTA] = fminf(bota(p, c->ti, c->pi, c->ri), bota(p, c->td, c->pd, c->rd)); m[GUANTE] = fminf(mano(p, c->mi, c->ci, E), mano(p, c->md, c->cd, E));
+    float ar = fmaxf(fmaxf(dl - 0.020f, fminf(fabsf(fabsf(x) - 0.100f + 0.045f * hh) - 0.021f, fminf(fabsf(h - 0.60f), fabsf(h - 0.17f)) * al - 0.021f)), (fabsf(h - 0.50f) - 0.50f) * al);   // el arnés: dos tirantes, el pecho, la cintura y los muslos
+    ar = fminf(ar, fminf(fmaxf(cap(p, ki, c->ri, 0.122f, 0.094f), fabsf(pe(men(p, ki), uni(men(c->ri, ki))) - 0.185f) - 0.017f), fmaxf(cap(p, kd, c->rd, 0.122f, 0.094f), fabsf(pe(men(p, kd), uni(men(c->rd, kd))) - 0.185f) - 0.017f)));
+    float cu = cap(p, mas(c->pec, por(E, 0.055f)), mas(c->pec, por(E, 0.105f)), 0.098f, 0.090f); if (cu < 0.05f) cu += 0.022f * (ruido3(p.x * 48, p.y * 48, p.z * 48) - 0.5f); m[ARNES] = fminf(ar, cu);   // y el cuello, de borrego
+    V A = c->arr, U = uni(men(F, por(A, pe(F, A)))), W = cruz(A, U); q = men(p, c->cab); float su = pe(q, A), de = pe(q, U), la = pe(q, W);
+    float ca = fmaxf(elip(p, mas(c->cab, mas(por(A, 0.010f), por(U, -0.008f))), A, U, W, 0.138f, 0.124f, 0.110f), -fmaxf(fmaxf(0.040f - de, fabsf(su + 0.030f) - 0.072f), fabsf(la) - 0.066f)) - 0.004f * paso(0.010f, 0.003f, fabsf(la));   // con su costura en medio
+    for (int i = -1; i < 2; i += 2) ca = smin(ca, elip(p, mas(c->cab, mas(por(W, 0.108f * i), por(A, -0.016f))), A, U, W, 0.050f, 0.050f, 0.034f), 0.006f);
+    m[BOTA] = fminf(m[BOTA], fmaxf(ca - 0.005f, fabsf(su - 0.058f) - 0.012f)); m[CASCO] = ca;   // la goma de las gafas
+    m[PIEL] = fminf(m[PIEL], cap(p, mas(c->cab, mas(mas(por(A, 0.066f), por(U, 0.108f)), por(W, 0.036f))), mas(c->cab, mas(mas(por(A, 0.066f), por(U, 0.108f)), por(W, -0.036f))), 0.028f, 0.028f));   // la máscara y las gafas, en la frente
+}
 static float persona_(V p, const Cuerpo *c, int *mat) {
     float m[NMAT]; for (int i = 0; i < NMAT; i++) m[i] = 9;
     const V L = c->lado, E = c->eje, F = c->fre; const float HO = 0.175f, CA = 0.090f;
@@ -81,6 +114,7 @@ static float persona_(V p, const Cuerpo *c, int *mat) {
         V f = men(q, mas(por(A, 0.062f), por(U, 0.138f))); float ma = fmaxf(fabsf(pe(f, A)) - 0.026f, fmaxf(fabsf(pe(f, U)) - 0.022f, fabsf(pe(f, W)) - 0.034f));
         m[CASCO] = fminf(smin(ca, al, 0.012f), ma);
     }
+    if (c->ropa == 3) { float d = m[0]; for (int i = 1; i < NMAT; i++) d = fminf(d, m[i]); if (d > 0.12f) { if (mat) *mat = CHAQUETA; return d - 0.055f; } aviador(p, c, m); }
     int n = 0; for (int i = 1; i < NMAT; i++) if (m[i] < m[n]) n = i;
     if (mat) *mat = n; return m[n];
 }
@@ -154,11 +188,11 @@ static int pantalla(V p, float *x, float *y, float *z) {
     *x = (pe(v, D_) / *z / TH + 1) / 2 * ANCHO; *y = (1 - pe(v, U_) / *z / (TH * ALTO / ANCHO)) / 2 * ALTO; return 1;
 }
 // Un tramo de una línea quebrada: ini y fin dicen si remata en redondo (entre tramos, no). Lo que queda detrás de la cámara se recorta.
-static void tramo(V a, V b, float ancho, float minimo, V c, int ini, int fin) {
+static void tramo2(V a, V b, float ancho, float anchob, float minimo, V c, int ini, int fin) {   // más ancho en una punta que en la otra (un ala)
     float za = pe(men(a, CAM), F_), zb = pe(men(b, CAM), F_); const float ZN = 0.25f; if (za < ZN && zb < ZN) return;
     if (za < ZN) a = mix3(a, b, (ZN - za) / (zb - za)); else if (zb < ZN) b = mix3(b, a, (ZN - zb) / (za - zb));
     float ax, ay, az, bx, by, bz; if (!pantalla(a, &ax, &ay, &az) || !pantalla(b, &bx, &by, &bz)) return;
-    float m = minimo * ANCHO / 1080.0f, ra = fmaxf(ancho / az / TH / 2 * ANCHO, m) / 2, rb = fmaxf(ancho / bz / TH / 2 * ANCHO, m) / 2, R = fmaxf(ra, rb) + 1.5f, dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy + 1e-6f;
+    float m = minimo * ANCHO / 1080.0f, ra = fmaxf(ancho / az / TH / 2 * ANCHO, m) / 2, rb = fmaxf(anchob / bz / TH / 2 * ANCHO, m) / 2, R = fmaxf(ra, rb) + 1.5f, dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy + 1e-6f;
     int i0 = (int)lim(fminf(ax, bx) - R, 0, ANCHO), i1 = (int)lim(fmaxf(ax, bx) + R, -1, ANCHO - 1), j0 = (int)lim(fminf(ay, by) - R, 0, ALTO), j1 = (int)lim(fmaxf(ay, by) + R, -1, ALTO - 1);
     for (int j = j0; j <= j1; j++) for (int i = i0; i <= i1; i++) {
         float px = i + 0.5f - ax, py = j + 0.5f - ay, h = (px * dx + py * dy) / l2; if ((!ini && h < 0) || (!fin && h >= 1)) continue; h = lim(h, 0, 1);
@@ -166,6 +200,7 @@ static void tramo(V a, V b, float ancho, float minimo, V c, int ini, int fin) {
         toca(i, j, lim(r + 0.5f - e, 0, 1), 1 / ((1 - h) / az + h / bz), por(c, 1.12f - 0.50f * s * s));
     }
 }
+static void tramo(V a, V b, float ancho, float minimo, V c, int ini, int fin) { tramo2(a, b, ancho, ancho, minimo, c, ini, fin); }
 static void linea(V a, V b, float ancho, float minimo, V c) { tramo(a, b, ancho, minimo, c, 1, 1); }
 static void bola(V p, float r) {   // una polea: disco de acero con su cubo
     float x, y, z; if (!pantalla(p, &x, &y, &z)) return; float R = fmaxf(r / z / TH / 2 * ANCHO, 2.2f * ANCHO / 1080.0f);
