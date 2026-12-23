@@ -41,6 +41,8 @@ sin cuerda» (Alex Honnold en El Capitán, 2017, 81 s) y «29 años en guerra» 
 Y desde el 23-dic, cuatro más para probar el arranque «A este hombre…», que según las estadísticas del usuario se recibe mejor (cortos 32 a 35, ver
 [CANAL.md](canales/supervivencia/CANAL.md)): «Lo criaron los lobos» (Marcos Rodríguez Pantoja, Sierra Morena, 1953, 90 s), «Lo operaron en la Antártida» (Leonid Rógozov, el médico que se
 quitó su propio apéndice, 1961, 88 s), «Lo salvó un calabozo» (Ludger Sylbaris y el volcán de la Martinica, 1902, 84 s) y «Mil globos» (el padre Adelir de Carli, Brasil, 2008, 85 s).
+Y otros cuatro con el mismo arranque (36 a 39): «Se lo tragó una ballena» (Michael Packard, Cape Cod, 2021, 83 s), «El Fusilado» (Wenceslao Moguel, Yucatán, 1915, 82 s), «Saltó sin
+paracaídas» (Nicholas Alkemade, 1944, 88 s: dura lo mismo que su caída) y «No lo mató el Niágara» (Bobby Leach, 1911, 87 s).
 
 **Un tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`): casos reales que nadie ha explicado, como
 expedientes numerados, con su marca (negro, blanco frío y el verde de una pantalla de radar), la voz M5 y el visor en cada
@@ -177,6 +179,7 @@ Xeon con AMX y en la 2 un Cascade Lake a 2,8 GHz sin AMX.
 instalar.sh                 instala y comprueba las herramientas (fuera del repo)
 imagen/generar.py           prompt → PNG; arranca y reutiliza imagen/servidor.py
 imagen/servidor.py          servidor local que mantiene FastSD cargado y guarda PNG sin pérdida
+imagen/en-pausa.sh          ejecuta un comando con ese servidor en pausa y lo reanuda al acabar (a la vez, los dos se estorban)
 imagen/profundidad.py       mapa de profundidad (Depth Anything V2 Small)
 imagen/capas25d.py          sujeto y fondo rellenado para el 2.5D por capas
 imagen/recortar.py          quita el fondo de un objeto (BiRefNet lite)
@@ -202,7 +205,7 @@ video/renderizar_canvas.mjs escena HTML animada → MP4
 video/plantilla_titulo.html plantilla de título animado
 video/relieve/              vuelos en 3D sobre el relieve real de cualquier sitio (Copernicus DEM), dibujados en la CPU
 video/maqueta/              maquetas en 3D a escala, dibujadas en la CPU: una cueva por dentro (cueva.c), las Torres Gemelas (torres.c), lugares reales con su relieve y, si hace falta,
-                            su volcán en erupción (paisaje.c) y mil globos sobre un mar de nubes (globos.c)
+                            su volcán en erupción (paisaje.c) y un hombre en el cielo, con mil globos o cayendo de un avión en llamas (globos.c)
 estilos/                    las tres pruebas de estilo en HyperFrames y su preparar.sh
 videos/anticitera/          el primer vídeo: guion, prompts, preparar-apertura.sh y la apertura en HyperFrames
 canales/businessformen/     el primer canal: marca, kit de montaje (montar.py, también para los demás canales), vídeos y cortos

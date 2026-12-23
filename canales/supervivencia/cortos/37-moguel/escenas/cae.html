@@ -1,0 +1,24 @@
+<template>
+  <!-- Las balas lo tumban: lo que ve él, que cae de espaldas; el pelotón se va hacia abajo, queda el cielo y se apaga. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .cielo { background: linear-gradient(180deg, #0d0a0b 0%, #2a1210 34%, #7c2a14 72%, #c2551f 100%); }
+    #{{ID}} .foto { transform-origin: 50% 60%; }
+    #{{ID}} .negro { background: #060504; opacity: 0; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="capa cielo"></div><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="capa negro"></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const t = 0.0, d = w("tumban", 1) + 0.24;
+      tl.fromTo($(".foto"), { y: 0, rotation: 0, scale: 1.16, filter: "blur(0px) brightness(1.1)" }, { y: 1980, rotation: -17, scale: 1.5, filter: "blur(9px) brightness(0.8)", duration: d, ease: "power2.in" }, t);
+      tl.fromTo($(".cielo"), { y: -500, scale: 1.5 }, { y: 120, duration: d, ease: "power2.in" }, t);
+      tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ y: 30, x: -12, duration: 0.05 }, { y: -18, x: 9, duration: 0.06 }, { y: 6, x: 0, duration: 0.07 }, { x: 0, y: 0, duration: 0.09 }] }, d - 0.02);
+      tl.fromTo($(".negro"), { opacity: 0 }, { opacity: 0.82, duration: Math.max(0.1, DUR - d), ease: "power2.out" }, d);
+      fin();
+    })();
+  </script>
+</template>

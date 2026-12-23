@@ -1,0 +1,27 @@
+<template>
+  <!-- El libro (Mérida, 1967): el título, escrito sobre la tapa en blanco de la plancha, con la voz. caja [x, y, ancho, giro]: dónde está la tapa. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .plano { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 45%; }
+    #{{ID}} .tapa { position: absolute; text-align: center; color: #e2bd78; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.7); }
+    #{{ID}} .tapa div { white-space: nowrap; visibility: hidden; }
+    #{{ID}} .b { font: 800 108px/0.98 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    #{{ID}} .c { font: 400 38px/1.2 "Special Elite", monospace; margin-top: 34px; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.6) 0%, rgba(11, 10, 9, 0) 22%); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+      <div class="tapa"><div class="b t1">El milagro</div><div class="b t2">del santo</div><div class="b t3">de Halachó</div><div class="c">Wenceslao Moguel · 1967</div></div></div><div class="capa velo"></div><div class="capa techo"></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const [x, y, an, g] = {{p:caja}}, c = $(".tapa"); c.style.cssText = `left:${x}px;top:${y}px;width:${an}px;transform:rotate(${g}deg)`;
+      [[".t1", w("milagro", 1) - 0.12], [".t2", w("santo", 2) - 0.24], [".t3", f("santo", 2) - 0.05]].forEach(([s, t]) => tl.fromTo($(s), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: "power3.out" }, t));
+      aparece($(".c"), w("escribió", 1), 0.4);
+      tl.fromTo($(".plano"), { scale: 1.0 }, { scale: 1.12, duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>

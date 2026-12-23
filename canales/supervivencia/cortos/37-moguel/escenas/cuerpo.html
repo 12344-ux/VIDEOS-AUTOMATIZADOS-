@@ -1,0 +1,63 @@
+<template>
+  <!-- Dónde le dieron (costado derecho, brazo derecho, muslo izquierdo y mandíbula, según El Zócalo) y lo que no tocaron. Un esquema, sin cara.
+       Modos: vital (caen las balas y los órganos siguen encendidos) y cara (la cámara va a la marca de la mandíbula). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .fondo { background: radial-gradient(ellipse 800px 1000px at 50% 42%, #1f2a31 0%, #0c1013 80%); }
+    #{{ID}} .piel { fill: #3b4850; stroke: #90a5b0; stroke-width: 6; stroke-linejoin: round; }
+    #{{ID}} .miembro { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .organo { fill: #d9cdb8; }
+    #{{ID}} .corazon { fill: #ff5e1a; }
+    #{{ID}} .paja { fill: #c8ab6c; stroke: #0c1013; stroke-width: 5; }
+    #{{ID}} .bala { fill: none; stroke: #ff5e1a; stroke-width: 9; stroke-linecap: round; }
+    #{{ID}} .hoyo { fill: #0b0a09; stroke: #ff5e1a; stroke-width: 9; }
+    #{{ID}} .cicatriz { fill: none; stroke: #ff5e1a; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .rotulo { position: absolute; font: 800 58px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.9); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; visibility: hidden; }
+    #{{ID}} .sello { position: absolute; left: 76px; top: 214px; font: 800 124px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; white-space: nowrap; visibility: hidden; transform-origin: 0 50%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="capa fondo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><g class="mundo">
+        <path class="miembro" stroke="#90a5b0" stroke-width="72" d="M486 900L472 1180L466 1470M594 900L608 1180L614 1470" /><path class="miembro" stroke="#3b4850" stroke-width="60" d="M486 900L472 1180L466 1470M594 900L608 1180L614 1470" />
+        <path class="miembro" stroke="#90a5b0" stroke-width="56" d="M442 580L390 740L372 890M638 580L690 740L708 890" /><path class="miembro" stroke="#3b4850" stroke-width="44" d="M442 580L390 740L372 890M638 580L690 740L708 890" />
+        <path class="piel" d="M424 566C466 536 506 534 512 512V480H568V512C574 534 614 536 656 566L634 750C628 806 632 850 642 916H438C448 850 452 806 446 750Z" />
+        <ellipse class="piel" cx="540" cy="432" rx="56" ry="72" />
+        <path class="paja" d="M392 402C430 384 470 380 486 380C488 330 506 314 540 314C574 314 592 330 594 380C610 380 650 384 688 402C640 420 440 420 392 402Z" />
+        <g class="organos"><path class="organo" d="M520 580C486 588 464 640 464 700C464 720 480 726 500 716C518 708 524 690 524 660Z" /><path class="organo" d="M560 580C594 588 616 640 616 700C616 720 600 726 588 716C566 700 556 690 556 660Z" /><path class="organo" d="M470 742C500 728 560 732 590 748C584 776 540 792 500 786C480 782 468 764 470 742Z" /><path class="organo" d="M500 806C540 796 584 800 596 826C604 862 580 886 540 886C500 886 480 860 486 832Z" /><path class="corazon" d="M566 706C548 690 536 676 540 660C544 646 560 646 566 658C572 646 590 646 594 660C598 676 584 692 566 706Z" /></g>
+        <g class="balas"></g><path class="cicatriz" d="M556 446L588 494M557 464L574 452M568 480L585 468" />
+      </g></svg>
+      <div class="sello">Ni un órgano vital</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const MODO = "{{p:modo}}", NS = "http://www.w3.org/2000/svg", mundo = $(".mundo");
+      const crea = (donde, tipo, at) => { const e = document.createElementNS(NS, tipo); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); $(donde).appendChild(e); return e; };
+      alBuscar((t) => { const p = (Math.max(0, t) * 1.3) % 1, k = 1 + 0.16 * Math.exp(-Math.pow((p - 0.12) / 0.07, 2)) + 0.09 * Math.exp(-Math.pow((p - 0.34) / 0.07, 2)); $(".corazon").setAttribute("transform", `translate(566 676) scale(${k}) translate(-566 -676)`); });
+      // [punto, desde dónde llega, rótulo, dónde]: su derecha es la izquierda de quien mira
+      const B = [[[390, 742], [-60, 700], "Brazo", [84, 600]], [[446, 790], [-60, 900], "Costado", [84, 872]], [[606, 1040], [1140, 960], "Muslo", [720, 1010]], [[566, 482], [1140, 380], "Mandíbula", [690, 452]]];
+      B.forEach(([p, q, txt, r], i) => {
+        const l = crea(".balas", "path", { class: "bala", d: `M${q}L${p}`, pathLength: 100, "stroke-dasharray": "22 200" }), h = crea(".balas", "circle", { class: "hoyo", cx: p[0], cy: p[1], r: 15 });
+        if (MODO === "vital") {
+          const t = w("dan", 1) + 0.02 + i * 0.27, e = document.createElement("div"); e.className = "rotulo"; e.textContent = txt; e.style.cssText = `left:${r[0]}px;top:${r[1]}px`; RAIZ.appendChild(e);
+          tl.fromTo(l, { autoAlpha: 1, strokeDashoffset: 24 }, { strokeDashoffset: -100, duration: 0.16, ease: "none" }, t); tl.fromTo(h, { autoAlpha: 0, attr: { r: 34 } }, { autoAlpha: 1, attr: { r: 15 }, duration: 0.18, ease: "power3.out" }, t + 0.13);
+          entra(e, t + 0.16, 0.22, 14);
+        } else { l.style.display = "none"; if (i === 3) h.style.display = "none"; }
+      });
+      if (MODO === "vital") {
+        $(".cicatriz").style.display = "none";
+        tl.fromTo(mundo, { scale: 1.1, svgOrigin: "540 780" }, { scale: 1.0, duration: 0.8, ease: "expo.out" }, 0);
+        const t = w("tocó", 1); tl.fromTo($$(".organo"), { fill: "#8f8676" }, { fill: "#fff3dd", duration: 0.25, stagger: 0.09 }, t);
+        tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, w("tocó", 1) - 0.02);
+      } else {
+        const t = w("cara", 2) - 0.14; $(".sello").textContent = "Para siempre"; $(".sello").style.top = "980px";
+        tl.fromTo(mundo, { scale: 1, x: 0, y: 0, svgOrigin: "545 470" }, { scale: 3.7, x: 0, y: 260, duration: 0.7, ease: "power3.inOut" }, t - 0.25);
+        tl.fromTo($(".cicatriz"), { attr: { "stroke-width": 0 } }, { attr: { "stroke-width": 7 }, duration: 0.15 }, w("marcada", 1));
+        tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, w("siempre", 1) - 0.1);
+      }
+      fin();
+    })();
+  </script>
+</template>

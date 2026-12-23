@@ -1,0 +1,25 @@
+<template>
+  <!-- Un plano de la caída en 3D (recursos/caida.json, video/maqueta/globos.c). clip: salta (el salto, visto desde el avión) o cae (de espaldas, entre las
+       estrellas). apaga: la palabra en que se cierran los ojos ("" si no); titulo: dos renglones, con el segundo en naranja ("" si no). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .maqueta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .negro { background: #050608; opacity: 0; }
+    #{{ID}} .suave { background: radial-gradient(ellipse 640px 165px at 50% 1212px, rgba(11, 10, 9, 0.43) 0%, rgba(11, 10, 9, 0.34) 38%, rgba(11, 10, 9, 0.11) 74%, rgba(11, 10, 9, 0) 100%); }
+    #{{ID}} .t { position: absolute; left: 76px; font: 800 214px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; visibility: hidden; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.7); transform-origin: 0 50%; }
+    #{{ID}} .t.sello { background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; line-height: 1; text-shadow: none; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><video id="{{ID}}-maqueta" class="maqueta clip" muted playsinline src="assets/video/{{p:clip}}.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video><div class="capa suave"></div><div class="capa negro"></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const APAGA = "{{p:apaga}}", TITULO = {{p:titulo}};
+      if (APAGA) tl.fromTo($(".negro"), { opacity: 0 }, { keyframes: [{ opacity: 0.55, duration: 0.16 }, { opacity: 0.12, duration: 0.2 }, { opacity: 1, duration: 0.5 }] }, w(APAGA, 1));   // un parpadeo, y se va
+      TITULO.forEach(([txt, palabra], i) => { const e = document.createElement("div"), t = w(palabra, 1); e.className = "t" + (i ? " sello" : ""); e.textContent = txt; e.style.top = 214 + 204 * i + "px"; RAIZ.appendChild(e); tl.fromTo(e, { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "power4.in" }, t - 0.1); });
+      fin();
+    })();
+  </script>
+</template>

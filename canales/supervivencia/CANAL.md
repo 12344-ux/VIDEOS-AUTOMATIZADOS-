@@ -106,11 +106,23 @@ el 6,1 %, y «el hombre que…», el 5,1 %.
 | 33 | «A este hombre lo operaron en la Antártida. El cirujano… era él mismo» (Leonid Rógozov, 1961) | lo que lo traicionó en plena operación | demanda, y la Antártida mide ×3,1; vuelve |
 | 34 | «A este hombre lo salvó un calabozo» (Ludger Sylbaris, Martinica, 1902) | por qué lo habían encerrado | hueco: en español, casi 0; vuelve |
 | 35 | «A este hombre se lo llevaron mil globos. Era un cura. Y no volvió» (Adelir de Carli, Brasil, 2008) | lo último que pidió | hueco, con la fórmula de los que se arriesgaron; no vuelve |
+| 36 | «A este hombre se lo tragó una ballena» (Michael Packard, Cape Cod, 2021) | por qué no se lo tragó del todo: la garganta, del tamaño de tu puño | hueco: ningún vídeo suyo en español, y las ballenas se comparten el doble que la media; vuelve |
+| 37 | «A este hombre lo fusilaron. Le dieron hasta el tiro de gracia» (Wenceslao Moguel, Yucatán, 1915) | debajo de qué lo escondieron esa noche | la Revolución mexicana mide ×2,3, y a él casi nadie lo ha contado en corto; vuelve |
+| 38 | «A este hombre se le quemó el paracaídas. Y saltó igual» (Nicholas Alkemade, 1944) | lo que probó que no mentía | la Segunda Guerra Mundial mide ×2,3; en español, cero vídeos suyos; vuelve |
+| 39 | «A este hombre no lo mató el Niágara» (Bobby Leach, 1911) | lo que lo mató, y que quizá tienes en tu cocina | por el gancho: el Niágara solo mide ×0,3; vuelve de la catarata y muere en tierra |
 
 **La plantilla:** «A este hombre» en pequeño y, debajo, el golpe en grande, que es lo que nadie espera (LO CRIARON / LOS LOBOS, LO SALVÓ / UN CALABOZO, MIL GLOBOS); en la
 primera imagen, lo que hace a «este» uno solo; una segunda frase que sube la apuesta («El cirujano… era él mismo», «Afuera murieron casi treinta mil personas»), el secreto tachado antes del
-segundo 10 y su nombre, después. Cierra una pregunta que mete al espectador en la historia («¿Tú lo habrías dejado subir?», «¿habrías sostenido el espejo?»). **Al publicarlos, comparar los cuatro con los 24–31** (retención a los 3 s y comentarios) antes de seguir por aquí.
-En reserva, medidas o contrastadas: William Rankin (el piloto que cayó por dentro de una tormenta) y Rodney Fox (el tiburón blanco). Descartado Roy Sullivan, el de los siete rayos: se suicidó.
+segundo 10 y su nombre, después. Cierra una pregunta que mete al espectador en la historia («¿Tú lo habrías dejado subir?», «¿habrías sostenido el espejo?»). **Al publicarlos, comparar los ocho con los 24–31** (retención a los 3 s y comentarios) antes de seguir por aquí.
+
+**La segunda tanda** (36 a 39, la pidió el usuario al ver la primera: «los vídeos quedaron muy bien, vamos con otros 4») añade una cosa a cada corto: algo que pasa **en tiempo real**. En el 36, un cronómetro corre los treinta segundos dentro
+de la ballena; en el 39, la caída por la catarata dura lo que dura, 3,2 s; y el 38 dura entero lo que la caída, con un altímetro que baja en el borde y se descubre al final («Lo mismo que este video»). El tema, medido
+en el dataset de TikTok (cuota de vídeos en español que pasa de 100.000 vistas, frente al 3,92 % de media): Segunda Guerra Mundial, 8,9 %; Revolución mexicana, 9,1 %; ballenas, 3,4 % (pero 4,8 compartidos por cada 1.000
+vistas, frente a 2,4); Niágara, 1,3 %.
+
+En reserva, medidas o contrastadas: William Rankin (el piloto que cayó por dentro de una tormenta), Rodney Fox (el tiburón blanco), John Colter (la carrera, desnudo, delante de los pies negros, 1809), Douglas Mawson (la
+Antártida, 1912), John «Babbacombe» Lee (el hombre al que no pudieron ahorcar, 1885) y Gonzalo Guerrero (el náufrago español que se hizo maya). Descartados: Roy Sullivan, el de los siete rayos, que se suicidó;
+Garry Hoy, por ser una persona privada, y Vladímir Komarov (Soyuz 1): lo que más llama la atención de su historia, que maldijera al caer, es un mito.
 
 ## Nombre (a elegir; comprobar que está libre en YouTube y Facebook)
 

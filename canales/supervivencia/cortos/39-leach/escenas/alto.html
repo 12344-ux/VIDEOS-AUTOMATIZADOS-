@@ -1,0 +1,51 @@
+<template>
+  <!-- El Niágara de perfil, a escala: 51 metros, lo que un edificio de 17 pisos (3 m por piso), y el barril de 2,4 m que va hacia el borde. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .cielo { background: linear-gradient(180deg, #131b21 0%, #22343f 55%, #17242c 100%); }
+    #{{ID}} .roca { fill: #2b2620; stroke: #6d6252; stroke-width: 4; }
+    #{{ID}} .rio { fill: #4f8a94; }
+    #{{ID}} .poza { fill: #24505a; }
+    #{{ID}} .hilo { stroke: #e9f3f2; stroke-linecap: round; fill: none; }
+    #{{ID}} .bruma { fill: #e4eeee; }
+    #{{ID}} .nubes { filter: blur(9px); }
+    #{{ID}} .piso { fill: #35404a; stroke: #8fa0ab; stroke-width: 3; }
+    #{{ID}} .ventana { fill: #ffd9a0; }
+    #{{ID}} .regla { fill: none; stroke: #ff5e1a; stroke-width: 8; stroke-linecap: square; }
+    #{{ID}} .barril { fill: #ff5e1a; stroke: #0b0a09; stroke-width: 3; }
+    #{{ID}} .t { position: absolute; font: 800 128px/0.92 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; visibility: hidden; transform-origin: 0 50%; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.8); }
+    #{{ID}} .t.sello { background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; text-shadow: none; }
+    #{{ID}} .t i { font-style: normal; text-transform: none; font-size: 0.62em; margin-left: 0.1em; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="capa cielo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><g class="mundo"><path class="poza" d="M330 1110H1300V2100H330Z" /><path class="roca" d="M-200 440H372Q396 446 398 478L404 700L388 860L402 1110L410 1210L380 2100H-200Z" /><path class="rio" d="M-200 418H380Q432 420 440 474L452 1110H404L398 480Q394 446 368 442H-200Z" />
+        <g class="hilos"></g><g class="edificio"></g><g class="nubes"></g><path class="regla" d="M560 418V1110M534 418H586M534 1110H586" /><rect class="barril" x="-17" y="-8" width="34" height="16" rx="3" /></g></svg>
+      <div class="t a num" style="left:596px;top:700px;font-size:158px">0<i>m</i></div><div class="t b" style="left:76px;top:212px">El primer hombre</div><div class="t sello c" style="left:762px;top:1010px;font-size:70px">17 pisos</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const NS = "http://www.w3.org/2000/svg", azar = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+      const crea = (donde, tipo, at) => { const e = document.createElementNS(NS, tipo); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); $(donde).appendChild(e); return e; };
+      const H = [], P = 692 / 17;
+      for (let i = 0; i < 26; i++) H.push([crea(".hilos", "path", { class: "hilo" }), azar(i, 1), azar(i, 2), 3 + 4 * azar(i, 3)]);
+      const N = []; for (let i = 0; i < 16; i++) N.push([crea(".nubes", "circle", { class: "bruma" }), azar(i, 4), azar(i, 5), azar(i, 6)]);
+      for (let k = 0; k < 17; k++) { const g = crea(".edificio", "g", {}), y = 1110 - P * (k + 1); let s = `<rect class="piso" x="846" y="${y}" width="150" height="${P}"/>`; for (let j = 0; j < 4; j++) s += `<rect class="ventana" opacity="${azar(k * 4 + j, 7) > 0.35 ? 0.9 : 0.14}" x="${860 + j * 33}" y="${y + 11}" width="20" height="19"/>`; g.innerHTML = s; tl.fromTo(g, { autoAlpha: 0, y: -30 }, { autoAlpha: 1, y: 0, duration: 0.09, ease: "power2.in" }, w("quiere", 1) - 0.1 + 0.035 * k); }
+      const tc = w("caer", 1), t1 = tc + 0.62, b = $(".barril");
+      alBuscar((t) => {
+        H.forEach(([e, a, c, g]) => { const p = (a + t * (0.55 + 0.4 * c)) % 1, y = 440 + 640 * p * p, l = 30 + 90 * p; e.setAttribute("d", `M${408 + 34 * c + 6 * p} ${y}v${Math.min(l, 1106 - y)}`); e.style.strokeWidth = g; e.style.opacity = 0.35 + 0.5 * c; });
+        N.forEach(([e, a, c, d]) => { const p = (a + Math.max(0, t) * 0.22) % 1; e.setAttribute("cx", 430 + 150 * (c - 0.45) * (0.4 + p)); e.setAttribute("cy", 1116 - 120 * p * d); e.setAttribute("r", 18 + 46 * p); e.style.opacity = 0.34 * (1 - p); });
+        const u = t - tc; let x, y, g; if (u < 0) { x = 372 + 210 * u; y = 414 + 3 * Math.sin(t * 7); g = 2 * Math.sin(t * 6); } else { const v = Math.min(1, u / 0.62); x = 372 + 210 * u * (v < 1 ? 1 : 0) + (v < 1 ? 0 : 130); x = Math.min(x, 476); y = 414 + 690 * v * v; g = 60 * v; }
+        b.setAttribute("transform", `translate(${x} ${y}) rotate(${g})`);
+      });
+      const n = $(".a"); aparece(n, 0.15, 0.1); alBuscar((t) => { n.firstChild.data = String(Math.round(51 * paso(t, 0.15, 0.75, "power2.out"))); });
+      tl.fromTo($(".regla"), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.75, ease: "power2.out" }, 0.15);
+      entra($(".c"), w("ser", 1) + 0.1, 0.25, 14); tl.fromTo($(".b"), { autoAlpha: 0, scale: 1.2 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "expo.out" }, w("primer", 1) - 0.06);
+      tl.fromTo($(".mundo"), { scale: 1.05, svgOrigin: "540 760" }, { scale: 1, duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>

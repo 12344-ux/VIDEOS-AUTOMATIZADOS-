@@ -1,0 +1,51 @@
+<template>
+  <!-- Lo que lo frenó: las ramas de los pinos y 45 centímetros de nieve (un corte; el suelo, a escala: 1,7 m de hombre). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .noche { background: linear-gradient(180deg, #0c1520 0%, #1b2c3b 70%, #101a23 100%); }
+    #{{ID}} .tronco { fill: #2b2018; }
+    #{{ID}} .rama { fill: #1f3a33; stroke: #3f6a5c; stroke-width: 3; stroke-linejoin: round; }
+    #{{ID}} .nevada { fill: #dfe9ee; }
+    #{{ID}} .nieve { fill: #e3ecf1; }
+    #{{ID}} .tierra { fill: #2a211a; }
+    #{{ID}} .el { fill: #ff5e1a; }
+    #{{ID}} .estela { fill: none; stroke: #ff5e1a; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 2 24; }
+    #{{ID}} .regla { fill: none; stroke: #ff5e1a; stroke-width: 9; stroke-linecap: square; }
+    #{{ID}} .palo { stroke: #6b4a2f; stroke-width: 9; stroke-linecap: round; }
+    #{{ID}} .copo { fill: #f4f8fa; }
+    #{{ID}} .t { position: absolute; left: 76px; top: 214px; font: 800 250px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; visibility: hidden; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.8); }
+    #{{ID}} .t i { font-style: normal; text-transform: none; font-size: 0.6em; margin-left: 0.08em; }
+    #{{ID}} .sello { position: absolute; left: 76px; top: 446px; font: 800 150px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; white-space: nowrap; visibility: hidden; transform-origin: 0 50%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="capa noche"></div><svg class="mapa" viewBox="0 0 1080 1920"><g class="mundo"><g class="arboles"></g><g class="palos"></g><path class="estela" d="" />
+      <rect class="tierra" x="-400" y="3180" width="1900" height="900" /><path class="nieve" d="M-400 3060Q-100 3040 200 3056T700 3050T1500 3058V3182H-400Z" /><path class="tierra hoyo" d="" /><g class="el"></g><path class="regla" d="M838 3054V3180M812 3054H864M812 3180H864" /><g class="copos"></g></g></svg>
+      <div class="t num">45<i>cm</i></div><div class="sello">de nieve</div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const NS = "http://www.w3.org/2000/svg", azar = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+      const crea = (donde, tipo, at) => { const e = document.createElementNS(NS, tipo); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); $(donde).appendChild(e); return e; };
+      // Tres pinos: cada uno, pisos de ramas; por el del centro cae él
+      [[150, 520, 1.0], [930, 420, 1.05], [540, 300, 1.12]].forEach(([x, y0, k], n) => { crea(".arboles", "rect", { class: "tronco", x: x - 26 * k, y: y0 + 100, width: 52 * k, height: 3180 - y0 - 100 }); for (let i = 0; i < 9; i++) { const y = y0 + i * 270, a = (120 + 34 * i) * k; crea(".arboles", "path", { class: "rama", d: `M${x} ${y}L${x + a * 0.5} ${y + 170}L${x + a} ${y + 330}Q${x + a * 0.5} ${y + 290} ${x} ${y + 320}Q${x - a * 0.5} ${y + 290} ${x - a} ${y + 330}L${x - a * 0.5} ${y + 170}Z`, opacity: n === 2 ? 1 : 0.62 }); crea(".arboles", "path", { class: "nevada", d: `M${x} ${y}L${x + a * 0.32} ${y + 108}Q${x + a * 0.1} ${y + 96} ${x} ${y + 118}Q${x - a * 0.1} ${y + 96} ${x - a * 0.32} ${y + 108}Z`, opacity: n === 2 ? 0.95 : 0.5 }); } });
+      const A = w("ramas", 1) - 0.12, Z = f("frenaron", 1) + 0.12, B = [640, 1010, 1420, 1850, 2300], T = B.map((_, i) => A + (Z - A) * (0.08 + 0.17 * i)), cen = w("medio", 1);
+      const Y = (t) => { if (t <= T[0]) return B[0] - 2600 * Math.max(0, T[0] - t); for (let i = 1; i < B.length; i++) if (t <= T[i]) return B[i - 1] + (B[i] - B[i - 1]) * (t - T[i - 1]) / (T[i] - T[i - 1]); return Math.min(3076, B[4] + (3076 - B[4]) * paso(t, T[4], Z - T[4], "power1.in")); };
+      const X = (t) => 540 + 46 * Math.sin(Math.max(0, t - T[0]) * 9) * (t < Z ? 1 : 0), el = $(".el"); el.innerHTML = '<circle cx="0" cy="-74" r="26"/><path d="M-26 -44H26L64 -88L82 -72L34 -6L30 46L60 118L34 128L0 64L-34 128L-60 118L-30 46L-34 -6L-82 -72L-64 -88Z"/>';
+      const PA = []; B.forEach((y, i) => { for (let j = 0; j < 7; j++) PA.push([crea(".palos", "path", { class: "palo" }), T[i], y, azar(i * 7 + j, 1), azar(i * 7 + j, 2), azar(i * 7 + j, 3)]); });
+      const CO = Array.from({ length: 34 }, (_, i) => [crea(".copos", "circle", { class: "copo" }), azar(i, 5), azar(i, 6), azar(i, 7)]);
+      alBuscar((t) => {
+        const y = Y(t), x = X(t), u = paso(t, Z - 0.1, 0.55, "power2.inOut"), k = 1 + 0.34 * paso(t, cen - 0.35, 0.7, "power3.inOut"), cy = Math.min(3060 - 60, Math.max(700, y + 60)) * (1 - u) + (3070 - 210 / k) * u; $(".mundo").setAttribute("transform", `translate(${540 - 540 * k} ${760 - cy * k}) scale(${k})`);
+        const s = t >= Z ? 1 : 0; el.setAttribute("transform", s ? `translate(${x} 3112) rotate(90) scale(1.3 1.9)` : `translate(${x} ${y}) rotate(${130 + 200 * Math.sin(Math.max(0, t - T[0]) * 4)}) scale(1.5)`);
+        let d = ""; for (let i = 0; i < 40; i++) { const q = t - i * 0.02; if (q < T[0] - 0.3) break; d += `${i ? "L" : "M"}${X(q).toFixed(0)} ${Y(q).toFixed(0)}`; } $(".estela").setAttribute("d", s ? "" : d);
+        PA.forEach(([e, t0, yy, a, b, c]) => { const m = t - t0; if (m < 0 || m > 1.1) { e.setAttribute("d", ""); return; } const px = 540 + (a - 0.5) * 900 * m, py = yy + 260 * (b - 0.6) * m * 2 + 1500 * m * m, h = c * 6 + m * 9 * (a - 0.5), l = 18 + 50 * b; e.setAttribute("d", `M${px - l * Math.cos(h)} ${py - l * Math.sin(h)}L${px + l * Math.cos(h)} ${py + l * Math.sin(h)}`); });
+        CO.forEach(([e, a, b, c]) => { const m = t - Z; if (m < 0 || m > 1.4) { e.setAttribute("r", 0); return; } e.setAttribute("cx", 540 + (a - 0.5) * 900 * Math.min(1, m * 1.4)); e.setAttribute("cy", 3050 - 520 * b * m + 420 * m * m); e.setAttribute("r", (8 + 20 * c) * (1 - m / 1.4)); });
+        $(".regla").style.opacity = t >= cen - 0.05 ? 1 : 0;
+      });
+      T.concat([Z]).forEach((t, i) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: i % 2 ? 9 : -9, y: i === 5 ? 16 : 5, duration: 0.04 }, { x: i % 2 ? -6 : 6, y: -3, duration: 0.04 }, { x: 0, y: 0, duration: 0.06 }], immediateRender: false }, t));
+      tl.fromTo($(".t"), { autoAlpha: 0, scale: 1.2, transformOrigin: "0 60%" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "expo.out" }, cen - 0.05); tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, w("nieve", 1) - 0.1);
+      fin();
+    })();
+  </script>
+</template>

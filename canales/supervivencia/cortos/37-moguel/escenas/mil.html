@@ -1,0 +1,29 @@
+<template>
+  <!-- Siete mil soldados, uno por punto: la pantalla se llena de arriba abajo hasta donde están ellos (los naranjas, muy pocos, son un esquema). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .n { position: absolute; left: 76px; top: 520px; font: 800 380px/0.9 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; text-shadow: 0 6px 60px rgba(0, 0, 0, 0.95), 0 0 24px rgba(0, 0, 0, 0.9); white-space: nowrap; }
+    #{{ID}} .sello { position: absolute; left: 76px; top: 866px; font: 800 170px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; white-space: nowrap; transform-origin: 0 50%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><canvas width="1080" height="1920"></canvas><div class="n">7.000</div><div class="sello">soldados</div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const c = $("canvas").getContext("2d"), azar = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+      const N = 7000, COL = 70, t1 = w("mil", 2, true);
+      alBuscar((t) => {
+        c.clearRect(0, 0, 1080, 1920); const u = paso(t, 0.0, t1, "power1.in"), n = Math.round(N * u); c.fillStyle = "#c9bfa9";
+        for (let i = 0; i < n; i++) { const f = Math.floor(i / COL), x = 20 + (i % COL) * 15 + 5 * azar(i, 1) + (f % 2 ? 7 : 0), y = 14 + f * 15.4 + 5 * azar(i, 2) + 26 * paso(t, 0, DUR, "none"); c.globalAlpha = 0.42 + 0.5 * azar(i, 3); c.beginPath(); c.arc(x, y, 4.2, 0, 6.3); c.fill(); }
+        c.globalAlpha = 1;
+        c.fillStyle = "#ff5e1a"; for (let i = 0; i < 60; i++) { c.beginPath(); c.arc(190 + (i % 20) * 36 + 8 * azar(i, 4), 1746 + Math.floor(i / 20) * 34 + 6 * azar(i, 5), 7, 0, 6.3); c.fill(); }
+      });
+      const n = $(".n"); tl.fromTo(n, { scale: 1.12, autoAlpha: 0, transformOrigin: "0 60%" }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: "expo.out" }, w("siete", 1) - 0.04);
+      tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, w("mil", 2) - 0.08);
+      fin();
+    })();
+  </script>
+</template>

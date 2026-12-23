@@ -1,0 +1,24 @@
+<template>
+  <!-- El papel que certificó su historia (recreado): lo firmaron oficiales británicos presos con él, con lo que los alemanes habían comprobado. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .foto { filter: brightness(0.3) blur(4px); }
+    #{{ID}} .papel { position: absolute; left: 60px; top: 230px; width: 900px; height: 800px; padding: 64px 62px; box-sizing: border-box; background: #ebe4d6; color: #26211b; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6); transform: rotate(-1.6deg); font: 400 44px/1.5 "Special Elite", monospace; }
+    #{{ID}} .papel::after { content: ""; position: absolute; inset: 0; background: url("assets/img/grano.png"); opacity: 0.18; mix-blend-mode: multiply; }
+    #{{ID}} .papel b { font-weight: 400; background: linear-gradient(180deg, transparent 12%, rgba(255, 94, 26, 0.34) 12% 88%, transparent 88%); }
+    #{{ID}} .papel i { position: absolute; right: 60px; bottom: 34px; font-style: normal; font-size: 32px; color: #6d6353; }
+    #{{ID}} .sello { position: absolute; left: 116px; top: 660px; font: 800 206px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #c2410c; border: 14px solid #c2410c; border-radius: 14px; padding: 0.02em 0.14em 0; white-space: nowrap; visibility: hidden; mix-blend-mode: multiply; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="papel">Investigado y comprobado<br>por las autoridades alemanas:<br>el sargento Alkemade cayó de<br><b>18.000 pies sin paracaídas</b><br>y tocó tierra sin heridas.<i>documento recreado</i></div><div class="sello">Verdad</div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const t = w("verdad", 1); tl.fromTo($(".papel"), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 0);
+      tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.5, rotation: -8 }, { autoAlpha: 0.94, scale: 1, rotation: -8, duration: 0.18, ease: "power4.in" }, t - 0.06); tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -9, y: 7, duration: 0.05 }, { x: 6, y: -4, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }], immediateRender: false }, t + 0.12);
+      fin();
+    })();
+  </script>
+</template>

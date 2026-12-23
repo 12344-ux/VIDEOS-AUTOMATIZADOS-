@@ -1,0 +1,76 @@
+<template>
+  <!-- El barril por dentro, a escala: 2,4 m de acero y un hombre de 1,7 m (el cuerpo, un esquema sin cara). Modos: amarra (las correas y el barril que se
+       cierra), golpe (choca contra la roca: la frente) y roto (se abre: las rodillas y la mandíbula). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .fondo { background: radial-gradient(ellipse 800px 1000px at 50% 38%, #24313a 0%, #0c1013 80%); }
+    #{{ID}} .acero { fill: #7d8f9a; stroke: #0c1013; stroke-width: 5; }
+    #{{ID}} .dentro { fill: #131a1f; }
+    #{{ID}} .madera { fill: #8d5f35; stroke: #0c1013; stroke-width: 5; }
+    #{{ID}} .remache { fill: #c4d0d7; }
+    #{{ID}} .piel { fill: #46555e; stroke: #a5b9c3; stroke-width: 7; stroke-linejoin: round; }
+    #{{ID}} .miembro { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .correa { fill: none; stroke: #ff5e1a; stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 100; }
+    #{{ID}} .correa.fina { stroke-width: 11; }
+    #{{ID}} .regla { fill: none; stroke: #f2ede4; stroke-width: 6; }
+    #{{ID}} .marca { fill: none; stroke: #ff5e1a; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .halo { fill: none; stroke: #ff5e1a; stroke-width: 8; }
+    #{{ID}} .rotulo { position: absolute; font: 800 74px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .rotulo.sello { background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.16em 0; }
+    #{{ID}} .rotulo.caja { background: rgba(11, 10, 9, 0.9); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; font-size: 62px; letter-spacing: 0.03em; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="capa fondo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><g class="mundo">
+        <g class="mitad izq"><path class="acero" d="M540 236H366Q340 236 340 262V1110Q340 1136 366 1136H540V1114H362V258H540Z" /><path class="dentro" d="M541 258H362V1114H541Z" /></g>
+        <g class="mitad der"><path class="acero" d="M540 236H714Q740 236 740 262V1110Q740 1136 714 1136H540V1114H718V258H540Z" /><path class="dentro" d="M539 258H718V1114H539Z" /></g>
+        <g class="hombre" transform="translate(230.04 241.22) scale(0.574)">
+          <path class="miembro" stroke="#a5b9c3" stroke-width="74" d="M486 900L472 1180L466 1470M594 900L608 1180L614 1470" /><path class="miembro" stroke="#46555e" stroke-width="60" d="M486 900L472 1180L466 1470M594 900L608 1180L614 1470" />
+          <path class="miembro" stroke="#a5b9c3" stroke-width="58" d="M442 580L390 740L372 890M638 580L690 740L708 890" /><path class="miembro" stroke="#46555e" stroke-width="44" d="M442 580L390 740L372 890M638 580L690 740L708 890" />
+          <path class="piel" d="M424 566C466 536 506 534 512 512V480H568V512C574 534 614 536 656 566L634 750C628 806 632 850 642 916H438C448 850 452 806 446 750Z" /><ellipse class="piel" cx="540" cy="432" rx="56" ry="72" />
+        </g>
+        <g class="correas"><path class="correa fina" pathLength="100" d="M362 600L486 640" /><path class="correa fina" pathLength="100" d="M718 600L594 640" /><path class="correa fina" pathLength="100" d="M362 820L486 760" /><path class="correa fina" pathLength="100" d="M718 820L594 760" />
+          <path class="correa" pathLength="100" d="M492 566L590 758" /><path class="correa" pathLength="100" d="M588 566L490 758" /><path class="correa" pathLength="100" d="M484 662H596" /><path class="correa" pathLength="100" d="M484 760H596" /></g>
+        <g class="mitad izq"><path class="madera" d="M541 268H312V330H541Z M541 1042H312V1104H541Z" /></g><g class="mitad der"><path class="madera" d="M539 268H768V330H539Z M539 1042H768V1104H539Z" /></g>
+        <g class="remaches"></g><g class="marcas"></g>
+        <path class="regla" d="M236 236H276M236 1136H276M256 236V1136" />
+      </g></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const MODO = "{{p:modo}}", NS = "http://www.w3.org/2000/svg", mundo = $(".mundo");
+      const crea = (donde, tipo, at) => { const e = document.createElementNS(NS, tipo); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); $(donde).appendChild(e); return e; };
+      const pon = (clase, html, x, y, tam) => { const e = document.createElement("div"); e.className = "rotulo " + clase; e.innerHTML = html; e.style.cssText = `left:${x}px;top:${y}px;` + (tam ? `font-size:${tam}px;` : ""); RAIZ.appendChild(e); return e; };
+      const cae = (e, t) => tl.fromTo(e, { autoAlpha: 0, scale: 1.35 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      const tiembla = (t, k = 1) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -12 * k, y: 8 * k, duration: 0.05 }, { x: 9 * k, y: -6 * k, duration: 0.05 }, { x: -4 * k, y: 3 * k, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }], immediateRender: false }, t);
+      for (let i = 0; i < 9; i++) for (const x of [351, 729]) crea(".remaches", "circle", { class: "remache", cx: x, cy: 372 + i * 78, r: 6 });
+      const pulso = (x, y, t, r = 60) => { const h = crea(".marcas", "circle", { class: "halo", cx: x, cy: y, r: 0 }); alBuscar((u) => { const s = u < t ? -1 : ((u - t) * 1.6) % 1; h.setAttribute("r", s < 0 ? 0 : 14 + r * s); h.style.opacity = s < 0 ? 0 : 1 - s; }); };
+      const raja = (d, t) => { const e = crea(".marcas", "path", { class: "marca", d }); tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, t); return e; };
+      if (MODO === "amarra") {
+        const a = w("amarran", 1), b = w("dentro", 2), c = w("acero", 1);
+        $$(".correa").forEach((e, i) => traza(e, a - 0.05 + 0.055 * ((i + 4) % 8), 0.2));
+        tl.fromTo($$(".mitad.izq"), { x: -620 }, { x: 0, duration: 0.42, ease: "power3.in" }, b - 0.1); tl.fromTo($$(".mitad.der"), { x: 620 }, { x: 0, duration: 0.42, ease: "power3.in" }, b - 0.1); tiembla(b + 0.32, 0.8);
+        tl.fromTo($$(".remache"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05, stagger: 0.012 }, b + 0.36);
+        tl.fromTo($(".regla"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, w("barril", 2)); entra(pon("", "2,4 m", 66, 648), w("barril", 2), 0.3); cae(pon("sello", "acero", 420, 880, 118), c);
+        tl.fromTo(mundo, { scale: 1.16, svgOrigin: "540 620" }, { scale: 1.0, duration: b + 0.3, ease: "power2.inOut" }, 0);
+      } else if (MODO === "golpe") {
+        const t = w("abre", 1) - 0.04; $(".regla").style.display = "none";
+        gsap.set(mundo, { svgOrigin: "540 700" });
+        alBuscar((u) => { const v = u - t, g = v < 0 ? -8 + 26 * Math.pow(Math.max(0, 1 + v / 0.3), 2) * (v > -0.3 ? 1 : 0) : 18 * Math.exp(-v * 5) * Math.cos(v * 22) - 7; gsap.set(mundo, { rotation: g, scale: 1.12 + 0.05 * paso(u, 0, DUR, "none"), x: 10 * Math.sin(u * 19), y: -34 + 9 * Math.sin(u * 23 + 1) }); });
+        raja("M518 470L534 486L524 500L546 514", t); pulso(534, 488, t, 90); tiembla(t, 1.5);
+      } else {
+        $(".regla").style.display = "none"; $(".correas").style.display = "none"; $(".remaches").style.display = "none";
+        tl.fromTo($$(".mitad.izq"), { x: 0 }, { x: -640, duration: 0.45, ease: "power3.in" }, 0.05); tl.fromTo($$(".mitad.der"), { x: 0 }, { x: 640, duration: 0.45, ease: "power3.in" }, 0.05);
+        tl.fromTo(mundo, { scale: 1.0, svgOrigin: "540 700" }, { scale: 1.28, duration: 0.7, ease: "power3.inOut" }, 0.15);
+        const a = w("rodillas", 1), b = w("mandíbula", 1), c = w("rotas", 1);
+        [501, 579].forEach((x, i) => { raja(`M${x - 17} ${908 + 4 * i}L${x - 3} ${922}L${x + 4} ${910}L${x + 18} ${926}`, a + 0.1 * i); pulso(x, 917, a + 0.1 * i); });
+        raja("M514 512L530 522L540 514L554 526L567 514", b); pulso(540, 517, b, 70);
+        entra(pon("caja", "Rodillas", 668, 936), a, 0.25, 14); entra(pon("caja", "Mandíbula", 640, 420), b, 0.25, 14); tiembla(c, 0.6);
+      }
+      fin();
+    })();
+  </script>
+</template>

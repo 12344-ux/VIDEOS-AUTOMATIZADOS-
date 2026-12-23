@@ -1,0 +1,119 @@
+{
+ "_nota": "FLUX.3 Image Klein, 720 × 1280, ampliadas a 1080 × 1920. Wenceslao Moguel, siempre de espaldas o con el sombrero tapándole la cara (es una persona real). Sin cuerpos: los sombreros, la pared, el manto.",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 3701,
+   "prompt": "Yucatan, Mexico, 1915, at dusk, a row of soldiers in khaki uniforms, crossed leather cartridge belts and wide-brimmed felt hats, seen from behind, large at the bottom of the frame, aim their long rifles at one young man in white cotton clothes who stands alone against a very high bare adobe wall, his head bowed and his face completely hidden by a straw hat, low red sun, long shadows, dust and smoke, the young man in the middle of the lower half of the frame, the upper half of the frame is only bare wall and dark red sky"
+  },
+  {
+   "nombre": "pistola",
+   "semilla": 3702,
+   "prompt": "Yucatan, Mexico, 1915, at dusk, close view from behind of the right arm of an army officer in a khaki sleeve hanging down along his long coat, his hand holds a heavy old revolver that points at the ground, dusty yard and blurred adobe wall behind, only one person in the whole image, no other people, no face visible, the revolver in the middle of the frame"
+  },
+  {
+   "nombre": "joven",
+   "semilla": 3703,
+   "prompt": "Yucatan, Mexico, 1915, one very young man with a straw hat, white cotton shirt and white cotton trousers, seen from behind, stands alone on a dirt path between rows of spiky green henequen agave plants and holds an old long shotgun, hot hazy light, only one person in the whole image, no other people, no face visible, full body in the middle of the frame"
+  },
+  {
+   "nombre": "muchachos",
+   "semilla": 3704,
+   "prompt": "Yucatan, Mexico, 1915, five very young men in white cotton shirts, white cotton trousers and straw hats kneel side by side behind a low white limestone wall, seen from behind, each one holds an old long shotgun, hot dusty light, a field of spiky henequen plants in front of them, no faces visible, the young men in the middle of the frame"
+  },
+  {
+   "nombre": "ametralladoras",
+   "semilla": 3705,
+   "prompt": "Yucatan, Mexico, 1915, seen from the front, in the foreground a heavy old water-cooled machine gun on a tripod aims at the viewer with two soldiers crouching behind it, their faces hidden by their wide-brimmed hats, behind them a long line of hundreds of soldiers in khaki uniforms, crossed leather cartridge belts and wide-brimmed felt hats comes through a field of spiky henequen plants in a cloud of dust, the machine gun in the middle of the frame"
+  },
+  {
+   "nombre": "rinden",
+   "semilla": 3706,
+   "prompt": "Yucatan, Mexico, 1915, at dusk, a group of young men in dirty white cotton shirts seen from behind raise both open hands above their heads, old shotguns and straw hats lie on the dusty ground behind their feet, in front of them the dark silhouettes of soldiers with rifles against a red sky, no faces visible, the young men in the middle of the frame"
+  },
+  {
+   "nombre": "juicio",
+   "semilla": 3707,
+   "prompt": "a rough wooden table in a dark railway station room in 1915, lit by one oil lamp, on the table a big open pocket watch, a pile of papers, an inkwell with a pen and a khaki officer's hat, seen from above at an angle, nobody in the image, the pocket watch large in the middle of the frame"
+  },
+  {
+   "nombre": "peloton",
+   "semilla": 3708,
+   "prompt": "first person view of a man in front of a firing squad, a row of soldiers in khaki uniforms, crossed leather cartridge belts and wide-brimmed felt hats aim their long rifles straight at the viewer, their faces completely hidden behind the rifles and in the black shadow of their hats, the low red sun behind them, dust, dark dramatic silhouettes, Mexico 1915, the rifle muzzles in the middle of the frame"
+  },
+  {
+   "nombre": "pared",
+   "semilla": 3709,
+   "prompt": "flat frontal view of a bare old adobe wall with cracked ochre plaster, lit by the last low red sun of the evening, dust, empty, nobody in the image, nothing in front of the wall, dark dusty ground at the bottom"
+  },
+  {
+   "nombre": "coronel",
+   "semilla": 3710,
+   "prompt": "Yucatan, Mexico, 1915, ground level view at dusk, the high leather boots and the long khaki coat of one army officer who walks away from the viewer, seen from behind from the waist down, a heavy revolver in his hand points at the ground, several straw hats lie scattered on the dusty ground, only one person in the whole image, no other people, no face visible, the officer in the middle of the frame"
+  },
+  {
+   "nombre": "sombrero",
+   "semilla": 3711,
+   "prompt": "close-up at night, one old straw hat with one small round bullet hole lies on dry dusty ground in blue moonlight, a thin wisp of smoke, dark blurred adobe wall behind, nobody in the image, the hat large in the middle of the frame"
+  },
+  {
+   "nombre": "jinete",
+   "semilla": 3712,
+   "prompt": "Yucatan, Mexico, 1915, at dusk, one soldier on a galloping brown horse seen from behind rides along a railway track toward a small station, he holds one folded white paper high in his raised hand, dust, dark red sky, only one person in the whole image, no other people, no face visible, the rider in the middle of the frame"
+  },
+  {
+   "nombre": "noche",
+   "semilla": 3713,
+   "prompt": "night, view from the ground, many old straw hats lie scattered on dusty ground in front of a high adobe wall, behind the wall the sky glows dark red from distant fires, drifting smoke, a few stars, nobody in the image, wide empty composition"
+  },
+  {
+   "nombre": "iglesia",
+   "semilla": 3714,
+   "prompt": "night in a village of Yucatan, Mexico, 1915, the tall plain front of an old whitewashed colonial church in moonlight, warm candlelight comes out of its open wooden door, in the dark square exactly three people seen from behind: two men in white cotton clothes carry a third man between them with his arms over their shoulders toward the door, no faces visible, the three people in the middle of the frame"
+  },
+  {
+   "nombre": "santo",
+   "semilla": 3715,
+   "prompt": "inside an old colonial church at night lit only by many candles, on the stone floor in front of the altar a long heavy red velvet cloak with rich gold embroidery is spread over someone who lies hidden and asleep under it, behind it on the altar a wooden statue of a bearded saint in a plain white tunic, nobody else in the image, the red cloak in the middle of the frame"
+  },
+  {
+   "nombre": "broadway",
+   "semilla": 3716,
+   "prompt": "New York, Broadway at night in the 1930s after the rain, a theater entrance with one big blank glowing white marquee without any letters and rows of light bulbs, old black cars, people in long coats and hats seen from behind on the wet pavement, no faces visible, the blank marquee in the upper middle of the frame"
+  },
+  {
+   "nombre": "teatro",
+   "semilla": 3717,
+   "prompt": "inside a small theater in the 1930s, seen from the back of the dark audience, rows of heads with hats as black silhouettes, far away on the stage one man in a dark suit and a wide hat stands alone in a round white spotlight, his face in the black shadow of the hat, dust in the light beam, the stage in the middle of the frame"
+  },
+  {
+   "nombre": "escenario",
+   "semilla": 3718,
+   "prompt": "seen from a theater stage in the 1930s, in the foreground one man in a dark suit and a wide hat seen from behind, his back to the camera, he looks down at a dark theater full of people in dim silhouette, in the middle of the audience one single man in a white suit stands up in a soft beam of light, far away, no faces visible"
+  },
+  {
+   "nombre": "libro",
+   "semilla": 3719,
+   "prompt": "one old book with a completely blank plain dark red cloth cover lies closed on a dark wooden table, seen straight from above, large in the middle of the frame, next to it one burning candle and the brim of a straw hat, warm light, nobody in the image"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "muchachos_cerca",
+   "de": "muchachos",
+   "zoom": 1.7,
+   "ox": 0.5,
+   "oy": 0.45,
+   "nota": "los de en medio, con sus escopetas"
+  },
+  {
+   "nombre": "coronel_cerca",
+   "de": "coronel",
+   "zoom": 1.6,
+   "ox": 0.5,
+   "oy": 0.6,
+   "nota": "las botas y el revólver"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+<template>
+  <!-- Se calma: el pulso va a saltos y se va espaciando (un dibujo, no un dato). Detrás, él apretado en la oscuridad. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .foto { filter: brightness(0.42) saturate(0.7); }
+    #{{ID}} .pulso { fill: none; stroke: #ff5e1a; stroke-width: 12; stroke-linejoin: round; stroke-linecap: round; }
+    #{{ID}} .cabeza { fill: #ffd9c6; }
+    #{{ID}} .oscuro { background: linear-gradient(180deg, rgba(11, 10, 9, 0) 30%, rgba(11, 10, 9, 0.75) 42%, rgba(11, 10, 9, 0.75) 60%, rgba(11, 10, 9, 0) 74%); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="capa oscuro"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><path class="pulso" d="" /><circle class="cabeza" r="17" cx="900" cy="920" /></svg></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      // La fase acumula latidos: 3 por segundo al empezar y menos de 1 después de «calmarse».
+      const t1 = w("obliga", 1), t2 = f("calmarse", 1) + 0.5, N = 1200, dt = (DUR + 3) / N, F = [0];
+      const hz = (t) => (t < t1 ? 3.1 : t > t2 ? 0.85 : 3.1 + (0.85 - 3.1) * (t - t1) / (t2 - t1));
+      for (let i = 1; i <= N; i++) F.push(F[i - 1] + hz(-3 + i * dt) * dt);
+      const fase = (t) => { const x = Math.min(N - 1.001, Math.max(0, (t + 3) / dt)), i = Math.floor(x); return F[i] + (F[i + 1] - F[i]) * (x - i); };
+      const onda = (p) => { p -= Math.floor(p); return p < 0.05 ? -0.12 * p / 0.05 : p < 0.10 ? -0.12 + 1.12 * (p - 0.05) / 0.05 : p < 0.16 ? 1 - 1.42 * (p - 0.10) / 0.06 : p < 0.21 ? -0.42 + 0.42 * (p - 0.16) / 0.05 : p < 0.36 ? 0 : p < 0.52 ? 0.16 * Math.sin(Math.PI * (p - 0.36) / 0.16) : 0; };
+      const alto = (t) => 920 - 210 * onda(fase(t)) * (0.72 + 0.28 * Math.min(1, hz(t) / 3.1));
+      alBuscar((t) => { let d = ""; for (let x = 0; x <= 900; x += 5) d += `${x ? "L" : "M"}${x} ${alto(t - (900 - x) / 430).toFixed(1)}`; $(".pulso").setAttribute("d", d); $(".cabeza").setAttribute("cy", alto(t)); });
+      tl.fromTo($(".foto"), { scale: 1.16 }, { scale: 1.04, duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>

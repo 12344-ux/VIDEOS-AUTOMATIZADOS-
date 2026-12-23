@@ -25,8 +25,9 @@ def archivo(nombre='countries-10m'):
     return ruta
 
 
-def paises(nombre='countries-10m'):
-    """{nombre: [polígono, ...]}; cada polígono, una lista de anillos [(lon, lat), ...] (el primero, el exterior)."""
+def paises(nombre='countries-10m', objeto='countries'):
+    """{nombre: [polígono, ...]}; cada polígono, una lista de anillos [(lon, lat), ...] (el primero, el exterior). Con objeto='land', toda la tierra
+    junta y sin fronteras, en 'tierra' (para un mapa de otra época, en que las de hoy no valen)."""
     d = json.load(open(archivo(nombre)))
     (sx, sy), (tx, ty) = d['transform']['scale'], d['transform']['translate']
     arcos = []
@@ -46,9 +47,9 @@ def paises(nombre='countries-10m'):
         return pts
 
     out = {}
-    for g in d['objects']['countries']['geometries']:
+    for g in d['objects'][objeto]['geometries']:
         pols = [g['arcs']] if g['type'] == 'Polygon' else g['arcs'] if g['type'] == 'MultiPolygon' else []
-        out[g['properties']['name']] = [[anillo(r) for r in p] for p in pols]
+        out[g.get('properties', {}).get('name', 'tierra')] = [[anillo(r) for r in p] for p in pols]
     return out
 
 
@@ -160,8 +161,9 @@ class Azimutal:
         return self.cx + x * self.k, self.cy - y * self.k
 
 
-def camino(anillos, proj, minimo=1.2, caja=None):
-    """Camino SVG de unos anillos; quita puntos a menos de `minimo` px y los anillos fuera de la caja (x0, y0, x1, y1)."""
+def camino(anillos, proj, minimo=1.2, caja=None, foco=None):
+    """Camino SVG de unos anillos; quita puntos a menos de `minimo` px y los anillos fuera de la caja (x0, y0, x1, y1). Con foco (x, y, radio), el
+    detalle se queda donde acaba la cámara: fuera de ese radio, `minimo` crece con la distancia (Estados Unidos pasó de 382 a 20 kB)."""
     partes = []
     for r in anillos:
         xy = [proj(*p) for p in r]
@@ -171,7 +173,7 @@ def camino(anillos, proj, minimo=1.2, caja=None):
                 continue
         simp = [xy[0]]
         for p in xy[1:]:
-            if math.dist(p, simp[-1]) >= minimo:
+            if math.dist(p, simp[-1]) >= (minimo * max(1, (math.dist(p, foco[:2]) / foco[2]) ** 1.3) if foco else minimo):
                 simp.append(p)
         if len(simp) >= 3:
             partes.append('M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in simp) + 'Z')

@@ -46,8 +46,8 @@ cuerpo ni burla, y se cierra con una pregunta («¿Valió la pena?»). Hechos: G
 McCandless (corto 25, la demanda probada), John Jones en la cueva Nutty Putty (corto 26), John Allen Chau en Sentinel del Norte (corto 29), Timothy Treadwell entre
 osos (corto 30) y, de los que volvieron, Philippe Petit entre las Torres Gemelas (corto 27), Alex Honnold en El Capitán (corto 28) y Hiroo Onoda, el soldado que siguió
 en guerra 29 años (corto 31); reglas y candidatas, en su `CANAL.md`.
-**En prueba, el arranque «A este hombre…»** (23-dic, el usuario vio que se recibe mejor): cortos 32 a 35, con su plantilla y lo medido en `CANAL.md`. Al
-publicarlos, comparar con los 24–31 antes de seguir por ahí.
+**En prueba, el arranque «A este hombre…»** (23-dic, el usuario vio que se recibe mejor): cortos 32 a 39, con su plantilla y lo medido en `CANAL.md`. Los
+cuatro primeros le gustaron («quedaron muy bien») y pidió otros cuatro (36 a 39). Al publicarlos, comparar los ocho con los 24–31 antes de seguir por ahí.
 
 **Tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`, voz M5): lo pidió el usuario para «atraer a más
 población»: casos reales y extraños que nadie ha explicado (un avistamiento, una desaparición), como expedientes numerados.
@@ -169,6 +169,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   Una comparación también la dibuja: «lie flat on the water like wet leaves» llenó el mar de hojas de otoño. Y unos globos «on the water» salieron volando: «shrunken wrinkled deflated… half submerged».
   Las manos, a tamaño real: una palma abierta con monedas salió con un dedo partido en dos y una mano alzada, con tres (mejor las monedas en la mesa). A contraluz también viste: el que aullaba a la luna llevaba camiseta,
   vaqueros y zapatillas («descalzo», decía la voz), y se dejó en silueta negra (`silueta()`, `recortes.py` del corto 32). Y si tiene cara, se la inventa: «his head thrown back» giró hacia la cámara a quien iba de espaldas.
+  También salió un buzo con tres piernas, el mismo hombre con mangas en una plancha y sin ellas en la siguiente, y una plancha con dos franjas negras, como una película: los tres se arreglan en 1 s (`recortes.py`
+  del corto 36), sin volver a generar.
   Las letras que inventa en un aparato (la marca, la fecha) se borran en 1 s con `borra_letras()` (`recortes.py` del corto 35), y la pantalla en blanco se rellena en la plantilla.
 - **En vertical, el sujeto de la plancha va por encima del subtítulo** (que ocupa del 61 al 69 % del alto): en el corto 25, cinco de 18 lo
   tenían justo detrás (el autobús, el arroz, las cabezas). FLUX hace caso de «all of them in the upper half of the frame … the whole lower half
@@ -185,7 +187,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   empezar su comando: con FLUX en marcha, un vuelo del Everest siguió avanzando con 1 núcleo de los 4.
   Y al revés: con otra cosa pesada a prioridad normal, FLUX pierde mucho más que su parte (de 110 a 220–250 s por plancha). Lo pesado, de uno en uno. Ni con autogroup 19: ampliando
   con EDSR de fondo, cada plancha pasó de 115 a 165 s (sus hilos van clavados uno por núcleo y se esperan entre sí). A veces la máquina va así de lenta sin nada más en marcha.
-  Para parar FLUX un rato sin perder el lote: `kill -STOP` al PID de `servidor.py` y `kill -CONT` al acabar (el lote espera hasta una hora).
+  Para parar FLUX un rato sin perder el lote: `imagen/en-pausa.sh <comando>` (lo para, ejecuta el comando y lo reanuda; el lote espera hasta una hora).
 - Para esperar a procesos largos, usar tareas en segundo plano y Monitor, no `sleep`. Una tarea en segundo plano sin
   plazo se corta a los 30 min (cortó un lote de FLUX en la sesión 11): para lotes y renders largos, plazo de 2 h.
 - No cargar otro modelo (BiRefNet, MusicGen, dos pasadas seguidas de EDSR) con el servidor de imágenes encendido: se acaba
@@ -219,6 +221,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
 - Para esperar a que acabe un proceso, no usar `pgrep -f` con un texto que también aparece en el propio
   bucle de espera: se encuentra a sí mismo y no termina nunca.
 - Cargar cada modelo una vez por trabajo: voz y música antes que FLUX, o después de todo el lote de planchas.
+- Para mirar otra rama, `git fetch origin <rama>` a secas: con `--depth 1`, el historial local se queda recortado (`git log` pasó de 93 a 10 commits; vuelve con
+  `git fetch --unshallow origin <tu rama>`).
 - No editar un guion de bash mientras se ejecuta: bash lo lee sobre la marcha y falla (pasó con
   `preparar-apertura.sh`). Esperar a que acabe, o escribir el nuevo aparte y ponerlo con `mv` (el que corre sigue con el viejo).
 - Supertonic da ya siempre la misma voz (semilla por frase en `voz/supertonic_frases.py`). Para encajar una toma
@@ -230,7 +234,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   su escena: «Años después» cogía «29 años» y se montaba encima de otro rótulo. De los `w()` escritos dentro de una plantilla no
   avisaba nadie: con una palabra repetida, la escena entera sale a destiempo (`tres_km.html`, corto 23). Y si cae **antes** de la escena, el tiempo es
   negativo y GSAP corre todas las animaciones ya puestas: no se ve ninguna (el «6» del corto 26). Desde el 22-dic, `ayuda.js` lo avisa y el
-  `check` lo enseña (`console_warning`). Las etiquetas en versalitas
+  `check` lo enseña (`console_warning`). Al rehacer la voz con otra frase, las apariciones cambian de número: la ballena del corto 36 se veía dos
+  segundos antes de «boca», y lo cazó el `check` con las planchas provisionales, antes de renderizar. Las etiquetas en versalitas
   ocupan unos 46 px por letra: junto a un dibujo, de 16 letras como mucho.
 - HyperFrames toma cada HTML con `data-composition-id` de la raíz de un proyecto por otra composición
   (`multiple_root_compositions`): las plantillas, fuera (ver `canales/businessformen/marca/plantillas/`).

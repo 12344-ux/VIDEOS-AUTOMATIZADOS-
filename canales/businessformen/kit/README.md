@@ -48,6 +48,10 @@ cd canales/businessformen/videos/<vídeo>/proyecto && ../../../../../video/hf.sh
 - `aparece(sel, 0, d)` deja el elemento invisible en el fotograma 0 (el `fromTo` empieza en opacidad 0): lo que tiene
   que estar en la miniatura no se anima, se deja puesto.
 - Una plantilla que no está en `escenas/` se busca en `../comun/` (el golpe rojo de los cortos).
+- `encima(id, plantilla, desde, hasta, **parámetros)` (sesión 17): un dibujo que sigue en pantalla mientras debajo cambian las escenas: el cronómetro
+  que corre los treinta segundos dentro de la ballena (corto 36) o el altímetro que baja todo el vídeo (corto 38). Va sobre las escenas y bajo los
+  subtítulos. Su contenedor lleva la clase `encima`, no `esc` (que pinta el fondo): `#{{ID}}.encima { position: absolute; inset: 0; color: #f2ede4; }`.
+  Los rótulos de las escenas de debajo tienen que dejarle su sitio: mirarlo en varios momentos, que él se mueve.
 
 ## Vídeo dentro de una escena (sesión 16)
 
