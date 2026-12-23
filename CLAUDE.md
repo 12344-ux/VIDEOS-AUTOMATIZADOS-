@@ -169,6 +169,9 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   Una comparación también la dibuja: «lie flat on the water like wet leaves» llenó el mar de hojas de otoño. Y unos globos «on the water» salieron volando: «shrunken wrinkled deflated… half submerged».
   Las manos, a tamaño real: una palma abierta con monedas salió con un dedo partido en dos y una mano alzada, con tres (mejor las monedas en la mesa). A contraluz también viste: el que aullaba a la luna llevaba camiseta,
   vaqueros y zapatillas («descalzo», decía la voz), y se dejó en silueta negra (`silueta()`, `recortes.py` del corto 32). Y si tiene cara, se la inventa: «his head thrown back» giró hacia la cámara a quien iba de espaldas.
+  Un barril de acero «like a small boiler» salió abierto, como un tubo: «like a small sealed boiler, both ends closed by flat round riveted steel lids». Una cáscara de naranja, de naranja por los dos lados, como un plástico: «its outer side bright orange with small pores, its inner side pale white and spongy».
+  Un martillo solo, deforme y con dos mangos: descrito pieza a pieza («a plain square iron head and a long straight wooden handle») y con el sitio de la mano. Y en 1911 una mujer salió mirando un teléfono móvil (`recortes.py` del corto 39). Unos pies «seen straight from above», con cuatro piernas: en primera persona
+  («first person view of a man who sits on deep snow and looks down at his own stretched out legs»), bien. Una argolla, un mosquetón: «one single plain thick shiny steel ring, a perfect circle».
   También salió un buzo con tres piernas, el mismo hombre con mangas en una plancha y sin ellas en la siguiente, y una plancha con dos franjas negras, como una película: los tres se arreglan en 1 s (`recortes.py`
   del corto 36), sin volver a generar.
   Las letras que inventa en un aparato (la marca, la fecha) se borran en 1 s con `borra_letras()` (`recortes.py` del corto 35), y la pantalla en blanco se rellena en la plantilla.
@@ -188,6 +191,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   Y al revés: con otra cosa pesada a prioridad normal, FLUX pierde mucho más que su parte (de 110 a 220–250 s por plancha). Lo pesado, de uno en uno. Ni con autogroup 19: ampliando
   con EDSR de fondo, cada plancha pasó de 115 a 165 s (sus hilos van clavados uno por núcleo y se esperan entre sí). A veces la máquina va así de lenta sin nada más en marcha.
   Para parar FLUX un rato sin perder el lote: `imagen/en-pausa.sh <comando>` (lo para, ejecuta el comando y lo reanuda; el lote espera hasta una hora).
+  No lanzar otro lote mientras está parado: `generar.py` cree que no hay servidor, intenta arrancar otro y acaba en segundos sin una sola imagen.
 - Para esperar a procesos largos, usar tareas en segundo plano y Monitor, no `sleep`. Una tarea en segundo plano sin
   plazo se corta a los 30 min (cortó un lote de FLUX en la sesión 11): para lotes y renders largos, plazo de 2 h.
 - No cargar otro modelo (BiRefNet, MusicGen, dos pasadas seguidas de EDSR) con el servidor de imágenes encendido: se acaba
@@ -285,6 +289,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   corto 7, salía con el hielo entero y sin ella): lo que deba seguir hecho en una escena repetida va en `alBuscar`.
 - `tl.fromTo` pinta su origen al crearse (`immediateRender`): un segundo `fromTo` sobre el mismo elemento, o uno que
   empieza visible, lo enseña antes de tiempo. `immediateRender: false` o empezar oculto con CSS.
+- `sale()` de `ayuda.js` esconde con `autoAlpha` (la opacidad y la visibilidad): lo que deba volver, con `autoAlpha: 1`; con `opacity: 1` sigue sin verse.
+- Un `radialGradient` con `url(#id)` dentro de una plantilla no se aplicó en la composición (los impactos de bala del corto 37, invisibles): formas llenas.
 - El lint de GSAP de HyperFrames rechaza animar `left`/`top` (`gsap_non_transform_motion`): mover con `x`/`y`.
 - **Un trazo que «se dibuja» en un mapa con `vector-effect: non-scaling-stroke`**: Chrome mide `stroke-dasharray` y
   `stroke-dashoffset` en píxeles de pantalla, no en las unidades del dibujo. Con el largo de `getTotalLength()` tal cual, en
@@ -339,6 +345,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   degradados de la plantilla lo oscurecen más). Mirarlo ya montado, en pequeño, y medirlo: con 30 de 255 de brillo medio no se veía el túnel del corto 26;
   «revelado», en el JSON de la maqueta, aclara solo la luminancia. Y en el plano que cierra el bucle, la última clave de la cámara va antes del final de
   **la escena**, no del clip (se quedó a 36 px del primer encuadre; ahora lo mide `video/revisar_entrega.py`).
+  Quien sale en ella va vestido como en las planchas, y con detalle: el que caía en el 38 iba de azul en vez de cuero y, teñido de un solo marrón, parecía desnudo (`ropa` 3 de `base.h`: arrugas, correas, cuello y casco).
 - **Un lugar real en 3D** (`video/maqueta/paisaje.c`; El Capitán, Sentinel del Norte, la costa de Katmai y la isla de Lubang, cortos 28 a 31): el relieve, del láser del USGS (1 m por punto, solo EE. UU.) o de Copernicus
   (30 m, todo el mundo), y el color, de Sentinel-2 (10 m). La malla gruesa, siempre unos metros por debajo de la fina: si asoma, sale una segunda pared. Una plancha pegada en la roca
   trae su propia luz: de noche, fuera (`pega: 0`). Si se queda corta, no se alarga en espejo (al alejarse la cámara hace un caleidoscopio): con la roca del otro lado y el borde irregular

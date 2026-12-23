@@ -1,24 +1,27 @@
 <template>
-  <!-- El barril en el remolino, desde lo alto: la plancha en tres anillos que giran más despacio cuanto más lejos del centro, y los minutos que pasan.
-       centro [x, y] del remolino en la plancha; minutos: true para el contador. -->
+  <!-- El barril en el remolino, desde lo alto: el agua, en tres anillos que giran más despacio cuanto más lejos del centro; encima, el barril entero
+       (barril_frente.png y su sombra, de recortes.py), y los minutos que pasan. centro [x, y] del remolino en la plancha; minutos: true para el contador. -->
   <style>
 /*MARCA*/
 /*CORTO*/
     #{{ID}} .plano { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
     #{{ID}} .aro { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: url("assets/img/{{p:foto}}.jpg") 0 0 / 1080px 1920px; }
+    #{{ID}} .barril { position: absolute; width: 1120px; height: 1120px; }
     #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.62) 0%, rgba(11, 10, 9, 0.35) 18%, rgba(11, 10, 9, 0) 32%); }
     #{{ID}} .n { position: absolute; left: 76px; top: 204px; font: 800 300px/0.86 "Barlow Condensed", sans-serif; text-shadow: 0 6px 50px rgba(0, 0, 0, 0.75); visibility: hidden; white-space: nowrap; }
     #{{ID}} .n i { font-style: normal; font-size: 0.5em; margin-left: 0.1em; }
     #{{ID}} .espuma { background: #eef5f3; opacity: 0; }
   </style>
   <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
-    <div id="{{ID}}" class="esc"><div class="plano"><div class="aro a"></div><div class="aro b"></div><div class="aro c"></div></div><div class="capa velo"></div><div class="capa techo"></div><div class="n num">0<i>min</i></div><div class="capa espuma"></div></div>
+    <div id="{{ID}}" class="esc"><div class="plano"><div class="aro a"></div><div class="aro b"></div><div class="aro c"></div><img class="barril sombra" src="assets/img/sombra_frente.png" alt="" /><img class="barril cuerpo" src="assets/img/barril_frente.png" alt="" /></div><div class="capa velo"></div><div class="capa techo"></div><div class="n num">0<i>min</i></div><div class="capa espuma"></div></div>
   </div>
   <script>
     (function () {
 /*AYUDA*/
       const [x, y] = {{p:centro}}, R = [[1500, 0.05], [560, 0.42], [330, 1]], MIN = {{p:minutos}}, G = {{p:gira}};
       [".a", ".b", ".c"].forEach((s, i) => { const e = $(s); e.style.transformOrigin = `${x}px ${y}px`; if (i) { const m = `radial-gradient(circle at ${x}px ${y}px, #000 ${R[i][0] * 0.72}px, transparent ${R[i][0]}px)`; e.style.maskImage = m; e.style.webkitMaskImage = m; } });
+      [".sombra", ".cuerpo"].forEach((s) => { $(s).style.left = `${x - 560}px`; $(s).style.top = `${y - 560}px`; });
+      alBuscar((t) => { const a = (G * t).toFixed(2); $(".sombra").style.transform = `translate(-20px, 16px) rotate(${a}deg)`; $(".cuerpo").style.transform = `rotate(${a}deg)`; });
       alBuscar((t) => { const g = Math.abs(G * t * R[0][1]) * Math.PI / 180; [".a", ".b", ".c"].forEach((s, i) => { $(s).style.transform = `rotate(${(G * t * R[i][1]).toFixed(2)}deg)` + (i ? "" : ` scale(${(Math.cos(g) + 1.7778 * Math.sin(g) + 0.02).toFixed(4)})`); }); });
       tl.fromTo($(".plano"), { scale: {{p:zoom}}[0], transformOrigin: `${x}px ${y}px` }, { scale: {{p:zoom}}[1], duration: DUR, ease: "none" }, 0);
       if (MIN) { const t0 = w("vueltas", 1), t1 = w("minutos", 1), n = $(".n"); aparece(n, t0, 0.15); alBuscar((t) => { n.firstChild.data = String(Math.round(20 * paso(t, t0, t1 - t0, "power1.in"))); }); tl.fromTo(n, { scale: 1.1, transformOrigin: "0 60%" }, { scale: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, t1); }

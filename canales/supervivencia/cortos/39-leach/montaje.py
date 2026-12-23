@@ -19,8 +19,8 @@ RESPONDE = [w('contestan', fin=True, mas=d) for d in (0.14, 0.50, 0.86)]    # y 
 
 # 0–6 s. EL GANCHO.
 escena('s01', 'gancho', 0, foto='gancho', conf=dict(modo='inicio', camara=[1.1, 0, -20], cifra='<small>A este hombre</small><br>no lo mató', tam=178, interlinea=0.98, y=206, linea='el Niágara', tam_linea=196, late=['Niágara', 1, 0.0]))
-escena('s02', 'foto', w('Se tiró', mas=-0.12), foto='caida1', conf=dict(camara=[1.55, 1.2, 0, -520], origen='50% 20%'))
-escena('s03', 'remolino', w('dentro', 1, mas=-0.10), foto='espuma', centro=[540, 960], minutos=False, gira=30, zoom=[1.24, 1.12])
+escena('s02', 'borde', w('Se tiró', mas=-0.12))
+escena('s03', 'remolino', w('dentro', 1, mas=-0.10), foto='remolino', centro=[542, 992], minutos=False, gira=30, zoom=[1.24, 1.12])
 escena('s04', 'foto', w('Y salió', mas=-0.12), foto='sale', conf=dict(camara=[1.0, 1.08, 0, 0], techo=True, textos=[
     dict(html='Y salió', clase='golpe', x=76, y=206, tam=200, en=['salió', 1, -0.08], modo='grande'), dict(html='vivo', clase='sello', x=76, y=394, tam=230, en=['vivo', 1, -0.04], modo='sello')]))
 # 6–9 s. EL SECRETO TACHADO.
@@ -53,11 +53,11 @@ escena('s20', 'foto', w('Y sigue', mas=-0.12), foto='rio_cerca', conf=dict(camar
 escena('s21', 'foto', w('En la orilla', mas=-0.12), foto='publico', conf=dict(camara=[1.0, 1.1, 0, 0], filtros=[[['calladas', 1, -0.05], 0.7, 'brightness(0.72) saturate(0.5) contrast(1.05)']]))
 escena('s22', 'caida', CAE, datos=CAIDA)
 # 45–66 s. LO SACAN, CONTESTA Y RECORRE EL MUNDO.
-escena('s23', 'remolino', AGUA, foto='espuma', centro=[540, 960], minutos=False, gira=52, zoom=[1.5, 1.0])
-escena('s24', 'remolino', w('y da', mas=-0.10), foto='espuma', centro=[540, 960], minutos=True, gira=120, zoom=[1.0, 1.06])
+escena('s23', 'remolino', AGUA, foto='remolino', centro=[542, 992], minutos=False, gira=52, zoom=[1.5, 1.0])
+escena('s24', 'remolino', w('y da', mas=-0.10), foto='remolino', centro=[542, 992], minutos=True, gira=120, zoom=[1.0, 1.06])
 escena('s25', 'foto', w('Lo sacan', mas=-0.12), foto='cuerda', conf=dict(camara=[1.0, 1.1, 0, 0]))
-escena('s26', 'toc', w('Y un hombre', mas=-0.12), modo='fuera', foto='martillo', golpes=TOC, centro=[560, 820], zoom=[1.0, 1.1], brillo=1.0)
-escena('s27', 'toc', w('Desde adentro', mas=-0.14), modo='dentro', foto='acero', golpes=RESPONDE, centro=[540, 860], zoom=[1.0, 1.3], brillo=0.7)
+escena('s26', 'toc', w('Y un hombre', mas=-0.12), modo='fuera', foto='martillo', golpes=TOC, centro=[400, 1010], zoom=[1.0, 1.1], brillo=1.0)
+escena('s27', 'toc', w('Desde adentro', mas=-0.14), modo='dentro', foto='acero', golpes=RESPONDE, centro=[556, 932], zoom=[1.0, 1.3], brillo=0.7)
 escena('s28', 'corte', w('Sale con', mas=-0.02), modo='roto')
 escena('s29', 'foto', w('Y pide', mas=-0.12), foto='sale', conf=dict(camara=[1.24, 1.12, 0, 40]))
 escena('s30', 'foto', w('Pasa seis', mas=-0.12), foto='hospital', conf=dict(camara=[1.0, 1.08, 0, 0], techo=True, textos=[dict(html='6 meses', clase='grande', x=76, y=206, tam=290, en=['seis', 1, -0.04], modo='grande')]))
@@ -75,11 +75,13 @@ escena('s39', 'escala', w('Sobrevivió', mas=-0.12))
 escena('s40', 'gancho', w('¿Tú', mas=-0.14), foto='gancho', conf=dict(modo='vuelta', cifra='¿Te habrías<br>metido', tam=190, interlinea=0.96, y=206, linea='ahí?', tam_linea=230, en_cifra=['habrías', 1, -0.14], en_linea=['ese', 1, 0.0]))
 
 DURACION = w('barril?', 5, fin=True, mas=1.6)
-sin_subtitulos(0, w('Lo mató', 2, mas=-0.12))                                   # el gancho
+sin_subtitulos(0, w('Se tiró', mas=-0.12))                                   # el gancho
+sin_subtitulos(w('Y salió', mas=-0.12), w('Lo mató', 2, mas=-0.12))
 sin_subtitulos(w('Mil', mas=-0.12), w('Bobi', 1, mas=-0.12))                  # 1911
+sin_subtitulos(w('puentes', mas=-0.12), w('Ahora quiere', mas=-0.12))         # puentes, globos, trampolines: ya lo dicen los rótulos, y el subtítulo tapaba al hombre
 sin_subtitulos(w('El primer', 2, mas=-0.1), w('porque', mas=-0.12))              # ¿el primer hombre?
 sin_subtitulos(w('«Prefiero', mas=-0.1), w('A Bobi', mas=-0.12))              # el cañón
-sin_subtitulos(CAE, AGUA)                                                    # la caída
+sin_subtitulos(w('calladas', fin=True, mas=0.01), AGUA)                      # la caída
 sin_subtitulos(w('Quince', mas=-0.12), w('camina', mas=-0.12))
 sin_subtitulos(w('¿Tú', mas=-0.14), DURACION)                                # la pregunta
 
@@ -89,7 +91,7 @@ musica('lecho', 0, DURACION, vol=0.085, fi=0.05, fo=0.1,
                (w('Sale con', mas=0.0), 0.085), (w('Zelanda', fin=True, mas=0.0), 0.085), (w('resbala', mas=0.0), 0.026), (w('Se rompe', mas=0.0), 0.03), (w('muere', mas=0.0), 0.085), (DURACION - 0.1, 0.085)])
 
 # --- Efectos: pocos y fuertes, en las pausas de la voz (se ajustan con audio/revisar_mezcla.py).
-sonido('0219', 0.0, vol=0.11, ini=6.0, dur=2.4, fi=0.03, fo=1.0)                                   # la catarata
+sonido('0219', 0.0, vol=0.11, ini=6.0, dur=w('dentro', 1, mas=-0.1), fi=0.03, fo=0.9)              # la catarata, hasta que el barril pasa el borde
 sonido('2363', w('circo', fin=True, mas=0.0), vol=0.10, ini=1.0, dur=0.9, fi=0.05, fo=0.5)         # el circo
 sonido('1806', w('cañón', fin=True, mas=0.17), vol=0.21, dur=0.5, fo=0.2)                           # el cañón…
 sonido('1807', w('cañón', fin=True, mas=0.22), vol=0.2, dur=0.2)                                    # …y su eco

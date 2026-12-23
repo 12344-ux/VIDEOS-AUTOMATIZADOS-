@@ -79,8 +79,8 @@
   },
   {
    "nombre": "martillo",
-   "semilla": 3916,
-   "prompt": "1911, close view, the strong arm of a man in a rolled-up white sleeve holds one heavy iron hammer just above the wet riveted grey steel side of a big metal barrel, about to strike, water drops, misty background, no face visible, the hammer and the steel in the middle of the frame"
+   "semilla": 3941,
+   "prompt": "1911, side view, one simple blacksmith hammer with a plain square iron head and a long straight wooden handle, the iron head rests on the wet riveted grey steel side of a big metal barrel, the fist of a man with a rolled-up white sleeve holds the end of the wooden handle at the right side of the frame, water drops, misty background, only one hammer and one hand in the whole image, no face visible, the iron head in the middle of the frame"
   },
   {
    "nombre": "acero",
@@ -89,23 +89,23 @@
   },
   {
    "nombre": "sale",
-   "semilla": 3918,
-   "prompt": "1911, on the wet rocks at the foot of a gigantic waterfall one older man wrapped in a brown wool blanket sits seen from behind, a line of cigar smoke rises above his shoulder, next to him a long cylindrical barrel made of riveted grey steel, like a small sealed boiler, both ends closed by flat round riveted steel lids, a thick wooden ring around each end lies on its side with an open round hatch, only one person in the whole image, no other people, no face visible, mist, the man in the middle of the frame"
+   "semilla": 3942,
+   "prompt": "1911, on the pebble shore at the foot of a gigantic waterfall one older man wrapped in a brown wool blanket sits on a low rock seen from behind, a thin line of cigar smoke rises above his shoulder, some steps to his right one single closed barrel made of riveted grey steel, like a small sealed boiler, lies on its side on the pebbles, only one person and only one barrel in the whole image, no face visible, mist, the man in the middle of the frame, full body"
   },
   {
    "nombre": "hospital",
-   "semilla": 3919,
-   "prompt": "a simple hospital room in 1911, one empty white iron bed with crumpled white sheets next to a tall window with soft grey light, a pair of wooden crutches leans against the bed, nobody in the image, the bed and the crutches in the middle of the frame"
+   "semilla": 3943,
+   "prompt": "a simple hospital room in 1911, one empty white iron bed with crumpled white sheets, a tall window with soft grey light, two old wooden crutches lean side by side against the bare white wall next to the bed, nobody in the image, the bed and the two crutches in the middle of the frame"
   },
   {
    "nombre": "gira",
-   "semilla": 3920,
-   "prompt": "around 1912, on a small outdoor wooden stage at night lit by strings of small light bulbs stands a long cylindrical barrel made of riveted grey steel, like a small sealed boiler, both ends closed by flat round riveted steel lids, a thick wooden ring around each end, dented and scratched, in front of the stage a crowd of people in hats seen from behind looks at it, no faces visible, the barrel large in the middle of the frame"
+   "semilla": 3944,
+   "prompt": "around 1912, on a small outdoor wooden stage at night lit by strings of small light bulbs one long narrow straight cylindrical barrel made of riveted grey steel lies on its side across two wooden trestles, like a small sealed boiler, both ends closed by flat round riveted steel lids, a thick wooden ring around each end, dented and scratched, in front of the stage a crowd of people in old hats seen from behind looks at it, no faces visible, the barrel large in the middle of the frame"
   },
   {
    "nombre": "calle",
-   "semilla": 3921,
-   "prompt": "Auckland, New Zealand, 1926, a sunny busy shopping street with an electric tram, old black cars and shops with awnings, one older man in a grey suit and a grey felt hat walks along the wide pavement seen from behind, no face visible, the man in the middle of the frame, full body, other people only far away and small"
+   "semilla": 3945,
+   "prompt": "a sunny shopping street in 1922, an old wooden electric tram, only two small tall square black cars of 1915 with thin wooden spoked wheels and folding canvas roofs, shops with striped awnings and blank signs, one older man in a long grey wool overcoat and a grey felt hat walks along the wide stone pavement seen from behind, no face visible, the man in the middle of the frame, full body, other people only far away and small, women in long skirts and wide hats"
   },
   {
    "nombre": "resbala",
@@ -114,8 +114,8 @@
   },
   {
    "nombre": "naranja",
-   "semilla": 3923,
-   "prompt": "extreme close-up at ground level, one long curled strip of bright orange peel lies on wet dark grey stone pavement, tiny drops of water on it, blurred old street far behind, nobody in the image, the orange peel very large and sharp in the middle of the frame"
+   "semilla": 3946,
+   "prompt": "extreme close-up at ground level, one thin strip of orange peel curled in a loose spiral like a ribbon lies on wet dark grey stone pavement, its outer side bright orange with small pores, its inner side pale white and spongy, tiny drops of water on it, blurred old street far behind, nobody in the image, the orange peel very large and sharp in the middle of the frame"
   },
   {
    "nombre": "tumba",
@@ -128,17 +128,17 @@
    "nombre": "annie_cerca",
    "de": "annie",
    "zoom": 1.5,
-   "ox": 0.5,
+   "ox": 0.2,
    "oy": 0.42,
-   "nota": "ella y el tonel"
+   "nota": "ella, a la derecha: a la izquierda va el 63"
   },
   {
    "nombre": "rio_cerca",
    "de": "rio",
-   "zoom": 1.6,
+   "zoom": 1.9,
    "ox": 0.5,
-   "oy": 0.32,
-   "nota": "el barril y, al fondo, la niebla"
+   "oy": 0.18,
+   "nota": "solo el barril y, al fondo, la niebla"
   }
  ]
 }
