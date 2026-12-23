@@ -20,7 +20,7 @@ RESPONDE = [w('contestan', fin=True, mas=d) for d in (0.10, 0.42, 0.74)]    # y 
 # 0–6 s. EL GANCHO.
 escena('s01', 'gancho', 0, foto='gancho', conf=dict(modo='inicio', camara=[1.1, 0, -20], cifra='<small>A este hombre</small><br>no lo mató', tam=178, interlinea=0.98, y=206, linea='el Niágara', tam_linea=196, late=['Niágara', 1, 0.0]))
 escena('s02', 'borde', w('Se tiró', mas=-0.12))
-escena('s03', 'remolino', w('dentro', 1, mas=-0.10), foto='remolino', centro=[542, 992], minutos=False, gira=30, zoom=[1.24, 1.12])
+escena('s03', 'remolino', w('dentro', 1, mas=-0.10), foto='remolino', centro=[542, 992], minutos=False, golpe=[], gira=30, zoom=[1.24, 1.12])
 escena('s04', 'foto', w('Y salió', mas=-0.12), foto='sale', conf=dict(camara=[1.0, 1.08, 0, 0], techo=True, textos=[
     dict(html='Y salió', clase='golpe', x=76, y=206, tam=200, en=['salió', 1, -0.08], modo='grande'), dict(html='vivo', clase='sello', x=76, y=394, tam=230, en=['vivo', 1, -0.04], modo='sello')]))
 # 6–9 s. EL SECRETO TACHADO.
@@ -53,8 +53,8 @@ escena('s20', 'foto', w('Y sigue', mas=-0.12), foto='rio_cerca', conf=dict(camar
 escena('s21', 'foto', w('En la orilla', mas=-0.12), foto='publico', conf=dict(camara=[1.0, 1.1, 0, 0], filtros=[[['calladas', 1, -0.05], 0.7, 'brightness(0.72) saturate(0.5) contrast(1.05)']]))
 escena('s22', 'caida', CAE, datos=CAIDA)
 # 45–66 s. LO SACAN, CONTESTA Y RECORRE EL MUNDO.
-escena('s23', 'remolino', AGUA, foto='remolino', centro=[542, 992], minutos=False, gira=52, zoom=[1.5, 1.0])
-escena('s24', 'remolino', w('y da', mas=-0.10), foto='remolino', centro=[542, 992], minutos=True, gira=120, zoom=[1.0, 1.06])
+escena('s23', 'remolino', AGUA, foto='remolino', centro=[542, 992], minutos=False, golpe=['51<i>m</i>', 'en 3,2 segundos'], gira=52, zoom=[1.5, 1.0])
+escena('s24', 'remolino', w('y da', mas=-0.10), foto='remolino', centro=[542, 992], minutos=True, golpe=[], gira=120, zoom=[1.0, 1.06])
 escena('s25', 'foto', w('Lo sacan', mas=-0.12), foto='cuerda', conf=dict(camara=[1.0, 1.1, 0, 0]))
 escena('s26', 'toc', w('Y un hombre', mas=-0.12), modo='fuera', foto='martillo', golpes=TOC, centro=[400, 1010], zoom=[1.0, 1.1], brillo=1.0)
 escena('s27', 'toc', w('Desde adentro', mas=-0.14), modo='dentro', foto='acero', golpes=RESPONDE, centro=[556, 932], zoom=[1.0, 1.3], brillo=0.7)

@@ -22,7 +22,7 @@
       const D = {{p:datos}}, NS = "http://www.w3.org/2000/svg", g = $(".tira"), n = $(".n"), s = $(".s span");
       let h = `<path class="regla" d="M1000 0V${51 * D.pm}"/>`; for (let m = 0; m <= 51; m += m === 50 ? 1 : 10) h += `<path class="regla" d="M960 ${m * D.pm}H1000"/>` + (m === 50 ? "" : `<text class="cifra" x="938" y="${m * D.pm + 22}">${m} m</text>`);
       for (let m = 5; m < 50; m += 10) h += `<path class="regla" d="M976 ${m * D.pm}H1000"/>`; g.innerHTML = h;
-      alBuscar((t) => { const i = Math.min(D.borde.length - 1.001, Math.max(0, t * 30)), j = Math.floor(i), y = D.borde[j] * (1 - i + j) + D.borde[j + 1] * (i - j), u = Math.min(D.cae, Math.max(0, t - D.antes)); g.setAttribute("transform", `translate(0 ${y})`); n.firstChild.data = String(Math.round(4.905 * u * u)); s.textContent = u.toFixed(1).replace(".", ","); });
+      alBuscar((t) => { const i = Math.min(D.borde.length - 1.001, Math.max(0, t * 30)), j = Math.floor(i), y = D.borde[j] * (1 - i + j) + D.borde[j + 1] * (i - j), u = Math.min(D.cae, Math.max(0, t - D.antes)); g.setAttribute("transform", `translate(0 ${y})`); n.firstChild.data = String(Math.min(51, Math.round(4.905 * u * u * 1.022))); s.textContent = u.toFixed(1).replace(".", ","); });
       fin();
     })();
   </script>

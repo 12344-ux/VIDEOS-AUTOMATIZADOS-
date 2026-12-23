@@ -1,6 +1,7 @@
 <template>
   <!-- El barril en el remolino, desde lo alto: el agua, en tres anillos que giran más despacio cuanto más lejos del centro; encima, el barril entero
-       (barril_frente.png y su sombra, de recortes.py), y los minutos que pasan. centro [x, y] del remolino en la plancha; minutos: true para el contador. -->
+       (barril_frente.png y su sombra, de recortes.py), y los minutos que pasan. centro [x, y] del remolino en la plancha; minutos: true para el contador;
+       golpe: la cifra que se queda al caer al agua (["51<i>m</i>", "en 3,2 segundos"]; [] si no). -->
   <style>
 /*MARCA*/
 /*CORTO*/
@@ -10,6 +11,9 @@
     #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.62) 0%, rgba(11, 10, 9, 0.35) 18%, rgba(11, 10, 9, 0) 32%); }
     #{{ID}} .n { position: absolute; left: 76px; top: 204px; font: 800 300px/0.86 "Barlow Condensed", sans-serif; text-shadow: 0 6px 50px rgba(0, 0, 0, 0.75); visibility: hidden; white-space: nowrap; }
     #{{ID}} .n i { font-style: normal; font-size: 0.5em; margin-left: 0.1em; }
+    #{{ID}} .g { position: absolute; left: 76px; font: 800 300px/1 "Barlow Condensed", sans-serif; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.02em 0.12em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .g + .g { font-size: 108px; background: #0b0a09; color: #f2ede4; text-transform: uppercase; padding: 0.08em 0.22em 0.02em; }
+    #{{ID}} .g i { font-style: normal; font-size: 0.5em; margin-left: 0.1em; }
     #{{ID}} .espuma { background: #eef5f3; opacity: 0; }
   </style>
   <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
@@ -26,6 +30,7 @@
       tl.fromTo($(".plano"), { scale: {{p:zoom}}[0], transformOrigin: `${x}px ${y}px` }, { scale: {{p:zoom}}[1], duration: DUR, ease: "none" }, 0);
       if (MIN) { const t0 = w("vueltas", 1), t1 = w("minutos", 1), n = $(".n"); aparece(n, t0, 0.15); alBuscar((t) => { n.firstChild.data = String(Math.round(20 * paso(t, t0, t1 - t0, "power1.in"))); }); tl.fromTo(n, { scale: 1.1, transformOrigin: "0 60%" }, { scale: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, t1); }
       else tl.fromTo($(".espuma"), { opacity: 0.95 }, { opacity: 0, duration: 0.62, ease: "power2.out" }, 0);
+      {{p:golpe}}.forEach((h, i) => { const e = document.createElement("div"); e.className = "g"; e.innerHTML = h; e.style.top = 206 + 306 * i + "px"; RAIZ.appendChild(e); tl.fromTo(e, { autoAlpha: 0, scale: 1.2 }, { autoAlpha: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 0.05 + 0.12 * i); sale(e, DUR - 0.3, 0.2); });
       fin();
     })();
   </script>
