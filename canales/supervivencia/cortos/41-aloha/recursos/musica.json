@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Son la 3 y la 4 de un lote de cuatro (con las del corto 40).",
+ "semilla": 361,
+ "candidatas": [
+  "documentary music, solo piano and high strings, urgent and airy, high in the sky, danger and hope, repeating piano pattern, steady and continuous, no drums, 84 bpm",
+  "documentary music, solo piano and high strings, tender and solemn, the sky over the ocean, remembrance, courage of ordinary people, steady and continuous, no drums, 70 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 90.2,
+  "entrada": 0,
+  "recorte": 7.79,
+  "comprimir": 3,
+  "umbral": -38,
+  "inicio": 2,
+  "_por_que": "La 2 (la 4 del lote): 7 % bajo 150 Hz y el 70 % entre 400 y 2.000 Hz. La 1 es una sola nota de cuerda que crece 16 dB. Compás de 3,43 s: cinco por vuelta (17,15 s), con un salto de 0,3 dB."
+ }
+}

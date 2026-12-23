@@ -1,0 +1,43 @@
+<template>
+  <!-- El avión visto desde arriba, con las 95 personas que iban dentro, una a una: 3 en la cabina de los pilotos, 3 azafatas y 89 pasajeros. Las sillas de cada
+       cual, en esquema: de Clarabelle se sabe que iba por el pasillo, a la altura de la quinta fila. «A bordo» cuenta 95; al bajar, 94. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .cielo { background: radial-gradient(ellipse 900px 1100px at 50% 40%, #255f7f 0%, #123347 60%, #0a1b27 100%); }
+    #{{ID}} .casco { fill: #14181c; stroke: #f2ede4; stroke-width: 8; }
+    #{{ID}} .ala { fill: #1c252c; stroke: rgba(242, 237, 228, 0.55); stroke-width: 6; }
+    #{{ID}} .hueco { fill: none; stroke: #ff5e1a; stroke-width: 14; stroke-dasharray: 26 18; }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 330px/0.86 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 40px rgba(0, 0, 0, 0.6); visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 120px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .num { font-variant-numeric: tabular-nums; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa cielo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <path class="ala" d="M520,820L60,1190V1262L520,1076Z" /><path class="ala" d="M980,820L1240,1030V1120L980,1076Z" />
+        <path class="casco" d="M520,1500V430C520,300 620,214 750,204C880,214 980,300 980,430V1500" />
+        <path class="hueco" d="M520,470V760M980,470V760" />
+        <g class="todos"></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const g = $(".todos"), pon = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); const e = d.firstChild; RAIZ.appendChild(e); return e; };
+      const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      const P = [[715, 290], [785, 290], [750, 352], [750, 420], [750, 1398]], X = [562, 623, 684, 816, 877, 938]; let n = 0; for (let r = 0; r < 15; r++) for (let c = 0; c < 6; c++) if (n++ < 89) P.push([X[c], 484 + r * 60]);
+      const ELLA = 3; P[ELLA] = [750, 724];   // la jefa de azafatas, en el pasillo, a la altura de la quinta fila; la otra de delante, junto a la puerta
+      P.push([750, 430]); const bolas = P.map(([x, y]) => { const e = document.createElementNS("http://www.w3.org/2000/svg", "circle"); e.setAttribute("cx", x); e.setAttribute("cy", y); e.setAttribute("r", 21); e.style.fill = "#f2ede4"; g.appendChild(e); return e; });
+      if (bolas.length !== 95) throw new Error("no son 95: " + bolas.length);
+      const t4 = w("noventa", 4), c = pon('<div class="grande num" style="top:212px">95</div>'), s = pon('<div class="sello" style="top:520px">a bordo</div>'), v = pon('<div class="sello" style="top:520px">vivos</div>');
+      aparece(c, 0.0, 0.06); entra(s, w("cinco", 3) - 0.15, 0.2); sale(s, t4 - 0.16, 0.08); cae(v, w("cuatro", 1)); tl.set(bolas[ELLA], { fill: "#ff5e1a" }, 0.0);
+      tl.to(bolas[ELLA], { attr: { r: 34 }, duration: 0.16, ease: "power2.out" }, w("bajan", 1) - 0.1); tl.to(bolas[ELLA], { attr: { r: 0 }, duration: 0.3, ease: "power3.in" }, t4 - 0.06);
+      alBuscar((t) => { c.textContent = t < t4 + 0.2 ? "95" : "94"; }); tl.fromTo(c, { scale: 1.12 }, { scale: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, t4 + 0.2);
+      tl.fromTo($("svg.mapa"), { scale: 1, transformOrigin: "70% 38%" }, { scale: 1.06, duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>

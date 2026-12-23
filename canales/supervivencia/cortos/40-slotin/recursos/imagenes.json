@@ -1,0 +1,89 @@
+{
+ "_nota": "Planchas del corto 40 (FLUX.3 Klein, 720 × 1280, ampliadas con EDSR). Slotin y Harry Daghlian, siempre de espaldas. El experimento no está aquí: es una maqueta en 3D a escala (maqueta.sh).",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 3641,
+   "prompt": "The year 1946, seen straight from the front: on a dark wooden table stands one smooth polished grey steel ball the size of a melon, cut exactly in two equal halves by one straight clean horizontal cut like an open clam, the lower half lies on the table like a bowl with a flat thick rim, the upper half rests on it like a dome and is tilted up on the right side, so a dark wedge-shaped gap opens to the right; the left hand of a man lies flat on top of the dome, and his right hand holds a long flat screwdriver with a big red orange wooden handle, its thin steel blade is stuck in the gap from the right, rolled up light blue shirt sleeves, no face visible, exactly two hands, the ball and both hands in the lower half of the frame, the whole upper third of the frame is only empty dark blurred wall, one single scene, vertical composition"
+  },
+  {
+   "nombre": "manos",
+   "semilla": 3621,
+   "prompt": "The year 1946, close-up seen straight from the front: on a dark wooden table stands a polished grey metal ball the size of a melon made of two halves, slightly open like a shell; the left hand of a man rests on top of the upper half, and his right hand holds a flat screwdriver with a red orange wooden handle whose thin steel tip is stuck in the gap between the two halves, rolled up light blue shirt sleeves, one hanging lamp above, dark laboratory behind, no face visible, exactly two hands, the ball and the hands large in the upper half of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "alamos",
+   "semilla": 3601,
+   "prompt": "New Mexico, the year 1946: one slim man with short dark wavy hair, a light blue shirt with rolled up sleeves, blue jeans and brown leather cowboy boots, seen from behind, walks along a dirt road toward a group of plain green wooden laboratory barracks and one tall wooden water tower, behind them huge orange canyon cliffs with pine trees under a wide evening sky, only one person in the whole image, his back to the camera, no face visible, full body in the middle distance about one third of the picture height, a wide empty foreground of dusty road, one single scene, vertical composition"
+  },
+  {
+   "nombre": "esfera",
+   "semilla": 3602,
+   "prompt": "The New Mexico desert in July 1945, inside a canvas tent lit by one hanging bulb: one huge dark grey metal sphere as tall as a man, made of thick bolted plates and covered with many black cables, stands on a low steel frame, and beside it one slim man with short dark wavy hair, a light shirt and blue jeans, seen from behind, rests one hand on the sphere, only one person in the whole image, his back to the camera, no face visible, full body in the middle distance, sandy floor in the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "trinity",
+   "semilla": 3603,
+   "prompt": "Before dawn in the flat New Mexico desert: one gigantic orange and violet fireball with a rising mushroom column lights the whole sky very far away on the horizon, in the middle distance the black silhouettes of a small group of men with hats seen from behind look at it, each one about one eighth of the picture height, black desert ground with low bushes in the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "fermi",
+   "semilla": 3604,
+   "prompt": "The year 1946, a small wooden office with warm lamp light: exactly two men seen from behind stand side by side in front of a window with evening light: on the left one shorter older man with thin receding dark hair and a dark grey suit, who puts one hand on the shoulder of the other man; on the right one taller slim man with short dark wavy hair and a light blue shirt with rolled up sleeves, only two people in the whole image, their backs to the camera, no faces visible, seen from the waist up, both heads in the upper third of the frame, dark wooden desk in the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "ventanas",
+   "semilla": 3605,
+   "prompt": "Late afternoon in a deep narrow canyon with pine trees and rock walls in blue shadow: one small plain wooden laboratory building stands alone, and an extremely intense electric blue light bursts out of all its windows and its open door and lights the trees, the ground and the fog around it, nobody in the image, the building in the middle of the frame, a wide empty foreground of dirt road, one single scene, vertical composition"
+  },
+  {
+   "nombre": "espera",
+   "semilla": 3606,
+   "prompt": "The year 1946, a small army hospital room with white walls: one slim man with short dark wavy hair in pale blue striped pajamas sits on the edge of a white iron bed, seen from behind, his head bowed, and faces one big window with orange desert cliffs at sunset, only one person in the whole image, his back to the camera, no face visible, the man and the window large in the upper half of the frame, a dark wooden floor in the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "harry",
+   "semilla": 3607,
+   "prompt": "The year 1945, night, a dark laboratory with wooden walls: one very young man with short straight dark brown hair, a white shirt and a dark vest, seen from behind, stands alone at a heavy steel table under one single hanging lamp and builds a low square wall with small dark grey metal bricks, only one person in the whole image, his back to the camera, no face visible, seen from the knees up, his back large in the middle of the frame, dark shelves with old instruments around, one single scene, vertical composition"
+  },
+  {
+   "nombre": "pasillo",
+   "semilla": 3608,
+   "prompt": "The year 1946, a long empty corridor of an old army hospital at night, white walls with a dark green lower half, polished linoleum floor with reflections, on the right side one wooden door stands half open and warm light falls out of it onto the floor, weak round ceiling lamps, nobody in the image, deep perspective, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cama",
+   "semilla": 3609,
+   "prompt": "The year 1946, a small simple army hospital room in soft pale morning light: one single empty white iron bed with clean white sheets and one flat white pillow, perfectly made, seen from the foot of the bed, one wooden chair beside it, one tall window with thin white curtains, nobody in the image, the bed large in the middle of the frame, a dark polished floor in the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "remoto",
+   "semilla": 3611,
+   "prompt": "The year 1947, a dark control room: one man in a white shirt with short grey hair, seen from behind, sits at a long grey metal console with many round dials, small lamps and switches, in front of him on top of the console stands one big old television set with rounded corners whose screen is completely blank and glows pale grey blue, only one person in the whole image, his back to the camera, no face visible, the television large in the upper half of the frame, the back of the man in the middle, one single scene, vertical composition"
+  },
+  {
+   "nombre": "canon",
+   "semilla": 3612,
+   "prompt": "New Mexico, seen from high above: a deep narrow canyon with pine trees and orange cliffs in evening light, one small windowless grey concrete building stands completely alone at the far end of the canyon, one straight dirt road with a line of wooden poles and cables leads to it from a second small building in the foreground, nobody in the image, wide landscape, one single scene, vertical composition"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "alamos_cerca",
+   "de": "alamos",
+   "zoom": 1.9,
+   "ox": 0.468,
+   "oy": 0.56,
+   "nota": "de espaldas, entre los rótulos y el subtítulo"
+  },
+  {
+   "nombre": "fermi_cerca",
+   "de": "fermi",
+   "zoom": 1.35,
+   "ox": 0.5,
+   "oy": 0.0,
+   "nota": "las dos cabezas y la mano en la espalda, bajo el rótulo"
+  }
+ ]
+}

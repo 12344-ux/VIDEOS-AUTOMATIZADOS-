@@ -2430,19 +2430,79 @@ otra sesión a la vez, en su rama: esta trabajó en la suya, a partir de aquella
 **Tiempos de los cuatro:** 5 h 5 min desde el primer mensaje (05:45 UTC), instalación incluida, hasta el último MP4: el 33 a las 07:29, el 35 a las 08:18, el 34 a las 09:17 y el 32 a las 10:49, cada uno enviado en
 cuanto pasó la revisión. Lo que más pesa es FLUX: 77 planchas buenas y 14 repetidas, de 96 a 125 s cada una con la máquina en calma y de 146 a 176 con otra cosa a la vez.
 
+## Sesión 16 (sigue) — 23 de diciembre de 2026, tarde
+
+Dos cortos más para supervivencia, para confirmar el arranque: el 40, «A este hombre…», y el 41, «A esta gente…». Se partió de los cortos 32 a 35 del otro Claude, que ya están en esta rama. Se empezaron como 36 y 37; a mitad de
+camino la otra sesión subió los suyos, del 36 al 39 (la ballena de Packard, Moguel, Alkemade y el Niágara de Leach), y estos pasaron al 40 y al 41.
+
+### 1. La prueba, y cómo se eligieron las dos historias
+
+- **Pedido del usuario:** «vamos a hacer otros 2 pero que empiecen con "A este hombre" o "A esta gente" ya que han tenido una mejor recepción y quiero confirmar».
+- **Una frase cada uno, y todo lo demás igual** (voz, estilo, 88 s, secreto antes del segundo 10, pregunta al cierre), para que la diferencia sea la frase. Qué comparar y con qué, en `CANAL.md`.
+- **Medido en YouTube** (la clave responde en este entorno; 21 búsquedas): Louis Slotin, 19,9 M, 8,8 M y 5,6 M en español, y 1,37 M en 18 días en un canal de 2.440 suscriptores (la demanda). El vuelo 243 de
+  Aloha, 10,2 M, 3,7 M (en 22 días), 3,3 M y 3,24 M (en 12 días) en inglés, y 257.000 como mucho en español (el hueco). En reserva, el lago Peigneur, Bugorski y otras seis (`CANAL.md`).
+
+### 2. Lo nuevo en el kit
+
+- **Un experimento de mesa con luz de verdad** (`video/maqueta/nucleo.c`): el primer motor de la casa con caminos de luz (rebotes, metales con rugosidad, desenfoque de objetivo) y no solo sombras. Detrás, y reflejada
+  en el metal, una plancha de FLUX desenfocada con un disco (`fondo.py` del corto 40). La bola, las dos tapas, las cuñas y el destornillador, a escala del informe de Los Álamos. El grano se quita dentro de cada
+  cuadro (à trous, guiado por el color, la inclinación y la distancia, y por cuánto bailan esas guías en los bordes) y entre cuadros (`"filtro"` en el JSON: `atadenoise` baja el parpadeo de 3,3 a 0,9 de 255).
+- **Un Boeing 737-200 con su cabina** (`video/maqueta/avion.c`), a escala de sus planos: se le quita el trozo de techo que dice la NTSB (5,5 m) y se ven las filas y la gente. En el aire, sobre las nubes de los globos (ahora
+  en `cielo.h`, que usan los dos motores), o en la pista con el Haleakalā detrás, que es otra plancha de FLUX (`horizonte.py` del corto 41).
+- **Efectos por capas** (`cortos/comun/mezclar_efecto.py`): un golpe hecho con dos o tres sonidos de BigSoundBank (el metal que se cierra y un arco eléctrico; la chapa que se rasga y el viento).
+- **Retocar una plancha, en común** (`cortos/comun/retoque.py`): la original aparte, polígonos con decimales, grano y un relleno con los colores de alrededor (ecuación de Laplace).
+
+### 3. El corto 40: «Se le resbaló un destornillador» (Louis Slotin, 1946)
+
+- 87,8 s, 37 escenas, voz M2. Datos del informe LA-13638 de Los Álamos, The New Yorker, el Nuclear Museum, la Sociedad Histórica de Los Álamos y el blog de Alex Wellerstein; lo que cambia, en su `PUBLICACION.md`.
+- **De los que no vuelven**, y va delante: «Nueve días después, estaba muerto», en el segundo 5. **El hilo es el error del hospital**, tachado en el 6 y leído al 88 %: lo pusieron en el cuarto donde había muerto Harry
+  Daghlian nueve meses antes, y murió en la misma cama.
+- **«Se debe entender» sin una clase de física:** «una bola de metal, del tamaño de una naranja» (y rueda una naranja a su lado), dos tapas, y «si se cierran del todo, la bola suelta una radiación que mata». La voz no dice
+  «criticidad», ni «neutrones», ni «plutonio» (este, solo en un rótulo: 6,2 kg).
+- **El golpe, en silencio:** la tapa se cierra 0,4 s después de «Y se le resbala», cuando la voz calla. Su cuerpo tapó a los demás: la sala, vista desde arriba, con los siete contados y su sombra encima de los que tenía detrás.
+- **Lo que encontró la revisión:** el título tapaba el mango del destornillador, que es de lo que habla (la imagen, 23 px más abajo); con un lado de la sala, los dos hombres que miraban quedaban detrás del «7»; seis rótulos duraban menos de
+  lo que se tarda en leerlos (`line_unread`: la fecha, «Una ola de calor», «Con la mano»…), y ahora salen un poco antes que la voz o se quedan hasta el final de la escena; y, al moverlos, un `w("Una", 1)` que era de otra frase dejó
+  sin su «0,5» el medio segundo, sin ningún error (solo el aviso de consola del `check`). De FLUX, la bola a medio abrir salió con boquetes y con la tapa mal cortada: se rehicieron en 2 s (`recortes.py`).
+  Con el primer plano definitivo, a tamaño real: el destornillador, al caer, **se hundía en la mesa** (en pequeño no se veía; ahora rebota y queda apoyado), y el cuadro del destello salía con manchas verdes y moradas, porque el
+  filtro del grano mezclaba el antes con el después (`"corta"`, en el JSON de la maqueta: el filtro empieza otra vez ahí; y un tramo de menos de 9 cuadros va sin filtro, para que la tapa que sale volando no deje rastro).
+- **Render y entrega:** 5 min 19 s de render y 1 min 24 s de entrega y revisión. MP4 de 1080 × 1920, h264, 30 fps, 2.634 fotogramas, 87,81 s y 52 MB; −14,4 LUFS, LRA 2,0, pico −1,9 dBTP, sin avisos; lo que se oye coincide con el guion (39 frases, parecido medio 1,00).
+
+### 4. El corto 41: «Se le voló el techo» (el vuelo 243 de Aloha, 1988)
+
+- 88,5 s, 34 escenas, voz M2. Datos del informe de la NTSB (AAR-89/03), la FAA, el Star-Advertiser, Hawaii News Now, The Independent y la grabación de la cabina; lo que cambia, en su `PUBLICACION.md`.
+- **De los que vuelven, menos una.** «A esta gente se le voló el techo… del avión»: la segunda mitad llega con el avión entero visto desde fuera, a siete mil metros. **El hilo es lo que una pasajera vio al subir y no
+  dijo**, tachado en el 6 y leído al 80 %: una grieta junto a la puerta. Sin su nombre: no se señala a nadie.
+- **Clarabelle Lansing, la única que murió, tiene nombre, 37 años de vuelo y flores en el pelo.** Lo que le pasó se dice con una flor en el cielo («Ya no está»), y el corto acaba en el jardín que lleva su nombre.
+- **La pregunta mete al espectador en el avión:** «Y tú, si ves la grieta… ¿avisas?». La grieta se abre, y al otro lado está el primer fotograma: el bucle.
+- **Los dos golpes, en silencio:** el techo se arranca entre «Y el techo…» y «se va», y las ruedas tocan entre «Trece minutos después…» y «toca tierra». Primero se ve y se oye; luego lo dice la voz (`voz/pausas.py`, «respiro»).
+- **Lo que encontró la revisión:** a tamaño grande, media docena de pasajeros sin media cabeza y los respaldos con el borde roto: para ir rápido, cada punto solo mira el asiento de su casilla, y el rayo se saltaba la de al lado; ahora no da un
+  paso más largo que lo que le falta para salir de ella (`TOPE`, en `avion.c`). De FLUX: al fondo del pasillo sin techo, en la portada, un mástil y la cola del propio avión (`techo()`); la pasajera de la puerta, descalza (`puerta()`); los asientos que ve
+  el piloto, vacíos con 94 personas a bordo (`vuelta()`: cabezas por encima de los respaldos); la cabina del viento, con el techo puesto (`viento()`: cielo con las nubes corriendo y el borde de la chapa rota), y la azafata que se
+  arrastra, con cuatro dedos en una mano y la cara a medio ver (`arrastra()`: la otra mano en espejo, y la cara en sombra). Dos se pidieron otra vez: el cinturón (salió un arnés de carreras) y la azafata a la que agarran (dos manos, donde no
+  debían; y con moño se confundía con Clarabelle: con la misma semilla y solo el peinado cambiado, la misma composición).
+  Los golpes sonaban encima de la voz (+4 LU el techo, +12 las ruedas): se abrió una pausa para cada uno. Y el temblor de la pantalla, en el golpe del techo, enseñaba dos cuadros de franja negra en el borde: ahora la escena se acerca un
+  poco mientras tiembla (también en las plantillas comunes, `comun/foto.html`).
+- **Render y entrega:** 5 min 23 s de render (con el 3D del 40 a la vez) y 1 min 18 s de entrega y revisión. MP4 de 1080 × 1920, h264, 30 fps, 2.655 fotogramas, 88,51 s y 72 MB; −14,5 LUFS, LRA 2,0, pico −1,9 dBTP, sin avisos; lo que se oye coincide con el guion (parecido medio 0,99).
+  Fue el segundo render: en el primero, cuadro a cuadro, la grieta del final desaparecía cinco cuadros antes de que el metal se abriera (se escondía por tiempo; ahora, cuando el hueco ya es tan ancho como ella).
+
+**Tiempos:** las 29 planchas de FLUX, 1 h 45 min (de 2 a 2,8 min cada una, con tres repetidas aparte); ampliarlas, 5 min las del 41 y 11 las del 40, con un render a la vez. El 3D del 41 (siete planos, 597 cuadros, sombras), 13 min; el del 40 (doce
+planos, 843 cuadros con caminos de luz, al 72 % del tamaño y 16 rayos por punto), 62 min: de 3,2 a 5,9 s por cuadro, los más lentos los primeros planos del metal. De principio a fin, los dos, unas cuatro horas y cuarto.
+
 ## Siguiente paso
 
-- **La prueba «A este hombre…»** (supervivencia, cortos 32 a 35, 23-dic): Marcos Rodríguez Pantoja (`salidas/supervivencia/cortos/32-pantoja/entrega/pantoja.mp4`), Leonid Rógozov
-  (`33-rogozov/entrega/rogozov.mp4`), Ludger Sylbaris (`34-sylbaris/entrega/sylbaris.mp4`) y el padre Adelir de Carli (`35-carli/entrega/carli.mp4`), entregados, cada uno con su `PUBLICACION.md`. Que el
-  usuario los vea y los publique, y comparar los cuatro con los 24–31 a las 48 h y a los 7 días: retención a los 3 segundos y comentarios por cada 1.000 vistas. Si ganan, seguir con ese arranque;
-  en reserva, William Rankin y Rodney Fox. **La clave de YouTube no estaba en este entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): sin ella no se puede medir allí la demanda.
+- **La prueba «A este hombre…» / «A esta gente…»** (supervivencia, cortos 32 a 41, 23-dic): Marcos Rodríguez Pantoja (`salidas/supervivencia/cortos/32-pantoja/entrega/pantoja.mp4`), Leonid Rógozov
+  (`33-rogozov/entrega/rogozov.mp4`), Ludger Sylbaris (`34-sylbaris/entrega/sylbaris.mp4`), el padre Adelir de Carli (`35-carli/entrega/carli.mp4`) y, para confirmarlo, Louis Slotin
+  (`40-slotin/entrega/slotin.mp4`, «A este hombre…») y el vuelo 243 de Aloha (`41-aloha/entrega/aloha.mp4`, «A esta gente…»), entregados, cada uno con su `PUBLICACION.md`. El usuario ve en sus estadísticas que
+  se reciben mejor y quiere confirmarlo: que los publique y dé las cifras a las 48 h y a los 7 días de todos ellos, de los 24–31 y, entre sí, del 40 y el 41 (qué mirar, en `CANAL.md`). Los 36 a 39 los termina la otra sesión (`claude/epic-ramanujan-up1ow1`). Las siguientes, ya medidas: el lago
+  Peigneur («A esta gente se le vació un lago encima», el hueco más grande) y Anatoli Bugorski («A este hombre…», la demanda); en reserva, William Rankin. **La clave de YouTube depende del entorno** (secretos de red,
+  `www.googleapis.com`, cabecera `X-Goog-Api-Key`): la sesión de los 40 y 41 la tenía y la de los 32 a 35, no.
 - **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24 a 29 (George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex
   Honnold y John Allen Chau) le gustaron («Buen trabajo», «Exelente trabajo»); el 30, Timothy Treadwell (`salidas/supervivencia/cortos/30-treadwell/entrega/treadwell.mp4`), y el 31, Hiroo
   Onoda (`salidas/supervivencia/cortos/31-onoda/entrega/onoda.mp4`), entregados el 23-dic, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare los comentarios
-  por cada 1.000 vistas de los ocho con los de los de siempre, y los de los que no vuelven (24, 25, 26, 29 y 30) con los de los que vuelven (27, 28 y 31). Las siguientes, ya medidas: Louis
-  Slotin y el «núcleo del demonio», y Anatoli Bugorski (muchas vistas, pocos comentarios); con hueco, Dave Shaw. Se alternan con las de supervivencia: Ewa Wiśnierska, también medida.
-- **Dos Claudes con lo mismo** (23-dic): los cortos 30 y 31 los hizo la sesión de la rama `claude/serene-dirac-35vd10`; los 32 a 35, la de `claude/epic-ramanujan-up1ow1`, que salió de aquella y lleva ya los seis: quien
-  siga, que parta de la que vaya por delante (`git ls-remote --heads origin`). `main` se quedó en el 29 de octubre, sin ningún canal.
+  por cada 1.000 vistas de los ocho con los de los de siempre, y los de los que no vuelven (24, 25, 26, 29 y 30) con los de los que vuelven (27, 28 y 31). De las medidas quedan Anatoli
+  Bugorski (muchas vistas, pocos comentarios) y, con hueco, Dave Shaw; Louis Slotin ya es el corto 40. Se alternan con las de supervivencia: Ewa Wiśnierska, también medida.
+- **Dos Claudes con lo mismo** (23-dic): los cortos 30, 31, 40 y 41 los hizo la sesión de la rama `claude/serene-dirac-35vd10`; los 32 a 39, la de `claude/epic-ramanujan-up1ow1`, que salió de aquella. En `claude/serene-dirac-35vd10`
+  están juntos todos menos los 36 a 39, que la otra sesión tenía a medias el 23-dic por la tarde: **al acabar, juntar las dos ramas** (chocarán los párrafos de esta prueba en `CLAUDE.md`, `README.md`, `CANAL.md` y aquí). `main` se quedó en el 29 de octubre, sin ningún canal.
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
 0. **Incidentes:** que el usuario vea «No es un avión» (`salidas/incidentes/cortos/01-valentich/entrega/valentich.mp4`),
@@ -2453,9 +2513,10 @@ cuanto pasó la revisión. Lo que más pesa es FLUX: 77 planchas buenas y 14 rep
    Prosperi, Bågenholm, Simpson, los niños de la selva, el náufrago, la cueva de Tailandia, Apolo 13, Aron Ralston,
    Alexander Selkirk, los Andes, Yossi Ghinsberg, Poon Lim, Shackleton, Violet Jessop, el vuelo 5390, la familia Belón, Jan
    Baalsrud, Tsutomu Yamaguchi, George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex Honnold,
-   John Allen Chau, Timothy Treadwell y Hiroo Onoda en supervivencia),
+   John Allen Chau, Timothy Treadwell, Hiroo Onoda, Marcos Rodríguez Pantoja, Leonid Rógozov, Ludger Sylbaris, Adelir de Carli,
+   Louis Slotin y el vuelo 243 de Aloha en supervivencia),
    elija los nombres y cree los dos canales de YouTube y las dos páginas de Facebook. Supervivencia: los dos colombianos no
-   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–31 (historias conocidas en todo el mundo, una con hueco
+   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–41 (historias conocidas en todo el mundo, una con hueco
    y otra con demanda probada en español, medidas en inglés y en español). **Antes de medir, la clave de YouTube en el
    entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): en las sesiones 12 a 14 no
    estaba y en la 16 ya responde; el 17 y el 18 salieron de las candidatas ya medidas, y del 19 al 22, del dataset de

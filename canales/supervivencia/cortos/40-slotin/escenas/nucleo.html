@@ -1,0 +1,81 @@
+<template>
+  <!-- El experimento de Slotin en 3D (recursos/nucleo.json, video/maqueta/nucleo.c) y, encima, lo que cuenta la voz. Modos: el nombre del plano
+       (cierra, que sigue con el título del gancho; bola, naranja, tibia, tapa, cunas, destor, gira, resbala, tira, quieta y misma). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .maqueta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.6) 0%, rgba(11, 10, 9, 0.3) 20%, rgba(11, 10, 9, 0) 36%); }
+    #{{ID}} .suave { background: radial-gradient(ellipse 640px 165px at 50% 1244px, rgba(11, 10, 9, 0.55) 0%, rgba(11, 10, 9, 0.4) 40%, rgba(11, 10, 9, 0.12) 75%, rgba(11, 10, 9, 0) 100%); }
+    #{{ID}} .calor { background: radial-gradient(circle 620px at 50% 40%, rgba(255, 94, 26, 0.55) 0%, rgba(255, 94, 26, 0.24) 45%, rgba(255, 94, 26, 0) 100%); mix-blend-mode: screen; opacity: 0; }
+    #{{ID}} .azul { background: radial-gradient(circle 1500px at 50% 48%, #f4faff 0%, #a8d6ff 22%, #2f86ff 55%, #0a3aa8 100%); opacity: 0; }
+    #{{ID}} .bloque-g { position: absolute; left: 76px; }
+    #{{ID}} .cifra { font: 800 300px/0.84 "Barlow Condensed", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 44px rgba(0, 0, 0, 0.75); }
+    #{{ID}} .cifra small { display: inline-block; font-size: 0.56em; line-height: 1; letter-spacing: 0; margin-bottom: 0.06em; }
+    #{{ID}} .linea { margin-top: 18px; font: 800 124px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; }
+    #{{ID}} .linea span { display: inline-block; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; transform-origin: 0 50%; }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 190px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); visibility: hidden; transform-origin: 0 60%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 150px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .sitio { position: absolute; left: 0; top: 0; }
+    #{{ID}} .rotulo { position: absolute; font: 800 74px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.88); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; visibility: hidden; }
+    #{{ID}} .rotulo i { font-style: normal; text-transform: none; }
+    #{{ID}} .num { font-variant-numeric: tabular-nums; }
+    #{{ID}} .cota { fill: none; stroke: #ff5e1a; stroke-width: 7; stroke-linecap: round; }
+    #{{ID}} .cita { position: absolute; left: 60px; top: 230px; width: 960px; padding: 52px 52px 58px; background: #ebe4d6; color: #141210; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6); transform: rotate(-1deg); }
+    #{{ID}} .cita .cab { font: 400 40px/1.2 "Special Elite", monospace; letter-spacing: 0.12em; color: #8a3b14; }
+    #{{ID}} .cita .dicho { margin-top: 24px; font: 400 104px/1.12 "Special Elite", monospace; min-height: 233px; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <video id="{{ID}}-maqueta" class="maqueta clip" muted playsinline src="assets/video/{{p:clip}}.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video>
+      <div class="capa calor"></div>
+      <div class="capa suave"></div>
+      <div class="capa techo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"></svg>
+      <div class="capa azul"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+/*INCLUYE:maqueta.js*/
+      const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);   // golpea en su palabra
+      const G = (h, y, tam) => pon(`<div class="grande" style="top:${y}px;font-size:${tam}px">${h}</div>`), S = (h, y, tam) => pon(`<div class="sello" style="top:${y}px;font-size:${tam}px">${h}</div>`);
+      const tiembla = (t, k = 1) => tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: [{ x: -14 * k, y: 8 * k, scale: 1 + 0.03 * k, duration: 0.04 }, { x: 11 * k, y: -7 * k, scale: 1 + 0.024 * k, duration: 0.05 }, { x: -6 * k, y: 4 * k, scale: 1 + 0.014 * k, duration: 0.05 }, { x: 3 * k, y: -2 * k, scale: 1 + 0.008 * k, duration: 0.05 }, { x: 0, y: 0, scale: 1, duration: 0.07 }], immediateRender: false }, t);
+      // El destello azul, en toda la pantalla: un golpe de luz y la caída lenta (golpe: el segundo de la escena en que se cierra la tapa).
+      const destello = (t, a = 0.92) => tl.fromTo($(".azul"), { opacity: 0 }, { keyframes: [{ opacity: a, duration: 0.05, ease: "none" }, { opacity: a * 0.8, duration: 0.07, ease: "none" }, { opacity: 0.16, duration: 0.32, ease: "power2.out" }, { opacity: 0, duration: 0.5, ease: "power1.in" }], immediateRender: false }, t);
+      const GOLPE = {{p:golpe}}, TITULO = {{p:titulo}};
+
+      if (["cierra", "resbala", "gira", "quieta"].includes(MODO)) $(".suave").style.display = "none";
+      if (["gira", "resbala"].includes(MODO)) $(".techo").style.display = "none";
+      if (MODO === "cierra") {   // el mismo título, en el mismo sitio, que la plancha del gancho (comun/gancho.html)
+        letrero(TITULO.y, "<small>A este hombre</small><br>se le resbaló", TITULO.tam, "un destornillador").querySelector(".linea").style.fontSize = TITULO.tam_linea + "px"; destello(GOLPE); tiembla(GOLPE, 1.2);
+      } else if (MODO === "bola") {
+        cae(G("Ahora,", 214, 190), 0.06, 1.2); cae(S("otro corazón", 390, 150), w("otro", 1));
+      } else if (MODO === "naranja") {
+        const c = [dibuja("path", "cota"), dibuja("path", "cota"), dibuja("path", "cota")], t0 = w("bola", 1) - 0.05, r = pon('<div class="rotulo" style="font-size:92px">8,9 <i>cm</i></div>');
+        c.forEach((e) => { e.style.visibility = "visible"; });
+        alBuscar((t) => { const a = donde("bi", t), b = donde("bd", t), y = a[1] - 262, m = (a[0] + b[0]) / 2, u = paso(t, t0, 0.35, "power3.out"), x0 = m + (a[0] - m) * u, x1 = m + (b[0] - m) * u; c[0].setAttribute("d", `M${x0},${y}H${x1}`); c[1].setAttribute("d", `M${x0},${y - 24}V${y + 24}`); c[2].setAttribute("d", `M${x1},${y - 24}V${y + 24}`); c.forEach((e) => { e.style.opacity = u > 0.02 ? 1 : 0; }); r.style.left = m - r.offsetWidth / 2 + "px"; r.style.top = y - 136 + "px"; });
+        entra(r, t0 + 0.1, 0.25); cae(S('6,2 <i style="font-style:normal;text-transform:none">kg</i> de plutonio', 214, 124), w("metal", 1));
+      } else if (MODO === "tibia") {
+        tl.fromTo($(".calor"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0); cae(G("Está", 214, 190), 0.06, 1.2); cae(S("tibia", 390, 230), w("tibia", 1));
+      } else if (MODO === "tapa") {
+        cae(G("Dos tapas", 214, 214), w("dos", 1));
+      } else if (MODO === "cunas") {
+        const a = sitio("cuna", "rotulo", "Cuñas", -330, -190); a.style.fontSize = "96px"; entra(a, w("cuñas", 1) - 0.1, 0.25); sale(a, w("quita", 1) - 0.1, 0.12); cae(S("Fuera", 214, 230), w("quita", 1) + 0.12);
+      } else if (MODO === "destor") {
+        cae(G("Pone un", 214, 180), w("pone", 1), 1.2); cae(S("destornillador", 384, 140), w("destornillador", 2));
+      } else if (MODO === "resbala") {
+        destello(GOLPE, 1); tiembla(GOLPE, 1.6);
+      } else if (MODO === "tira") {
+        cae(G("La tira", 214, 200), w("tira", 1)); cae(S("con la mano", 392, 170), w("suelo", 1), 1.2);   // el rótulo, un poco antes que la voz: si no, no da tiempo a leerlo
+      } else if (MODO === "quieta") {
+        const c = pon('<div class="cita"><div class="cab">DIJO, SEGÚN CUENTAN:</div><div class="dicho"></div></div>'); tl.fromTo(c, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "expo.out" }, 0.02);
+        teclea(c.querySelector(".dicho"), "«Bueno, se acabó»", w("Bueno", 1) - 0.05, 0.72);
+      } else if (MODO === "misma") {
+        const a = G("9 meses antes", 214, 170); cae(a, w("Nueve", 2), 1.2); cae(S("la misma bola", 372, 150), w("esa", 1), 1.2);
+      }
+      fin();
+    })();
+  </script>
+</template>

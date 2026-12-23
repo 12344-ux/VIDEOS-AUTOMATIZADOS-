@@ -1,0 +1,61 @@
+<template>
+  <!-- Las islas de Hawái (mapa.py, Natural Earth). Modos: inicio (dónde y cuándo), vuelo (de Hilo a Honolulu, a lo que iba) y maui (del punto en que perdió el
+       techo a Kahului, donde aterrizó 13 minutos después). La ruta es un esquema. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .mar { fill: url(#mar-{{ID}}); }
+    #{{ID}} .isla { fill: #4d5a3c; stroke: #d9d1bf; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .plan { fill: none; stroke: #f2ede4; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 3 24; }
+    #{{ID}} .ruta { fill: none; stroke: #ff5e1a; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .punto { fill: #f2ede4; stroke: #0b0a09; stroke-width: 6px; }
+    #{{ID}} .fuego { fill: #ff5e1a; stroke: #0b0a09; stroke-width: 6px; }
+    #{{ID}} .onda { fill: none; stroke: #ff5e1a; stroke-width: 7px; }
+    #{{ID}} .avion { fill: #f2ede4; stroke: #0b0a09; stroke-width: 3px; }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 250px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 50px rgba(0, 0, 0, 0.75); visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 190px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .rotulo { position: absolute; left: 0; top: 0; font: 800 68px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.9); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; visibility: hidden; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <defs><radialGradient id="mar-{{ID}}" cx="50%" cy="40%" r="78%"><stop offset="0" stop-color="#1f5674" /><stop offset="1" stop-color="#0c2130" /></radialGradient></defs>
+        <rect class="mar" x="0" y="0" width="1080" height="1920" />
+        <g class="mundo"><path class="isla" d="{{p:islas}}" /></g>
+        <g class="encima"></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const MODO = "{{p:modo}}", HI = {{p:hilo}}, HO = {{p:honolulu}}, KA = {{p:kahului}}, TE = {{p:techo}}, mundo = $(".mundo"), encima = $(".encima"); gsap.set(mundo, { svgOrigin: "0 0" });
+      const pon = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); const e = d.firstChild; RAIZ.appendChild(e); return e; };
+      const dib = (n, c, a = {}) => { const e = document.createElementNS("http://www.w3.org/2000/svg", n); e.setAttribute("class", c); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); encima.appendChild(e); return e; };
+      const cae = (el, t, k = 1.3) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      const CAM = { inicio: [[560, 660, 0.6], [560, 660, 1.0]], vuelo: [[560, 660, 1.0], [556, 664, 1.12]], maui: [[620, 640, 1.9], [592, 612, 2.5]] }[MODO];
+      let k = 1, cx = 0, cy = 0; const en = (p) => [540 + k * (p[0] - cx), 760 + k * (p[1] - cy)];
+      alBuscar((t) => { const u = paso(t, 0, DUR + 0.1, MODO === "inicio" ? "power2.out" : "sine.inOut"); k = Math.exp(Math.log(CAM[0][2]) * (1 - u) + Math.log(CAM[1][2]) * u); cx = CAM[0][0] + (CAM[1][0] - CAM[0][0]) * u; cy = CAM[0][1] + (CAM[1][1] - CAM[0][1]) * u; const o = en([0, 0]); gsap.set(mundo, { x: o[0], y: o[1], scale: k }); });
+      const curva = (a, b, h) => (u) => { const m = [(a[0] + b[0]) / 2 + h[0], (a[1] + b[1]) / 2 + h[1]], z = 1 - u; return [0, 1].map((i) => z * z * a[i] + 2 * z * u * m[i] + u * u * b[i]); };
+      const hasta = (e, c, u) => { const p = []; for (let i = 0; i <= 30; i++) p.push(en(c((u * i) / 30))); e.setAttribute("d", "M" + p.map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join("L")); e.style.visibility = u > 0.004 ? "visible" : "hidden"; return [p[30], p[28]]; };
+      const sitio = (h, p, dx, dy, dcha) => { const e = pon(`<div class="rotulo">${h}</div>`); alBuscar(() => { const q = en(p); if (dcha) { e.style.left = "auto"; e.style.right = 1080 - q[0] + dx + "px"; } else e.style.left = q[0] + dx + "px"; e.style.top = q[1] + dy + "px"; }); return e; };
+      const marca = (p, clase, r) => { const e = dib("circle", clase, { r }); alBuscar(() => { const q = en(p); e.setAttribute("cx", q[0]); e.setAttribute("cy", q[1]); }); return e; };
+      // Un avión visto desde arriba, que va por la punta de la ruta.
+      const avion = () => dib("path", "avion", { d: "M0,-40C6,-34 7,-22 7,-12L44,14V24L7,12L5,30L18,40V47L0,42L-18,47V40L-5,30L-7,12L-44,24V14L-7,-12C-7,-22 -6,-34 0,-40Z" });
+      const lleva = (e, [p, q]) => e.setAttribute("transform", `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${((Math.atan2(p[1] - q[1], p[0] - q[0]) * 180) / Math.PI + 90).toFixed(1)}) scale(1.25)`);
+
+      if (MODO === "inicio") {
+        cae(pon('<div class="grande" style="top:204px;font-size:200px">Hawái</div>'), w("Hawái", 1) + 0.05, 1.2); cae(pon('<div class="sello" style="left:556px;top:209px;font-size:176px">1988</div>'), w("ochenta", 1));
+      } else if (MODO === "vuelo") {
+        const plan = dib("path", "plan"), C = curva(HI, HO, [30, -70]), a = marca(HI, "punto", 17), b = marca(HO, "punto", 17), v = avion(), t0 = w("vuelo", 1) - 0.5, n = pon('<div class="grande num" style="top:204px;font-size:270px">0</div>'), s = pon('<div class="sello" style="top:258px;left:350px;font-size:170px">personas</div>');
+        aparece(n, 0.02, 0.06); alBuscar((t) => { n.textContent = String(Math.round(95 * paso(t, 0.05, f("cinco", 1) - 0.05, "power1.out"))); }); cae(s, w("personas", 1));
+        entra(sitio("Hilo", HI, -250, 26), 0.15, 0.25); entra(sitio("Honolulu", HO, -160, 60), 0.4, 0.25); alBuscar((t) => { hasta(plan, C, paso(t, 0.3, 0.7, "power1.inOut")); const u = paso(t, t0, DUR - t0 + 0.4, "sine.in"); lleva(v, [en(C(0.02 + 0.9 * u)), en(C(0.9 * u))]); });
+      } else {
+        const antes = dib("path", "plan"), ruta = dib("path", "ruta"), C = curva(HI, HO, [30, -70]), D = curva(TE, KA, [-34, 8]), v = avion(), t1 = f("después", 1), n = pon('<div class="grande num" style="top:204px;font-size:270px">0</div>'), s = pon('<div class="sello" style="top:258px;left:350px;font-size:170px">minutos</div>');
+        marca(TE, "fuego", 20); marca(KA, "punto", 18); alBuscar((t) => { hasta(antes, (u) => C(0.42 * u), 1); lleva(v, hasta(ruta, D, 0.03 + 0.97 * paso(t, 0.02, t1 - 0.05, "power1.inOut"))); });
+        aparece(n, 0.02, 0.06); alBuscar((t) => { n.textContent = String(Math.max(1, Math.round(13 * paso(t, 0.0, t1 - 0.15, "power1.inOut")))); }); cae(s, w("minutos", 1), 1.2); entra(sitio("Maui", KA, 60, -150), 0.15, 0.25);
+      }
+      fin();
+    })();
+  </script>
+</template>

@@ -40,7 +40,9 @@ sin cuerda» (Alex Honnold en El Capitán, 2017, 81 s) y «29 años en guerra» 
 (`video/maqueta/`), y las de los cuatro últimos, el sitio real con su relieve y su color.
 Y desde el 23-dic, cuatro más para probar el arranque «A este hombre…», que según las estadísticas del usuario se recibe mejor (cortos 32 a 35, ver
 [CANAL.md](canales/supervivencia/CANAL.md)): «Lo criaron los lobos» (Marcos Rodríguez Pantoja, Sierra Morena, 1953, 90 s), «Lo operaron en la Antártida» (Leonid Rógozov, el médico que se
-quitó su propio apéndice, 1961, 88 s), «Lo salvó un calabozo» (Ludger Sylbaris y el volcán de la Martinica, 1902, 84 s) y «Mil globos» (el padre Adelir de Carli, Brasil, 2008, 85 s).
+quitó su propio apéndice, 1961, 88 s), «Lo salvó un calabozo» (Ludger Sylbaris y el volcán de la Martinica, 1902, 84 s) y «Mil globos» (el padre Adelir de Carli, Brasil, 2008, 85 s). Y dos más para confirmarlo, uno con
+«A este hombre…» y otro con «A esta gente…» (cortos 40 y 41): «Se le resbaló un destornillador» (Louis Slotin y el «núcleo del demonio», Los Álamos, 1946, 88 s) y «Se le voló el techo»
+(el vuelo 243 de Aloha, Hawái, 1988, 88 s).
 
 **Un tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`): casos reales que nadie ha explicado, como
 expedientes numerados, con su marca (negro, blanco frío y el verde de una pantalla de radar), la voz M5 y el visor en cada
@@ -202,7 +204,8 @@ video/renderizar_canvas.mjs escena HTML animada → MP4
 video/plantilla_titulo.html plantilla de título animado
 video/relieve/              vuelos en 3D sobre el relieve real de cualquier sitio (Copernicus DEM), dibujados en la CPU
 video/maqueta/              maquetas en 3D a escala, dibujadas en la CPU: una cueva por dentro (cueva.c), las Torres Gemelas (torres.c), lugares reales con su relieve y, si hace falta,
-                            su volcán en erupción (paisaje.c) y mil globos sobre un mar de nubes (globos.c)
+                            su volcán en erupción (paisaje.c), mil globos sobre un mar de nubes (globos.c), un Boeing 737 con su cabina (avion.c) y un experimento de mesa con la luz de una
+                            foto: caminos de luz, metales y enfoque (nucleo.c)
 estilos/                    las tres pruebas de estilo en HyperFrames y su preparar.sh
 videos/anticitera/          el primer vídeo: guion, prompts, preparar-apertura.sh y la apertura en HyperFrames
 canales/businessformen/     el primer canal: marca, kit de montaje (montar.py, también para los demás canales), vídeos y cortos

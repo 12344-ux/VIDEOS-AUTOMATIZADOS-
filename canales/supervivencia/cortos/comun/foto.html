@@ -87,7 +87,7 @@
         tl.fromTo(el, { opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.03 }, { opacity: 0.9, duration: 0.04 }, { opacity: 0, duration: 0.2 }] }, t);
         tl.fromTo($(".flash"), { opacity: 0 }, { keyframes: [{ opacity: 0.16, duration: 0.03 }, { opacity: 0, duration: 0.18 }], immediateRender: false }, t);
       });
-      (C.temblores || []).forEach((a) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -9, y: 5, duration: 0.05 }, { x: 7, y: -4, duration: 0.05 }, { x: -3, y: 2, duration: 0.05 }, { x: 0, y: 0, duration: 0.07 }] }, A(a)));
+      (C.temblores || []).forEach((a) => tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: [{ x: -9, y: 5, scale: 1.019, duration: 0.05 }, { x: 7, y: -4, scale: 1.015, duration: 0.05 }, { x: -3, y: 2, scale: 1.007, duration: 0.05 }, { x: 0, y: 0, scale: 1, duration: 0.07 }] }, A(a)));
       if (C.agua) {
         const g = C.agua, t0 = A(g.en), t1 = g.hasta != null ? A(g.hasta) : t0 + 1.5;
         tl.set($(".agua"), { visibility: "visible" }, t0);
@@ -127,7 +127,7 @@
           el.innerHTML = s.clase === "sello" || s.clase === "etiqueta" ? `<span>${s.html}</span>` : s.html;
           if (modo === "sello") {
             tl.fromTo(el, { autoAlpha: 0, scale: 1.3, transformOrigin: "left center" }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: "power4.in" }, t - 0.1);
-            tl.fromTo(RAIZ, { x: 0 }, { keyframes: [{ x: -7, duration: 0.05 }, { x: 5, duration: 0.05 }, { x: 0, duration: 0.06 }] }, t + 0.12);
+            tl.fromTo(RAIZ, { x: 0, scale: 1 }, { keyframes: [{ x: -7, scale: 1.015, duration: 0.05 }, { x: 5, scale: 1.011, duration: 0.05 }, { x: 0, scale: 1, duration: 0.06 }] }, t + 0.12);
           } else if (modo === "grande") {
             tl.fromTo(el, { autoAlpha: 0, scale: 1.15, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "expo.out" }, t - 0.08);
           } else if (modo === "aparece") {

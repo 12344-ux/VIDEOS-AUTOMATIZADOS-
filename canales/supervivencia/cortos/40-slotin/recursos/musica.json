@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). Son la 1 y la 2 de un lote de cuatro (con las del corto 41).",
+ "semilla": 361,
+ "candidatas": [
+  "documentary music, solo piano and high strings, quiet scientific tension, a delicate dangerous experiment, repeating piano pattern, suspense, steady and continuous, no drums, 76 bpm",
+  "documentary music, solo piano and high strings, cold and intimate, a slow countdown, sorrow and fate, restrained, steady and continuous, no drums, 68 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_1",
+  "duracion": 89.7,
+  "entrada": 0,
+  "recorte": 1.69,
+  "comprimir": 3,
+  "umbral": -34,
+  "inicio": 0,
+  "_por_que": "La 1, pareja de principio a fin (−21 a −23 dB cada 5 s), con el 17 % bajo 150 Hz y el 52 % entre 400 y 2.000 Hz; la 2 baja 9 dB. Compás de 3,16 s: a los 25,25 s, ocho justos, vuelve a su principio."
+ }
+}

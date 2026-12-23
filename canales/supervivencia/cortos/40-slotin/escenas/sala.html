@@ -1,0 +1,87 @@
+<template>
+  <!-- La sala vista desde arriba, en esquema (ocho personas: Slotin, en naranja, y otras siete). Los sitios son aproximados: lo que se sabe es que uno miraba
+       por encima de su hombro y que su cuerpo tapó a los de atrás. Modos: siete (se cuentan uno a uno), onda (la radiación cruza la sala en medio segundo)
+       y escudo (él la para con el cuerpo; los otros siete salen vivos). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .suelo { background: radial-gradient(ellipse 820px 820px at 50% 40%, #2b2823 0%, #191714 55%, #0d0c0a 100%); }
+    #{{ID}} canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .pared { fill: none; stroke: #6d6353; stroke-width: 16; stroke-linejoin: miter; }
+    #{{ID}} .banco { fill: #3c3226; stroke: #6d5a41; stroke-width: 4; }
+    #{{ID}} .mesa { fill: #5b4129; stroke: #8d6a45; stroke-width: 5; }
+    #{{ID}} .hombros { fill: #8e877a; }
+    #{{ID}} .cabeza { fill: #cfc7b6; stroke: #191714; stroke-width: 4; }
+    #{{ID}} .el .hombros { fill: #ff5e1a; }
+    #{{ID}} .el .cabeza { fill: #ffd2bd; }
+    #{{ID}} .tapa { fill: #aeb2b8; stroke: #e6e8ea; stroke-width: 4; }
+    #{{ID}} .nucleo { fill: #ff5e1a; }
+    #{{ID}} .visto { fill: none; stroke: #f2ede4; stroke-width: 6; }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 220px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 50px rgba(0, 0, 0, 0.85); visibility: hidden; transform-origin: 0 55%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 150px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .rotulo { position: absolute; left: 76px; font: 800 80px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.9); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; visibility: hidden; }
+    #{{ID}} .num { font-variant-numeric: tabular-nums; }
+    #{{ID}} .ok { fill: none; stroke: #0b0a09; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .chapa { fill: #f2ede4; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa suelo"></div>
+      <svg class="mapa fondo_" viewBox="0 0 1080 1920">
+        <rect class="pared" x="58" y="190" width="964" height="1340" />
+        <rect class="banco" x="66" y="198" width="120" height="380" /><rect class="banco" x="894" y="1010" width="120" height="440" /><rect class="banco" x="250" y="1440" width="420" height="82" />
+      </svg>
+      <canvas width="1080" height="1920"></canvas>
+      <svg class="mapa gente" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const MODO = "{{p:modo}}", svg = $("svg.gente"), cv = $("canvas"), cx = cv.getContext("2d"), B = [470, 640];   // B: la bola, sobre la mesa
+      const dib = (nombre, clase, attrs = {}, padre = svg) => { const e = document.createElementNS("http://www.w3.org/2000/svg", nombre); if (clase) e.setAttribute("class", clase); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); padre.appendChild(e); return e; };
+      const pon = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); const e = d.firstChild; RAIZ.appendChild(e); return e; };
+      const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      dib("rect", "mesa", { x: 290, y: 540, width: 360, height: 200, rx: 8 });
+      const bola = dib("g", ""); dib("circle", "tapa", { cx: B[0], cy: B[1], r: 40 }, bola); dib("circle", "nucleo", { cx: B[0], cy: B[1], r: 15 }, bola);
+      // Slotin, y los otros siete: [x, y, hacia dónde mira (grados; 0, hacia arriba)]. El primero, a su espalda, mira por encima de su hombro; dos, a un lado, sin nadie delante.
+      const EL = [470, 792, 0], OTROS = [[556, 938, -16], [806, 742, -74], [800, 580, -98], [392, 962, 14], [330, 1098, 17], [474, 1112, 0], [620, 1096, -18]];
+      const alguien = ([x, y, g], clase = "") => { const e = dib("g", "p " + clase); e.innerHTML = `<g transform="translate(${x} ${y}) rotate(${g})"><ellipse class="hombros" cx="0" cy="8" rx="62" ry="32"/><circle class="cabeza" cx="0" cy="0" r="30"/></g>`; return e; };
+      const gente = OTROS.map((o) => alguien(o)), el = alguien(EL, "el");
+      const rotulo = (h, y, tam) => pon(`<div class="rotulo" style="top:${y}px;font-size:${tam}px">${h}</div>`);
+
+      // La luz que sale de la bola: rayos hasta la pared o hasta quien los para (él). Lo que dibuja es función del tiempo.
+      const CAJA = [66, 198, 1014, 1522], corta = (a) => {   // hasta dónde llega un rayo con ese ángulo
+        const c = Math.cos(a), s = Math.sin(a); let d = 1e9; if (c > 0) d = Math.min(d, (CAJA[2] - B[0]) / c); if (c < 0) d = Math.min(d, (CAJA[0] - B[0]) / c); if (s > 0) d = Math.min(d, (CAJA[3] - B[1]) / s); if (s < 0) d = Math.min(d, (CAJA[1] - B[1]) / s); return d; };
+      const para = (a) => { const x = EL[0] - B[0], y = EL[1] - B[1], c = Math.cos(a), s = Math.sin(a), k = x * c + y * s, h = Math.abs(x * s - y * c); return k > 0 && h < 66 ? k - 20 : null; };
+      const luz = (radio, fuerza, escudo) => {
+        cx.clearRect(0, 0, 1080, 1920); if (fuerza <= 0) return; cx.save(); cx.globalCompositeOperation = "lighter";
+        const g = cx.createRadialGradient(B[0], B[1], 20, B[0], B[1], Math.max(60, radio)); g.addColorStop(0, `rgba(190,225,255,${0.95 * fuerza})`); g.addColorStop(0.25, `rgba(70,150,255,${0.6 * fuerza})`); g.addColorStop(0.85, `rgba(40,110,255,${0.34 * fuerza})`); g.addColorStop(1, "rgba(30,90,255,0)");
+        cx.fillStyle = g; cx.beginPath(); for (let i = 0; i <= 720; i++) { const a = (i / 720) * Math.PI * 2, p = escudo ? para(a) : null, d = Math.min(radio, corta(a), p == null ? 1e9 : p); cx.lineTo(B[0] + d * Math.cos(a), B[1] + d * Math.sin(a)); } cx.closePath(); cx.fill(); cx.restore();
+      };
+
+      if (MODO === "siete") {
+        const t1 = w("Siete", 1), t2 = f("miran", 1), n = pon('<div class="grande num" style="top:318px;font-size:250px">1</div>'), r = rotulo("21 de mayo de 1946", 206, 92);
+        gente.forEach((g) => gsap.set(g, { autoAlpha: 0.16 })); entra(r, 0.04, 0.25);
+        const s = pon('<div class="sello" style="top:346px;left:214px;font-size:158px">lo miran</div>'); cae(s, w("miran", 1), 1.2); aparece(n, t1 - 0.05, 0.06);
+        const pasos = gente.map((g, i) => { const t = t1 + i * ((t2 - t1 - 0.12) / 7); tl.fromTo(g, { autoAlpha: 0.16 }, { autoAlpha: 1, duration: 0.06, immediateRender: false }, t); const [x, y] = OTROS[i], o = dib("circle", "visto", { cx: x, cy: y, r: 0 }); tl.fromTo(o, { attr: { r: 40 }, autoAlpha: 1 }, { attr: { r: 96 }, autoAlpha: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, t); o.style.visibility = "hidden"; return t; });
+        alBuscar((t) => { n.textContent = String(Math.max(1, pasos.filter((q) => t >= q).length)); });
+        tl.fromTo([svg, $("svg.fondo_"), cv], { scale: 1.0, transformOrigin: "50% 40%" }, { scale: 1.05, duration: DUR, ease: "none" }, 0);
+      } else if (MODO === "onda") {
+        const t1 = w("Medio", 1), reloj = pon('<div class="grande num" style="top:352px;font-size:220px">0,0</div>'), s = pon('<div class="sello" style="top:392px;left:352px;font-size:120px">segundos</div>');
+        alBuscar((t) => luz(60 + 1500 * paso(t, 0.02, 0.75, "power2.out"), 0.25 + 0.75 * paso(t, 0, 0.1, "none") - 0.42 * paso(t, 0.8, DUR - 0.8, "power1.out"), false));
+        const calor = pon('<div class="grande" style="top:206px;font-size:130px">Una ola de calor</div>'); cae(calor, w("ola", 1) - 0.08, 1.2);
+        aparece(reloj, t1 - 0.06, 0.05); alBuscar((t) => { reloj.textContent = "0," + Math.round(5 * paso(t, t1, 0.5, "none")); }); cae(s, w("segundo", 1), 1.2);
+        tl.fromTo([svg, cv], { x: 0 }, { keyframes: [{ x: -8, duration: 0.05 }, { x: 7, duration: 0.05 }, { x: -3, duration: 0.05 }, { x: 0, duration: 0.06 }] }, 0.05);
+      } else {
+        const tc = w("tapó", 1), tl_ = w("Los", 2), tv = w("vivos", 1);
+        alBuscar((t) => luz(1600, (0.62 + 0.1 * Math.sin(t * 9)) * (1 - 0.72 * paso(t, tl_ - 0.1, 0.5)), t >= tc - 0.12));
+        const a = pon('<div class="grande" style="top:214px;font-size:190px">Los tapó</div>'); cae(a, tc, 1.2); sale(a, tl_ - 0.12, 0.1); tl.fromTo(el, { scale: 1, svgOrigin: `${EL[0]} ${EL[1]}` }, { keyframes: [{ scale: 1.28, duration: 0.12 }, { scale: 1.12, duration: 0.3 }] }, tc - 0.05);
+        const n = pon('<div class="grande num" style="top:206px;font-size:330px">7</div>'), s = pon('<div class="sello" style="top:252px;left:250px;font-size:210px">vivos</div>'), t7 = w("otros", 1) - 0.05, pasos = gente.map((_, i) => t7 + i * ((tv - t7 - 0.05) / 6));
+        aparece(n, t7 - 0.03, 0.05); alBuscar((t) => { n.textContent = String(Math.max(1, pasos.filter((q) => t >= q).length)); }); cae(s, tv);
+        gente.forEach((_, i) => { const [x, y] = OTROS[i], g = dib("g", "marca"); g.innerHTML = `<circle class="chapa" cx="${x + 40}" cy="${y - 42}" r="33"/><path class="ok" d="M${x + 25},${y - 42}l11,12l20,-24"/>`; tl.fromTo(g, { autoAlpha: 0, scale: 0.4, svgOrigin: `${x + 40} ${y - 42}` }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "back.out(2.2)" }, pasos[i] - 0.04); });
+      }
+      fin();
+    })();
+  </script>
+</template>

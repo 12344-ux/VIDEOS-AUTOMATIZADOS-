@@ -35,7 +35,7 @@ cd canales/businessformen/videos/<vídeo>/proyecto && ../../../../../video/hf.sh
 - `escena(…, entrada="cortina" | "barrido" | "subida" | {"tipo": "iris", "x": …, "y": …})`: la escena entra sobre la
   anterior, que sigue debajo mientras dura la transición (0,4–0,5 s; el anfitrión de la anterior se alarga). Cada escena
   va encima de la anterior (`z-index`) y en pistas alternas del Studio; los subtítulos y el grano, por encima de todas, sean las que sean. La entrada es un `clip-path` sobre la raíz de la
-  escena, así que no choca con los temblores (que mueven la raíz con `x`/`y`).
+  escena, así que no choca con los temblores (que mueven la raíz con `x`/`y`, y con un poco de `scale`, para que no asome una franja negra en el borde: 1 + 2 × píxeles / 1.080, y algo más).
 - `profundidad(t0, d, {f1, s1, sx, sy, …})` en `ayuda.js`: el 2.5D por capas. La plantilla pone dos capas
   (`.fondo25` con `<n>_fondo.jpg` y `.frente25` con `<n>_frente.png`, de `imagen/capas25d.py`) y el frente se mueve más
   que el fondo. Lo que tiene que moverse con una capa (un precio en una pantalla de la foto) va dentro de esa capa.

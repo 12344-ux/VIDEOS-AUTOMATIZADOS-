@@ -1,0 +1,64 @@
+<template>
+  <!-- Hojas de calendario (mayo de 1946 y agosto de 1945: los dos meses tienen 31 días y empiezan en miércoles, así que el martes 21 cae en la misma
+       casilla). Modos: nueve (del 21 al 30, un día tachado tras otro) y martes (las dos hojas: el martes y el 21, a la vez). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .mesa { background: radial-gradient(ellipse 900px 1000px at 50% 36%, #3a2d22 0%, #1d1611 60%, #0d0a08 100%); }
+    #{{ID}} .hoja { position: absolute; left: 60px; width: 960px; background: #ebe4d6; color: #141210; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65); overflow: hidden; }
+    #{{ID}} .hoja::after { content: ""; position: absolute; inset: 0; background: url("assets/img/grano.png"); opacity: 0.16; mix-blend-mode: multiply; }
+    #{{ID}} .mes { background: #141210; color: #ebe4d6; font: 800 92px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.02em; padding: 20px 40px 12px; white-space: nowrap; }
+    #{{ID}} .mes b { font-weight: 800; color: #ff5e1a; margin-left: 0.2em; }
+    #{{ID}} .fila { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 24px; }
+    #{{ID}} .fila div { text-align: center; font: 800 88px/118px "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+    #{{ID}} .dias div { font: 800 50px/74px "Barlow Condensed", sans-serif; color: #8a3b14; }
+    #{{ID}} .fila .fuera { color: rgba(20, 18, 16, 0.24); }
+    #{{ID}} svg.tinta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #{{ID}} .aro { fill: none; stroke: #e04a10; stroke-width: 11; stroke-linecap: round; }
+    #{{ID}} .aspa { fill: none; stroke: #141210; stroke-width: 11; stroke-linecap: round; }
+    #{{ID}} .negro { fill: #141210; }
+    #{{ID}} .treinta { fill: #ff5e1a; font: 800 92px "Barlow Condensed", sans-serif; text-anchor: middle; }
+    #{{ID}} .columna { fill: rgba(255, 94, 26, 0.42); }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 210px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 50px rgba(0, 0, 0, 0.75); visibility: hidden; }
+    #{{ID}} .sello { position: absolute; right: 60px; font: 800 78px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.06em 0.2em 0; visibility: hidden; transform-origin: 100% 50%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa mesa"></div>
+      <div class="hojas"></div>
+      <svg class="tinta" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const MODO = "{{p:modo}}", svg = $("svg.tinta"), hojas = $(".hojas");
+      const pon = (html, donde = RAIZ) => { const d = document.createElement("div"); d.innerHTML = html.trim(); const e = d.firstChild; donde.appendChild(e); return e; };
+      const dib = (nombre, clase, attrs = {}) => { const e = document.createElementNS("http://www.w3.org/2000/svg", nombre); e.setAttribute("class", clase); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); svg.appendChild(e); return e; };
+      // Una hoja: el mes, los días de la semana y las semanas que se piden (la primera, la 0). El 1 cae en miércoles.
+      const ALTOS = { mes: 124, dias: 74, fila: 118 };
+      const hoja = (y, mes, ano, de, a) => {
+        let h = `<div class="mes">${mes}<b>${ano}</b></div><div class="fila dias">${"L M M J V S D".split(" ").map((d) => `<div>${d}</div>`).join("")}</div>`;
+        for (let s = de; s <= a; s++) { h += '<div class="fila">'; for (let d = 0; d < 7; d++) { const n = s * 7 + d - 1; h += n < 1 || n > 31 ? '<div class="fuera"></div>' : `<div>${n}</div>`; } h += "</div>"; }
+        const e = pon(`<div class="hoja" style="top:${y}px">${h}</div>`, hojas); e.style.height = ALTOS.mes + ALTOS.dias + ALTOS.fila * (a - de + 1) + 22 + "px";
+        e.sitio = (n) => { const i = n + 1, s = Math.floor(i / 7) - de, d = i % 7; return [60 + 24 + (912 / 7) * (d + 0.5), y + ALTOS.mes + ALTOS.dias + ALTOS.fila * (s + 0.5)]; }; return e;
+      };
+      const aro = (x, y, t, r = 62) => { const e = dib("path", "aro", { d: `M${x + r * 0.5},${y - r * 0.92}C${x - r * 0.9},${y - r * 1.25} ${x - r * 1.5},${y + r * 0.7} ${x - r * 0.1},${y + r}C${x + r * 1.45},${y + r * 1.05} ${x + r * 1.35},${y - r * 1.02} ${x - r * 0.35},${y - r * 0.9}`, pathLength: 100, "stroke-dasharray": "100 100" }); traza(e, t, 0.3, "power2.out"); return e; };
+
+      if (MODO === "nueve") {
+        const H = hoja(500, "Mayo", "1946", 2, 4), t0 = w("Nueve", 1), t1 = w("muerto", 1), a = pon('<div class="grande num" style="top:206px;font-size:290px">0 días</div>');
+        gsap.set(H, { rotation: 0 }); aro(...H.sitio(21), -0.25);
+        const pasos = []; for (let d = 22; d <= 30; d++) { const t = t0 + 0.02 + (d - 22) * ((t1 - t0 - 0.12) / 8); pasos.push(t); if (d === 30) continue; const [x, y] = H.sitio(d), e = dib("path", "aspa", { d: `M${x - 42},${y - 40}L${x + 42},${y + 40}M${x + 42},${y - 40}L${x - 42},${y + 40}` }); e.style.visibility = "hidden"; tl.set(e, { visibility: "visible" }, t); }
+        aparece(a, 0.03, 0.08); alBuscar((t) => { const n = pasos.filter((q) => t >= q).length; a.textContent = n + (n === 1 ? " día" : " días"); });
+        const [x, y] = H.sitio(30), g = dib("g", "g30"); g.innerHTML = `<rect class="negro" x="${x - 66}" y="${y - 58}" width="132" height="114"/><text class="treinta" x="${x}" y="${y + 32}">30</text>`; tl.fromTo(g, { autoAlpha: 0, scale: 1.7, svgOrigin: `${x} ${y}` }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t1 - 0.1);
+        tl.fromTo(RAIZ, { x: 0, scale: 1 }, { keyframes: [{ x: -9, scale: 1.019, duration: 0.05 }, { x: 6, scale: 1.013, duration: 0.05 }, { x: 0, scale: 1, duration: 0.07 }] }, t1 + 0.1);
+      } else {
+        const A = hoja(200, "Agosto", "1945", 3, 4), B = hoja(692, "Mayo", "1946", 3, 4), tm = w("martes", 1), tv = w("veintiuno", 2);
+        const q = [pon('<div class="sello" style="top:222px">Harry</div>'), pon('<div class="sello" style="top:714px">Louis</div>')]; entra(q[0], 0.05, 0.25); entra(q[1], w("era", 1) - 0.1, 0.25);
+        [A, B].forEach((h, i) => { const [x] = h.sitio(21), y = [200, 692][i], c = dib("rect", "columna", { x: x - 62, y: y + ALTOS.mes, width: 124, height: ALTOS.dias + ALTOS.fila * 2 + 22 }); tl.fromTo(c, { scaleY: 0, svgOrigin: `${x} ${y + ALTOS.mes}` }, { scaleY: 1, duration: 0.25, ease: "power3.out" }, tm - 0.05 + i * 0.12); aro(...h.sitio(21), tv - 0.1 + i * 0.16, 58); });
+        tl.fromTo(RAIZ, { x: 0, scale: 1 }, { keyframes: [{ x: -7, scale: 1.015, duration: 0.05 }, { x: 5, scale: 1.011, duration: 0.05 }, { x: 0, scale: 1, duration: 0.06 }] }, tv + 0.3);
+      }
+      fin();
+    })();
+  </script>
+</template>

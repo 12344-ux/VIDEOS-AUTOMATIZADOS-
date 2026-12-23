@@ -1,0 +1,62 @@
+<template>
+  <!-- La grieta que vio la pasajera: a lo largo de la fila de remaches de arriba, junto a la puerta (informe NTSB AAR-89/03). Sobre la plancha «remaches».
+       Modos: grieta (se dibuja con la voz) y avisas (la pregunta; al final, el metal se abre por la grieta y detrás está el primer fotograma del corto). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .detras { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .medio { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .medio img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 40%; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.62) 0%, rgba(11, 10, 9, 0.34) 18%, rgba(11, 10, 9, 0) 32%); }
+    #{{ID}} .suave { background: linear-gradient(180deg, rgba(11, 10, 9, 0) 49%, rgba(11, 10, 9, 0.5) 61%, rgba(11, 10, 9, 0.6) 72%, rgba(11, 10, 9, 0.78) 100%); }
+    #{{ID}} .raja { fill: #0b0a09; }
+    #{{ID}} .filo { fill: none; stroke: rgba(255, 255, 255, 0.75); stroke-width: 4; }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 220px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 46px rgba(0, 0, 0, 0.85); visibility: hidden; transform-origin: 0 60%; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 250px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <img class="detras" src="assets/img/{{p:detras}}.jpg" alt="" />
+      <div class="medio arriba"><img src="assets/img/{{p:foto}}.jpg" alt="" /></div>
+      <div class="medio abajo"><img src="assets/img/{{p:foto}}.jpg" alt="" /></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><g class="grieta"><path class="raja" /><path class="filo" /></g></svg>
+      <div class="capa suave"></div>
+      <div class="capa techo"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const MODO = "{{p:modo}}", Y0 = {{p:y}}, X0 = {{p:x}}, up = $(".arriba"), dn = $(".abajo"), raja = $(".raja"), filo = $(".filo"), g = $(".grieta");
+      const pon = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); const e = d.firstChild; RAIZ.appendChild(e); return e; };
+      const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      // El camino de la grieta: de la puerta (X0) hacia la derecha, de remache en remache, con sus quiebros (siempre los mismos).
+      let sem = 11; const azar = () => { sem = (sem * 16807) % 2147483647; return sem / 2147483647; }, C = []; for (let x = X0; x < 1140; x += 13 + 21 * azar()) C.push([x, Y0 + (azar() - 0.5) * 15, 4.5 + 6.5 * azar()]);
+      C[0][2] = 1; const MAX = C.length - 1;
+      const pinta = (u) => {   // hasta la fracción u de la grieta
+        const n = Math.max(0, Math.min(MAX, u * MAX)), k = Math.floor(n), q = C.slice(0, k + 1).map((p) => [...p]); if (k < MAX) { const r = n - k; q.push([C[k][0] + (C[k + 1][0] - C[k][0]) * r, C[k][1] + (C[k + 1][1] - C[k][1]) * r, 0.5]); }
+        g.style.visibility = u > 0.002 ? "visible" : "hidden"; const cola = (i) => Math.min(1, (q.length - 1 - i) / 5 + 0.12);
+        raja.setAttribute("d", "M" + q.map((p, i) => `${p[0].toFixed(1)},${(p[1] - p[2] * cola(i)).toFixed(1)}`).join("L") + "L" + q.map((p, i) => `${p[0].toFixed(1)},${(p[1] + p[2] * cola(i)).toFixed(1)}`).reverse().join("L") + "Z");
+        filo.setAttribute("d", "M" + q.map((p, i) => `${p[0].toFixed(1)},${(p[1] + p[2] * cola(i) + 2.5).toFixed(1)}`).join("L"));
+      };
+      const Z = { grieta: [1.0, 1.14], avisas: [1.14, 1.2] }[MODO], cam = (t) => Z[0] + (Z[1] - Z[0]) * paso(t, 0, DUR, "sine.inOut"), OX = 540, OY = 768;
+      const abre = MODO === "avisas" ? DUR - {{p:abre}} : 1e9;
+      // El corte entre las dos mitades, un poco más allá de los dos lados, y la separación al abrirse.
+      const borde = (s) => [[-60, Y0], [X0, Y0], ...C.map((p) => [p[0], p[1]]), [1200, Y0]].map(([x, y]) => [OX + (x - OX) * s, OY + (y - OY) * s]);
+      alBuscar((t) => {
+        const s = cam(t), a = 1500 * paso(t, abre, {{p:abre}} - 0.03, "power3.in"), L1 = borde(s).map((p) => p.map((v) => v.toFixed(1) + "px").join(" ")).join(",");
+        [up, dn].forEach((e) => { e.firstElementChild.style.transform = `scale(${s})`; }); up.style.clipPath = `polygon(-100px -400px,${L1},1300px -400px)`; dn.style.clipPath = `polygon(-100px 2400px,${L1},1300px 2400px)`;
+        up.style.transform = `translateY(${-a * 0.62}px) rotate(${-a * 0.004}deg)`; dn.style.transform = `translateY(${a}px) rotate(${a * 0.003}deg)`; g.setAttribute("transform", `translate(${OX * (1 - s)} ${OY * (1 - s)}) scale(${s})`);
+        pinta(MODO === "grieta" ? 0.62 * paso(t, w("grieta", 1) - 0.12, 0.7, "power2.out") + 0.02 * paso(t, 1.2, 0.8) : 0.64 + 0.36 * paso(t, 0.1, DUR - {{p:abre}} - 0.1, "power1.in")); if (a > 13) g.style.visibility = "hidden";   // cuando el hueco ya es tan ancho como ella
+        $(".detras").style.visibility = t >= abre ? "visible" : "hidden"; [".techo", ".suave"].forEach((e) => { $(e).style.opacity = 1 - paso(t, abre, 0.3); });
+      });
+      if (MODO === "grieta") {
+        cae(pon('<div class="grande" style="top:206px;font-size:218px">Una grieta</div>'), w("grieta", 1)); cae(pon('<div class="sello" style="top:408px;font-size:116px">junto a la puerta</div>'), w("Junto", 1) - 0.14, 1.2);
+        tl.fromTo(RAIZ, { x: 0, scale: 1 }, { keyframes: [{ x: -8, scale: 1.017, duration: 0.05 }, { x: 6, scale: 1.013, duration: 0.05 }, { x: 0, scale: 1, duration: 0.06 }] }, w("grieta", 1) + 0.08);
+      } else {
+        cae(pon('<div class="grande" style="top:206px;font-size:180px;line-height:0.94">Y tú, si ves<br>la grieta…</div>'), w("tú", 1), 1.2); cae(pon('<div class="sello" style="top:566px;font-size:250px;padding-bottom:0.09em">¿avisas?</div>'), w("avisas", 1), 1.3);
+      }
+      fin();
+    })();
+  </script>
+</template>

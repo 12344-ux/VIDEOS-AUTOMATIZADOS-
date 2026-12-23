@@ -1,0 +1,120 @@
+{
+ "_nota": "Planchas del corto 41 (FLUX.3 Klein, 720 × 1280, ampliadas con EDSR). Nadie de cara. El avión por fuera no está aquí: es una maqueta en 3D a escala (maqueta.sh), porque FLUX no sabe dibujar un avión concreto.",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "techo",
+   "semilla": 3701,
+   "prompt": "High in the sky, an old passenger jet airplane whose whole roof and upper side walls are torn away: many rows of passengers sit in blue seats seen from directly behind, only the backs of their heads and shoulders above the seat backs, their hair and clothes blown by strong wind, jagged torn white metal edges on the left and right side, above and in front of them only an immense bright blue sky with big white clouds, no faces visible, the rows of passengers in the middle of the frame, the narrow aisle in the center of the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "puerta",
+   "semilla": 3702,
+   "prompt": "The year 1988, morning light, the end of an airport boarding bridge: one woman with shoulder-length brown hair, a light summer dress and a small travel bag, seen from behind, stands in front of the open door of a white passenger airplane and looks at the smooth white metal skin of the airplane to the right of the door, only one person in the whole image, her back to the camera, no face visible, seen from the knees up in the middle of the frame, warm light inside the door, one single scene, vertical composition"
+  },
+  {
+   "nombre": "clarabel",
+   "semilla": 3703,
+   "prompt": "The year 1988, inside the narrow cabin of a small passenger jet with blue seats: one flight attendant, a woman with black hair in a low bun, a dark blue uniform dress with short sleeves, white and red tropical flowers in her hair, stands in the aisle seen from behind, the backs of the heads of seated passengers on both sides, warm light from the small windows, her back to the camera, no face visible, her head and shoulders in the upper third of the frame, seen from the knees up, one single scene, vertical composition"
+  },
+  {
+   "nombre": "flores",
+   "semilla": 3704,
+   "prompt": "Close-up from directly behind of the head of a woman with black hair in a low bun decorated with one big red hibiscus flower and three small white plumeria flowers, the collar of a dark blue uniform, blurred airplane cabin with blue seats and small bright windows behind, no face visible, only one person in the whole image, her head large and centered in the upper half of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "vaso",
+   "semilla": 3705,
+   "prompt": "Close-up inside an airplane cabin: from the left one hand of a woman with a dark blue sleeve holds out one clear plastic cup with orange juice, from the right the hand of a seated passenger reaches for the cup, their fingers touch, blurred blue airplane seats and one small bright window behind, exactly two hands in the whole image, no faces visible, the cup and the hands large and centered in the upper half of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "flor",
+   "semilla": 3706,
+   "prompt": "One single red hibiscus flower with a few loose red petals floats weightless in the middle of an immense bright blue sky high above a sea of white clouds, the flower in the upper half of the frame, nothing else in the image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "vuelta",
+   "semilla": 3707,
+   "prompt": "Seen from inside an airplane cockpit looking backwards: in the foreground on the left the dark back of the head and shoulder of one pilot in a white shirt with a headset, who looks back through the open narrow cockpit doorway in the center, and through the doorway the passenger cabin with rows of blue seats has no ceiling at all, only bright blue sky with white clouds and jagged torn metal edges, no faces visible, the bright doorway large in the middle of the frame, dark cockpit walls with switches around, one single scene, vertical composition"
+  },
+  {
+   "nombre": "viento",
+   "semilla": 3708,
+   "prompt": "High in the sky, inside an airplane cabin without roof: passengers in blue seats bend far forward and hold on to the seats in front of them, seen from behind, violent wind blows their hair and clothes, white papers and plastic cups fly through the air, jagged torn metal, cold blue sky with fast stretched clouds, no faces visible, the passengers in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "arrastra",
+   "semilla": 3709,
+   "prompt": "One woman with black hair and a dark blue flight attendant uniform crawls on her hands and knees along the narrow aisle between two rows of blue airplane seats, away from the camera, seen from behind and slightly from above, the airplane has no roof, bright blue sky above, the arms of seated passengers reach down to her from both sides, wind in her hair, no faces visible, the woman in the middle of the frame, grey carpet in the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "agarran",
+   "semilla": 3730,
+   "prompt": "Seen from directly above, close view: the head, the shoulders and the back of one woman with loose messy short black hair blown by the wind and a dark blue uniform jacket, she lies face down on the grey carpet of a narrow airplane aisle with her two arms stretched out to the left and to the right, on each side one passenger in a blue seat leans out and firmly holds her forearm with both hands, strong wind ruffles the clothes, hard sunlight, no faces visible, her head in the middle of the upper half of the frame, the lower part of the frame is only her dark blue jacket and grey carpet, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cinturon",
+   "semilla": 3731,
+   "prompt": "Close-up seen from above: the lap of one seated airplane passenger in light beige trousers and a plain white shirt, one single wide grey fabric seat belt runs straight across the hips in one horizontal line from the left edge to the right edge of the picture, and in the middle of it one big shiny rectangular metal buckle with a lift lever, the belt and the buckle in the upper half of the frame, below the belt only the two beige trouser legs side by side, blue seat fabric on both sides, one warm stripe of sunlight on the buckle, one single scene, vertical composition"
+  },
+  {
+   "nombre": "mecanico",
+   "semilla": 3712,
+   "prompt": "Night inside a dark aircraft hangar: one mechanic in dark blue overalls with a cap, seen from behind, stands on a metal ladder and shines a flashlight on the big curved white metal fuselage of a passenger airplane with long rows of small round rivets and a line of small windows, one bright circle of light on the metal, only one person in the whole image, his back to the camera, no face visible, full body in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "hangar",
+   "semilla": 3713,
+   "prompt": "Daylight inside a big aircraft hangar: one old plain white twin-engine passenger jet airplane completely surrounded by yellow metal scaffolding, a few mechanics in blue overalls seen from behind work on its fuselage, big open hangar door with bright sky, no faces visible, the airplane in the middle of the frame, a wide shiny concrete floor in the foreground, one single scene, vertical composition"
+  },
+  {
+   "nombre": "busqueda",
+   "semilla": 3714,
+   "prompt": "One orange and white rescue helicopter flies low over an immense empty dark blue ocean at sunset, seen from far away, long golden reflections on small waves, nothing else in the image, the helicopter in the upper half of the frame about one quarter of the picture width, one single scene, vertical composition"
+  },
+  {
+   "nombre": "jardin",
+   "semilla": 3715,
+   "prompt": "A quiet tropical garden with a still pond, big stones, one small curved wooden bridge, palm trees and many red hibiscus and white plumeria flowers, in the middle of an airport with low open concrete terminal buildings around it, golden afternoon light, one small white airplane far away in the sky, nobody in the image, the pond in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "remaches",
+   "semilla": 3716,
+   "prompt": "Macro close-up seen straight from the front: the smooth white painted metal skin of an old airplane with two long straight horizontal rows of small round flat rivets across the whole picture in the upper half of the frame, at the left edge the narrow vertical gap and the rounded corner of a closed airplane door, slightly worn and dirty paint, warm morning side light, nothing else in the image, one single scene, vertical composition"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "clarabel_cerca",
+   "de": "clarabel",
+   "zoom": 1.5,
+   "ox": 0.5,
+   "oy": 0.0,
+   "nota": "la cabeza con las flores, arriba; los rótulos, en la espalda"
+  },
+  {
+   "nombre": "vaso_cerca",
+   "de": "vaso",
+   "zoom": 1.7,
+   "ox": 0.77,
+   "oy": 0.52,
+   "nota": "los dedos que se rozan, en el centro y por encima del subtítulo"
+  },
+  {
+   "nombre": "vuelta_cerca",
+   "de": "vuelta",
+   "zoom": 1.7,
+   "ox": 0.75,
+   "oy": 0.34,
+   "nota": "la puerta, con el cielo por debajo del rótulo"
+  },
+  {
+   "nombre": "arrastra_cerca",
+   "de": "arrastra",
+   "zoom": 1.6,
+   "ox": 0.44,
+   "oy": 0.6,
+   "nota": "la cabeza y las manos de la gente, por encima del subtítulo"
+  }
+ ]
+}

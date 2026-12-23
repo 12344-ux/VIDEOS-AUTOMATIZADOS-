@@ -128,6 +128,9 @@ static void punto(const char *n, V p) { if (PTS) fprintf(PTS, "%d %s %.4f %.4f %
 
 static void prepara(Cuadro *q);
 static V color(const Cuadro *q, V o, V d, float pix, float *prof);   // prof: a qué distancia da el rayo
+#ifdef DIBUJA
+static void dibuja(const Cuadro *q, V *luz, float pix);   // el motor que dibuja el cuadro entero de una vez (nucleo.c, que le quita el grano antes de la curva final)
+#endif
 
 // Los halos de las luces: se pintan aparte, en pantalla, y se suman antes de la curva final.
 static V *HALO;
@@ -206,6 +209,11 @@ int main(int na, char **ar) {
         if (q.giro != 0) { float c = cosf(q.giro * 0.0174533f), s = sinf(q.giro * 0.0174533f); V d = mas(por(D_, c), por(U_, s)); U_ = mas(por(U_, c), por(D_, -s)); D_ = d; }
         TH = tanf(q.fov * 0.00872665f); float pix = 2 * TH / ANCHO;
         memset(HALO, 0, N * sizeof(V)); memset(LIN, 0, N * sizeof(Trazo)); prepara(&q);
+#ifdef DIBUJA
+        dibuja(&q, luz, pix); (void)muestra; (void)borde; (void)M;
+        #pragma omp parallel for
+        for (long k = 0; k < N; k++) { V c = por(mas(luz[k], HALO[k]), q.expo); const float *w = &c.x; for (int e = 0; e < 3; e++) im[3 * k + e] = (uint8_t)lim(powf(curva(w[e]), 1 / 2.2f) * 255 + 1.6f * (azar((int)(k % ANCHO), (int)(k / ANCHO), NCUADRO * 3 + e) - 0.5f) + 0.5f, 0, 255); }
+#else
         for (int pasada = 0; pasada < 2; pasada++) {
             #pragma omp parallel for schedule(dynamic, 6)
             for (int j = 0; j < ALTO; j++) for (int i = 0; i < ANCHO; i++) {
@@ -218,6 +226,7 @@ int main(int na, char **ar) {
                 }
             }
         }
+#endif
         fwrite(im, 1, N * 3, stdout); fflush(stdout); NCUADRO++;
     }
     if (PTS) fclose(PTS);

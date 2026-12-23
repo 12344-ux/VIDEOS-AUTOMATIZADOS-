@@ -1,0 +1,62 @@
+<template>
+  <!-- La bola y las dos tapas, cortadas por la mitad (a escala: 8,9 y 22,9 cm). Con la tapa levantada, los neutrones se escapan; si se cierra del todo, el metal los
+       devuelve y se multiplican. Es un esquema: ni el número ni la velocidad son los de verdad. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .plano { background: radial-gradient(ellipse 900px 900px at 50% 43%, #1c2a33 0%, #101a21 52%, #090d11 100%); }
+    #{{ID}} .azul { background: radial-gradient(circle 760px at 540px 830px, rgba(150, 205, 255, 0.95) 0%, rgba(52, 130, 255, 0.55) 34%, rgba(20, 80, 220, 0.16) 72%, rgba(0, 0, 0, 0) 100%); opacity: 0; }
+    #{{ID}} canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .metal { stroke: #eceae4; stroke-width: 6; stroke-linejoin: round; }
+    #{{ID}} .nucleo { stroke: #ffd2bd; stroke-width: 5; }
+    #{{ID}} .cab { position: absolute; left: 80px; top: 210px; font: 800 96px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
+    #{{ID}} .mata { position: absolute; right: 80px; top: 196px; font: 800 112px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.16em 0; visibility: hidden; transform-origin: 100% 50%; }
+    #{{ID}} .barra i { position: absolute; top: 330px; width: 38px; height: 74px; background: rgba(242, 237, 228, 0.16); }
+    #{{ID}} .rot { font: 800 62px "Barlow Condensed", sans-serif; letter-spacing: 0.04em; fill: #0b0a09; text-anchor: middle; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa plano"></div>
+      <div class="capa azul"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <defs>
+          <pattern id="raya-{{ID}}" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="20" fill="#7d848b" /><rect width="6" height="20" fill="#5e656c" /></pattern>
+          <radialGradient id="oro-{{ID}}" cx="42%" cy="36%" r="75%"><stop offset="0" stop-color="#ffb48f" /><stop offset="0.5" stop-color="#ff5e1a" /><stop offset="1" stop-color="#a8330a" /></radialGradient>
+        </defs>
+        <path class="metal abajo" fill="url(#raya-{{ID}})" d="M240,830A300,300 0 0 0 840,830H662A122,122 0 0 1 418,830Z" />
+        <g class="arriba"><path class="metal" fill="url(#raya-{{ID}})" d="M240,830A300,300 0 0 1 840,830H662A122,122 0 0 0 418,830Z" /></g>
+        <circle class="nucleo" fill="url(#oro-{{ID}})" cx="540" cy="830" r="117" />
+      </svg>
+      <canvas width="1080" height="1920"></canvas>
+      <div class="cab">Radiación</div>
+      <div class="barra"></div>
+      <div class="mata">Mata</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const cx = $("canvas").getContext("2d"), C = [540, 830], t0 = w("cierran", 1) - 0.05, tc = f("todo", 1), tm = w("mata", 1), HUECO = 118;
+      let semilla = 7; const azar = () => { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; };
+      // Cada neutrón: cuándo nace, hacia dónde sale y si se escapa o vuelve (hasta dónde llega en el metal y por dónde vuelve).
+      const N = [], V = 640; for (let i = 0; i < 74; i++) N.push({ b: -0.9 + i * ((tc + 0.9) / 74), a: azar() * 6.283, sale: true });
+      for (let i = 0; i < 520; i++) { const u = Math.log(1 + (i / 520) * 26) / Math.log(27); N.push({ b: tc - 0.25 + u * (DUR - tc + 0.2), a: azar() * 6.283, r: 170 + 118 * azar(), g: 2.5 + 1.3 * azar(), sale: false }); }
+      const hueco = (t) => HUECO * (1 - paso(t, t0, tc - t0, "power2.in"));
+      const sitio = (n, e) => { if (e < 0) return null; if (n.sale) { const r = 60 + V * e; return r > 980 ? null : [C[0] + r * Math.cos(n.a), C[1] + r * Math.sin(n.a), Math.max(0, 1 - r / 980)]; }
+        const r = 60 + V * e; if (r < n.r) return [C[0] + r * Math.cos(n.a), C[1] + r * Math.sin(n.a), 1]; const s = r - n.r, a = n.a + n.g; if (s > n.r + 80) return null; return [C[0] + n.r * Math.cos(n.a) + s * Math.cos(a), C[1] + n.r * Math.sin(n.a) + s * Math.sin(a), 1]; };
+      const barra = $(".barra"), NB = 20, trozos = []; for (let i = 0; i < NB; i++) { const e = document.createElement("i"); e.style.left = 80 + i * 46.3 + "px"; barra.appendChild(e); trozos.push(e); }
+      const nivel = (t) => 0.1 + 0.05 * Math.sin(t * 7) + 0.9 * paso(t, tc - 0.12, tm - tc + 0.05, "power2.in");
+      alBuscar((t) => {
+        $(".arriba").setAttribute("transform", `translate(0 ${-hueco(t)})`);
+        cx.clearRect(0, 0, 1080, 1920); cx.lineCap = "round"; const L_ = 0.055;
+        N.forEach((n) => { const p = sitio(n, t - n.b), q = sitio(n, t - n.b - L_) || (t - n.b < L_ ? [C[0] + 60 * Math.cos(n.a), C[1] + 60 * Math.sin(n.a)] : null); if (!p || !q) return; cx.strokeStyle = n.sale ? `rgba(214,236,255,${0.9 * p[2]})` : "rgba(190,224,255,0.92)"; cx.lineWidth = 7; cx.beginPath(); cx.moveTo(q[0], q[1]); cx.lineTo(p[0], p[1]); cx.stroke(); });
+        const v = Math.min(1, nivel(t)); trozos.forEach((e, i) => { const x = (i + 0.5) / NB; e.style.background = x < v ? (x > 0.6 || v > 0.98 ? "#ff5e1a" : "#f2ede4") : "rgba(242,237,228,0.16)"; });
+        $(".azul").style.opacity = 0.9 * paso(t, tc - 0.05, tm - tc, "power2.in") * (t > tm ? 0.88 + 0.12 * Math.sin(t * 40) : 1);
+      });
+      tl.fromTo($(".mata"), { autoAlpha: 0, scale: 1.4 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, tm - 0.12);
+      tl.fromTo($("svg.mapa"), { x: 0, y: 0 }, { keyframes: [{ y: 9, duration: 0.05 }, { y: -5, duration: 0.05 }, { y: 0, duration: 0.07 }], immediateRender: false }, tc);
+      tl.fromTo(RAIZ, { x: 0, scale: 1 }, { keyframes: [{ x: -11, scale: 1.023, duration: 0.05 }, { x: 8, scale: 1.017, duration: 0.05 }, { x: -4, scale: 1.009, duration: 0.05 }, { x: 0, scale: 1, duration: 0.06 }], immediateRender: false }, tm + 0.06);
+      fin();
+    })();
+  </script>
+</template>

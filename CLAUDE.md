@@ -46,8 +46,9 @@ cuerpo ni burla, y se cierra con una pregunta («¿Valió la pena?»). Hechos: G
 McCandless (corto 25, la demanda probada), John Jones en la cueva Nutty Putty (corto 26), John Allen Chau en Sentinel del Norte (corto 29), Timothy Treadwell entre
 osos (corto 30) y, de los que volvieron, Philippe Petit entre las Torres Gemelas (corto 27), Alex Honnold en El Capitán (corto 28) y Hiroo Onoda, el soldado que siguió
 en guerra 29 años (corto 31); reglas y candidatas, en su `CANAL.md`.
-**En prueba, el arranque «A este hombre…»** (23-dic, el usuario vio que se recibe mejor): cortos 32 a 35, con su plantilla y lo medido en `CANAL.md`. Al
-publicarlos, comparar con los 24–31 antes de seguir por ahí.
+**En prueba, el arranque «A este hombre…»** (23-dic, el usuario vio que se recibe mejor): cortos 32 a 35, con su plantilla y lo medido en `CANAL.md` (los 36 a 39, con el mismo arranque, los hace otra sesión
+a la vez, en la rama `claude/epic-ramanujan-up1ow1`). Y, para confirmarlo, el 40 («A este hombre…», Louis Slotin y el núcleo del demonio) y el 41 («A esta gente…», el vuelo 243 de Aloha). Al publicarlos, compararlos con los
+24–31, y «hombre» con «gente», antes de seguir por ahí. **Con dos sesiones a la vez, antes de numerar un corto se mira la otra rama** (`git fetch origin`): los 40 y 41 se empezaron como 36 y 37.
 
 **Tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`, voz M5): lo pidió el usuario para «atraer a más
 población»: casos reales y extraños que nadie ha explicado (un avistamiento, una desaparición), como expedientes numerados.
@@ -170,6 +171,10 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   Las manos, a tamaño real: una palma abierta con monedas salió con un dedo partido en dos y una mano alzada, con tres (mejor las monedas en la mesa). A contraluz también viste: el que aullaba a la luna llevaba camiseta,
   vaqueros y zapatillas («descalzo», decía la voz), y se dejó en silueta negra (`silueta()`, `recortes.py` del corto 32). Y si tiene cara, se la inventa: «his head thrown back» giró hacia la cámara a quien iba de espaldas.
   Las letras que inventa en un aparato (la marca, la fecha) se borran en 1 s con `borra_letras()` (`recortes.py` del corto 35), y la pantalla en blanco se rellena en la plantilla.
+  Un objeto a medio abrir lo rompe: «a metal ball made of two halves that do not touch» salió con boquetes en cuatro de seis; mejor «cut exactly in two equal halves by one straight clean horizontal cut, like an open clam», y lo
+  que falte se rehace en segundos (`rellena()` de `cortos/comun/retoque.py`: el hueco, con los colores de su borde; ver `gancho()` y `manos()`, `recortes.py` del corto 40). Un avión sin techo, visto desde dentro, sacó un mástil y su propia cola al final del pasillo, y otra vez, el techo puesto: el cielo se pinta después (`techo()` y
+  `viento()`, `recortes.py` del corto 41). Un cinturón de avión sale como un arnés de carreras: «one single wide grey belt runs straight across the hips in one horizontal line from the left edge to the right edge». Si alguien sujeta a otro,
+  se dice por dónde («firmly holds her forearm»; con «by the back of her uniform» las manos cayeron donde no deben). Y **la misma semilla con solo un detalle del texto cambiado** (el peinado) repite la composición.
 - **En vertical, el sujeto de la plancha va por encima del subtítulo** (que ocupa del 61 al 69 % del alto): en el corto 25, cinco de 18 lo
   tenían justo detrás (el autobús, el arroz, las cabezas). FLUX hace caso de «all of them in the upper half of the frame … the whole lower half
   of the frame is only empty dark wooden planks». Si la plancha ya está hecha: un plano cercano (bloque «cercas»), estirar el suelo por abajo
@@ -289,6 +294,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
 - En el JS de una plantilla no se puede llamar `f` a nada (`const f = $(".fecha")`): `f()` es de `ayuda.js`, la escena entera
   deja de funcionar y el `check` lo da como `invalid_inline_script_syntax`. Lo mismo que `L`, `traza`, `W`, `tl`, `aparece`,
   `entra`, `sale`, `sube`, `cuenta`, `paso`, `fin`… (todo lo que declara `ayuda.js`: mirarlo antes de nombrar una función).
+- Un temblor que mueve la escena entera enseña una franja negra en el borde durante uno o dos cuadros (en el golpe del techo, corto 41): la raíz se mueve **y se acerca a la vez** (`scale` 1 + 2 × píxeles / 1.080 y algo más), y vuelve a 1.
 - Los parámetros de `escena()` no pueden llamarse como los suyos: un camino del mapa llamado `entrada` se tomó por la
   transición de entrada (`KeyError` en `montar.py`), y `desde` es el segundo en que entra.
 - `fondo_ya` de `cortos/comun/ficha.html` es un número (la escala con la que acabó la imagen de la escena de antes): con `True`, el fondo sale negro. Si la escena de antes es la misma ficha, `fondo_fijo: 1.0`.
@@ -321,7 +327,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
 - `pkill -f` con un texto que también aparece en el propio comando mata la propia shell (salida 144) y deja el render a
   medias: matar por PID (`ps -eo pid,args`).
 - `revisar_mezcla.py` mide en ventanas de 400 ms: un efecto a menos de 0,4 s de una palabra cuenta como «con voz» (8 LU
-  bajo ella). Para que el whoosh de una transición caiga en la pausa, el corte va unos 0,38 s antes de la frase.
+  bajo ella). Para que el whoosh de una transición caiga en la pausa, el corte va unos 0,38 s antes de la frase. Y **un golpe que tiene que oírse entero, 0,4 s después de la palabra**, con la pausa abierta por `voz/pausas.py`:
+  se ve, se oye y luego lo dice la voz («Y el techo… [golpe] se va», corto 41; «Y se le resbala. [golpe] Un destello azul», corto 40). Encima de la voz, los mismos golpes sonaban de 4 a 12 LU por encima.
 - Un ambiente rítmico (una máquina) muy bajo deja huecos entre golpe y golpe: bajo una pausa que no debe quedar en
   silencio, uno continuo (el viento desde dentro, BigSoundBank 1714).
 - `video/entregar.sh` normaliza con loudnorm, que por el pico pasa a su modo dinámico: en un corto en bucle el final
@@ -340,6 +347,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   (`sigue()`, `capitan.py` del corto 28). Y cada punto que use la plantilla se pasa en el montaje: con uno que falte se cae el dibujo entero (`maqueta.js` ya dice cuál).
   Con mar hasta el horizonte, la imagen del satélite se elige de un día sin nubes ni nieve, y el agua de fuera del recorte sigue con el color de su esquina (lo hace solo desde el 23-dic).
   `maqueta.py --mueve` cambia un punto de sitio sin volver a dibujar el plano.
+- **Un objeto de metal, de cerca, pide caminos de luz** (`video/maqueta/nucleo.c`, corto 40) y algo que reflejar: sin nada alrededor parece plástico gris; con una plancha de FLUX desenfocada detrás (`fondo.py`), una foto. El grano que queda
+  «hierve» de un cuadro a otro: lo quita `"filtro"` (`atadenoise`) en el JSON; con un destello, `"corta"` en ese segundo, o mezcla el antes con el después y salen manchas de color. Lo que cae se mira a tamaño real donde se queda quieto (el destornillador se hundía en la mesa). Y un fondo lejano se pinta mejor que se modela: la montaña de detrás de la pista, hecha con ruido, parecía una cortina; con una plancha en el horizonte (`horizonte.py`, corto 41), Hawái.
 - **Si la voz dice un número, contarlo en el fotograma**: con «tres soldados» se veían dos (el otro, detrás de un rótulo), y «unos treinta vecinos» iba sobre cientos de sombreros (corto 31). Más aún si son muertes.
 - **El sonido de la entrega, en AAC a 320 kb/s** (`video/entregar.sh`, desde el 23-dic): a 192, el codificador de ffmpeg se inventó un pico de +0,5 dBTP en un solo canal, con la mezcla a −2 clavado.
 - **Un silencio dentro de una frase** (antes de una revelación, o para que se oiga un efecto): `python3 voz/pausas.py recursos/voz.json …/voz.wav "el fusil"+0.5` alarga la pausa que la

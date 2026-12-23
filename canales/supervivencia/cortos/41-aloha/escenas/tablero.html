@@ -1,0 +1,62 @@
+<template>
+  <!-- El tablero de los pilotos, en esquema: las revoluciones de los dos motores (se para el izquierdo) y las tres luces del tren (la de la rueda de delante no se enciende). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .panel { background: linear-gradient(180deg, #2a2e31 0%, #1b1e20 48%, #0f1112 100%); }
+    #{{ID}} .chapa { fill: #23272a; stroke: #4b5257; stroke-width: 5; }
+    #{{ID}} .tuerca { fill: #14171a; stroke: #59616a; stroke-width: 4; }
+    #{{ID}} .esfera { fill: #0b0d0e; stroke: #8d969d; stroke-width: 10; }
+    #{{ID}} .raya { stroke: #f2ede4; stroke-width: 8; stroke-linecap: round; }
+    #{{ID}} .arco { fill: none; stroke: #7ddc8a; stroke-width: 14; }
+    #{{ID}} .aguja { stroke: #ff5e1a; stroke-width: 16; stroke-linecap: round; }
+    #{{ID}} .eje { fill: #d9d1bf; }
+    #{{ID}} .txt { font: 800 58px "Barlow Condensed", sans-serif; letter-spacing: 0.06em; fill: #f2ede4; text-anchor: middle; }
+    #{{ID}} .luz { stroke: #59616a; stroke-width: 8; fill: #15181a; }
+    #{{ID}} .halo { fill: #59e06b; opacity: 0; filter: blur(34px); }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 150px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .falla { fill: none; stroke: #ff5e1a; stroke-width: 12; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa panel"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <g class="motores">
+          <rect class="chapa" x="48" y="430" width="984" height="700" rx="26" />
+          <g class="tuercas"></g>
+          <g class="reloj" data-x="298"></g><g class="reloj" data-x="782"></g>
+        </g>
+        <g class="tren" visibility="hidden">
+          <rect class="chapa" x="48" y="430" width="984" height="700" rx="26" />
+          <circle class="halo" data-i="1" cx="290" cy="950" r="105" /><circle class="halo" data-i="2" cx="790" cy="950" r="105" />
+          <circle class="luz" data-i="0" cx="540" cy="620" r="88" /><circle class="luz" data-i="1" cx="290" cy="950" r="88" /><circle class="luz" data-i="2" cx="790" cy="950" r="88" />
+          <text class="txt" x="540" y="790">ADELANTE</text><text class="txt" x="290" y="1100">IZQUIERDA</text><text class="txt" x="790" y="1100">DERECHA</text>
+          <circle class="falla" cx="540" cy="620" r="0" />
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const NS = "http://www.w3.org/2000/svg", pon = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); const e = d.firstChild; RAIZ.appendChild(e); return e; };
+      const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
+      const polar = (x, y, r, a) => [x + r * Math.cos((a * Math.PI) / 180), y + r * Math.sin((a * Math.PI) / 180)];
+      [[80, 462], [1000, 462], [80, 1098], [1000, 1098]].forEach(([x, y]) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("class", "tuerca"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 14); $(".tuercas").appendChild(c); });
+      const agujas = $$(".reloj").map((g, i) => {
+        const x = +g.dataset.x, y = 740; let h = `<circle class="esfera" cx="${x}" cy="${y}" r="208"/>`; const [a, b] = [polar(x, y, 172, -40), polar(x, y, 172, 20)]; h += `<path class="arco" d="M${a}A172,172 0 0 1 ${b}"/>`;
+        for (let k = 0; k <= 10; k++) { const q = -220 + k * 26, p = polar(x, y, 184, q), r = polar(x, y, 152, q); h += `<path class="raya" d="M${p}L${r}"/>`; }
+        g.innerHTML = h + `<path class="aguja" d="M${x},${y}L${x},${y}"/><circle class="eje" cx="${x}" cy="${y}" r="26"/><text class="txt" x="${x}" y="1040">${i ? "DERECHO" : "IZQUIERDO"}</text>`; return [g.querySelector(".aguja"), x, y];
+      });
+      const tf = w("Falla", 1), tr = w("rueda", 1), tt = tr - 0.12, ts = w("señal", 1);
+      alBuscar((t) => { agujas.forEach(([e, x, y], i) => { const v = i ? -8 + 1.5 * Math.sin(t * 17) : -8 - 212 * paso(t, tf + 0.05, 0.62, "power2.in") + (t < tf ? 1.5 * Math.sin(t * 15) : 0), p = polar(x, y, 150, v); e.setAttribute("d", `M${x},${y}L${p}`); }); });
+      const a = pon('<div class="sello" style="top:226px;font-size:138px">Falla un motor</div>'); cae(a, tf + 0.02); sale(a, tt - 0.05, 0.06);
+      tl.set($(".motores"), { autoAlpha: 0 }, tt); tl.set($(".tren"), { visibility: "visible" }, tt);
+      [1, 2].forEach((i) => { const t = tt + 0.06 + i * 0.1; tl.to($(`.luz[data-i="${i}"]`), { fill: "#59e06b", duration: 0.06 }, t); tl.to($(`.halo[data-i="${i}"]`), { opacity: 0.55, duration: 0.12 }, t); });
+      const o = $(".falla"); alBuscar((t) => { const u = t < tr ? 0 : ((t - tr) * 1.7) % 1; o.setAttribute("r", t < tr ? 0 : 96 + 70 * u); o.style.opacity = 1 - u; });
+      cae(pon('<div class="sello" style="top:214px;font-size:172px">Sin señal</div>'), ts - 0.05);
+      tl.fromTo($("svg.mapa"), { scale: 1, transformOrigin: "50% 40%" }, { scale: 1.05, duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>

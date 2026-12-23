@@ -68,7 +68,7 @@ Por historia, en comentarios por 1.000 vistas:
 | Hiroo Onoda (29 años en guerra en la selva) | 0,46 en español, 0,61 en inglés | 173.000 en español; 59,9 M en inglés | **hueco** (corto 31; este vuelve) |
 | Philippe Petit (las Torres Gemelas, 1974) | 0,43 en inglés, 0,27 en español | 19,6 M en inglés; 726.000 en español, 42 veces su canal | **hueco** (corto 27; este vuelve) |
 | Los muertos del Everest | 0,34 en español | 772.000 en 93 días, en un canal de 1.100 suscriptores | tema en alza |
-| Louis Slotin (el «núcleo del demonio», 1946) | 0,24 en español | 19,9 M en español; 1,37 M en 18 días, en un canal de 2.440 suscriptores | demanda: la siguiente que no vuelve |
+| Louis Slotin (el «núcleo del demonio», 1946) | 0,24 en español | 19,9 M en español; 1,37 M en 18 días, en un canal de 2.440 suscriptores | demanda (corto 40) |
 | Anatoli Bugorski (la cabeza en un acelerador, 1978) | 0,15 en español | 9,2 M en español en 68 días; 21,6 M en inglés | demanda: la siguiente que vuelve |
 | Dave Shaw (el buzo de Bushman's Hole, 2005) | 0,23 en español | 5,6 M en inglés; en español, dos Shorts, uno de 79.000 en un canal de 113 | **hueco** |
 
@@ -110,7 +110,23 @@ el 6,1 %, y «el hombre que…», el 5,1 %.
 **La plantilla:** «A este hombre» en pequeño y, debajo, el golpe en grande, que es lo que nadie espera (LO CRIARON / LOS LOBOS, LO SALVÓ / UN CALABOZO, MIL GLOBOS); en la
 primera imagen, lo que hace a «este» uno solo; una segunda frase que sube la apuesta («El cirujano… era él mismo», «Afuera murieron casi treinta mil personas»), el secreto tachado antes del
 segundo 10 y su nombre, después. Cierra una pregunta que mete al espectador en la historia («¿Tú lo habrías dejado subir?», «¿habrías sostenido el espejo?»). **Al publicarlos, comparar los cuatro con los 24–31** (retención a los 3 s y comentarios) antes de seguir por aquí.
-En reserva, medidas o contrastadas: William Rankin (el piloto que cayó por dentro de una tormenta) y Rodney Fox (el tiburón blanco). Descartado Roy Sullivan, el de los siete rayos: se suicidó.
+
+**La confirmación: «A este hombre…» y «A esta gente…»** (23-dic, cortos 40 y 41). El usuario lo vuelve a ver en sus estadísticas («han tenido una mejor recepción y quiero confirmar») y pide dos más. Para que la
+prueba diga algo, todo lo demás va igual: voz, estilo, 88 segundos, el secreto antes del segundo 10 y una pregunta al cierre (los números 36 a 39 son de otra sesión, con el mismo arranque). La frase es lo primero que dice la voz, lo primero que se lee y el principio del título.
+
+| Corto | Primera frase | Lo que se tapa | Por qué esta |
+| --- | --- | --- | --- |
+| 40 | «A este hombre se le resbaló un destornillador. Nueve días después, estaba muerto» (Louis Slotin, Los Álamos, 1946) | el error que cometieron en el hospital | demanda: 19,9 M en español, y 1,37 M en 18 días en un canal de 2.440 suscriptores; no vuelve |
+| 41 | «A esta gente se le voló el techo… del avión» (el vuelo 243 de Aloha, Hawái, 1988) | lo que una pasajera vio al subir, y no dijo | hueco: 10,2 M en inglés y 3,24 M en 12 días; en español, lo más visto son 257.000; vuelven 94 de 95 |
+
+**Qué comparar, a las 48 h y a los 7 días:** «visto frente a deslizado» (YouTube) o la retención a los 3 s (TikTok, Facebook), el porcentaje medio visto y los comentarios por cada 1.000 vistas. Primero, los nuevos (del 32 al 41)
+con los ocho de antes (24–31): si ganan los nuevos, es el arranque. Después, el 40 con el 41: si «gente» va igual que «hombre», valen los dos y caben historias de grupo; si no, se sigue con uno solo. Con un solo corto de
+cada, una historia más fuerte que la otra pesa más que la palabra: para darlo por bueno, al menos dos de «gente».
+
+En reserva, medidas en YouTube el 23-dic: **«A esta gente se le vació un lago encima»** (el lago Peigneur, Luisiana, 1980: 19,2 M en inglés y 8,81 M en 16 días; en español, 43.000: el hueco más grande), **Anatoli Bugorski**
+(la cabeza en un acelerador: 9,2 M en español en 68 días, y 3,94 M en 41 días en un canal de 28.000 suscriptores), William Rankin (el piloto que cayó por dentro de una tormenta: 1,47 M en inglés en 9 días y nada en español), la
+familia Lykov, los abandonados de la isla Tromelin y la erupción de Whakaari. Contrastado y sin medir, Rodney Fox (el tiburón blanco). Flojos: Phineas Gage, John Lee
+(lo colgaron tres veces) y los perros de Nome. Descartado Roy Sullivan, el de los siete rayos: se suicidó.
 
 ## Nombre (a elegir; comprobar que está libre en YouTube y Facebook)
 
