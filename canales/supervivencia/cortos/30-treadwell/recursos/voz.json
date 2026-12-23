@@ -1,0 +1,23 @@
+[
+ {"texto": "Vivió trece veranos entre osos salvajes. Sin armas.", "pausa": 0.35},
+ {"texto": "Ya estaba a salvo… y volvió. Volvió por ella.", "pausa": 0.55},
+ {"texto": "Las drogas casi matan a Tímoti Trédwel. Un amigo le dice: «Ve a Alaska. Mira a los osos».", "pausa": 0.3},
+ {"texto": "Y por ellos las deja. Dice: «Yo no tenía vida. Ahora tengo una».", "pausa": 0.4},
+ {"texto": "Cada verano acampa entre ellos. Les pone nombre. Y le dice a su cámara: «Moriré por ellos… pero no en sus garras».", "pausa": 0.35},
+ {"texto": "En la televisión le preguntan: «¿Un día leeremos que te comió un oso?». Todos se ríen.", "pausa": 0.35},
+ {"texto": "Y es que en ese parque, un oso nunca ha matado a nadie.", "pausa": 0.5},
+ {"texto": "Septiembre de dos mil tres. Acaba el verano, y se va con su novia, Eimi.", "pausa": 0.3},
+ {"texto": "En el aeropuerto discute por el precio de cambiar el pasaje. Y decide volver.", "pausa": 0.35},
+ {"texto": "Porque le falta Dauni. No la ha visto en todo el viaje.", "pausa": 0.4},
+ {"texto": "Eimi va con él. Los osos le dan miedo.", "pausa": 0.4},
+ {"texto": "Ya es octubre. Casi no queda comida. Y la carpa está donde se cruzan los caminos de los osos.", "pausa": 0.45},
+ {"texto": "El domingo llama a una vieja amiga: ¡la encontró!", "pausa": 0.35},
+ {"texto": "Dauni no es una mujer. Es una osa. Su favorita.", "pausa": 0.35, "respiro": [["mujer", 0.3]]},
+ {"texto": "«Volver fue la mejor decisión de mi vida», le dice.", "pausa": 0.6},
+ {"texto": "Menos de tres horas después, un oso entra al campamento.", "pausa": 0.7},
+ {"texto": "La cámara graba seis minutos… con la tapa puesta.", "pausa": 0.5},
+ {"texto": "Esa cinta nunca se publicó. Su amiga la rompió con un martillo.", "pausa": 0.6},
+ {"texto": "Murieron los dos. Y los guardaparques mataron a dos osos.", "pausa": 0.4},
+ {"texto": "Uno tenía tres años. Seguramente no tuvo nada que ver.", "pausa": 0.5},
+ {"texto": "Trédwel quería salvarlos. ¿Los salvó… o los condenó?", "pausa": 0.3}
+]

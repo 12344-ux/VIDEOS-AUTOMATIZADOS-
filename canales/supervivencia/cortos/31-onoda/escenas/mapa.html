@@ -1,0 +1,57 @@
+<template>
+  <!-- Adónde lo mandan (mapa.py, Natural Earth): de Japón a Lubang, 3.100 km al sur, en una sola bajada. De cerca, la isla es la imagen de
+       satélite de verdad (lubang.py foto). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .mar { fill: url(#mar-{{ID}}); }
+    #{{ID}} .pais { fill: #4a4335; stroke: #a89f88; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .resto { fill: #26241f; stroke: #5d584b; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .ruta { fill: none; stroke: #ff5e1a; stroke-linecap: round; }
+    #{{ID}} .onda { fill: none; stroke: #ff5e1a; stroke-width: 6px; vector-effect: non-scaling-stroke; }
+    #{{ID}} .nom { font-family: "Barlow Condensed", sans-serif; font-weight: 800; letter-spacing: 0.12em; fill: #f2ede4; text-anchor: middle; paint-order: stroke; stroke: rgba(11, 10, 9, 0.8); stroke-width: 7px; stroke-linejoin: round; }
+    #{{ID}} .rotulo { position: absolute; left: 80px; top: 226px; font: 800 84px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.88); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <svg class="mapa" viewBox="0 0 1080 1920">
+        <defs><radialGradient id="mar-{{ID}}" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1b3546" /><stop offset="1" stop-color="#0e1a22" /></radialGradient></defs>
+        <rect class="mar" x="0" y="0" width="1080" height="1920" />
+        <g class="mundo">
+          <path class="resto" d="{{p:resto}}" />
+          <path class="pais" d="{{p:japon}}" />
+          <path class="pais" d="{{p:filipinas}}" />
+          <path class="ruta" d="{{p:ruta}}" />
+          <circle class="onda" r="0" />
+          <image class="sat" href="assets/img/lubang_sat_frente.png" />
+        </g>
+        <text class="nom jap" font-size="88">JAPÓN</text>
+        <text class="nom fil" font-size="80">FILIPINAS</text>
+      </svg>
+      <div class="rotulo">Lubang, Filipinas</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const IS = {{p:isla}}, EJ = {{p:et_japon}}, EF = {{p:et_filipinas}}, AN = {{p:ancho}}, mundo = $(".mundo"), onda = $(".onda"), sat = $(".sat"), ruta = $(".ruta"), PLANA = $$(".pais, .resto"), LR = ruta.getTotalLength();
+      onda.setAttribute("cx", IS[0]); onda.setAttribute("cy", IS[1]);
+      sat.setAttribute("x", IS[0] - AN / 2); sat.setAttribute("y", IS[1] - AN / 2); sat.setAttribute("width", AN); sat.setAttribute("height", AN);
+      gsap.set(mundo, { svgOrigin: "0 0" });
+      // De [x, y, escala] a [x, y, escala], con la escala en logaritmo: primero los dos países, con el viaje; después, la isla.
+      const A = [560, 720, 1.0], B = [IS[0], IS[1], 62], tr = w("manda", 1) - 0.1, dr = w("Lubang", 1) + 0.1 - tr, t0 = w("Lubang", 1) - 0.1, d = w("isla", 1) + 0.35 - t0;
+      alBuscar((t) => {
+        const u = paso(t, t0, d, "power2.inOut"), z = 1 + 0.05 * paso(t, 0, t0 + 0.4, "none"), k = Math.exp(Math.log(A[2] * z) + (Math.log(B[2]) - Math.log(A[2] * z)) * u) * (1 + 0.06 * paso(t, t0 + d, DUR - t0 - d, "none")), v = Math.min(1, Math.max(0, (k - A[2] * z) / (B[2] - A[2] * z) * B[2] / k));
+        const x = A[0] + (B[0] - A[0]) * v, y = A[1] + (B[1] - A[1]) * v, en = (p) => [540 + k * (p[0] - x), 760 + k * (p[1] - y)], o0 = en([0, 0]);
+        gsap.set(mundo, { x: o0[0], y: o0[1], scale: k });
+        [[".jap", EJ], [".fil", EF]].forEach(([s, p]) => { const q = en(p), e = $(s); e.setAttribute("x", q[0]); e.setAttribute("y", q[1]); e.style.opacity = Math.max(0, 1 - (k - 1.2) / 1.6); });
+        // El viaje se dibuja en las unidades del mapa (sin non-scaling-stroke): su grosor se mantiene en pantalla.
+        const r = paso(t, tr, dr, "power1.inOut"); ruta.style.strokeWidth = (9 / k).toFixed(4); ruta.style.strokeDasharray = `${(LR * r).toFixed(2)} ${(LR * 2).toFixed(2)}`; ruta.style.opacity = r > 0 ? Math.max(0, 1 - (k - 6) / 14) : 0;
+        sat.style.opacity = Math.max(0, Math.min(1, (k - 7) / 14)); PLANA.forEach((e) => { e.style.opacity = Math.max(0, Math.min(1, 1 - (k - 9) / 20)); });   // de cerca, solo la isla de verdad
+        const s = (Math.max(0, t - t0) * 1.6) % 1; onda.setAttribute("r", (20 + 150 * s) / k); onda.style.opacity = t > t0 ? (1 - s) * Math.max(0, 1 - (k - 12) / 20) : 0;
+      });
+      entra($(".rotulo"), w("Lubang", 1) - 0.05);
+      fin();
+    })();
+  </script>
+</template>

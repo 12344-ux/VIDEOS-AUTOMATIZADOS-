@@ -43,8 +43,9 @@ en todo el mundo medidas en inglés y en español, una con hueco y otra con dema
 **Línea nueva** (22-dic, la pidió el usuario): además de los que sobreviven, los que se arriesgaron sin necesidad y los que no
 volvieron. Medido: en español dan más del doble de comentarios (0,57 por 1.000 vistas frente a 0,26). Mismo estilo; nunca el
 cuerpo ni burla, y se cierra con una pregunta («¿Valió la pena?»). Hechos: George Mallory (corto 24, el hueco), Chris
-McCandless (corto 25, la demanda probada), John Jones en la cueva Nutty Putty (corto 26), John Allen Chau en Sentinel del Norte (corto 29) y, de los que
-volvieron, Philippe Petit entre las Torres Gemelas (corto 27) y Alex Honnold en El Capitán (corto 28); reglas y candidatas, en su `CANAL.md`.
+McCandless (corto 25, la demanda probada), John Jones en la cueva Nutty Putty (corto 26), John Allen Chau en Sentinel del Norte (corto 29), Timothy Treadwell entre
+osos (corto 30) y, de los que volvieron, Philippe Petit entre las Torres Gemelas (corto 27), Alex Honnold en El Capitán (corto 28) y Hiroo Onoda, el soldado que siguió
+en guerra 29 años (corto 31); reglas y candidatas, en su `CANAL.md`.
 
 **Tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`, voz M5): lo pidió el usuario para «atraer a más
 población»: casos reales y extraños que nadie ha explicado (un avistamiento, una desaparición), como expedientes numerados.
@@ -157,6 +158,10 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   La gente lejana, con su tamaño puesto: «tiny silhouettes… very far away» salió de 36 px de 1.920 (en un móvil no se ve); «each one about one sixth of the picture height», bien. A
   quien escala sin nada le cuelga un arnés, anillas o cordinos: se describe el cuerpo («stretched like a star… both feet and both legs clearly visible») y lo que sobre se borra.
   Y en una escena antigua cuela cosas de ahora (en 1880, una lancha a motor, dos bolas de radar y niños en pantalón corto): se mira a tamaño real, esquina a esquina, antes de ampliar.
+  Una mano que sostiene algo plano (una foto) salió como un puño bajo la manga: el objeto, en el suelo o en la mesa. Una silueta «with a field cap and a long rifle» salió con sombrero de ala y fusil de asalto
+  (en Colombia, un guerrillero): la prenda, descrita entera («a field cap with cloth neck flaps that hang down to his shoulders»). Y mirar qué parece cada cosa: la antena de un teléfono por satélite era el cañón de un
+  rifle a la espalda de quien iba sin armas. Lo que sobra delante de niebla o de un cielo en degradado se tapa con lo de al lado **fundido por gradientes** (`funde()`, `recortes.py` del corto 31); copiado a secas, el parche se nota.
+  La misma descripción no da siempre a la misma persona («short blond hair»: nueve con el pelo revuelto y uno casi rapado): juntar en una hoja todas las planchas del protagonista antes de ampliar.
 - **En vertical, el sujeto de la plancha va por encima del subtítulo** (que ocupa del 61 al 69 % del alto): en el corto 25, cinco de 18 lo
   tenían justo detrás (el autobús, el arroz, las cabezas). FLUX hace caso de «all of them in the upper half of the frame … the whole lower half
   of the frame is only empty dark wooden planks». Si la plancha ya está hecha: un plano cercano (bloque «cercas»), estirar el suelo por abajo
@@ -246,8 +251,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   hereda su caja y su filete naranja, y la «m» sale en una cajita aparte.
 - Una imagen que falta sale en negro en el render: la avisa `montar.py` («faltan imágenes», desde la sesión 7) y, en la
   sesión 8, también el `check` (`missing_local_asset`), que entonces se salta todas las pruebas del navegador: para revisar
-  antes de tener todas las planchas, una provisional en `proyecto/assets/img/` (nunca en `salidas/`: taparía la ampliación
-  de la buena). En esta máquina no hay `/usr/bin/time`: medir con `$SECONDS`. Y un círculo SVG que nace sin radio, o con uno calculado negativo antes de su escena, da
+  antes de tener todas las planchas, `canales/revisar-corto.py … mira 3.2,8.5 hoja.png` pone las provisionales (en `proyecto/`, nunca en `salidas/`:
+  taparían la ampliación de la buena); `montar.py` las quita y `entregar-corto.sh` no renderiza si queda alguna. En esta máquina no hay `/usr/bin/time`: medir con `$SECONDS`. Y un círculo SVG que nace sin radio, o con uno calculado negativo antes de su escena, da
   avisos del navegador en el render: radio inicial 0 y el tiempo de la escena, como mínimo, 0.
 - El 2.5D por capas (`imagen/capas25d.py`) solo vale si el corte sigue el contorno de un objeto sobre un fondo liso: en
   una mesa, un pasillo o una pizza en su caja deja una franja borrosa. Mirarlo a tamaño real en el MP4, no en la hoja.
@@ -311,10 +316,17 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   degradados de la plantilla lo oscurecen más). Mirarlo ya montado, en pequeño, y medirlo: con 30 de 255 de brillo medio no se veía el túnel del corto 26;
   «revelado», en el JSON de la maqueta, aclara solo la luminancia. Y en el plano que cierra el bucle, la última clave de la cámara va antes del final de
   **la escena**, no del clip (se quedó a 36 px del primer encuadre; ahora lo mide `video/revisar_entrega.py`).
-- **Un lugar real en 3D** (`video/maqueta/paisaje.c`; El Capitán y Sentinel del Norte, cortos 28 y 29): el relieve, del láser del USGS (1 m por punto, solo EE. UU.) o de Copernicus
+- **Un lugar real en 3D** (`video/maqueta/paisaje.c`; El Capitán, Sentinel del Norte, la costa de Katmai y la isla de Lubang, cortos 28 a 31): el relieve, del láser del USGS (1 m por punto, solo EE. UU.) o de Copernicus
   (30 m, todo el mundo), y el color, de Sentinel-2 (10 m). La malla gruesa, siempre unos metros por debajo de la fina: si asoma, sale una segunda pared. Una plancha pegada en la roca
   trae su propia luz: de noche, fuera (`pega: 0`). Si se queda corta, no se alarga en espejo (al alejarse la cámara hace un caleidoscopio): con la roca del otro lado y el borde irregular
   (`sigue()`, `capitan.py` del corto 28). Y cada punto que use la plantilla se pasa en el montaje: con uno que falte se cae el dibujo entero (`maqueta.js` ya dice cuál).
+  Con mar hasta el horizonte, la imagen del satélite se elige de un día sin nubes ni nieve, y el agua de fuera del recorte sigue con el color de su esquina (lo hace solo desde el 23-dic).
+  `maqueta.py --mueve` cambia un punto de sitio sin volver a dibujar el plano.
+- **Si la voz dice un número, contarlo en el fotograma**: con «tres soldados» se veían dos (el otro, detrás de un rótulo), y «unos treinta vecinos» iba sobre cientos de sombreros (corto 31). Más aún si son muertes.
+- **El sonido de la entrega, en AAC a 320 kb/s** (`video/entregar.sh`, desde el 23-dic): a 192, el codificador de ffmpeg se inventó un pico de +0,5 dBTP en un solo canal, con la mezcla a −2 clavado.
+- **Un silencio dentro de una frase** (antes de una revelación, o para que se oiga un efecto): `python3 voz/pausas.py recursos/voz.json …/voz.wav "el fusil"+0.5` alarga la pausa que la
+  voz ya hace detrás de esas palabras, en 1 s y sin volver a generarla, y lo deja escrito en el guion (`"respiro"`). La pausa de un punto dura unos 0,3 s y la de unos puntos suspensivos, 0,45.
+- **El lecho de música, 2 s más largo que el corto** (`lecho.duracion` en `musica.json`): si acaba a la vez, se apaga en el último segundo y el bucle da un bajón (cortos 30 y 31).
 - **La voz se transcribe a ciegas antes de generar las imágenes** (`voz/oir.py`): «Caza. Lee.» se oía «casa» y «ley» (corto 25). Dos palabras
   sueltas que en Colombia suenan igual, en una frase con contexto.
 

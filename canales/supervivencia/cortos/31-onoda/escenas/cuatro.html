@@ -1,0 +1,41 @@
+<template>
+  <!-- Los cuatro en la montaña, que se van borrando: uno se entrega (1950), a dos los matan (1954 y 1972) y queda él. Cada plancha es la misma con
+       uno menos (recortes.py). conf: camara [escala0, escala1] y origen; fotos [la de los cuatro, … la de él solo]; van [{en, x, y, txt}] (cuándo
+       se va cada uno, dónde estaba y su año); el [x, y] (dónde va su nombre). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .plano { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .plano img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.5) 0%, rgba(11, 10, 9, 0.2) 15%, rgba(11, 10, 9, 0) 28%); }
+    #{{ID}} .anio { position: absolute; width: 400px; margin-left: -200px; text-align: center; visibility: hidden; font: 800 92px/1 "Barlow Condensed", sans-serif; white-space: nowrap; text-shadow: 0 3px 22px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.8); }
+    #{{ID}} .el { position: absolute; width: 400px; margin-left: -200px; text-align: center; visibility: hidden; }
+    #{{ID}} .el span { display: inline-block; background: #ff5e1a; color: #0b0a09; font: 800 64px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; padding: 0.12em 0.32em 0.05em; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="plano"></div>
+      <div class="capa velo"></div>
+      <div class="capa techo"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const C = {{p:conf}}, P = $(".plano"), cam = C.camara;
+      P.style.transformOrigin = C.origen || "50% 50%";
+      tl.fromTo(P, { scale: cam[0] }, { scale: cam[1], duration: DUR, ease: "none" }, 0);
+      // La última plancha (él solo), debajo; cada una de las de encima se funde cuando se va el suyo.
+      [...C.fotos].reverse().forEach((n) => { const i = document.createElement("img"); i.src = n; i.alt = ""; P.appendChild(i); });
+      const I = $$(".plano img").reverse();
+      C.van.forEach((v, i) => {
+        tl.to(I[i], { opacity: 0, duration: 0.4, ease: "power1.inOut" }, v.en);
+        const e = document.createElement("div"); e.className = "anio num"; e.textContent = v.txt; e.style.left = v.x + "px"; e.style.top = v.y + "px"; P.appendChild(e);
+        tl.fromTo(e, { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, v.en + 0.12);
+      });
+      const e = document.createElement("div"); e.className = "el"; e.innerHTML = "<span>Onoda</span>"; e.style.left = C.el[0] + "px"; e.style.top = C.el[1] + "px"; P.appendChild(e);
+      entra(e, 0.1, 0.35, 20);
+      fin();
+    })();
+  </script>
+</template>

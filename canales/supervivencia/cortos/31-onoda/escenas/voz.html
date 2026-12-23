@@ -1,0 +1,66 @@
+<template>
+  <!-- La voz del hermano, dibujada: una línea que canta… y se quiebra (1959: cantó por un altavoz y al final desafinó; Onoda lo tomó por un
+       impostor). conf: camara y origen como en foto.html; y (a qué altura va la línea); altavoz [x, y] (las ondas que salen de él, en el lienzo);
+       quiebra (segundo de la escena en que se rompe); textos [{html, y, tam, en}] (rótulos con fondo). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .foto { transform-origin: 50% 50%; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.72) 0%, rgba(11, 10, 9, 0.4) 14%, rgba(11, 10, 9, 0) 28%); }
+    #{{ID}} .franja { position: absolute; left: 0; width: 1080px; height: 460px; background: linear-gradient(180deg, rgba(11, 10, 9, 0) 0%, rgba(11, 10, 9, 0.55) 35%, rgba(11, 10, 9, 0.55) 65%, rgba(11, 10, 9, 0) 100%); }
+    #{{ID}} .linea { fill: none; stroke: #f2ede4; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .linea.rota { stroke: #ff5e1a; }
+    #{{ID}} .sombra { fill: none; stroke: rgba(11, 10, 9, 0.55); stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .onda { fill: none; stroke: #ff5e1a; stroke-width: 9; }
+    #{{ID}} .t { position: absolute; left: 80px; visibility: hidden; font: 800 76px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+    #{{ID}} .t span { display: inline-block; background: rgba(11, 10, 9, 0.88); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; }
+    #{{ID}} .t.cifra { font-size: 230px; letter-spacing: -0.01em; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); }
+    #{{ID}} .t.cifra span { background: none; border: 0; padding: 0; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+      <div class="capa velo"></div>
+      <div class="capa techo"></div>
+      <div class="franja"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"><g class="ondas"></g><path class="sombra" /><path class="linea" /><path class="linea rota" /></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const C = {{p:conf}}, cam = C.camara || [1, 1.08, 0, 0], foto = $(".foto"), Y = C.y, TQ = C.quiebra != null ? C.quiebra : 1e9, V = 1500;
+      if (C.origen) foto.style.transformOrigin = C.origen;
+      tl.fromTo(foto, { scale: cam[0], x: 0, y: 0 }, { scale: cam[1], x: cam[2], y: cam[3], duration: DUR, ease: "none" }, 0);
+      $(".franja").style.top = Y - 230 + "px"; if (C.altavoz) $(".franja").style.display = "none";
+      const az = (n) => { const s = Math.sin(n * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); }, liso = (x) => { const i = Math.floor(x), u = x - i; return az(i) + (az(i + 1) - az(i)) * u * u * (3 - 2 * u); };
+      // La línea entra por la izquierda y avanza a V píxeles por segundo: lo que se ve en x sonó hace x / V.
+      const alto = (x, t) => {
+        const s = t - x / V, q = s - TQ, borde = Math.min(1, x / 150, (1080 - x) / 150), canta = 78 * (0.62 + 0.38 * Math.sin(s * 5.2)) * Math.sin(s * 34 + 1.2 * Math.sin(s * 7));
+        if (q < 0) return canta * borde;
+        const cae = Math.exp(-q * 1.5), tembl = (liso(s * 46) - 0.5) * 2.3 + (liso(s * 90 + 40) - 0.5) * 1.3;   // el quiebro: tiembla, se dispara y se apaga
+        return borde * 100 * cae * tembl * (0.35 + 0.65 * (liso(s * 11 + 9) > 0.36));
+      };
+      const TR = $$("path"), S = TR[0], A = TR[1], R = TR[2], O = $(".ondas"), aros = [];
+      if (C.altavoz) for (let i = 0; i < 5; i++) { const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("class", "onda"); c.setAttribute("r", 0); O.appendChild(c); aros.push(c); }
+      alBuscar((t) => {
+        t = Math.max(0, t);
+        if (C.altavoz) {
+          const e = t / DUR, z = cam[0] + (cam[1] - cam[0]) * e, o = (C.origen || "50% 50%").split(" ").map((v, i) => parseFloat(v) / 100 * [1080, 1920][i]), x = o[0] + (C.altavoz[0] - o[0]) * z + cam[2] * e, y = o[1] + (C.altavoz[1] - o[1]) * z + cam[3] * e;
+          aros.forEach((c, i) => { const s = t * 0.85 - i * 0.22, u = s < 0 ? -1 : s % 1.1 / 1.1; c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", u < 0 ? 0 : 30 + 520 * u); c.style.opacity = u < 0 ? 0 : (1 - u) * 0.9; });
+          return;
+        }
+        let a = "", r = "", fa = true, fr = true; const cab = t * V + 260;   // la línea ya viene sonando cuando entra la escena
+        for (let x = 0; x <= Math.min(1080, cab); x += 5) {
+          const p = x + "," + (Y + alto(x, t)).toFixed(1), rota = t - x / V > TQ;
+          if (rota) { r += (fr ? "M" : "L") + p; fr = false; } else { a += (fa ? "M" : "L") + p; fa = false; }
+        }
+        S.setAttribute("d", a + r); A.setAttribute("d", a); R.setAttribute("d", r);
+      });
+      (C.textos || []).forEach((s) => {
+        const e = document.createElement("div"); e.className = "t " + (s.clase || ""); e.innerHTML = `<span>${s.html}</span>`; e.style.top = s.y + "px"; if (s.tam) e.style.fontSize = s.tam + "px"; RAIZ.appendChild(e); entra(e, s.en, 0.35, 20);
+      });
+      fin();
+    })();
+  </script>
+</template>

@@ -34,9 +34,10 @@ con la estrategia de retención de [canales/RETENCION.md](canales/RETENCION.md) 
 Desde el 22-dic el canal cuenta también las de quienes se arriesgaron y no volvieron (dan el doble de comentarios, medido en
 YouTube): «75 años perdido en el Everest» (George Mallory, 1924, 82 s), con el Everest en 3D dibujado desde su relieve real
 (`video/relieve/`); «113 días solo en Alaska» (Chris McCandless, 1992, 81 s), con el mapa de verdad que él no llevaba; «27 horas cabeza
-abajo» (John Jones, la cueva Nutty Putty, 2009, 86 s) y «Isla prohibida» (John Allen Chau en Sentinel del Norte, 2018, 83 s), y, de los que se arriesgaron
-y volvieron, «410 metros, sin red» (Philippe Petit entre las Torres Gemelas, 1974, 85 s) y «900 metros, sin cuerda» (Alex Honnold en El Capitán, 2017, 81 s):
-los cuatro con maquetas en 3D a escala (`video/maqueta/`), y las de El Capitán y la isla, con su relieve y su color de verdad.
+abajo» (John Jones, la cueva Nutty Putty, 2009, 86 s), «Isla prohibida» (John Allen Chau en Sentinel del Norte, 2018, 83 s) y «13 veranos entre osos»
+(Timothy Treadwell en Katmai, 2003, 87 s), y, de los que volvieron, «410 metros, sin red» (Philippe Petit entre las Torres Gemelas, 1974, 85 s), «900 metros,
+sin cuerda» (Alex Honnold en El Capitán, 2017, 81 s) y «29 años en guerra» (Hiroo Onoda en Lubang, 1974, 88 s): los seis con maquetas en 3D a escala
+(`video/maqueta/`), y las de los cuatro últimos, el sitio real con su relieve y su color.
 
 **Un tercer canal, de incidentes sin resolver** (3-nov, `canales/incidentes/`): casos reales que nadie ha explicado, como
 expedientes numerados, con su marca (negro, blanco frío y el verde de una pantalla de radar), la voz M5 y el visor en cada
@@ -182,7 +183,7 @@ imagen/pruebas/             banco de pruebas: comparar modelos y montar hojas co
 voz/narrar.py               texto o guion → WAV + JSON con los tiempos de cada frase y palabra
 voz/alinear.py              tiempo de cada palabra de cualquier voz (alineación forzada)
 voz/supertonic_frases.py    síntesis con Supertonic-3 (la usa narrar.py)
-voz/pausas.py               alarga o acorta las pausas de una voz ya generada, sin volver a generarla ni a alinearla
+voz/pausas.py               alarga o acorta las pausas de una voz ya generada (también dentro de una frase), sin volver a generarla ni a alinearla
 voz/oir.py                  transcribe a ciegas la voz (o la mezcla final) y avisa de las frases que no se entienden
 audio/musica_ia.py          música de fondo con MusicGen
 audio/efectos.py            busca y baja efectos de sonido CC0 (BigSoundBank)
@@ -206,6 +207,7 @@ canales/supervivencia/      canal de prueba de historias reales de supervivencia
                             (con sus plantillas comunes en cortos/comun/)
 canales/RETENCION.md        cómo se escribe y se monta un corto para que se vea entero
 canales/preparar-corto.sh   fuentes, texturas, voz, música e imágenes de un corto de cualquier canal
+canales/revisar-corto.py    mientras se monta: escenas y anclas, ancho de los rótulos, hoja de fotogramas (con imágenes provisionales), check y cortes
 canales/entregar-corto.sh   render, entrega con los ajustes de los cortos y todas las comprobaciones, en un comando
 rastreador/                 nichos y vídeos que funcionan: tiktok.py (dataset), youtube.py (Shorts), desmontar.py; informes/
 docs/                       bitácora, investigaciones (imagen, edición y rastreador de nichos), estilo, entorno y resultados

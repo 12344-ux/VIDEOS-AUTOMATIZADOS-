@@ -1,0 +1,51 @@
+<template>
+  <!-- Lo que buscaba Norio Suzuki, en su libreta: a Onoda, un panda y al hombre de las nieves, «en ese orden». Se escribe a mano con la voz, con su
+       garabato, y cuando encuentra al primero lo marca. conf: camara y origen como en foto.html; tinta; cosas [{txt, x, y, tam, en, dib [x, y, escala]}]
+       (en: segundo de la escena); marca {en, x, y, escala}. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    @font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-700.woff2") format("woff2"); font-weight: 700; }
+    #{{ID}} .plano { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.5) 0%, rgba(11, 10, 9, 0) 16%); }
+    #{{ID}} .cosa { position: absolute; white-space: nowrap; font-family: "Caveat", cursive; font-weight: 700; line-height: 1; padding: 0.1em 0.1em 0.16em 0.03em; mix-blend-mode: multiply; }
+    #{{ID}} .plano svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #{{ID}} .tr { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .marca { fill: none; stroke: #e2480c; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><svg viewBox="0 0 1080 1920"></svg></div>
+      <div class="capa velo"></div>
+      <div class="capa techo"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const C = {{p:conf}}, plano = $(".plano"), svg = $(".plano svg"), cam = C.camara || [1.0, 1.08, 0, 0];
+      plano.style.transformOrigin = C.origen || "50% 50%";
+      tl.fromTo(plano, { scale: cam[0], x: 0, y: 0 }, { scale: cam[1], x: cam[2], y: cam[3], duration: DUR, ease: "none" }, 0);
+      // Los garabatos, en cajas de 200 × 200: la gorra con su tela en la nuca, el panda y el yeti. Los trazos se dibujan; lo relleno aparece.
+      const DIB = [
+        [["M38,98C42,38 158,38 162,98"], ["M32,98H168"], ["M40,102L30,166L64,158L98,168L134,158L170,166L160,102"], ["M98,112V160"], ["M100,62l5,11l12,1l-9,8l3,12l-11,-6l-11,6l3,-12l-9,-8l12,-1z", 1]],
+        [["M100,44C150,44 168,80 166,112C164,150 136,172 100,172C64,172 36,150 34,112C32,80 50,44 100,44Z"], ["M46,72C24,66 24,34 50,32C66,30 74,42 74,50Z", 1], ["M154,72C176,66 176,34 150,32C134,30 126,42 126,50Z", 1],
+          ["M84,98C84,84 58,84 56,108C56,124 82,122 84,98Z", 1], ["M116,98C116,84 142,84 144,108C144,124 118,122 116,98Z", 1], ["M90,128H110L100,140Z", 1], ["M100,140C98,152 84,152 80,146M100,140C102,152 116,152 120,146"]],
+        [["M58,176L50,150L34,158L40,130L22,130L38,108L26,96L48,90L44,66L64,70L66,44L84,56L100,30L116,56L134,44L136,70L156,66L152,90L174,96L162,108L178,130L160,130L166,158L150,150L142,176Z"], ["M82,82a7,7 0 1 0 .1,0Z", 1], ["M118,82a7,7 0 1 0 .1,0Z", 1], ["M78,112L88,122L98,112L108,122L120,112"]],
+      ];
+      C.cosas.forEach((c, i) => {
+        const e = document.createElement("div"); e.className = "cosa"; e.innerHTML = c.txt; e.style.cssText = `left:${c.x}px;top:${c.y}px;font-size:${c.tam}px;color:${C.tinta};transform:rotate(${C.giro || 0}deg)`; plano.appendChild(e);
+        tl.fromTo(e, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -10% -20% 0%)", duration: c.dur || 0.12 + 0.03 * c.txt.length, ease: "none" }, c.en);
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("transform", `translate(${c.dib[0]} ${c.dib[1]}) scale(${c.dib[2]})`); svg.appendChild(g);
+        DIB[i].forEach(([d, lleno], j) => {
+          const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); p.setAttribute("class", "tr"); p.setAttribute("pathLength", 100); p.setAttribute("stroke-dasharray", "100 100"); p.style.stroke = C.tinta; g.appendChild(p);
+          const t = c.en + (c.tras != null ? c.tras : 0.3) + 0.08 * j; traza(p, t, 0.4);
+          if (lleno) tl.fromTo(p, { fillOpacity: 0, fill: C.tinta }, { fillOpacity: 1, duration: 0.18 }, t + 0.2);
+        });
+      });
+      const m = document.createElementNS("http://www.w3.org/2000/svg", "path"); m.setAttribute("class", "marca"); m.setAttribute("pathLength", 100); m.setAttribute("stroke-dasharray", "100 100");
+      m.setAttribute("d", "M0,52L44,96L150,-30"); m.setAttribute("transform", `translate(${C.marca.x} ${C.marca.y}) scale(${C.marca.escala || 1})`); svg.appendChild(m); traza(m, C.marca.en, 0.26, "power2.in");
+      fin();
+    })();
+  </script>
+</template>

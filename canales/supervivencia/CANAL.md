@@ -37,8 +37,9 @@ Yamaguchi, el ingeniero que sobrevivió a las bombas de Hiroshima y de Nagasaki.
 abre la línea de los que no volvieron (más abajo): George Mallory en el Everest, el hueco; el 25, del mismo día, es el de demanda
 probada: Chris McCandless en Alaska. El 26 y el 27, también del 22-dic, enseñan los dos finales de la línea nueva con la misma receta: John Jones en la
 cueva Nutty Putty (no vuelve) y Philippe Petit sobre un cable entre las Torres Gemelas (vuelve). El 28 y el 29, del mismo día, son las dos con más comentarios
-en español que quedaban, y otra vez un final de cada: Alex Honnold en El Capitán sin cuerda (vuelve) y John Allen Chau en Sentinel del Norte (no vuelve). Al
-publicarlos, comparar sus comentarios.
+en español que quedaban, y otra vez un final de cada: Alex Honnold en El Capitán sin cuerda (vuelve) y John Allen Chau en Sentinel del Norte (no vuelve). El 30 y
+el 31 (23-dic) siguen la misma receta: Timothy Treadwell, el hombre de los osos (no vuelve), y Hiroo Onoda, el soldado que siguió en guerra 29 años (vuelve, y la
+pregunta es si se le admira o se le juzga). Al publicarlos, comparar sus comentarios.
 
 ## Línea nueva: los que se arriesgaron, y los que no volvieron (22-dic-2026)
 
@@ -63,9 +64,13 @@ Por historia, en comentarios por 1.000 vistas:
 | Alex Honnold (El Capitán, sin cuerda) | 0,76 en español | 15,85 M en español; 17 de 32 pasan de 20.000 vistas | demanda (corto 28; este vuelve) |
 | John Allen Chau (Sentinel del Norte) | 0,66 en español | 441.000 en español | demanda (corto 29) |
 | George Mallory (Everest, 1924) | 0,53 en inglés | 2,79 M en inglés; en español, un solo Short de 1.000 vistas | **hueco** (corto 24) |
-| Timothy Treadwell (el hombre de los osos) | 0,43 en español | 1,5 M | demanda |
+| Timothy Treadwell (el hombre de los osos) | 0,85 en español (0,43 en la primera medida) | 1,99 M en español | demanda (corto 30) |
+| Hiroo Onoda (29 años en guerra en la selva) | 0,46 en español, 0,61 en inglés | 173.000 en español; 59,9 M en inglés | **hueco** (corto 31; este vuelve) |
 | Philippe Petit (las Torres Gemelas, 1974) | 0,43 en inglés, 0,27 en español | 19,6 M en inglés; 726.000 en español, 42 veces su canal | **hueco** (corto 27; este vuelve) |
 | Los muertos del Everest | 0,34 en español | 772.000 en 93 días, en un canal de 1.100 suscriptores | tema en alza |
+| Louis Slotin (el «núcleo del demonio», 1946) | 0,24 en español | 19,9 M en español; 1,37 M en 18 días, en un canal de 2.440 suscriptores | demanda: la siguiente que no vuelve |
+| Anatoli Bugorski (la cabeza en un acelerador, 1978) | 0,15 en español | 9,2 M en español en 68 días; 21,6 M en inglés | demanda: la siguiente que vuelve |
+| Dave Shaw (el buzo de Bushman's Hole, 2005) | 0,23 en español | 5,6 M en inglés; en español, dos Shorts, uno de 79.000 en un canal de 113 | **hueco** |
 
 Flojas o gastadas: Evel Knievel, el globo de Andrée, Percy Fawcett, Joshua Slocum, Maurice Wilson, Toni Kurz, Franz Reichelt, el barril del Niágara, el Titan. Descartada por reciente y
 privada: la escaladora de los selfies.
@@ -80,11 +85,12 @@ privada: la escaladora de los selfies.
 - **Nunca el cuerpo** ni la agonía: la cuerda, los objetos, el sitio vacío. Tampoco grabaciones reales de una muerte (el
   audio de Treadwell, por ejemplo).
 - **Las hipótesis, con «quizá» y «si»**; lo que no se sabe, se dice.
-- **Quien deja en casa** (la familia) aparece una vez, sin cargar las tintas.
+- **Quien deja en casa** (la familia) aparece una vez, sin cargar las tintas. Y quien muere con el protagonista tiene nombre, edad y miedo: no es «su novia».
 - Nada de suicidios, ni de víctimas recientes que eran personas anónimas, ni retos que alguien pueda imitar contados como
   una hazaña.
 - **Si el riesgo toca a otros** (un pueblo aislado, unos rescatistas, los hijos), lo que les pasó a ellos es parte de la historia, y a veces es lo que casi nadie
-  cuenta: en el corto 29, el dato tapado es lo que un oficial británico le hizo a ese pueblo en 1880.
+  cuenta: en el corto 29, el dato tapado es lo que un oficial británico le hizo a ese pueblo en 1880; en el 31, los unos treinta vecinos que mató el grupo de Onoda, justo
+  antes de la pregunta.
 - Se alternan con las de supervivencia: el canal sigue siendo el de quien vuelve.
 
 ## Nombre (a elegir; comprobar que está libre en YouTube y Facebook)

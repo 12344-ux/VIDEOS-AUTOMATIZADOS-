@@ -4,6 +4,7 @@ cae en pantalla cada punto con nombre (así los rótulos de la composición sigu
 
   python3 video/maqueta/maqueta.py planos.json --foto baja 0 1.4 --escala 0.35 -o pruebas/       (PNG sueltos)
   python3 video/maqueta/maqueta.py planos.json --video busca baja --escala 0.75 -o salidas/…     (un MP4 y un JSON por plano)
+  python3 video/maqueta/maqueta.py planos.json --mueve busca -o salidas/…                        (solo dónde caen los puntos: al cambiar uno de sitio, sin volver a dibujar)
 
 planos.json: {"motor": "cueva", "datos": "carpeta (solo paisaje)", "puntos": {"boca": [x, y, z], …},
               "planos": {"baja": {"dur": 3, "camara": [{"t": 0, "c": [x, y, z], "d": 20, "az": -12, "el": 8, "fov": 30}, …],
@@ -111,6 +112,7 @@ def main():
     p.add_argument('planos')
     p.add_argument('--foto', nargs='+', metavar=('PLANO', 'T'))
     p.add_argument('--video', nargs='+', metavar='PLANO')
+    p.add_argument('--mueve', nargs='+', metavar='PLANO')
     p.add_argument('--escala', type=float, default=1.0, help='a qué parte del tamaño se dibuja (el MP4 sale siempre entero)')
     p.add_argument('--muestras', type=int, default=2, choices=(1, 2, 4))
     p.add_argument('--fps', type=int, default=30)
@@ -157,6 +159,14 @@ def main():
             Image.frombytes('RGB', (W, H), r[k * W * H * 3:(k + 1) * W * H * 3]).save(n)
             print(n, {q: v[k] for q, v in pts.items()})
         print(f'{(time.time() - t0) / len(idx):.2f} s por cuadro')
+    for n in a.mueve or []:   # los puntos que mueve el motor (los que no están en «puntos») se quedan como estaban
+        ruta = os.path.join(a.salida, n + '.json')
+        d, (idx, K, _) = json.load(open(ruta)), lineas(J['planos'][n], None)
+        assert len(idx) == d['cuadros'], f'{n} cambió de largo: hay que volver a dibujarlo'
+        with open(os.devnull) as nada:
+            d['puntos'].update(puntos(K, idx, nada.name))
+        json.dump(d, open(ruta, 'w'), separators=(',', ':'))
+        print(f'{ruta}: {len(J.get("puntos", {}))} puntos al día')
     for n in a.video or []:
         t0, mp4 = time.time(), os.path.join(a.salida, n + '.mp4')
         medio = mp4[:-4] + '.a-medias'   # con su nombre solo cuando está entero: si se corta, queda el anterior

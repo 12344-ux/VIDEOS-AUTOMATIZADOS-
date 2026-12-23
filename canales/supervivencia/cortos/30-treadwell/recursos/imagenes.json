@@ -1,0 +1,160 @@
+{
+ "_nota": "FLUX.3 Image Klein a 720 × 1280, ampliadas con EDSR a 1080 × 1920. Timothy Treadwell, Amie Huguenard y Jewel Palovak son personas reales: nunca de cara. Del ataque, nada: ni heridas, ni cuerpos, ni el oso con ellos; solo el campamento, la lluvia y los objetos. El sujeto va por encima del subtítulo (del 61 al 69 % del alto).",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted cold colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 3001,
+   "prompt": "A wild green valley in Alaska under a stormy golden sky: one man with short blond hair, a black jacket and a black backpack, seen from behind, stands still in tall grass, and four huge brown grizzly bears stand around him very close, two on the left and two on the right, all of them much bigger than him, snowy mountains behind, only one person, his back to the camera, no face visible, the man and the bears in the middle of the picture, dark sky fills the top, a wide foreground of tall grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "hidroavion",
+   "semilla": 3002,
+   "prompt": "A small white and red seaplane with two floats takes off from a grey mountain lake in Alaska, seen from behind and from the shore, white spray behind it, autumn tundra on the hills, low clouds, the seaplane in the upper half of the picture, nobody, a wide empty foreground of calm grey water, one single scene, vertical composition"
+  },
+  {
+   "nombre": "vuelve",
+   "semilla": 3003,
+   "prompt": "One man with short blond hair, a black jacket and a big backpack, seen from behind, walks alone from the shore of a grey lake towards dark green bushes and misty mountains, a tent bag in his hand, late afternoon, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of wet pebbles, one single scene, vertical composition"
+  },
+  {
+   "nombre": "hospital",
+   "semilla": 3004,
+   "prompt": "A dark hospital room at night in the 1980s: one thin young man with short blond hair and a white hospital gown, seen from behind, sits on the edge of the bed and looks at the window with the blurred orange lights of a big city, a metal drip stand next to him, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of dark shiny floor, vertical composition"
+  },
+  {
+   "nombre": "postal",
+   "semilla": 3005,
+   "prompt": "Close-up of the hands of two men over an old kitchen table: one hand gives the other one a small old color photo of a brown bear standing in a green valley, warm light of a lamp from the left, the hands and the photo are large, in the upper half of the picture, the lower half is only the empty wooden table, no faces visible, vertical composition"
+  },
+  {
+   "nombre": "primer_oso",
+   "semilla": 3006,
+   "prompt": "Golden evening light in a wide green valley in Alaska: one man with short blond hair and a dark jacket, seen from behind, sits on the ground in the grass, and in front of him, far away on the other side of a small stream, one big brown bear stands and looks at him, calm, only one person, his back to the camera, no face visible, a wide empty foreground of green grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "brazos",
+   "semilla": 3007,
+   "prompt": "One man with short blond hair and a black jacket, seen from behind, stands on a green hill with both arms wide open and looks at a huge wild bay with mountains and snow, sunrise, wind in the grass, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "carpa_osos",
+   "semilla": 3008,
+   "prompt": "A small green dome tent in a wide meadow in Alaska in summer, and exactly three big brown bears around it, one bear on the left, one bear on the right and one bear behind the tent, they eat grass, soft morning mist, mountains, nobody, the tent and the three bears in the middle of the picture, a wide empty foreground of green grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "camara",
+   "semilla": 4009,
+   "prompt": "One small black handheld camcorder from the year 2000 on a thin tripod, very close, in the lower half of the picture, seen from behind, its little open side screen glows; in the middle distance in front of it the dark backlit silhouette of one man stands in a wide green meadow, blurred and out of focus, and behind him one big brown bear, golden evening light behind them, a large empty pale sky fills the upper half of the picture, one single scene, vertical composition"
+  },
+  {
+   "nombre": "plato",
+   "semilla": 3010,
+   "prompt": "A late night television studio seen from the last row of the audience: the dark silhouettes of the heads of many spectators from behind in the foreground, and far away on the bright stage two tiny men in dark suits sit at a wooden desk in front of a night city skyline, stage lights, seen from very far away, no faces visible, the stage in the upper half of the picture, the dark audience fills the lower half, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cascada",
+   "semilla": 3011,
+   "prompt": "A low wide waterfall on a river in Alaska with exactly five big brown bears that fish for salmon in the white water, green forest behind, summer light, seen from the air, nobody, the bears in the upper half of the picture, a wide foreground of clear shallow river water, one single scene, vertical composition"
+  },
+  {
+   "nombre": "se_van",
+   "semilla": 3012,
+   "prompt": "Autumn in Alaska: a man with short blond hair and a black jacket and a woman with long dark hair and a red rain jacket, seen from behind, walk side by side with big backpacks along the shore of a grey lake towards a small white and red seaplane, orange and yellow bushes, exactly two people, their backs to the camera, no faces visible, full bodies in the middle distance, a wide empty foreground of wet pebbles, one single scene, vertical composition"
+  },
+  {
+   "nombre": "mostrador",
+   "semilla": 3013,
+   "prompt": "A small airport in Alaska: one man with short blond hair and a black jacket, seen from behind, leans over the ticket counter with one arm raised and argues, big backpacks on the floor next to him, behind the counter only a dark empty window with the night, cold neon light, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of grey floor, one single scene, vertical composition"
+  },
+  {
+   "nombre": "prismaticos",
+   "semilla": 3014,
+   "prompt": "One man with short blond hair and a black jacket, seen from behind, kneels on a hill with binoculars at his eyes and looks at a wide empty valley with a river, not one animal, grey autumn sky, only one person, his back to the camera, no face visible, a wide empty foreground of yellow grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "valle_vacio",
+   "semilla": 3015,
+   "prompt": "A wide empty valley in Alaska in late autumn with a winding grey river, yellow grass and dark leafless bushes, low clouds over the mountains, no animals, nobody, silence, seen from a hill, a wide empty foreground of yellow grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "amie",
+   "semilla": 3016,
+   "prompt": "One woman with long dark hair and a red rain jacket, seen from behind, stands in front of a small green tent and holds her own arms, and far away in the mist, at the edge of dark bushes, one big brown bear stands, grey autumn light, only one person, her back to the camera, no face visible, full body in the middle distance, a wide empty foreground of wet yellow grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "sombra",
+   "semilla": 3017,
+   "prompt": "Inside a small tent at night: one woman with long dark hair, seen from behind, sits up in her sleeping bag with a small lamp, and on the tent wall in front of her there is the huge dark shadow of a bear that walks outside, only one person, her back to the camera, no face visible, the shadow of the bear in the upper half of the picture, the dark sleeping bag fills the bottom, one single scene, vertical composition"
+  },
+  {
+   "nombre": "salmon",
+   "semilla": 3018,
+   "prompt": "Late autumn rain: one thin old dark brown bear walks alone in a shallow almost empty stream with its head down and looks for fish, grey stones, only one last dead red salmon on the bank, leafless bushes, nobody, the bear in the middle distance in the upper half of the picture, a wide empty foreground of wet stones, one single scene, vertical composition"
+  },
+  {
+   "nombre": "telefono",
+   "semilla": 3019,
+   "prompt": "One man with short blond hair and a black rain jacket, seen from behind, sits on a wooden box in front of a small green tent under a grey sky and holds a satellite phone with a thick black antenna at his ear, dark lake and mountains in front of him, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of wet yellow grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "downey",
+   "semilla": 3020,
+   "prompt": "Portrait of one beautiful female brown bear with light golden brown fur, she sits calmly in the yellow grass on the shore of a lake in soft warm evening light and looks to the side, mountains behind, nobody, only one bear, the bear is large, in the upper half of the picture, yellow grass fills the bottom, one single scene, vertical composition"
+  },
+  {
+   "nombre": "juntos",
+   "semilla": 4021,
+   "prompt": "Warm evening light on the shore of a lake in Alaska: a man with short blond hair and a black jacket and a woman with long dark hair and a red rain jacket, seen from behind, sit side by side in the yellow grass, and a few meters in front of them one brown bear with light golden fur walks in the shallow water, calm, exactly two people and only one bear, their backs to the camera, no faces visible, a wide empty foreground of yellow grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "campamento",
+   "semilla": 3022,
+   "prompt": "Heavy rain on a dark afternoon in Alaska: one small green dome tent stands alone in tall wet grass between dense dark bushes on the shore of a lake, seen from far away, the rain falls in long lines, black clouds over the mountains, nobody, no animals, the tent in the upper half of the picture, a wide foreground of dark wet grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "acecho",
+   "semilla": 3023,
+   "prompt": "Heavy rain on a dark afternoon: the big black silhouette of one old bear comes out of dense dark bushes into tall wet grass, far away, seen through the rain and the mist, only a dark shape, no eyes visible, no blood, nobody, the bear in the upper half of the picture, a wide foreground of dark wet grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "tapa",
+   "semilla": 3024,
+   "prompt": "Close-up of a small black video camera that lies on its side in wet green grass in the rain, its lens is covered by a round black plastic lens cap, water drops on the camera, a small red light is on, dark grey light, nobody, the camera is very large, in the upper half of the picture, wet grass fills the bottom, one single scene, vertical composition"
+  },
+  {
+   "nombre": "caja",
+   "semilla": 3025,
+   "prompt": "Top-down view of an open grey metal safe deposit box with exactly one small black video cassette inside, on a dark wooden table, light of a lamp from the left, the box is large, in the upper half of the picture, the lower half is only the empty dark wooden table, nobody, no letters, vertical composition"
+  },
+  {
+   "nombre": "martillo",
+   "semilla": 3026,
+   "prompt": "Close-up on a wooden workbench: the hand of an older woman holds a steel hammer that has just hit a small black video cassette, the cassette is broken into many black plastic pieces and a long shiny brown tape comes out of it, dramatic light from the left, dust in the air, the hammer and the cassette in the upper half of the picture, the lower half is only the empty wooden bench, no face visible, vertical composition"
+  },
+  {
+   "nombre": "botas",
+   "semilla": 3027,
+   "prompt": "Exactly two pairs of empty hiking boots side by side in the wet grass in front of the closed door of a small green tent, one pair bigger and one pair smaller, grey morning after the rain, mist over a lake, nobody, silence, the boots and the tent in the upper half of the picture, a wide empty foreground of wet yellow grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "guardas",
+   "semilla": 3028,
+   "prompt": "Exactly two park rangers in green jackets and flat brimmed hats, seen from behind, stand in the rain in tall yellow grass with their rifles pointed at the ground and their heads bowed, in front of them a grey lake and mist, their backs to the camera, no faces visible, full bodies in the middle distance, nothing on the ground, a wide empty foreground of wet yellow grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "joven",
+   "semilla": 3029,
+   "prompt": "One small young brown bear sits alone in a big empty meadow of yellow grass and looks towards a lake, seen from behind, soft cold morning light, mist, it looks small and lonely, nobody, the bear in the middle distance in the upper half of the picture, a wide empty foreground of yellow grass, one single scene, vertical composition"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "plato_cerca",
+   "de": "plato",
+   "zoom": 1.5,
+   "ox": 0.5,
+   "oy": 0.3
+  }
+ ]
+}

@@ -2258,14 +2258,74 @@ fotograma de antes y de después; ningún tramo a oscuras.
 **Tiempos de los dos:** 47 planchas de FLUX.3, de 2 min 4 s a 4 min 16 s cada una (mediana, 2 min 32 s); EDSR, de 8 a 21 s por plancha; los cinco planos de la isla (495 cuadros), 36 min; los ocho de El
 Capitán (809 cuadros), 56 min (los de lejos, con FLUX a la vez; con la CPU libre, entre 1 y 2 s por cuadro).
 
+### 13. Otros dos para la línea nueva: Timothy Treadwell y Hiroo Onoda (23-dic)
+
+- **Pedido del usuario:** «Buen trabajo, vamos con otros 2». Uno que no vuelve y uno que vuelve, como en las dos parejas anteriores. Medidos otra vez en YouTube (Shorts de los
+  últimos diez años, en español, comentarios por 1.000 vistas, mediana): Treadwell, 0,85 (19 Shorts de más de 10.000 vistas, los mejores de 1,99 M y 1,50 M; el
+  0,43 de la primera medida se quedó corto) y Onoda, 0,46, con 59,9 M en inglés y canales de 47 a 470 suscriptores que en noviembre y diciembre sacaron de 10.000 a 24.000 vistas.
+- **Las siguientes, ya medidas:** Louis Slotin y el «núcleo del demonio» (40 Shorts en español, 19,9 M el mejor, y 1,37 M en 18 días en un canal de 2.440 suscriptores) y
+  Anatoli Bugorski, el físico que metió la cabeza en un acelerador (9,2 M en 68 días). Dan muchas vistas y pocos comentarios (0,24 y 0,15). Con hueco: Dave Shaw, el buzo de
+  Bushman's Hole (2 Shorts en español; 79.000 vistas en 12 días en un canal de 113 suscriptores; en inglés, 5,6 M).
+
+### 14. El corto 30: «13 veranos entre osos» (Timothy Treadwell, Katmai, 2003)
+
+- 87 s, 40 escenas, voz M2. Datos del informe del Servicio de Parques, Los Angeles Times, AP y una decena de páginas más; lo que cambia de una a otra, en su `PUBLICACION.md`.
+- **El hilo es «ella»:** ya estaba a salvo y volvió por ella (segundo 6, tachado en la ficha). La pista, justa, a los 18 (les pone nombre a los osos: uno se llama Downey), y la
+  respuesta al 67 %: Downey no es una mujer, es una osa. La pregunta final, «¿Los salvó, o los condenó?», vale para los osos y para ellos dos.
+- **El lugar, de verdad:** la costa de Katmai y el lago de Kaflia, con el color de Sentinel-2 (16 de octubre de 2024, el mismo mes) y el relieve de Copernicus (`kaflia.py`). La cámara
+  baja desde los volcanes hasta la carpa, justo donde se cruzan cinco senderos abiertos entre los alisos (un esquema, y así se rotula).
+- **De la muerte, nada:** ni el ataque ni el sonido. Lo que vio la cámara, que fue nada (la tapa puesta y el contador hasta 6:21), y dos pares de botas en la puerta. La cinta real nunca se
+  publicó y aquí ni se oye ni se recrea.
+- **Quien muere con él tiene nombre, edad y miedo:** Amie Huguenard, 37 años.
+- **Sonido:** tres golpes (el hidroavión que despega, una rama que cruje fuera de la carpa cuando la música ya se calló y el martillo que rompe la cinta).
+- **30 planchas, y tres no valían:** «cámara» (salieron dos, una encima de otra), «juntos» (dos hombres; se repitió con él y Amie, que es lo que pasó) y «teléfono» (la antena parecía el cañón
+  de un rifle a la espalda de quien iba sin armas: fuera en 1 s, `recortes.py`). Y en «su primer oso» salió casi rapado: el pelo, de la plancha «juntos», con la misma luz.
+- **La revisión, ya con ellas:** los nombres, encima de cada oso; y «pero no en sus garras», de letra naranja a bloque naranja (sobre el cielo claro no se leía).
+- **Pruebas y render:** 0 de 3 efectos por encima de la voz, música a −18 LU, sin huecos y sin errores en el navegador. 6 min 53 s de render y 1 min 21 s de entrega; −14,6 LUFS, pico real −1,4 dBTP y
+  la transcripción a ciegas, 0,98 de parecido (falla en los nombres: «Eimi» y «Dauni», escritos como suenan). Lo muy oscuro, de 67,5 a 69,5 s, es la pantalla que vio la cámara.
+
+### 15. El corto 31: «29 años en guerra» (Hiroo Onoda, Lubang, 1945–1974)
+
+- 88 s, 41 escenas, voz M2. Datos de sus memorias citadas, los Archivos Nacionales de EE. UU., Time, SBS y una decena de páginas más; lo que cambia, en su `PUBLICACION.md`.
+- **El hilo es un vendedor de libros:** ni aviones, ni patrullas, ni su hermano lo sacaron de la selva; lo sacó un librero. Quién era se tacha en el segundo 11 y se lee al 75 %: su antiguo jefe. La
+  promesa de 1944 («volveremos por ti») y la de 1974 son el mismo plano, una mano en el hombro: se entiende sin explicarlo.
+- **No es un héroe limpio:** «En Japón lo reciben como a un héroe. En la isla, no», y lo que su grupo hizo a unos treinta vecinos va justo antes de la pregunta.
+- **La isla, la de verdad** (`lubang.py`): Sentinel-2 del 26 de febrero de 2024, sin una nube, y el relieve de Copernicus. El desembarco y los cuatro puntos que suben a la montaña son un esquema.
+- **Dibujado:** la voz del hermano que sale del altavoz y se quiebra (`voz.html`), los cuatro que se van borrando hasta que queda él (`cuatro.html`) y la libreta de Suzuki con sus tres cosas
+  («a Onoda, un panda y al hombre de las nieves», `lista.html`).
+- **Sonido:** cuatro golpes (el altavoz que se acopla, el cerrojo del fusil y el cartucho que cae en la pausa, y la multitud de Japón, que se corta en seco con «En la isla, no»).
+- **Tres silencios nuevos en la voz**, sin volver a generarla (`voz/pausas.py`, que ahora también alarga una pausa de dentro de una frase): 0,3 s antes de «Es una osa» y de «Ahora vende libros», las
+  dos respuestas, y 0,5 s entre «Onoda descarga el fusil…» y «y llora», para que el cartucho se oiga caer. Con la pausa de antes (0,44 s) solo cabía a un volumen que no se oye.
+- **29 planchas:** tres repetidas (la foto de la familia la sostenía un puño deforme: ahora está caída entre las hojas, con los sobres; junto al altavoz había otro hombre, y la cabeza del hermano
+  caía bajo el subtítulo; y en la fogata, Onoda salió con sombrero de ala y fusil de asalto, que en Colombia es un guerrillero) y cinco retocadas (`recortes.py`): el fusil que flotaba junto al
+  fuego y el que le sobraba en la mano izquierda, fuera; las banderas de delante, en sombra; los cuatro del monte, que salen de una sola plancha con uno menos cada vez; y los sombreros (más abajo).
+- **La revisión, ya con ellas:** el mapa acababa en un «foco» gris (el mar del satélite no era el del mapa: ahora es transparente) y con las islas vecinas dibujadas a lo bruto (de cerca se
+  desvanecen); la ficha de la respuesta tapaba las manos y la gorra del librero (`sube`, `fondo_zoom`, `fondo_origen` y `fondo_luz` en `comun/ficha.html`); y el guante de 1944 y la mano de 1974,
+  encuadrados en el mismo punto (`cercas`), para que el corte los junte.
+- **Lo que dice la voz se cuenta en la pantalla.** «Unos treinta vecinos» iba sobre cientos de sombreros de campesino: ahora son treinta (los de delante; los demás, arrozal hecho con el de al lado,
+  `sombreros()` en `recortes.py`), que con unas muertes reales no se exagera. Y en «con tres soldados» se veían dos: el tercero acababa detrás del rótulo de Onoda. `maqueta.py --mueve` recalcula dónde cae cada punto sin volver a dibujar el plano
+  (un segundo en vez de diez minutos).
+- **Pruebas y render:** 0 de 4 efectos por encima de la voz, música a −17,5 LU, sin huecos y un solo aviso de contraste, falso (una línea a medio aparecer). 4 min 45 s de render con la CPU libre y
+  1 min 28 s de entrega; −14,5 LUFS, pico real −1,8 dBTP y la transcripción a ciegas, 0,99 de parecido. La primera entrega dio **+0,4 dBTP**: no era la mezcla (loudnorm la dejaba a −2 clavado),
+  sino el AAC de ffmpeg a 192 kb/s, que se inventó un pico en el canal izquierdo en la primera palabra. A 320 kb/s (`video/entregar.sh`, ya para todos) no pasa: el error medio baja de −28 a −36 dB
+  por 1,3 MB más. El corto 30, entregado antes a 192, se comprobó aparte y no lo tiene.
+
+### 16. Herramientas: `canales/revisar-corto.py`
+
+- Lo que se hacía con guiones sueltos, que se perdían con cada sesión, en un solo comando sobre `montar.py`: las escenas con sus anclas, en qué segundo suena cada palabra, el ancho de los rótulos con
+  su fuente (los 76 de los dos cortos, igual que la medida de antes), una hoja de fotogramas con imágenes provisionales (25 s), el `check` en unas líneas, los cortes del MP4 y los límites de la ficha.
+- **Una provisional ya no puede acabar en el render:** `montar.py` las quita al volver a montar y `entregar-corto.sh` se para si queda alguna.
+- La ficha del 31 tenía un título de 103 letras y la del Tic Tac, de 101 (YouTube admite 100): corregidas.
+
 ## Siguiente paso
 
-- **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24 (George Mallory), 25 (Chris McCandless), 26 (John Jones) y 27 (Philippe
-  Petit) le gustaron («Buen trabajo», «Exelente trabajo»); el 28, Alex Honnold (`salidas/supervivencia/cortos/28-honnold/entrega/honnold.mp4`), y el 29, John Allen Chau
-  (`salidas/supervivencia/cortos/29-chau/entrega/chau.mp4`), entregados, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare los comentarios por
-  cada 1.000 vistas de los seis con los de los de siempre, y los de los que no vuelven (24, 25, 26 y 29) con los de los que vuelven (27 y 28). La siguiente ya medida es Timothy
-  Treadwell, el hombre de los osos (0,43). Se alternan con las de supervivencia: Hiroo Onoda y Ewa Wiśnierska, también medidas. El corto 23 (Tsutomu Yamaguchi) está entregado y
-  le gustó («Buen trabajo»).
+- **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24 a 29 (George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex
+  Honnold y John Allen Chau) le gustaron («Buen trabajo», «Exelente trabajo»); el 30, Timothy Treadwell (`salidas/supervivencia/cortos/30-treadwell/entrega/treadwell.mp4`), y el 31, Hiroo
+  Onoda (`salidas/supervivencia/cortos/31-onoda/entrega/onoda.mp4`), entregados el 23-dic, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare los comentarios
+  por cada 1.000 vistas de los ocho con los de los de siempre, y los de los que no vuelven (24, 25, 26, 29 y 30) con los de los que vuelven (27, 28 y 31). Las siguientes, ya medidas: Louis
+  Slotin y el «núcleo del demonio», y Anatoli Bugorski (muchas vistas, pocos comentarios); con hueco, Dave Shaw. Se alternan con las de supervivencia: Ewa Wiśnierska, también medida.
+- **Hay otro Claude con lo mismo** (lo dijo el usuario el 23-dic): se le pidió que saliera de esta rama, en una propia, y que empezara por el corto 32. Antes de elegir historia y número, mirar las
+  demás ramas `claude/…` de GitHub (`git ls-remote --heads origin`), y al acabar, juntarlas. `main` se quedó en el 29 de octubre, sin ningún canal: por eso no lo encontraba.
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
 0. **Incidentes:** que el usuario vea «No es un avión» (`salidas/incidentes/cortos/01-valentich/entrega/valentich.mp4`),
@@ -2275,9 +2335,10 @@ Capitán (809 cuadros), 56 min (los de lejos, con FLUX a la vez; con la CPU libr
    Canales nuevos: que el usuario vea los cortos (Chile en geografía; Juliane, Okene, Alvarenga, Lincoln Hall, los 33,
    Prosperi, Bågenholm, Simpson, los niños de la selva, el náufrago, la cueva de Tailandia, Apolo 13, Aron Ralston,
    Alexander Selkirk, los Andes, Yossi Ghinsberg, Poon Lim, Shackleton, Violet Jessop, el vuelo 5390, la familia Belón, Jan
-   Baalsrud, Tsutomu Yamaguchi, George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex Honnold y John Allen Chau en supervivencia),
+   Baalsrud, Tsutomu Yamaguchi, George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex Honnold,
+   John Allen Chau, Timothy Treadwell y Hiroo Onoda en supervivencia),
    elija los nombres y cree los dos canales de YouTube y las dos páginas de Facebook. Supervivencia: los dos colombianos no
-   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–29 (historias conocidas en todo el mundo, una con hueco
+   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–31 (historias conocidas en todo el mundo, una con hueco
    y otra con demanda probada en español, medidas en inglés y en español). **Antes de medir, la clave de YouTube en el
    entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): en las sesiones 12 a 14 no
    estaba y en la 16 ya responde; el 17 y el 18 salieron de las candidatas ya medidas, y del 19 al 22, del dataset de

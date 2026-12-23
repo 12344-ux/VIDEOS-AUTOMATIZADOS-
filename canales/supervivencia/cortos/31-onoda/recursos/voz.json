@@ -1,0 +1,23 @@
+[
+ {"texto": "Este soldado peleó veintinueve años… en una guerra que ya había terminado.", "pausa": 0.35},
+ {"texto": "Ni aviones, ni patrullas, ni su hermano lo sacaron de la selva. Lo sacó un vendedor de libros.", "pausa": 0.25},
+ {"texto": "Y no era un vendedor cualquiera.", "pausa": 0.5},
+ {"texto": "Jiró Onoda, veintidós años. Japón lo manda a Lubang, una isla de Filipinas.", "pausa": 0.3},
+ {"texto": "La orden: prohibido rendirse. Prohibido morir. «Pase lo que pase, volveremos por ti».", "pausa": 0.45},
+ {"texto": "Estados Unidos toma la isla. Él se esconde en la montaña, con tres soldados.", "pausa": 0.35},
+ {"texto": "Un día encuentran una nota: «La guerra terminó. Bajen». Es una trampa, piensan.", "pausa": 0.35},
+ {"texto": "Un avión les lanza cartas y fotos de sus familias. Otra trampa.", "pausa": 0.45},
+ {"texto": "Su hermano le canta por un altavoz… y al final, se le quiebra la voz.", "pausa": 0.35},
+ {"texto": "«Es un impostor», piensa él. «Ya no pudo fingir».", "pausa": 0.45},
+ {"texto": "Era su hermano. Era el último día de búsqueda.", "pausa": 0.65},
+ {"texto": "El hombre pisa la Luna. Él sigue en guerra.", "pausa": 0.4},
+ {"texto": "Uno de los tres se entrega. A los otros dos los matan. Se queda solo.", "pausa": 0.5},
+ {"texto": "En el setenta y cuatro llega un joven. Busca tres cosas: a Onoda, un panda y al hombre de las nieves.", "pausa": 0.35},
+ {"texto": "Y lo encuentra. Pero Onoda le dice: «Solo me rindo si me lo ordena mi jefe».", "pausa": 0.45},
+ {"texto": "¿Y su jefe? Ahora vende libros.", "pausa": 0.5, "respiro": [["jefe", 0.3]]},
+ {"texto": "Vuela a la isla, y en plena selva le lee la orden: la guerra terminó.", "pausa": 0.4},
+ {"texto": "«Volveremos por ti». Volvieron. Veintinueve años tarde.", "pausa": 0.45},
+ {"texto": "Onoda descarga el fusil… y llora.", "pausa": 0.55, "respiro": [["fusil", 0.5]]},
+ {"texto": "En Japón lo reciben como a un héroe. En la isla, no. Su grupo mató a unos treinta vecinos.", "pausa": 0.55},
+ {"texto": "¿Lo admiras… o lo juzgas?", "pausa": 0.3}
+]

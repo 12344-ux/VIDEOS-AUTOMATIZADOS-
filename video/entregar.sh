@@ -15,6 +15,8 @@
 # de un corto (la cola, con solo ambiente) quedaba 5–6 dB más alto que su principio: el bucle saltaba. Con BUCLE, el
 # sonido se trata tres veces seguido y se queda el del medio: su principio y su final tienen el mismo contexto (el
 # final y el principio del vídeo), reciben la misma ganancia y el bucle no salta (31-oct-2026).
+# El AAC, a 320 kb/s: a 192, el codificador de ffmpeg se inventaba un pico en un solo canal (+0,5 dBTP en la primera palabra del corto 31 de
+# supervivencia, con loudnorm a −2 clavado). El error medio baja de −28 a −36 dB y pesa 1,3 MB más por 90 s (23-dic-2026).
 set -euo pipefail
 entrada=$1 salida=$2 lufs=${3:--15} crf=${4:-20} pico=${PICO:--1.5}
 fuente=$entrada recorte="atrim=start=3,asetpts=PTS-STARTPTS"
@@ -42,6 +44,6 @@ else
   video=(-c:v libx264 -preset medium -crf "$crf" -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709)
 fi
 ffmpeg -hide_banner -v error -y -i "$entrada" -i "$fuente" -map 0:v:0 -map 1:a:0 "${video[@]}" -af "$filtro,aresample=48000" \
-  -c:a aac -b:a 192k -movflags +faststart "$salida"
+  -c:a aac -b:a 320k -movflags +faststart "$salida"
 final=$(ffmpeg -hide_banner -nostats -i "$salida" -vn -af ebur128=peak=true -f null - 2>&1 | grep -A20 Summary)
 echo "$salida: $(du -h "$salida" | cut -f1),$(echo "$final" | grep ' I:' | tr -s ' '), pico real$(echo "$final" | grep 'Peak:' | tail -1 | tr -s ' ' | cut -d: -f2)"

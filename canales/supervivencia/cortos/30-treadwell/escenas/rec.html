@@ -1,0 +1,38 @@
+<template>
+  <!-- Lo que vio la cámara, con la tapa puesta: nada. El visor en negro y el contador que corre hasta 6:21 (el informe del parque: de las
+       13:47:23 a las 13:53:44). Ni se oye ni se dibuja el sonido: esa cinta no se publicó, y aquí tampoco se recrea. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .negro { background: radial-gradient(ellipse at 50% 38%, #15130f 0%, #0b0a09 60%, #060505 100%); }
+    #{{ID}} .esq { position: absolute; width: 130px; height: 130px; border: 0 solid rgba(242, 237, 228, 0.75); }
+    #{{ID}} .rec { position: absolute; left: 156px; top: 300px; font: 800 74px/1 "Barlow Condensed", sans-serif; letter-spacing: 0.08em; white-space: nowrap; }
+    #{{ID}} .rec i { display: inline-block; width: 44px; height: 44px; border-radius: 50%; background: #e0301e; margin-right: 22px; }
+    #{{ID}} .tiempo { position: absolute; left: 0; width: 1080px; top: 540px; text-align: center; font: 800 330px/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+    #{{ID}} .sin { position: absolute; left: 0; width: 1080px; top: 910px; text-align: center; font: 400 60px/1.2 "Special Elite", monospace; letter-spacing: 0.04em; color: #cfc8ba; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa negro"></div>
+      <div class="esq" style="left:80px;top:226px;border-width:7px 0 0 7px"></div>
+      <div class="esq" style="left:870px;top:226px;border-width:7px 7px 0 0"></div>
+      <div class="esq" style="left:80px;top:1010px;border-width:0 0 7px 7px"></div>
+      <div class="esq" style="left:870px;top:1010px;border-width:0 7px 7px 0"></div>
+      <div class="rec"><i></i>REC</div>
+      <div class="tiempo">0:00</div>
+      <div class="sin">sin imagen</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const FINAL = 381, t0 = w("graba", 1) - 0.1, d = w("minutos", 1) + 0.45 - t0, el = $(".tiempo"), luz = $(".rec i");
+      alBuscar((t) => {
+        const s = Math.round(FINAL * paso(t, t0, d, "power2.inOut")); el.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+        luz.style.opacity = (Math.max(0, t) * 1.7) % 1 < 0.6 ? 1 : 0.12;
+      });
+      aparece($(".sin"), w("cámara", 2) + 0.05, 0.3);
+      fin();
+    })();
+  </script>
+</template>

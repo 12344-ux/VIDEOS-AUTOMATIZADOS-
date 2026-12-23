@@ -1,0 +1,67 @@
+<template>
+  <!-- Lubang de verdad en 3D (recursos/lubang.json, video/maqueta/paisaje.c: imagen de Sentinel-2 y relieve de Copernicus) y, encima, lo que
+       cuenta la voz. Modos: toma (el desembarco de 1945 y los cuatro que suben a la montaña: un esquema) y vuelo (1974: vuelven por él). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .maqueta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.5) 0%, rgba(11, 10, 9, 0.24) 18%, rgba(11, 10, 9, 0) 30%); }
+    #{{ID}} .suave { background: linear-gradient(180deg, rgba(11, 10, 9, 0) 56%, rgba(11, 10, 9, 0.4) 66%, rgba(11, 10, 9, 0.14) 80%, rgba(11, 10, 9, 0.34) 100%); }
+    #{{ID}} .sitio { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #{{ID}} .sitio > div { position: absolute; visibility: hidden; white-space: nowrap; }
+    #{{ID}} .rotulo { font: 800 76px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(11, 10, 9, 0.88); padding: 0.14em 0.34em 0.08em; border-left: 7px solid #ff5e1a; white-space: nowrap; }
+    #{{ID}} .suelto { position: absolute; left: 80px; visibility: hidden; }
+    #{{ID}} .fecha { position: absolute; left: 80px; top: 214px; font: 800 170px/0.94 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.75); }
+    #{{ID}} .nota { position: absolute; left: 80px; font: 400 38px/1.2 "Special Elite", monospace; letter-spacing: 0.02em; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95); white-space: nowrap; }
+    #{{ID}} .estela { fill: none; stroke: #f2ede4; stroke-width: 7; stroke-dasharray: 2 17; stroke-linecap: round; }
+    #{{ID}} .bote { fill: #f2ede4; stroke: rgba(11, 10, 9, 0.8); stroke-width: 6; }
+    #{{ID}} .hombre { fill: #f2ede4; stroke: rgba(11, 10, 9, 0.85); stroke-width: 7; }
+    #{{ID}} .hombre.el { fill: #ff5e1a; }
+    #{{ID}} .aro { fill: none; stroke: #ff5e1a; stroke-width: 8; }
+    #{{ID}} .aro.claro { stroke: #f2ede4; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <video id="{{ID}}-maqueta" class="maqueta clip" muted playsinline src="assets/video/{{p:clip}}.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video>
+      <div class="capa suave"></div>
+      <div class="capa techo"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+/*INCLUYE:maqueta.js*/
+      const xy = (c) => c[0].toFixed(1) + "," + c[1].toFixed(1), mezcla = (A, B, u) => [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u];
+      if (MODO === "toma") {
+        // 1945: el desembarco. Tres botes, del mar a la costa.
+        const F = pon('<div class="fecha">1945</div>'), t1 = w("toma", 1) + 0.5, sube1 = w("esconde", 1) - 0.1;
+        tl.fromTo(F, { autoAlpha: 0, scale: 1.2, transformOrigin: "0 60%" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 0.02);
+        const E = sitio("tilik", "rotulo", "EE. UU.", -196, -176);
+        entra(E, 0.12, 0.3); sale(E, sube1 - 0.15, 0.2);
+        [0, 1, 2].forEach((i) => {
+          const e = dibuja("path", "estela"), b = dibuja("circle", "bote", { r: 17 }), a = 0.02 + 0.1 * i;
+          alBuscar((t) => { const u = paso(t, a - 0.25, t1 - a + 0.25, "power1.out"), A = donde(`a${i}`, t), m = mezcla(A, donde(`b${i}`, t), u); e.setAttribute("d", `M${xy(A)}L${xy(m)}`); b.setAttribute("cx", m[0]); b.setAttribute("cy", m[1]); });
+          aparece([e, b], a, 0.05); sale([e, b], sube1 - 0.15, 0.2);
+        });
+        const z = sigue(dibuja("circle", "aro claro", { r: 20 }), "tilik");
+        tl.set(z, { visibility: "visible" }, t1); tl.fromTo(z, { attr: { r: 20 }, opacity: 1 }, { attr: { r: 170 }, opacity: 0, duration: 0.7, ease: "power2.out", immediateRender: false }, t1);
+        // Los cuatro, a la montaña: él delante; los otros tres, con «tres soldados».
+        [0, 1, 2, 3].forEach((i) => {
+          const c = dibuja("circle", "hombre" + (i ? "" : " el"), { r: i ? 19 : 25 }), a = i ? w("con", 1) - 0.3 + 0.07 * i : sube1, d = i ? 0.65 : 1.0;
+          alBuscar((t) => { const m = mezcla(donde(`g${i}`, t), donde(`h${i}`, t), paso(t, a, d, "power2.inOut")); c.setAttribute("cx", m[0]); c.setAttribute("cy", m[1]); });
+          aparece(c, a, 0.08);
+        });
+        const o = sigue(dibuja("circle", "aro", { r: 46 }), "h0"), tm = w("montaña", 1) + 0.12;
+        tl.fromTo(o, { autoAlpha: 0, attr: { r: 90 } }, { autoAlpha: 1, attr: { r: 46 }, duration: 0.3, ease: "expo.out" }, tm);
+        entra(sitio("h0", "rotulo", "Onoda", 58, -128), tm, 0.3);
+        pon('<div class="nota" style="top:392px">Esquema</div>');
+      } else {
+        const F = pon('<div class="fecha">1974</div>');
+        tl.fromTo(F, { autoAlpha: 0, scale: 1.2, transformOrigin: "0 60%" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 0.05);
+        entra(pon('<div class="rotulo suelto" style="top:392px">Vuelve por él</div>'), w("isla", 3) - 0.05, 0.35);
+      }
+      fin();
+    })();
+  </script>
+</template>

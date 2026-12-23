@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). En un lote de cuatro con las del corto 30.",
+ "semilla": 301,
+ "candidatas": [
+  "documentary music, solo piano and high strings, lonely and patient, a soldier who waits in the jungle for years, restrained and solemn, steady and continuous, no drums, 70 bpm",
+  "documentary music, solo piano and high strings, nostalgic pentatonic melody, a promise kept too late, moving and restrained, slow and sparse, steady and continuous, no drums, 66 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_1",
+  "duracion": 90.5,
+  "entrada": 0,
+  "recorte": 6.38,
+  "comprimir": 3,
+  "umbral": -36,
+  "inicio": 0,
+  "_por_que": "La 1, con un pulso muy claro cada 3,42 s y sin graves; la 2 se apaga 12 dB al final. Con 6,38 s de recorte y 3 de cruce, cada vuelta son seis compases (20,56 s), lo que más se parece a sí misma (cromas 0,85)."
+ }
+}

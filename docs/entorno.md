@@ -46,7 +46,7 @@ exactamente estos dominios, y con ellos se instaló todo y se hicieron los corto
 | La extensión httpfs de DuckDB (rastreador) | `extensions.duckdb.org` |
 | Contrastar los datos de los guiones | `en.wikipedia.org`, `es.wikipedia.org` |
 | Relieve real para los vuelos en 3D (`video/relieve/`, desde la sesión 16) | `copernicus-dem-30m.s3.amazonaws.com` |
-| Relieve por láser del USGS (1 m por píxel, dominio público) y color de Sentinel-2, para las maquetas de lugares reales (cortos 28 y 29) | `prd-tnm.s3.amazonaws.com`, `sentinel-cogs.s3.us-west-2.amazonaws.com` |
+| Relieve por láser del USGS (1 m por píxel, dominio público) y color de Sentinel-2, para las maquetas de lugares reales (cortos 28 a 31) | `prd-tnm.s3.amazonaws.com`, `sentinel-cogs.s3.us-west-2.amazonaws.com` |
 | Ríos, sendas y puntos de un sitio concreto (corto 25; una sola petición, y sus datos quedan en `recursos/osm.json`) | `api.openstreetmap.org` |
 
 PyPI, npm, `apt-get`, GitHub (git y `raw.githubusercontent.com`) entran con la casilla de gestores de paquetes o ya estaban.

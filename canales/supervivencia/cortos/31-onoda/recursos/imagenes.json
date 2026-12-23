@@ -1,0 +1,175 @@
+{
+ "_nota": "FLUX.3 Image Klein a 720 × 1280, ampliadas con EDSR a 1080 × 1920. Hiroo Onoda, su hermano, sus compañeros, Norio Suzuki y el mayor Taniguchi son personas reales: nunca de cara. De las muertes, nada: las siluetas que se apagan y los sombreros vacíos. La isla vista desde el aire es la de verdad (recursos/lubang.json). El sujeto va por encima del subtítulo (del 61 al 69 % del alto).",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted cold colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 3101,
+   "prompt": "One old Japanese soldier of the Second World War, seen from behind, with a torn and patched khaki uniform, a khaki field cap with cloth neck flaps and a long old wooden rifle in his hand, stands hidden between big dark jungle leaves on a hill, and in front of him, low above a wide green valley with mountains, one white modern passenger jet airplane flies in the bright sky, only one person, his back to the camera, no face visible, the soldier in the middle of the picture, pale empty sky fills the top, dark leaves fill the bottom, one single scene, vertical composition"
+  },
+  {
+   "nombre": "avion",
+   "semilla": 3102,
+   "prompt": "A small silver propeller airplane flies low over a dense green tropical jungle and drops hundreds of white paper sheets that fall through the air like snow, seen from below and from far away, cloudy sky, the airplane in the upper half of the picture, dark jungle trees fill the bottom, nobody, one single scene, vertical composition"
+  },
+  {
+   "nombre": "patrulla",
+   "semilla": 3103,
+   "prompt": "Night in a dense tropical jungle: exactly five soldiers in olive green uniforms and helmets, seen from behind, walk side by side with flashlights in their hands, long white beams of light between the trees and the mist, their backs to the camera, no faces visible, full bodies in the middle distance, a wide dark empty foreground of jungle floor, one single scene, vertical composition"
+  },
+  {
+   "nombre": "hermano",
+   "semilla": 3104,
+   "prompt": "The year 1959: one man with short black hair, a white shirt and dark trousers, seen from behind, stands on a grassy hill next to one big grey metal loudspeaker on a wooden pole, he holds a microphone in front of his mouth and faces a huge dark green jungle valley with mountains, overcast light, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "libreria",
+   "semilla": 3105,
+   "prompt": "A small old Japanese bookshop in the 1970s in warm lamp light, wooden shelves full of old books up to the ceiling, one older man with grey hair and a brown wool cardigan, seen from behind, puts one book on a shelf, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of dark wooden floor, no letters, one single scene, vertical composition"
+  },
+  {
+   "nombre": "oficial",
+   "semilla": 3106,
+   "prompt": "The year 1944: one young Japanese army officer in a clean new khaki uniform, a khaki field cap with cloth neck flaps, high brown boots and a long sword on his belt, seen from behind, stands at the front of a small wooden boat and looks at a green tropical island with mountains at sunrise, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of wooden deck and calm sea, one single scene, vertical composition"
+  },
+  {
+   "nombre": "orden",
+   "semilla": 3107,
+   "prompt": "Top-down view of one single completely blank empty sheet of old yellowed paper on a dark wooden military desk, a khaki field cap and a black ink pen next to it, hard light of an oil lamp from the left, the sheet is very large, in the upper part of the picture, plain dark wood fills the bottom, nobody, no letters, vertical composition"
+  },
+  {
+   "nombre": "promesa",
+   "semilla": 3108,
+   "prompt": "Close-up from behind: the back of a young soldier in a clean new khaki uniform and a khaki field cap with cloth neck flaps, and the hand of an older officer in a clean white glove rests on his right shoulder, dark tent with the warm light of an oil lamp, his back to the camera, no faces visible, the hand and the shoulder in the upper half of the picture, the khaki back of the uniform fills the bottom, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cuatro",
+   "semilla": 3109,
+   "prompt": "Exactly four Japanese soldiers with khaki field caps with cloth neck flaps and long rifles stand in one horizontal row on the bare ridge of a mountain at dusk, seen from behind and from far away, only four small black silhouettes with wide empty spaces between them, each one about one sixth of the picture height, against a clean smooth orange and purple sky, no faces visible, the four silhouettes in the upper half of the picture, the dark mountain fills the bottom, one single scene, vertical composition"
+  },
+  {
+   "nombre": "nota",
+   "semilla": 3110,
+   "prompt": "Top-down close-up of two dirty hands of a soldier with torn khaki sleeves that hold one single completely blank empty white sheet of paper over the wet green leaves of the jungle floor, the sheet is very large and flat, faces the camera, in the upper half of the picture, dark wet leaves fill the bottom, no face visible, no letters, vertical composition"
+  },
+  {
+   "nombre": "fogata",
+   "semilla": 3111,
+   "prompt": "Night in a dense jungle: exactly four Japanese soldiers in torn khaki uniforms and khaki field caps with cloth neck flaps, seen from behind, sit close together around one tiny campfire, their long rifles next to them, dark trees around, their backs to the camera, no faces visible, in the middle distance in the upper half of the picture, a wide dark empty foreground of jungle floor, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cartas",
+   "semilla": 3112,
+   "prompt": "Many white letters, envelopes and small old photos fall slowly from the sky between the tall trees of a dense tropical jungle, strong beams of sunlight through the leaves, mist, seen from the jungle floor upwards, nobody, the falling letters in the upper half of the picture, dark ferns fill the bottom, no letters written, one single scene, vertical composition"
+  },
+  {
+   "nombre": "foto",
+   "semilla": 3213,
+   "prompt": "Top-down close-up of one single old black and white photograph with a wide white border that lies flat on the wet dark green leaves of the jungle floor next to two old paper envelopes, the photograph shows a Japanese wooden house and five very tiny people in front of its door seen from far away, too small to see their faces, the photograph is very large, in the upper half of the picture, dark wet leaves and ferns fill the bottom, nobody, vertical composition"
+  },
+  {
+   "nombre": "escucha",
+   "semilla": 3114,
+   "prompt": "One Japanese soldier with a torn and patched khaki uniform, a khaki field cap with cloth neck flaps and a long old rifle, seen from behind, crouches behind a thick jungle tree and listens, one hand on the tree, in front of him between the leaves a bright green hill far away, only one person, his back to the camera, no face visible, the soldier in the upper half of the picture, dark ferns fill the bottom, one single scene, vertical composition"
+  },
+  {
+   "nombre": "hermano_triste",
+   "semilla": 3215,
+   "prompt": "Sunset on a grassy hill, orange sky: one single man with short black hair, a white shirt and dark trousers, seen from behind and from a distance, sits on the grass with his head bowed next to one big grey metal loudspeaker on a tall wooden pole, a huge dark jungle valley with mountains in front of him, only one person in the whole picture, his back to the camera, no face visible, full body in the middle distance in the middle of the picture, a wide empty foreground of dark grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "se_van",
+   "semilla": 3116,
+   "prompt": "Dusk at sea: one man with short black hair and a white shirt, seen from behind, stands at the back of a wooden boat that sails away and looks at a dark green tropical island with mountains that stays behind, only one person, his back to the camera, no face visible, full body in the middle distance, the white wake of the boat, a wide empty foreground of wooden deck, one single scene, vertical composition"
+  },
+  {
+   "nombre": "luna",
+   "semilla": 3117,
+   "prompt": "The year 1969: one astronaut in a white space suit with a big white backpack, seen from behind, stands on the grey dusty surface of the Moon, black sky, and high in the center of the sky one small blue planet Earth, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of grey dust with boot prints, no flag, one single scene, vertical composition"
+  },
+  {
+   "nombre": "luna_selva",
+   "semilla": 3118,
+   "prompt": "Night in the jungle: one Japanese soldier with a torn khaki uniform, a khaki field cap with cloth neck flaps and a long old rifle on his shoulder, seen from behind, stands on a hill between dark palm leaves and looks up at one big white full moon high in the center of the sky, blue moonlight, only one person, his back to the camera, no face visible, full body in the middle distance, a wide dark empty foreground of grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "viajero",
+   "semilla": 3119,
+   "prompt": "The year 1974: one young traveler with long black hair, a green t-shirt, jeans and a big orange backpack, seen from behind, walks on a dirt path towards a green jungle mountain, bright tropical morning light, palm trees, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of dry dirt path, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cuaderno",
+   "semilla": 3120,
+   "prompt": "Top-down view of one single open notebook page, completely blank and empty, on a straw mat in warm daylight, a short yellow pencil next to it, the blank page is very large, in the upper part of the picture, the plain straw mat fills the bottom, nobody, no letters, no lines, vertical composition"
+  },
+  {
+   "nombre": "encuentro",
+   "semilla": 3221,
+   "prompt": "Night in a jungle clearing: one young man with long black hair and a green t-shirt, seen from behind, sits in front of a campfire, and in front of him, at the edge of the dark trees, stands only the black backlit silhouette of one Japanese soldier with a field cap with cloth neck flaps that hang down to his shoulders, and next to him a very long thin old wooden rifle stands upright with its butt on the ground, like a tall stick, thick mist, exactly two people, no faces visible, a wide dark empty foreground of jungle floor, one single scene, vertical composition"
+  },
+  {
+   "nombre": "dos_fuego",
+   "semilla": 3122,
+   "prompt": "Night in a jungle clearing: exactly two men, seen from behind, sit side by side in front of a campfire, the man on the left is young with long black hair and a green t-shirt, the man on the right is a soldier with a torn and patched khaki uniform, a khaki field cap with cloth neck flaps and a long old rifle across his knees, their backs to the camera, no faces visible, in the middle distance, a wide dark empty foreground of jungle floor, one single scene, vertical composition"
+  },
+  {
+   "nombre": "mostrador",
+   "semilla": 3123,
+   "prompt": "Close-up of the wooden counter of an old Japanese bookshop in the 1970s: the wrinkled hands of an older man in a brown wool cardigan close an old book, and next to it on the counter lies an old faded khaki military field cap with cloth neck flaps, shelves full of books blurred behind, warm lamp light, no face visible, the hands and the cap in the upper half of the picture, the dark wood of the counter fills the bottom, no letters, one single scene, vertical composition"
+  },
+  {
+   "nombre": "lee",
+   "semilla": 3124,
+   "prompt": "A clearing in the jungle next to a small river in the evening light: one Japanese soldier with a torn and patched khaki uniform, a khaki field cap with cloth neck flaps and a rifle at his side, seen from behind, stands straight at attention, and in front of him, a few meters away, one older man in a white shirt and a field cap holds up a big white sheet of paper that hides his whole face and reads it, exactly two people, no faces visible, full bodies in the middle distance, a wide empty foreground of dark grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "vuelven",
+   "semilla": 3125,
+   "prompt": "Close-up from behind: the back of an old soldier in a very torn and patched faded khaki uniform and a ragged khaki field cap with cloth neck flaps, and the wrinkled bare hand of an old man in a white shirt sleeve rests on his right shoulder, green jungle with warm evening light, his back to the camera, no faces visible, the hand and the shoulder in the upper half of the picture, the torn khaki back of the uniform fills the bottom, one single scene, vertical composition"
+  },
+  {
+   "nombre": "fusil",
+   "semilla": 3126,
+   "prompt": "Close-up of the dirty wrinkled hands of an old soldier with torn khaki sleeves that pull back the metal bolt of an old wooden rifle, exactly three brass cartridges fall through the air, dark green jungle blurred behind, warm light from the left, no face visible, the hands and the rifle in the upper half of the picture, dark grass fills the bottom, one single scene, vertical composition"
+  },
+  {
+   "nombre": "llora",
+   "semilla": 3127,
+   "prompt": "One old soldier with short grey hair and a torn and patched khaki uniform, seen from behind, kneels on the ground in a jungle clearing with his head deeply bowed, his field cap and his old rifle lie on the grass next to him, soft misty morning light, only one person, his back to the camera, no face visible, full body in the middle distance, a wide empty foreground of wet grass, one single scene, vertical composition"
+  },
+  {
+   "nombre": "multitud",
+   "semilla": 3128,
+   "prompt": "The year 1974: a huge crowd of people, seen from behind, waves hundreds of small white flags with one red circle at a white passenger airplane on an airport runway, grey sky, joy, their backs to the camera, no faces visible, the airplane and the flags in the upper half of the picture, the dark coats of the crowd fill the bottom, no letters, one single scene, vertical composition"
+  },
+  {
+   "nombre": "campesinos",
+   "semilla": 3129,
+   "prompt": "Dusk in a small village of bamboo houses with palm leaf roofs in the Philippines: exactly three people, one old woman with a white scarf and two farmers with wide straw hats, seen from behind, stand side by side and look in silence at a dark jungle mountain, their backs to the camera, no faces visible, full bodies in the middle distance, a wide empty foreground of dry earth, one single scene, vertical composition"
+  },
+  {
+   "nombre": "sombreros",
+   "semilla": 3130,
+   "prompt": "Many empty wide straw farmer hats lie on the dry earth of an empty rice field in long straight rows, one behind the other, grey dawn, mist, a dark mountain far away, nobody, silence, the rows of hats fill the middle of the picture, a wide empty foreground of dry cracked earth, one single scene, vertical composition"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "hermano_cerca",
+   "de": "hermano",
+   "zoom": 1.5,
+   "ox": 0.25,
+   "oy": 0.72
+  },
+  {
+   "nombre": "escucha_cerca",
+   "de": "escucha",
+   "zoom": 1.5,
+   "ox": 0.5,
+   "oy": 0.14
+  },
+  {"nombre": "promesa_cerca", "de": "promesa", "zoom": 1.3, "ox": 0.75, "oy": 1.0, "nota": "la mano, por encima del subtítulo"},
+  {"nombre": "vuelven_cerca", "de": "vuelven", "zoom": 1.3, "ox": 0.78, "oy": 0.555, "nota": "la mano, en el mismo punto que el guante"},
+  {"nombre": "campesinos_cerca", "de": "campesinos", "zoom": 1.3, "ox": 0.5, "oy": 1.0, "nota": "por encima del subtítulo"}
+ ]
+}

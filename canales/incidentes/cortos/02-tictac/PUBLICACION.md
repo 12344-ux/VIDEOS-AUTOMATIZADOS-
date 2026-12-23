@@ -4,7 +4,7 @@
 
 ## Título
 
-- Shorts: **«Desapareció delante de nosotros»: el ovni Tic Tac que persiguieron dos cazas de la Marina de EE. UU.**
+- Shorts: **«Desapareció delante de nosotros»: el ovni Tic Tac que siguieron dos cazas de la Marina de EE. UU.**
 - Reels (texto de la publicación): **En 2004, dos cazas de la Marina de Estados Unidos persiguieron frente a California un
   objeto blanco con forma de Tic Tac, sin alas ni motores visibles. Se les escapó delante de ellos… y menos de un minuto
   después el radar lo encontró a 97 km. El Pentágono lo clasifica como no identificado.**

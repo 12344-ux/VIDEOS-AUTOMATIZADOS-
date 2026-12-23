@@ -14,6 +14,8 @@ Se ejecuta con el Python del entorno de Piper:
 guion.json es una lista de segmentos: [{"texto": "...", "pausa": 0.8}, ...].
 "pausa" es el silencio tras el segmento, en segundos (por defecto 0,6). Dentro de
 cada segmento el texto se parte en frases, separadas por 0,3 s.
+"respiro" (opcional), [["palabra", segundos], ...]: alarga la pausa que la voz ya hace detrás
+de esa palabra, dentro del segmento (voz/pausas.py lo añade a una voz ya generada).
 
 El JSON de salida (mismo nombre que el WAV, con .json) tiene:
   {"duracion": s, "voz": ..., "frases": [{"segmento": i, "texto": ..., "inicio": s, "fin": s,
@@ -35,6 +37,7 @@ import tempfile
 import wave
 
 import numpy as np
+from pausas import respirar
 from piper import PiperVoice, SynthesisConfig
 
 SR = 48000
@@ -234,7 +237,8 @@ def main():
         w.writeframes((pista * 32767).astype('<i2').tobytes())
     if supertonic:
         alinear_pista(args.salida, tiempos)
-    datos = {'duracion': round(len(pista) / SR, 3), 'voz': args.voz, 'velocidad': args.velocidad, 'frases': tiempos}
+    largo = respirar(args.salida, tiempos, segmentos) or len(pista)
+    datos = {'duracion': round(largo / SR, 3), 'voz': args.voz, 'velocidad': args.velocidad, 'frases': tiempos}
     with open(os.path.splitext(args.salida)[0] + '.json', 'w', encoding='utf-8') as f:
         json.dump(datos, f, ensure_ascii=False, indent=1)
     print(json.dumps({'salida': args.salida, 'duracion': datos['duracion'], 'frases': len(tiempos)}, ensure_ascii=False))

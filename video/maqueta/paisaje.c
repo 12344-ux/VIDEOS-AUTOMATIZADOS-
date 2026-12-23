@@ -31,7 +31,7 @@ typedef struct { int w, h, nl; float x0, y0, p, inv; float *z; int lw[15], lh[15
 static Malla MA[3]; static int NMA;
 static uint8_t *CLASE, *TINTE, *VISTA; static int VW, VH;   // VISTA: cuánto cielo ve cada punto, a un cuarto de tamaño
 typedef struct { int n, w[13], h[13], k; uint8_t *p[13]; } Tex;   // con sus reducciones a la mitad, para lo lejano
-static Tex SUELO, GRANO; static float SX, SY, SP, GM;
+static Tex SUELO, GRANO; static float SX, SY, SP, GM; static V MARCO;   // MARCO: el color de la esquina del mapa, el del mar de más allá
 typedef struct { Tex t; V n, u, c; float m; char nombre[24]; } Cara;
 static Cara CARA[4], PEGA[4]; static int NCA, NPE; static float MAR = -1e9f, LIN8[256]; static V VER[2] = {{0.022f, 0.047f, 0.018f}, {0.052f, 0.070f, 0.026f}}; static V FOR;   // FOR: el color medio del bosque visto desde el satélite
 
@@ -137,8 +137,8 @@ static float denso(float x, float y, const Cuadro *q) {   // cuánta nube hay en
     return paso(0.72f - 0.42f * q->nubes, 0.90f - 0.42f * q->nubes, f);
 }
 static V aire(const Cuadro *q, V c, V o, V d, float t) {   // lo lejano se va al color del cielo, y la niebla se queda abajo
-    const float H = 1500, D0 = 0.000055f; float z0 = expf(-fmaxf(o.z, 0) / H), z1 = expf(-fmaxf(o.z + d.z * t, 0) / H), m = fabsf(d.z) > 1e-3f ? D0 * H * (z0 - z1) / d.z : D0 * z0 * t, s = fmaxf(0, pe(d, SOL));
-    V h = mix3(mix3(C_HOR, C_CIE, 0.35f), por(v3(1.0f, 0.58f, 0.32f), 0.50f), (1 - NO) * ALBA * 0.8f * powf(s, 3)); m *= q->bruma;
+    const float H = 1500, D0 = 0.000055f; float z0 = expf(-fmaxf(o.z, 0) / H), z1 = expf(-fmaxf(o.z + d.z * t, 0) / H), m = fabsf(d.z) > 1e-3f ? D0 * H * (z0 - z1) / d.z : D0 * z0 * t, s = fmaxf(0, pe(d, SOL)), cerca = expf(-fmaxf(t - 30000, 0) / 60000);   // lo más lejano, del color del horizonte: si no, donde acaba el mar se ve una raya
+    V h = mix3(mix3(C_HOR, C_CIE, 0.35f * cerca), por(v3(1.0f, 0.58f, 0.32f), 0.50f), (1 - NO) * ALBA * 0.8f * powf(s, 3)); m *= q->bruma;
     V k = v3(expf(-m * 0.72f), expf(-m), expf(-m * 1.45f)); c = v3(c.x * k.x + h.x * (1 - k.x), c.y * k.y + h.y * (1 - k.y), c.z * k.z + h.z * (1 - k.z));
     if (q->niebla > 0) { const float B = 1235, G = 85, E = 0.0011f; float a = expf(-fmaxf(o.z - B, -60) / G), b = expf(-fmaxf(o.z + d.z * t - B, -60) / G), n = fabsf(d.z) > 1e-3f ? E * G * (b - a) / -d.z : E * a * t; c = mix3(c, mas(por(C_HOR, 0.75f), por(C_SOL, 0.035f)), 1 - expf(-fmaxf(n, 0) * q->niebla)); }
     return c;
@@ -177,7 +177,7 @@ static V tierra(V p, float pie) {   // el color del suelo, visto desde el satél
     float r[4]; toma(&SUELO, (p.x - SX) / (SP * SUELO.w[0]), (SY - p.y) / (SP * SUELO.h[0]), log2f(fmaxf(pie / SP, 0.01f)), r, 0); return v3(r[0], r[1], r[2]);
 }
 static V agua(const Cuadro *q, V o, V d, float t, float pix) {
-    V p = mas(o, por(d, t)); float pie = t * pix / fmaxf(fabsf(d.z), 0.05f); V base = tierra(p, pie), n = v3(0, 0, 1); float r = 0.10f;
+    V p = mas(o, por(d, t)); float pie = t * pix / fmaxf(fabsf(d.z), 0.05f); V base = p.x < SX || p.y > SY || p.x > SX + SP * SUELO.w[0] || p.y < SY - SP * SUELO.h[0] ? MARCO : tierra(p, pie), n = v3(0, 0, 1); float r = 0.10f;
     for (int i = 0; i < 5; i++) {   // olas: cada octava se apaga cuando ya no cabe en un píxel, y lo que se apaga ensancha el brillo
         static const float LAM[5] = {46, 21, 9.5f, 4.2f, 1.9f}, AM[5] = {0.020f, 0.030f, 0.042f, 0.050f, 0.055f}; float l = LAM[i], k = 1 - paso(0.20f, 0.75f, pie / l), v = 1.25f * sqrtf(l);
         if (k > 0) { float x = p.x / l + 0.31f * i, y = p.y / l, w = TT * v / l, a = ruido3(x + w * 0.8f, y - w * 0.4f, 3.7f * i), bx = ruido3(x + w * 0.8f + 0.25f, y - w * 0.4f, 3.7f * i), by = ruido3(x + w * 0.8f, y - w * 0.4f + 0.25f, 3.7f * i); n.x -= 4 * AM[i] * k * (bx - a) * 2.2f; n.y -= 4 * AM[i] * k * (by - a) * 2.2f; }
@@ -271,7 +271,7 @@ static void inicia(void) {
         if (!strcmp(que, "malla") && sscanf(r, "%199s %d %d %f %f %f", ar, &w, &h, &a, &b, &c) == 6 && NMA < 3) { Malla *m = MA + NMA++; m->w = w; m->h = h; m->x0 = a; m->y0 = b; m->p = c; m->z = lee(dir, ar, sizeof(float) * (size_t)w * h); arma(m); }
         else if (!strcmp(que, "clase") && sscanf(r, "%199s", ar) == 1) CLASE = lee(dir, ar, (size_t)MA[0].w * MA[0].h);
         else if (!strcmp(que, "tinte") && sscanf(r, "%199s", ar) == 1) TINTE = lee(dir, ar, (size_t)MA[0].w * MA[0].h);
-        else if (!strcmp(que, "suelo") && sscanf(r, "%199s %d %d %f %f %f", ar, &w, &h, &a, &b, &c) == 6) { SUELO.k = 3; SUELO.w[0] = w; SUELO.h[0] = h; SX = a; SY = b; SP = c; SUELO.p[0] = lee(dir, ar, (size_t)w * h * 3); reduce(&SUELO); }
+        else if (!strcmp(que, "suelo") && sscanf(r, "%199s %d %d %f %f %f", ar, &w, &h, &a, &b, &c) == 6) { SUELO.k = 3; SUELO.w[0] = w; SUELO.h[0] = h; SX = a; SY = b; SP = c; SUELO.p[0] = lee(dir, ar, (size_t)w * h * 3); reduce(&SUELO); float z[4]; toma(&SUELO, 0, 0, 0, z, 0); MARCO = v3(z[0], z[1], z[2]); }
         else if (!strcmp(que, "grano") && sscanf(r, "%199s %d %d %f", ar, &w, &h, &a) == 4) { GRANO.k = 3; GRANO.w[0] = w; GRANO.h[0] = h; GM = a; GRANO.p[0] = lee(dir, ar, (size_t)w * h * 3); reduce(&GRANO); }
         else if (!strcmp(que, "cara") && sscanf(r, "%199s %d %d %f %f %f %f %f", ar, &w, &h, &a, &b, &c, &d, &e) == 8 && NCA < 4) cara(CARA + NCA++, dir, ar, w, h, 3, a, v3(b, c, d), e);
         else if (!strcmp(que, "pegada") && sscanf(r, "%23s %199s %d %d %f %f %f %f %f", no, ar, &w, &h, &a, &b, &c, &d, &e) == 9 && NPE < 4) { strcpy(PEGA[NPE].nombre, no); cara(PEGA + NPE++, dir, ar, w, h, 4, a, v3(b, c, d), e); }

@@ -15,6 +15,7 @@ CRUDO="$T/render/$NOMBRE.mp4"
 MP4="$T/entrega/$NOMBRE.mp4"
 PYF="${HERRAMIENTAS:-$HOME/herramientas-videos}/fastsdcpu/env/bin/python"
 mkdir -p "$T"/{render,entrega}
+[ ! -s "$P/provisionales.txt" ] || { echo "Hay imágenes provisionales en el proyecto: genera las que faltan y vuelve a montar."; exit 1; }
 paso() { printf '\n== %s: %s (%s)\n' "$CANAL/$CORTO" "$*" "$(date +%H:%M:%S)"; }
 
 SECONDS=0

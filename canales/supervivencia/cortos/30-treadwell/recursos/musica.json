@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md). En un lote de cuatro con las del corto 31.",
+ "semilla": 301,
+ "candidatas": [
+  "documentary music, solo piano and high strings, tender and uneasy, one man alone in the wilderness of Alaska, an obsession, steady and continuous, no drums, 72 bpm",
+  "documentary music, solo piano and high strings, melancholic and fragile melody, autumn in a wild valley, quiet foreboding, slow and sparse, steady and continuous, no drums, 66 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 89.4,
+  "entrada": 0,
+  "recorte": 1.6,
+  "comprimir": 3,
+  "umbral": -34,
+  "inicio": 0,
+  "_por_que": "Las dos salieron limpias de graves (0 y 18 % bajo 150 Hz). La 2 lleva el 74 % de su energía entre 400 y 3.000 Hz, lo que más se oye en un móvil, y es la más pareja (6 dB entre tramos). Su compás dura 3,62 s: con 1,6 s de recorte y 3 de cruce, cada vuelta son siete (25,34 s)."
+ }
+}

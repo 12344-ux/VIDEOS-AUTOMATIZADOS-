@@ -462,8 +462,14 @@ def escribir(v):
     with open(os.path.join(p, 'meta.json'), 'w') as fh:
         ident = CONF['prefijo'] + '-' + v.id.replace('/', '-') + ('-' + VARIANTE if VARIANTE else '')
         json.dump({'id': ident, 'name': ident}, fh, indent=2)
-    # Recursos: voz, músicas, imágenes, fuentes y efectos.
+    # Recursos: voz, músicas, imágenes, fuentes y efectos. Antes, fuera las imágenes provisionales (canales/revisar-corto.py): si falta la buena, se avisa.
     a = os.path.join(p, 'assets')
+    provisionales = os.path.join(p, 'provisionales.txt')
+    if os.path.exists(provisionales):
+        for f in open(provisionales).read().split():
+            if os.path.exists(os.path.join(a, 'img', os.path.basename(f))):
+                os.remove(os.path.join(a, 'img', os.path.basename(f)))
+        os.remove(provisionales)
     for sub in ('audio', 'img', 'fonts', 'sfx'):
         os.makedirs(os.path.join(a, sub), exist_ok=True)
     shutil.copy2(os.path.join(v.voz_dir, 'voz.wav'), os.path.join(a, 'audio', 'voz.wav'))
