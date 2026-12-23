@@ -1,9 +1,11 @@
 """Retoques de las planchas del corto 43 (Lemons). Unos segundos.
 
   P=~/herramientas-videos/fastsdcpu/env/bin/python
-  $P canales/supervivencia/cortos/43-lemons/recortes.py manos      # antes de ampliar: sobre la plancha cruda (la original se queda en crudas/)
+  $P canales/supervivencia/cortos/43-lemons/recortes.py manos trepa nada ovillo      # antes de ampliar: sobre la plancha cruda (la original se queda en crudas/)
 
 manos: los dos guantes salieron con dedos de más (siete y seis) y uno, con un colgante. Lo que sobra se cambia por el agua de al lado.
+trepa y ovillo: los guantes, claros, pasan a negros como en las demás; y dos letras inventadas del casco, fuera.
+nada: arriba se veía la superficie, con luz de día, y los hierros, al sol. A cien metros: sin superficie, a oscuras y en frío.
 """
 import os
 import sys
@@ -69,6 +71,54 @@ def manos():
                    (464, 753), (490, 744), (508, 740)], (300, 1000))
     im = agua(im, [(623, 848), (635, 849), (634, 880), (629, 896), (626, 926), (608, 953), (589, 951), (578, 933), (588, 915), (604, 907), (612, 892), (619, 874)], (260, 990), cerca=50)
     cv2.imwrite(I + 'manos.png', im)
+
+
+def tapa(im, x0, y0, x1, y1, grano=2.4):
+    """Una marca pequeña: se rellena con lo de su borde y el grano de la plancha."""
+    m = np.zeros(im.shape[:2], np.uint8)
+    cv2.rectangle(m, (x0, y0), (x1, y1), 255, -1)
+    f = cv2.inpaint(im, m, 5, cv2.INPAINT_TELEA).astype(np.float32)
+    r = cv2.GaussianBlur(np.random.default_rng(43).normal(0, 1, m.shape).astype(np.float32), (0, 0), 0.8)
+    a = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 1.5)[..., None]
+    return np.clip(im * (1 - a) + (cv2.GaussianBlur(f, (0, 0), 2) + (r / r.std() * grano)[..., None]) * a, 0, 255).round().astype(np.uint8)
+
+
+def negro(im, contorno, fuerza=0.30):
+    """Un guante, de cuero negro: su misma luz, sin color y mucho más oscura."""
+    m = np.zeros(im.shape[:2], np.uint8)
+    cv2.fillPoly(m, [np.round(np.array(contorno, np.float32) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+    a = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 1.2)[..., None]
+    l = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)[..., None]
+    return np.clip(im * (1 - a) + l * fuerza * np.array([1.10, 1.08, 0.94], np.float32) * a + 3 * a, 0, 255).round().astype(np.uint8)
+
+
+def trepa():
+    im = tapa(cruda('trepa'), 364, 521, 400, 545)
+    im = negro(im, [(184, 813), (196, 804), (210, 801), (225, 802), (236, 807), (243, 818), (252, 834), (254, 852), (246, 864), (235, 862), (232, 878), (229, 887), (214, 888), (208, 895), (202, 890),
+                    (190, 890), (178, 884), (170, 873), (166, 861), (162, 850), (164, 839), (173, 830), (181, 824)])
+    im = negro(im, [(494, 832), (501, 822), (514, 819), (527, 820), (539, 824), (550, 833), (558, 845), (564, 858), (566, 873), (558, 882), (547, 888), (541, 900), (524, 908), (513, 904), (502, 893),
+                    (496, 882), (493, 866), (476, 864), (474, 854), (487, 842)])
+    cv2.imwrite(I + 'trepa.png', im)
+
+
+def nada():
+    im = cruda('nada').astype(np.float32)
+    H, W = im.shape[:2]
+    y, x = np.mgrid[:H, :W].astype(np.float32)
+    l = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)[..., None]
+    frio = (im * 0.45 + l * 0.55) * np.array([1.02, 0.92, 0.62], np.float32)
+    hondo = np.clip((y - 150) / 330, 0, 1) ** 1.5   # arriba, negro: ni superficie ni cielo
+    luz = 0.50 + 0.55 * np.exp(-(((x - 370) / 330) ** 2 + ((y - 900) / 260) ** 2))   # solo la del casco, delante
+    out = frio * (hondo * luz)[..., None] + np.array([15, 13, 5], np.float32) * (1 - 0.6 * hondo[..., None])
+    r = cv2.GaussianBlur(np.random.default_rng(43).normal(0, 1, (H, W)).astype(np.float32), (0, 0), 0.7)
+    out += (r / r.std() * 1.6 * (1 - hondo))[..., None]
+    cv2.imwrite(I + 'nada.png', np.clip(out, 0, 255).round().astype(np.uint8))
+
+
+def ovillo():
+    im = negro(cruda('ovillo'), [(494, 868), (506, 856), (518, 846), (514, 830), (521, 817), (536, 816), (549, 826), (558, 840), (552, 854), (541, 862), (522, 868), (506, 872)], 0.5)
+    im = negro(im, [(158, 806), (180, 798), (194, 803), (197, 820), (194, 840), (184, 841), (175, 832), (160, 828)], 0.55)
+    cv2.imwrite(I + 'ovillo.png', im)
 
 
 if __name__ == '__main__':
