@@ -1,6 +1,6 @@
 // La Tierra vista desde el espacio, con las quince repúblicas de la Unión Soviética encendidas en rojo, cada una con su interruptor (r1 a r15), y una estación
 // que da vueltas a 390 km (Serguéi Krikaliov, corto 42). Kilómetros, con el centro de la Tierra en el origen: el punto (lon, lat) mira a la cámara (hacia −y) y
-// el norte queda arriba (z). «datos», en el JSON: la carpeta que escribe canales/supervivencia/cortos/42-krikaliov/tierra.py.
+// el norte queda arriba (z). También lleva una ruta por mar (Juan Manuel Ballestero, corto 44: de Porto Santo a Mar del Plata). «datos», en el JSON: la carpeta que escribe canales/supervivencia/cortos/42-krikaliov/tierra.py.
 #define CAMPOS(X) \
     X(ox, 0) X(oy, -20000) X(oz, 0) X(cx, 0) X(cy, 0) X(cz, 0) X(fov, 30) X(giro, 0) X(expo, 1) \
     X(lon, 80) X(lat, 40)          /* el punto de la Tierra que mira a la cámara */ \
@@ -10,7 +10,8 @@
     X(r1, 1) X(r2, 1) X(r3, 1) X(r4, 1) X(r5, 1) X(r6, 1) X(r7, 1) X(r8, 1) X(r9, 1) X(r10, 1) X(r11, 1) X(r12, 1) X(r13, 1) X(r14, 1) X(r15, 1) \
     X(front, 0)                    /* las fronteras entre las quince, en blanco */ \
     X(filo, 1)                     /* el borde de luz de lo que sigue encendido */ \
-    X(vuelta, -1) X(nodo, 40) X(estela, 0.3) X(mir, 1)   /* la estación: en qué vuelta va (−1: no está), dónde cruza el ecuador la primera, cuánta estela deja y su brillo */
+    X(vuelta, -1) X(nodo, 40) X(estela, 0.3) X(mir, 1)   /* la estación: en qué vuelta va (−1: no está), dónde cruza el ecuador la primera, cuánta estela deja y su brillo */ \
+    X(ruta, -1) X(falta, 0)        /* la ruta por mar: cuánto lleva recorrido, de 0 a 1 (−1: no está), y el brillo de los puntos de lo que le falta */
 #include "base.h"
 
 #define RT 6371.0f
@@ -60,7 +61,7 @@ static V estacion(const Cuadro *q, float v) {   // por dónde pasa: 51,6 grados 
     float u = 6.2831853f * v, i = 51.6f * 0.0174533f; return mundo(q->nodo + atan2f(cosf(i) * sinf(u), cosf(u)) / 0.0174533f - 360.0f / 15.6f * v, asinf(sinf(i) * sinf(u)) / 0.0174533f, RT + 390);
 }
 static const struct { const char *n; float lon, lat; } SITIO[] = {{"Rusia", 94, 62}, {"Ucrania", 31.4f, 49}, {"Bielorrusia", 28.2f, 53.4f}, {"Kazajistan", 67, 48.3f}, {"Uzbekistan", 63.5f, 41.6f}, {"Turkmenistan", 59, 39.2f}, {"Kirguistan", 74.5f, 41.5f}, {"Tayikistan", 71, 38.6f},
-    {"Georgia", 43.6f, 42.1f}, {"Armenia", 45, 40.2f}, {"Azerbaiyan", 47.8f, 40.3f}, {"Moldavia", 28.5f, 47.2f}, {"Estonia", 25.6f, 58.7f}, {"Letonia", 25, 56.9f}, {"Lituania", 24, 55.3f}, {"Moscu", 37.6f, 55.75f}, {"Baikonur", 63.3f, 45.95f}, {"Leningrado", 30.3f, 59.9f}};
+    {"Georgia", 43.6f, 42.1f}, {"Armenia", 45, 40.2f}, {"Azerbaiyan", 47.8f, 40.3f}, {"Moldavia", 28.5f, 47.2f}, {"Estonia", 25.6f, 58.7f}, {"Letonia", 25, 56.9f}, {"Lituania", 24, 55.3f}, {"PortoSanto", -16.33f, 33.05f}, {"CaboVerde", -23.8f, 15.6f}, {"Pecio", -23.6f, 11.6f}, {"Ecuador", -28.0f, 0}, {"Vitoria", -40.3f, -20.3f}, {"MarDelPlata", -57.55f, -38.0f}, {"Moscu", 37.6f, 55.75f}, {"Baikonur", 63.3f, 45.95f}, {"Leningrado", 30.3f, 59.9f}};
 static void suaviza(float *a, int n, int paso_, int r, float *b) {   // media de 2r + 1 puntos, de punta a punta
     float s = a[0] * r; for (int i = 0; i <= r; i++) s += a[(i < n ? i : n - 1) * (long)paso_]; for (int i = 0; i < n; i++) { b[i] = s / (2 * r + 1); s += a[(i + r + 1 < n ? i + r + 1 : n - 1) * (long)paso_] - a[(i - r > 0 ? i - r : 0) * (long)paso_]; } for (int i = 0; i < n; i++) a[i * (long)paso_] = b[i];
 }
@@ -73,11 +74,23 @@ static void resplandor(float rojo) {
       for (int i = 0; i < GW; i++) for (int k = 0; k < 3; k++) suaviza(GL + i, GH, GW, (int)(0.42f * PG + 0.5f), b);
       free(b); }
 }
+static const float RUTA[][2] = {{-16.33f, 33.05f}, {-19.0f, 28.5f}, {-22.5f, 22.0f}, {-24.6f, 16.6f}, {-24.2f, 12.0f}, {-25.0f, 5.0f}, {-28.5f, -1.0f}, {-33.0f, -9.5f}, {-37.2f, -17.0f}, {-38.6f, -21.6f}, {-43.5f, -25.2f}, {-48.0f, -28.6f}, {-52.4f, -34.6f}, {-55.6f, -36.6f}, {-57.45f, -38.0f}};   // aproximada: las escalas, las que él contó
+#define NRUTA ((int)(sizeof RUTA / sizeof *RUTA))
+static V enruta(float k) {   // un punto de la ruta, de 0 a 1 (Catmull-Rom entre sus sitios)
+    float x = lim(k, 0, 1) * (NRUTA - 1); int i = (int)x; if (i > NRUTA - 2) i = NRUTA - 2; x -= i; const float *a = RUTA[i ? i - 1 : 0], *b = RUTA[i], *c = RUTA[i + 1], *d = RUTA[i + 2 < NRUTA ? i + 2 : NRUTA - 1]; float o[2];
+    for (int j = 0; j < 2; j++) o[j] = 0.5f * (2 * b[j] + (c[j] - a[j]) * x + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * x * x + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * x * x * x);
+    return mundo(o[0], o[1], RT + 14);
+}
 static void prepara(Cuadro *q) {
     float a = q->lon * 0.0174533f, b = q->lat * 0.0174533f; ESTE = v3(-sinf(a), cosf(a), 0); CARA = v3(cosf(b) * cosf(a), cosf(b) * sinf(a), sinf(b)); NORTE = v3(-sinf(b) * cosf(a), -sinf(b) * sinf(a), cosf(b));
     float sa = q->solaz * 0.0174533f, se = q->solel * 0.0174533f; SOL = v3(sinf(sa) * cosf(se), -cosf(sa) * cosf(se), sinf(se)); const float *r = &q->r1; R[0] = R[16] = 0; for (int i = 0; i < 15; i++) R[i + 1] = r[i];
     resplandor(q->rojo);
     for (unsigned i = 0; i < sizeof SITIO / sizeof *SITIO; i++) punto(SITIO[i].n, mundo(SITIO[i].lon, SITIO[i].lat, RT));
+    if (q->ruta >= 0) {
+        const int n = 280; V z = enruta(0);
+        for (int i = 1; i <= n; i++) { float k = (float)i / n; V e = enruta(k); int va = k <= q->ruta; if (!tapado(e) && !tapado(z)) { if (va) { tramo(z, e, 0, 5.5f, v3(1.0f, 0.30f, 0.05f), 0, 0); } else if (q->falta > 0 && i % 4 < 2) tramo(z, e, 0, 3.0f, por(v3(0.95f, 0.92f, 0.86f), q->falta), 0, 0); } z = e; }
+        V p = enruta(q->ruta); punto("barquito", p); if (!tapado(p)) { halo(p, por(v3(1.0f, 0.97f, 0.90f), 3.0f), 30, 9); halo(p, por(v3(1.0f, 0.42f, 0.12f), 0.7f), 130, 34); }
+    }
     if (q->vuelta >= 0) {
         V p = estacion(q, q->vuelta), z = p; punto("mir", p); int n = 240;
         for (int i = 1; i <= n; i++) {   // la estela, a trozos: se afina y se apaga; lo que pasa por detrás de la Tierra no se ve

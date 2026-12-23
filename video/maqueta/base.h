@@ -160,6 +160,28 @@ static FILE *PTS;   // los puntos con nombre que se mueven: «cuadro nombre x y 
 static int NCUADRO;
 static void punto(const char *n, V p) { if (PTS) fprintf(PTS, "%d %s %.4f %.4f %.4f\n", NCUADRO, n, p.x, p.y, p.z); }
 
+#ifndef HOLGURA
+#define HOLGURA 0.45f   // cuánto puede quedar un trazo por detrás de una superficie y verse aún (un motor lo baja si algo debe taparlo de cerca)
+#endif
+#ifndef UMBRAL
+#define UMBRAL 0.014f   // cuánto se distinguen dos puntos vecinos para darles más muestras
+#endif
+// Una pasada previa, un rayo por cada bloque de 8 x 8: hasta dónde está libre el camino para todo el bloque (la llama prepara()). color() empieza en salida(d):
+// en una grieta vista a lo largo ahorra casi todos los pasos. «libre» da la distancia segura, sin pasarse, de un punto a lo más cercano.
+static float *PRE; static int PRW, PRH;
+static void previo(float (*libre)(V), float desde, float lejos) {
+    PRW = ANCHO / 8 + 1; PRH = ALTO / 8 + 1; if (!PRE) PRE = malloc(4L * PRW * PRH); const float k = 8 * 0.74f * 2 * TH / ANCHO;
+    #pragma omp parallel for schedule(dynamic, 4)
+    for (int j = 0; j < PRH; j++) for (int i = 0; i < PRW; i++) {
+        V d = uni(mas(F_, mas(por(D_, (2 * (i * 8 + 4.0f) / ANCHO - 1) * TH), por(U_, (1 - 2 * (j * 8 + 4.0f) / ALTO) * TH * ALTO / ANCHO)))); float t = desde;
+        for (int n = 0; n < 200 && t < lejos; n++) { float e = libre(mas(CAM, por(d, t))) - k * t; if (e < 0.003f) break; t += e; }
+        PRE[j * PRW + i] = t * 0.99f;
+    }
+}
+static float salida(V d) {
+    float z = pe(d, F_); int i = (int)((pe(d, D_) / z / TH + 1) * 0.0625f * ANCHO), j = (int)((1 - pe(d, U_) / z / (TH * ALTO / ANCHO)) * 0.0625f * ALTO); return PRE[(j < 0 ? 0 : j >= PRH ? PRH - 1 : j) * PRW + (i < 0 ? 0 : i >= PRW ? PRW - 1 : i)];
+}
+
 static void prepara(Cuadro *q);
 static V color(const Cuadro *q, V o, V d, float pix, float *prof);   // prof: a qué distancia da el rayo
 
@@ -214,7 +236,7 @@ static V muestra(const Cuadro *q, int i, int j, int k, int M, float pix) {
     static const float JX[4] = {0.125f, 0.625f, 0.375f, 0.875f}, JY[4] = {0.625f, 0.125f, 0.875f, 0.375f};
     float jx = M == 1 ? 0.5f : JX[k], jy = M == 1 ? 0.5f : JY[k], a = (2 * (i + jx) / ANCHO - 1) * TH, b = (1 - 2 * (j + jy) / ALTO) * TH * ALTO / ANCHO;
     V d = uni(mas(F_, mas(por(D_, a), por(U_, b)))); float t = 1e9f; V c = color(q, CAM, d, pix, &t); const Trazo *l = LIN + (long)j * ANCHO + i;
-    if (l->a > 0 && l->z < t * pe(d, F_) + 0.45f) c = mix3(c, l->c, l->a);
+    if (l->a > 0 && l->z < t * pe(d, F_) + HOLGURA) c = mix3(c, l->c, l->a);
     c = por(mas(c, HALO[(long)j * ANCHO + i]), q->expo);
     return v3(curva(c.x), curva(c.y), curva(c.z));
 }
@@ -223,7 +245,7 @@ static int borde(const V *luz, int i, int j) {
     for (int dj = -1; dj <= 1; dj++) for (int di = -1; di <= 1; di++) {
         int x = i + di, y = j + dj; if (x < 0 || y < 0 || x >= ANCHO || y >= ALTO) continue;
         const float *b = &luz[(long)y * ANCHO + x].x;
-        for (int k = 0; k < 3; k++) if (fabsf(sqrtf(a[k]) - sqrtf(b[k])) > 0.014f) return 1;
+        for (int k = 0; k < 3; k++) if (fabsf(sqrtf(a[k]) - sqrtf(b[k])) > UMBRAL) return 1;
     }
     return 0;
 }

@@ -4,5 +4,15 @@
  "candidatas": [
   "documentary music, solo piano and high strings, tense and hushed, alone in the dark cold deep sea, suspended high strings, slow repeated high piano notes, steady and continuous, no drums, 64 bpm",
   "documentary music, solo piano and high strings, suspense, time running out, soft ticking high piano pattern, cold and dark, steady and continuous, no drums, 80 bpm"
- ]
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 89.2,
+  "entrada": 0,
+  "recorte": 4.44,
+  "comprimir": 3,
+  "umbral": -30,
+  "inicio": 0,
+  "_por_que": "0 % bajo 150 Hz y muy pareja (−21 dB). La 1 sube y baja 9 dB. Pulso de 1,5 s, 15 por vuelta (22,5 s)."
+ }
 }

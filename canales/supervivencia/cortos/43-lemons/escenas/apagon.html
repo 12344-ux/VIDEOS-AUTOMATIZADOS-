@@ -1,0 +1,30 @@
+<template>
+  <!-- Todo negro. Lo que llegaba por el cable se apaga en su palabra: aire, luz y calor. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .negro { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 1200px at 50% 38%, #07131c 0%, #04080c 55%, #020304 100%); }
+    #{{ID}} .p { position: absolute; left: 76px; font: 800 250px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; transform-origin: 0 50%; visibility: hidden; }
+    #{{ID}} .m { position: absolute; border-radius: 50%; background: #9fc6d8; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="negro"></div><div class="motas"></div>
+      <div class="p" style="top:330px;color:#57b6ff">aire</div><div class="p" style="top:570px;color:#f6f3e6">luz</div><div class="p" style="top:810px;color:#ff5e1a">calor</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const M = $(".motas"), Z = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); }, L2 = [];
+      for (let i = 0; i < 46; i++) { const e = document.createElement("div"), r = 2 + 4 * Z(i, 1); e.className = "m"; e.style.cssText = `width:${r}px;height:${r}px;opacity:${0.10 + 0.25 * Z(i, 2)}`; M.appendChild(e); L2.push(e); }
+      alBuscar((t) => L2.forEach((e, i) => { e.style.transform = `translate(${1080 * Z(i, 3) + 26 * Math.sin(t * 0.5 + i)}px, ${(1920 * Z(i, 4) + (T0 + t) * (10 + 22 * Z(i, 5))) % 1920}px)`; }));
+      const ps = $$(".p"), a = w("total", 1);
+      ps.forEach((e, i) => {
+        tl.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power2.out" }, a + 0.05 + 0.08 * i);
+        const t = [w("aire", 3), w("luz", 2), w("calor", 2)][i];   // parpadea, y se apaga
+        tl.to(e, { keyframes: [{ opacity: 0.25, duration: 0.05 }, { opacity: 0.9, duration: 0.05 }, { opacity: 0.12, duration: 0.09 }] }, t + 0.06); tl.to(e, { color: "#6f7a80", duration: 0.12 }, t + 0.1);
+      });
+      fin();
+    })();
+  </script>
+</template>

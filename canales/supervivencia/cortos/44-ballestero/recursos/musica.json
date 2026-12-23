@@ -4,5 +4,15 @@
  "candidatas": [
   "documentary music, solo piano and high strings, a small sailboat alone on a huge ocean, tender, longing for home, flowing arpeggios, steady and continuous, no drums, 74 bpm",
   "documentary music, solo classical guitar and high strings, a son sails home to his father, warm, intimate, hopeful, gentle fingerpicked pattern, steady and continuous, no drums, 76 bpm"
- ]
+ ],
+ "lecho": {
+  "pieza": "pieza_1",
+  "duracion": 81.6,
+  "entrada": 0,
+  "recorte": 4.23,
+  "comprimir": 3,
+  "umbral": -30,
+  "inicio": 0,
+  "_por_que": "1 % bajo 150 Hz y el 57 % entre 400 y 2.000 Hz, lo que se oye en un móvil (la 2, casi nada ahí). Pulso de 0,81 s, 28 por vuelta (22,7 s)."
+ }
 }

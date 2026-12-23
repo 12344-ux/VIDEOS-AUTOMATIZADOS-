@@ -1,5 +1,5 @@
 <template>
-  <!-- Un titular sobre el periódico de arriba del montón. foto: los periódicos; caja: [x, y, ancho, giro] del papel en blanco; renglones: [[texto, tamaño]…]. -->
+  <!-- Un titular sobre el periódico de arriba del montón. foto: los periódicos; caja: [x, y, ancho, giro] del papel en blanco; renglones: [[tamaño, texto]…]. -->
   <style>
 /*MARCA*/
 /*CORTO*/
@@ -17,7 +17,7 @@
 /*AYUDA*/
       const [X, Y, A2, GI] = {{p:caja}}, R = {{p:renglones}}, h = $(".hoja");
       Object.assign(h.style, { left: X + "px", top: Y + "px", width: A2 + "px", transform: `rotate(${GI}deg)`, transformOrigin: "0 0" });
-      h.innerHTML = R.map(([t, tam], i) => `<div${tam < 80 ? ' class="b"' : ""} style="font-size:${tam}px"><span class="l">${t}${i === 0 ? '<span class="marca"></span>' : ""}</span></div>`).join("");
+      h.innerHTML = R.map(([tam, t], i) => `<div${tam < 80 ? ' class="b"' : ""} style="font-size:${tam}px"><span class="l">${t}${i === 0 ? '<span class="marca"></span>' : ""}</span></div>`).join("");
       tl.fromTo($(".plano"), { scale: 1.16, transformOrigin: `${X + A2 / 2}px ${Y + 150}px`, rotation: -1.2 }, { scale: 1.02, rotation: 0, duration: DUR, ease: "power2.out" }, 0);
       tl.fromTo($(".marca"), { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.inOut" }, w("abandonado", 1) - 0.05);
       fin();

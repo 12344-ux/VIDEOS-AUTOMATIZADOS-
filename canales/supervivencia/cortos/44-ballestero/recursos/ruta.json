@@ -1,0 +1,372 @@
+{
+ "_nota": "Los planos del globo con la ruta (video/maqueta/orbita.c): cruza, la ruta entera de golpe; separa, de Porto Santo a Mar del Plata; cabo, la llegada a Cabo Verde; ahi, dónde se quemó el barco de su papá; llega, el final. La ruta es aproximada: pasa por las escalas que él contó. Los datos del globo, los del corto 42 (tierra.py).",
+ "motor": "orbita",
+ "datos": "salidas/supervivencia/cortos/42-krikaliov/tierra",
+ "puntos": {},
+ "revelado": {
+  "gamma": 0.9,
+  "negros": 0.04,
+  "color": 1.1
+ },
+ "planos": {
+  "cruza": {
+   "dur": 1.8,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      0,
+      0,
+      900
+     ],
+     "d": 17200,
+     "fov": 30
+    },
+    {
+     "t": 1.8,
+     "c": [
+      0,
+      0,
+      900
+     ],
+     "d": 16200,
+     "fov": 30
+    }
+   ],
+   "pistas": {
+    "rojo": 0,
+    "filo": 0,
+    "solaz": 35,
+    "solel": 30,
+    "dia": 1.15,
+    "luces": 0,
+    "lon": [
+     [
+      0,
+      -27
+     ],
+     [
+      1.7,
+      -38,
+      "suave"
+     ]
+    ],
+    "lat": [
+     [
+      0,
+      8
+     ],
+     [
+      1.7,
+      -9,
+      "suave"
+     ]
+    ],
+    "ruta": [
+     [
+      0.05,
+      0
+     ],
+     [
+      1.45,
+      1,
+      "suave"
+     ]
+    ]
+   }
+  },
+  "separa": {
+   "dur": 3.3,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      0,
+      0,
+      250
+     ],
+     "d": 9800,
+     "fov": 30
+    },
+    {
+     "t": 1.25,
+     "c": [
+      0,
+      0,
+      250
+     ],
+     "d": 9200,
+     "fov": 30
+    },
+    {
+     "t": 2.0,
+     "c": [
+      0,
+      0,
+      500
+     ],
+     "d": 12500,
+     "fov": 30
+    },
+    {
+     "t": 2.75,
+     "c": [
+      0,
+      0,
+      250
+     ],
+     "d": 9200,
+     "fov": 30
+    },
+    {
+     "t": 3.3,
+     "c": [
+      0,
+      0,
+      250
+     ],
+     "d": 9000,
+     "fov": 30
+    }
+   ],
+   "pistas": {
+    "rojo": 0,
+    "filo": 0,
+    "solaz": 35,
+    "solel": 30,
+    "dia": 1.15,
+    "luces": 0,
+    "lon": [
+     [
+      0,
+      -15
+     ],
+     [
+      1.25,
+      -16.5
+     ],
+     [
+      2.75,
+      -55.5,
+      "suave"
+     ],
+     [
+      3.3,
+      -56
+     ]
+    ],
+    "lat": [
+     [
+      0,
+      31.5
+     ],
+     [
+      1.25,
+      32
+     ],
+     [
+      2.75,
+      -36.5,
+      "suave"
+     ],
+     [
+      3.3,
+      -37
+     ]
+    ],
+    "ruta": 0,
+    "falta": [
+     [
+      1.3,
+      0
+     ],
+     [
+      1.6,
+      1
+     ]
+    ]
+   }
+  },
+  "cabo": {
+   "dur": 2.5,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      0,
+      0,
+      300
+     ],
+     "d": 9600,
+     "fov": 30
+    },
+    {
+     "t": 2.5,
+     "c": [
+      0,
+      0,
+      300
+     ],
+     "d": 8600,
+     "fov": 30
+    }
+   ],
+   "pistas": {
+    "rojo": 0,
+    "filo": 0,
+    "solaz": 35,
+    "solel": 30,
+    "dia": 1.15,
+    "luces": 0,
+    "lon": [
+     [
+      0,
+      -18
+     ],
+     [
+      2.0,
+      -23,
+      "suave"
+     ]
+    ],
+    "lat": [
+     [
+      0,
+      29
+     ],
+     [
+      2.0,
+      17.5,
+      "suave"
+     ]
+    ],
+    "ruta": [
+     [
+      0,
+      0.01
+     ],
+     [
+      1.75,
+      0.205,
+      "suave"
+     ]
+    ],
+    "falta": 0.8
+   }
+  },
+  "ahi": {
+   "dur": 1.9,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      0,
+      0,
+      300
+     ],
+     "d": 9000,
+     "fov": 30
+    },
+    {
+     "t": 1.9,
+     "c": [
+      0,
+      0,
+      300
+     ],
+     "d": 7800,
+     "fov": 30
+    }
+   ],
+   "pistas": {
+    "rojo": 0,
+    "filo": 0,
+    "solaz": 35,
+    "solel": 30,
+    "dia": 1.15,
+    "luces": 0,
+    "lon": -23.4,
+    "lat": [
+     [
+      0,
+      14.6
+     ],
+     [
+      1.9,
+      13.4,
+      "sale"
+     ]
+    ],
+    "ruta": 0.262,
+    "falta": 0.6
+   }
+  },
+  "llega": {
+   "dur": 1.7,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      0,
+      0,
+      200
+     ],
+     "d": 11500,
+     "fov": 30
+    },
+    {
+     "t": 1.7,
+     "c": [
+      0,
+      0,
+      900
+     ],
+     "d": 16500,
+     "fov": 30
+    }
+   ],
+   "pistas": {
+    "rojo": 0,
+    "filo": 0,
+    "solaz": 35,
+    "solel": 30,
+    "dia": 1.15,
+    "luces": 0,
+    "lon": [
+     [
+      0,
+      -50
+     ],
+     [
+      1.5,
+      -40,
+      "suave"
+     ]
+    ],
+    "lat": [
+     [
+      0,
+      -30
+     ],
+     [
+      1.5,
+      -9,
+      "suave"
+     ]
+    ],
+    "ruta": [
+     [
+      0,
+      0.7
+     ],
+     [
+      0.95,
+      1,
+      "sale"
+     ]
+    ],
+    "falta": 0.8
+   }
+  }
+ }
+}

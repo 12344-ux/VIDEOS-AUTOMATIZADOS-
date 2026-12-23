@@ -1,0 +1,33 @@
+<template>
+  <!-- El frío que lo mataba le bajó el gasto de oxígeno: el agua a 3 °C y la barra que se vacía. foto: el cristal helado del casco. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .t { position: absolute; left: 70px; top: 196px; font: 800 380px/0.84 "Barlow Condensed", sans-serif; text-shadow: 0 6px 46px rgba(0, 0, 0, 0.8); visibility: hidden; transform-origin: 0 60%; }
+    #{{ID}} .t i { font-style: normal; font-size: 0.5em; vertical-align: 0.62em; margin-left: 0.06em; }
+    #{{ID}} .a { position: absolute; left: 82px; top: 540px; font: 400 52px/1.2 "Special Elite", monospace; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95); visibility: hidden; }
+    #{{ID}} .barra { position: absolute; left: 76px; top: 720px; width: 928px; visibility: hidden; }
+    #{{ID}} .barra .e { font: 800 82px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 3px 22px rgba(0, 0, 0, 0.9); }
+    #{{ID}} .barra .c { position: relative; margin-top: 18px; height: 116px; border: 7px solid #f2ede4; background: rgba(5, 6, 8, 0.66); }
+    #{{ID}} .barra .c b { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #57b6ff; transform-origin: 0 50%; }
+    #{{ID}} .barra .p { margin-top: 22px; display: inline-block; font: 800 96px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="capa velo"></div><div class="capa frio"></div>
+      <div class="t">3<i>°C</i></div><div class="a">el agua</div>
+      <div class="barra"><div class="e">El oxígeno que gasta</div><div class="c"><b></b></div><div class="p">casi nada</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const F2 = $(".foto"); tl.fromTo(F2, { scale: 1.0 }, { scale: 1.16, duration: DUR, ease: "none" }, 0); tl.fromTo(F2, { filter: "brightness(0.85) saturate(1)" }, { filter: "brightness(0.42) saturate(0.7)", duration: 1.2, ease: "power1.inOut" }, w("Pero", 1) - 0.2);
+      tl.fromTo($(".t"), { autoAlpha: 0, scale: 1.35 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, w("tres", {{p:ntres}}) - 0.12); entra($(".a"), w("grados", 1), 0.25);
+      const b = w("Pero", 1), c = w("casi", 1); entra($(".barra"), b, 0.3);
+      tl.fromTo($(".barra b"), { scaleX: 1 }, { scaleX: 0.10, duration: f("oxígeno", 1) - w("apagó", 1), ease: "power2.inOut" }, w("apagó", 1));
+      tl.fromTo($(".barra .p"), { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "power4.in" }, c);
+      fin();
+    })();
+  </script>
+</template>

@@ -1,0 +1,53 @@
+<template>
+  <!-- Un plano del mar en 3D (recursos/mar.json, video/maqueta/mar.c) y lo que va encima, pegado a su sitio. clip: baja, cable, deriva, dave o vuelve; puntos: dónde cae cada punto en cada cuadro. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .maqueta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(5, 6, 8, 0.55) 0%, rgba(5, 6, 8, 0.3) 22%, rgba(5, 6, 8, 0) 36%); }
+    #{{ID}} .suave { background: radial-gradient(ellipse 640px 165px at 50% 1240px, rgba(5, 6, 8, 0.66) 0%, rgba(5, 6, 8, 0.5) 40%, rgba(5, 6, 8, 0.14) 76%, rgba(5, 6, 8, 0) 100%); }
+    #{{ID}} .grande { position: absolute; left: 76px; font: 800 170px/0.92 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); visibility: hidden; transform-origin: 0 60%; }
+    #{{ID}} .grande i { font-style: normal; text-transform: none; font-size: 0.62em; }
+    #{{ID}} .sello { position: absolute; left: 76px; font: 800 130px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .sello.aire { background: #57b6ff; }
+    #{{ID}} .sello.luz { background: #f6f3e6; }
+    #{{ID}} .sitio { position: absolute; left: 0; top: 0; }
+    #{{ID}} .quien { position: absolute; font: 800 64px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: rgba(11, 10, 9, 0.9); border-left: 9px solid #ff5e1a; padding: 10px 20px 6px; visibility: hidden; }
+    #{{ID}} .marca { position: absolute; left: 0; width: 1080px; height: 0; }
+    #{{ID}} .marca::before { content: ""; position: absolute; left: 0; top: -2px; width: 62px; height: 4px; background: #f2ede4; }
+    #{{ID}} .marca span { position: absolute; left: 76px; top: -23px; font: 400 40px/1 "Special Elite", monospace; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95); white-space: nowrap; }
+    #{{ID}} .anillo { fill: none; stroke: #ff5e1a; stroke-width: 9; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <video id="{{ID}}-maqueta" class="maqueta clip" muted playsinline src="assets/video/{{p:clip}}.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video>
+      <div class="capa techo"></div>
+      <div class="capa suave"></div>
+      <svg class="mapa" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+/*INCLUYE:maqueta.js*/
+      const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);   // golpea en su palabra
+      if (MODO === "baja") {
+        for (let m = 10; m <= 90; m += 10) {   // la regla: cada diez metros, pegada al agua
+          const r = pon(`<div class="marca"><span>${m} m</span></div>`); alBuscar((t) => { const y = donde("m" + m, t)[1]; r.style.transform = `translateY(${y}px)`; r.style.opacity = y > 470 && y < 1130 ? 1 : 0; });
+        }
+        cae(pon('<div class="grande" style="top:196px;font-size:300px;line-height:0.84">100<i> m</i></div>'), w("cien", 1));
+      } else if (MODO === "cable") {
+        const u = pon('<div class="grande" style="top:206px;font-size:150px">Un solo cable</div>'); cae(u, w("solo", 1)); sale(u, w("ahí", 1) - 0.05, 0.15);
+        [["aire", "aire", 2, 196], ["luz", "luz", 1, 344], ["calor", "calor", 1, 492]].forEach(([p, c, n, y]) => cae(pon(`<div class="sello ${c}" style="top:${y}px;font-size:132px">${p}</div>`), w(p, n), 1.25));
+      } else if (MODO === "deriva") {
+        const a = pon('<div class="grande" style="top:200px;font-size:210px;line-height:0.88">8.000</div>'), b = pon('<div class="grande" style="top:392px;font-size:120px">toneladas</div>'), c = pon('<div class="sello" style="top:512px;font-size:112px">a la deriva</div>');
+        cae(a, w("Ocho", 1) + 0.12); cae(b, w("toneladas", 1)); cae(c, w("deriva", 1) - 0.2, 1.2); [a, b, c].forEach((e) => sale(e, w("él", 1) - 0.12, 0.12));
+        const o = sigue(dibuja("circle", "anillo", { r: 190 }), "chris"); tl.fromTo(o, { autoAlpha: 0, attr: { r: 520 } }, { autoAlpha: 1, attr: { r: 215 }, duration: 0.4, ease: "power3.out" }, w("él", 1) + 0.3);
+        cae(pon('<div class="grande" style="top:206px;font-size:168px">Amarrado</div>'), w("amarrado", 1));
+      } else if (MODO === "dave") {
+        entra(sitio("dave", "quien", "Dave", -60, -150), 0.05, 0.2);
+      }
+      fin();
+    })();
+  </script>
+</template>

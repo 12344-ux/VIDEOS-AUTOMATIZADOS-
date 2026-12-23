@@ -1,0 +1,28 @@
+<template>
+  <!-- Donde debía estar la campana: su silueta punteada, y nada. foto: la plancha; sitio: [x, y, escala] de la silueta. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} svg { position: absolute; left: 0; top: 0; }
+    #{{ID}} .c { fill: rgba(255, 94, 26, 0.10); stroke: #ff5e1a; stroke-width: 8; stroke-dasharray: 26 18; stroke-linecap: round; stroke-linejoin: round; }
+    #{{ID}} .grande { position: absolute; left: 76px; top: 206px; font: 800 190px/0.92 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); visibility: hidden; transform-origin: 0 60%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="capa plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g class="s"><path class="c" d="M0 -420V-150M-105 -70C-105 -130 -60 -150 0 -150S105 -130 105 -70V70C105 120 60 140 0 140S-105 120 -105 70ZM-46 140V205H46V140M-140 -130V170M140 -130V170M-140 -40H-105M105 -40H140M-140 100H-105M105 100H140" /></g></svg></div>
+      <div class="capa velo"></div><div class="grande">No está</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const [X, Y, K] = {{p:sitio}}, s = $(".s"), t = w("campana", 1), q = w("No", {{p:n}}); s.setAttribute("transform", `translate(${X} ${Y}) scale(${K})`);
+      tl.fromTo($(".plano"), { scale: 1.02 }, { scale: 1.12, duration: DUR, ease: "none" }, 0);
+      tl.fromTo(s, { autoAlpha: 0 }, { keyframes: [{ autoAlpha: 1, duration: 0.12 }, { autoAlpha: 0.45, duration: 0.14 }, { autoAlpha: 1, duration: 0.14 }] }, t - 0.05);
+      tl.to(s, { keyframes: [{ autoAlpha: 0.3, duration: 0.05 }, { autoAlpha: 0.9, duration: 0.05 }, { autoAlpha: 0, duration: 0.08 }] }, q - 0.02);
+      tl.fromTo($(".grande"), { autoAlpha: 0, scale: 1.35 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, q - 0.06);
+      fin();
+    })();
+  </script>
+</template>

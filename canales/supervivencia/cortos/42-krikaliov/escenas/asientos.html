@@ -33,12 +33,12 @@
       if (suben) {
         luce(0, w("dos", 1)); luce(1, w("dos", 1) + 0.18);
         tarjeta(0, "austríaco", AUSTRIA, w("austríaco", 1) - 0.06); tl.to(hueco[1], { autoAlpha: 0.25, duration: 0.3 }, w("austríaco", 1));
-        const n = pon('<div class="arriba num" style="font-size:196px">0</div>'), u = pon('<div class="arriba sello" style="top:400px;font-size:120px">dólares</div>'), t = w("siete", 1) - 0.1;
+        const n = pon('<div class="arriba num" style="font-size:152px;top:200px">0</div>'), u = pon('<div class="arriba sello" style="top:352px;font-size:104px">dólares</div>'), t = w("siete", 1) - 0.1;
         aparece(n, t, 0.1); cuenta(n, 0, 7e6, t, w("millones", 1) - t + 0.25, { ease: "power2.out" }); cae(u, w("dólares", 1));
       } else {
         tarjeta(0, "austríaco", AUSTRIA, 0.05); tarjeta(1, "kazajo", "", 0.05);
         luce(2, w("solo", 1) - 0.05); cae(pon('<div class="arriba">Queda uno</div>'), w("solo", 1));
-        const t = w("no", 1 + {{p:no}}); tarjeta(2, "el comandante", "", t - 0.05); cae(pon('<div class="arriba sello" style="top:370px;font-size:126px">No es para él</div>'), t + 0.1);
+        const t = w("no", 1 + {{p:no}}); tarjeta(2, "el comandante", "", t - 0.05); cae(pon('<div class="arriba sello" style="top:360px;font-size:108px">No es para él</div>'), t + 0.1);
       }
       fin();
     })();

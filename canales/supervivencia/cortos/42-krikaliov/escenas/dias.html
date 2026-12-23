@@ -1,7 +1,7 @@
 <template>
   <!-- Encima de todo el vuelo (encima() en montaje.py): los días que lleva arriba y el país que se le va apagando, en el rincón de arriba a la derecha.
        pasos: [[segundo del vídeo, días]…] (entre dos, corre); rep: las quince siluetas (recursos/mapa.json), con «t», el segundo en que se apaga cada una (null: nunca);
-       tapa: [[desde, hasta]…], cuando el país ya se ve en grande y el mapa pequeño sobra; fin: el segundo en que los días dejan de contar. -->
+       tapa: [[desde, hasta]…], cuando el país ya se ve en grande y el mapa pequeño sobra; calla: [[desde, hasta]…], cuando no va nada; fin: el segundo en que los días dejan de contar. -->
   <style>
 /*MARCA*/
 /*CORTO*/
@@ -19,7 +19,7 @@
   <script>
     (function () {
 /*AYUDA*/
-      const P = {{p:pasos}}, REPS = {{p:rep}}, TAPA = {{p:tapa}}, n = $(".n"), svg = $("svg"), FIN = {{p:fin}};
+      const P = {{p:pasos}}, REPS = {{p:rep}}, TAPA = {{p:tapa}}, CALLA = {{p:calla}}, n = $(".n"), svg = $("svg"), FIN = {{p:fin}};
       const pint = REPS.map((r) => { const e = document.createElementNS("http://www.w3.org/2000/svg", "path"); e.setAttribute("d", r.d); svg.appendChild(e); return e; });
       alBuscar((t) => {
         const x = t + T0; let v = P[0][1];
@@ -29,6 +29,7 @@
       });
       TAPA.forEach(([a, b]) => { tl.to(svg, { autoAlpha: 0, duration: 0.15 }, a - T0); tl.to(svg, { autoAlpha: 1, duration: 0.2 }, b - T0); });
       tl.fromTo($(".caja"), { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      CALLA.forEach(([a, b]) => { tl.to($(".caja"), { autoAlpha: 0, duration: 0.12 }, a - T0); tl.to($(".caja"), { autoAlpha: 1, duration: 0.25 }, b - T0); });
       tl.to(n, { keyframes: [{ scale: 1.2, color: "#ff5e1a", duration: 0.12 }, { scale: 1, duration: 0.3 }], transformOrigin: "100% 50%" }, FIN - T0);
       fin();
     })();

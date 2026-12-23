@@ -1,0 +1,26 @@
+<template>
+  <!-- La luz que lo sigue: la de la plancha crece y se acerca. foto; sitio: [x, y] de la luz en la plancha. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .plano { transform-origin: 50% 40%; }
+    #{{ID}} .foto { filter: brightness(0.9); }
+    #{{ID}} .g { position: absolute; width: 900px; height: 900px; margin: -450px 0 0 -450px; mix-blend-mode: screen; background: radial-gradient(circle, #fffbe9 0%, rgba(255, 240, 196, 0.82) 3.2%, rgba(255, 222, 150, 0.34) 9%, rgba(255, 206, 120, 0.12) 24%, rgba(0, 0, 0, 0) 52%); }
+    #{{ID}} .r { position: absolute; width: 150px; height: 560px; margin-left: -75px; mix-blend-mode: screen; background: linear-gradient(180deg, rgba(255, 226, 160, 0.42) 0%, rgba(255, 214, 140, 0.12) 55%, rgba(0, 0, 0, 0) 100%); filter: blur(14px); }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="capa plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="r"></div><div class="g"></div></div><div class="capa velo"></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const [X, Y] = {{p:sitio}}, g = $(".g"), r = $(".r"), t0 = w("luz", 1) - 0.1; g.style.left = r.style.left = X + "px"; g.style.top = Y + "px"; r.style.top = Y + 10 + "px";
+      tl.fromTo($(".plano"), { scale: 1.02 }, { scale: 1.12, duration: DUR, ease: "none" }, 0);
+      alBuscar((t) => {   // se enciende en su palabra, y se acerca
+        const k = Math.max(0, Math.min(1, (t - t0) / 0.15)), c = Math.max(0, (t - t0) / (DUR - t0)), b = 0.34 + 1.15 * c * c, m = 26 * Math.sin(t * 1.3) * (1 - 0.5 * c), p = 1 + 0.06 * Math.sin(t * 17);
+        g.style.opacity = k; r.style.opacity = k * (0.35 + 0.65 * c); g.style.transform = `translate(${m}px, ${10 * Math.sin(t * 2.1)}px) scale(${b * p})`; r.style.transform = `translate(${m}px, 0) scale(${0.5 + 0.9 * c}, ${0.6 + 0.5 * c})`;
+      });
+      fin();
+    })();
+  </script>
+</template>
