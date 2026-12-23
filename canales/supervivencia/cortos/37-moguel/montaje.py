@@ -20,7 +20,7 @@ escena('s01', 'gancho', 0, foto='gancho', conf=dict(modo='inicio', camara=[1.1, 
 escena('s02', 'foto', w('Le dieron', mas=-0.12), foto='pistola', conf=dict(camara=[1.0, 1.14, 0, 0], techo=True, textos=[
     dict(html='Y el tiro', clase='golpe', x=76, y=206, tam=170, en=['tiro', 1, -0.05], modo='grande'), dict(html='de gracia', clase='sello', x=76, y=372, tam=190, en=['gracia', 1, -0.08], modo='sello')]))
 escena('s03', 'foto', w('Y vivió', mas=-0.12), foto='joven', conf=dict(camara=[1.0, 1.08, 0, 0], techo=True, textos=[
-    dict(html='+61', clase='grande', x=70, y=206, tam=420, en=['sesenta', 1, -0.04], modo='grande'), dict(html='años', clase='sello', x=76, y=578, tam=150, en=['años', 1, -0.02], modo='sello')]))
+    dict(html='+61', clase='grande', x=70, y=206, tam=340, en=['sesenta', 1, -0.04], modo='grande'), dict(html='años', clase='sello', x=76, y=500, tam=140, en=['años', 1, -0.02], modo='sello')]))
 # 5,5–8,5 s. EL SECRETO TACHADO.
 escena('s04', 'ficha', w('Esa noche', mas=-0.12), fondo='iglesia', conf=dict(cab='ESA NOCHE LO ESCONDIERON', linea='Debajo de…', tapada='el manto<br>del santo', tam=170, modo='oculta',
        en=0.03, fondo_en=0.0, escribe=[['escondieron', 1, 0.1], ['de', 2, 0.1]], barra=['algo', 1, 0.0], late=['sagrado', 1, -0.1]))
@@ -53,7 +53,7 @@ escena('s23', 'orden', w('que no fusilen', mas=-0.12), foto='jinete')
 # 45,6–56 s. DESPIERTA, Y EL MANTO.
 escena('s24', 'parpados', w('Ya de', mas=-0.12), foto='noche', conf=dict(camara=[1.12, 1.04, 0, 0], abre=[[['despierta', 1, -0.05], 0.55], [['despierta', 1, 0.42], 0.0], [['despierta', 1, 0.6], 1.0]]))
 escena('s25', 'parpados', w('Cree que', mas=-0.10), foto='noche', conf=dict(camara=[1.04, 1.2, 0, 0], abre=[[-1.0, 1.0]], tono=[['infierno', 1, -0.35], 0.5, '#ff3a10', 'multiply'], brillo=1.35))
-escena('s26', 'foto', w('Cuentan', 2, mas=-0.12), foto='iglesia', conf=dict(camara=[1.0, 1.12, 0, 0]))
+escena('s26', 'foto', w('Cuentan', 2, mas=-0.12), foto='iglesia', conf=dict(camara=[1.02, 1.3, 0, 0], origen='50% 96%'))
 escena('s27', 'foto', w('Y que', mas=-0.12), foto='santo', conf=dict(camara=[1.16, 1.1, 0, 0], brillo=0.3))
 escena('s28', 'ficha', w('con el manto', mas=-0.10), fondo='santo', conf=dict(cab='ESA NOCHE LO ESCONDIERON', linea='Debajo de…', tapada='el manto<br>del santo', tam=170, modo='revela', en=0.0, quita=['manto', 1, 0.0], fondo_fijo=1.0, fondo_luz=0.62, sube=140))
 escena('s28b', 'foto', w('santo', 1, fin=True, mas=0.16), foto='santo', conf=dict(camara=[1.0, 1.1, 0, 0], brillo=0.62, filtros=[[0.0, 0.3, 'brightness(1.14) saturate(1.08) contrast(1)']]))
@@ -61,13 +61,13 @@ escena('s28b', 'foto', w('santo', 1, fin=True, mas=0.16), foto='santo', conf=dic
 # 56–77 s. LO QUE NO TOCARON LAS BALAS, NUEVA YORK Y EL LIBRO.
 escena('s29', 'cuerpo', w('En el hospital', mas=-0.12), modo='vital')
 escena('s30', 'cuerpo', w('Le quedó', mas=-0.12), modo='cara')
-escena('s31', 'foto', w('Y con ella', mas=-0.12), foto='broadway', conf=dict(camara=[1.0, 1.12, 0, 0]))
+escena('s31', 'marquesina', w('Y con ella', mas=-0.12), foto='broadway')
 escena('s32', 'cartel', w('«El Fusilado»', mas=-0.12), foto='broadway')
 escena('s33', 'foto', w('Una noche', mas=-0.12), foto='teatro', conf=dict(camara=[1.0, 1.14, 0, 20]))
 escena('s34', 'foto', w('Había', mas=-0.12), foto='ametralladoras', conf=dict(camara=[1.0, 1.1, 0, 0], brillo=0.8, filtros=[[0.0, 0.05, 'brightness(0.85) saturate(0) contrast(1.1)']], techo=True, textos=[
     dict(html='1915', clase='grande', x=76, y=206, tam=300, en=['misma', 1, -0.05], modo='grande')]))
-escena('s35', 'foto', w('Wenceslao lo', mas=-0.12), foto='escenario', conf=dict(camara=[1.0, 1.12, 0, 0], origen='50% 40%'))
-escena('s36', 'libro', w('Al final', mas=-0.12), foto='libro', caja=[250, 560, 580, 0])
+escena('s35', 'foto', w('Wenceslao lo', mas=-0.12), foto='escenario', conf=dict(camara=[1.0, 1.16, 0, 0], origen='58% 50%'))
+escena('s36', 'libro', w('Al final', mas=-0.12), foto='libro', caja=[240, 684, 650, 0])
 # LA PREGUNTA, y la imagen del principio.
 escena('s37', 'foto', w('Y tú', mas=-0.14), foto='santo', conf=dict(camara=[1.0, 1.08, 0, 0], techo=True, textos=[dict(html='¿Milagro?', clase='golpe', x=76, y=214, tam=212, en=['Milagro', 2, -0.08], modo='grande')]))
 escena('s38', 'gancho', w('o mala', mas=-0.14), foto='gancho', conf=dict(modo='vuelta', cifra='¿O mala<br>puntería?', tam=212, interlinea=0.99, y=206, linea='', en_cifra=['mala', 1, -0.14], en_linea=['mala', 1, 0.0]))

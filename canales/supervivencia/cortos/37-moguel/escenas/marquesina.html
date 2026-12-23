@@ -1,0 +1,21 @@
+<template>
+  <!-- Broadway: el letrero de la plancha salió en blanco, y se enciende con la palabra, como los de verdad. Va en el plano de la foto, así que se mueve con ella. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .plano { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 52% 30%; }
+    #{{ID}} .letras { position: absolute; left: 232px; top: 372px; width: 664px; text-align: center; font: 800 236px/0.9 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #17100b; visibility: hidden; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc"><div class="plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="letras">Nueva<br />York</div></div><div class="capa velo"></div></div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const t = w("Nueva", 1) - 0.12;
+      tl.fromTo($(".letras"), { autoAlpha: 0 }, { keyframes: [{ autoAlpha: 0.9, duration: 0.04 }, { autoAlpha: 0.15, duration: 0.06 }, { autoAlpha: 1, duration: 0.05 }] }, t);
+      tl.fromTo($(".plano"), { scale: 1.0 }, { scale: 1.14, duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>

@@ -10,7 +10,7 @@
     #{{ID}} .techo { background: linear-gradient(180deg, rgba(11, 10, 9, 0.6) 0%, rgba(11, 10, 9, 0.3) 20%, rgba(11, 10, 9, 0) 34%); }
   </style>
   <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
-    <div id="{{ID}}" class="esc"><div class="plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><svg class="mapa" viewBox="0 0 1080 1920"><defs><radialGradient id="h-{{ID}}"><stop offset="0" stop-color="#050302" /><stop offset="0.42" stop-color="#0d0704" /><stop offset="0.5" stop-color="#3a2113" /><stop offset="0.78" stop-color="#d7ab79" stop-opacity="0.75" /><stop offset="1" stop-color="#d7ab79" stop-opacity="0" /></radialGradient></defs><g class="hoyos"></g></svg></div>
+    <div id="{{ID}}" class="esc"><div class="plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><svg class="mapa" viewBox="0 0 1080 1920"><g class="hoyos"></g></svg></div>
       <div class="capa velo"></div><div class="capa techo"></div><div class="n num">0</div><div class="sello">balas</div></div>
   </div>
   <script>
@@ -22,7 +22,8 @@
       H.forEach(([x, y, r], i) => {
         const g = document.createElementNS(NS, "g"); let s = "";
         for (let k = 0; k < 7; k++) { const q = 6.283 * (k + azar(i * 9 + k, 1)) / 7, l = r * (1.5 + 1.9 * azar(i * 9 + k, 2)); s += `<path class="grieta" d="M${(r * 0.5 * Math.cos(q)).toFixed(0)} ${(r * 0.5 * Math.sin(q)).toFixed(0)}L${(l * 0.6 * Math.cos(q + 0.16)).toFixed(0)} ${(l * 0.6 * Math.sin(q + 0.16)).toFixed(0)}L${(l * Math.cos(q)).toFixed(0)} ${(l * Math.sin(q)).toFixed(0)}"/>`; }
-        g.innerHTML = s + `<circle r="${r}" fill="url(#h-{{ID}})"/>`; $(".hoyos").appendChild(g);
+        let q = ""; for (let k = 0; k < 13; k++) { const u = 6.283 * k / 13, l = r * (0.78 + 0.4 * azar(i * 13 + k, 5)); q += `${k ? "L" : "M"}${(l * Math.cos(u)).toFixed(0)} ${(l * Math.sin(u)).toFixed(0)}`; }
+        g.innerHTML = s + `<path d="${q}Z" fill="#d3a674" fill-opacity="0.85"/><circle r="${(r * 0.56).toFixed(0)}" fill="#4a2a17"/><circle cx="2" cy="-3" r="${(r * 0.42).toFixed(0)}" fill="#070403"/>`; $(".hoyos").appendChild(g);
         tl.fromTo(g, { x, y, scale: 0.2, autoAlpha: 0, transformOrigin: "50% 50%" }, { scale: 1, autoAlpha: 1, duration: 0.07, ease: "power4.out" }, T[i]);
         tl.fromTo(RAIZ, { x: 0 }, { keyframes: [{ x: i % 2 ? 6 : -6, duration: 0.03 }, { x: 0, duration: 0.04 }], immediateRender: false }, T[i]);
       });

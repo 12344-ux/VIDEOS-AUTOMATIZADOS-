@@ -20,7 +20,7 @@
       for (let k = 0; k < F; k++) for (let i = 0; i < 8; i++) {
         const c = document.createElementNS(NS, "g"), x = 158 + i * 109, y = 430 + k * 150; c.innerHTML = '<circle class="c" r="15" cy="-34"/><path class="c" d="M-24 42V6A24 20 0 0 1 24 6V42Z"/>'; $(".filas").appendChild(c);
         gsap.set(c, { x, y }); const ps = c.querySelectorAll(".c");
-        if (k < 4) { const t = t0 + d * k + 0.02 * i; tl.to(c, { y: y + 16, rotation: (i % 2 ? 8 : -8), duration: 0.2, ease: "power2.in", transformOrigin: "50% 100%" }, t); tl.to(ps, { fill: "#4a4138", duration: 0.2 }, t); }
+        if (k < 4) { const t = t0 + d * k + 0.02 * i; tl.to(c, { y: y + 12, duration: 0.2, ease: "power2.in" }, t); tl.to(ps, { fill: "#4a4138", duration: 0.2 }, t); }
         else if (i === 5) tl.to(ps, { fill: "#ff5e1a", duration: 0.2 }, w("último", 1) - 0.05);
       }
       for (let k = 0; k < 4; k++) tl.fromTo($(".luz"), { opacity: 0 }, { keyframes: [{ opacity: 0.34, duration: 0.03 }, { opacity: 0, duration: 0.2 }], immediateRender: false }, t0 + d * k);

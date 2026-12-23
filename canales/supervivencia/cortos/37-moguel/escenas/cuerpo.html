@@ -33,7 +33,7 @@
   <script>
     (function () {
 /*AYUDA*/
-      const MODO = "{{p:modo}}", NS = "http://www.w3.org/2000/svg", mundo = $(".mundo");
+      const MODO = "{{p:modo}}", BAJA = 58, NS = "http://www.w3.org/2000/svg", mundo = $(".mundo");
       const crea = (donde, tipo, at) => { const e = document.createElementNS(NS, tipo); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); $(donde).appendChild(e); return e; };
       alBuscar((t) => { const p = (Math.max(0, t) * 1.3) % 1, k = 1 + 0.16 * Math.exp(-Math.pow((p - 0.12) / 0.07, 2)) + 0.09 * Math.exp(-Math.pow((p - 0.34) / 0.07, 2)); $(".corazon").setAttribute("transform", `translate(566 676) scale(${k}) translate(-566 -676)`); });
       // [punto, desde dónde llega, rótulo, dónde]: su derecha es la izquierda de quien mira
@@ -41,19 +41,20 @@
       B.forEach(([p, q, txt, r], i) => {
         const l = crea(".balas", "path", { class: "bala", d: `M${q}L${p}`, pathLength: 100, "stroke-dasharray": "22 200" }), h = crea(".balas", "circle", { class: "hoyo", cx: p[0], cy: p[1], r: 15 });
         if (MODO === "vital") {
-          const t = w("dan", 1) + 0.02 + i * 0.27, e = document.createElement("div"); e.className = "rotulo"; e.textContent = txt; e.style.cssText = `left:${r[0]}px;top:${r[1]}px`; RAIZ.appendChild(e);
+          const t = w("dan", 1) + 0.02 + i * 0.27, e = document.createElement("div"); e.className = "rotulo"; e.textContent = txt; e.style.cssText = `left:${r[0]}px;top:${r[1] + BAJA}px`; RAIZ.appendChild(e);
           tl.fromTo(l, { autoAlpha: 1, strokeDashoffset: 24 }, { strokeDashoffset: -100, duration: 0.16, ease: "none" }, t); tl.fromTo(h, { autoAlpha: 0, attr: { r: 34 } }, { autoAlpha: 1, attr: { r: 15 }, duration: 0.18, ease: "power3.out" }, t + 0.13);
           entra(e, t + 0.16, 0.22, 14);
         } else { l.style.display = "none"; if (i === 3) h.style.display = "none"; }
       });
       if (MODO === "vital") {
         $(".cicatriz").style.display = "none";
-        tl.fromTo(mundo, { scale: 1.1, svgOrigin: "540 780" }, { scale: 1.0, duration: 0.8, ease: "expo.out" }, 0);
+        tl.fromTo(mundo, { scale: 1.1, y: BAJA, svgOrigin: "540 780" }, { scale: 1.0, y: BAJA, duration: 0.8, ease: "expo.out" }, 0);
         const t = w("tocó", 1); tl.fromTo($$(".organo"), { fill: "#8f8676" }, { fill: "#fff3dd", duration: 0.25, stagger: 0.09 }, t);
         tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, w("tocó", 1) - 0.02);
       } else {
         const t = w("cara", 2) - 0.14; $(".sello").textContent = "Para siempre"; $(".sello").style.top = "980px";
-        tl.fromTo(mundo, { scale: 1, x: 0, y: 0, svgOrigin: "545 470" }, { scale: 3.7, x: 0, y: 260, duration: 0.7, ease: "power3.inOut" }, t - 0.25);
+        tl.fromTo([$(".organos"), $(".balas")], { opacity: 1 }, { opacity: 0.1, duration: 0.35 }, t - 0.15);
+        tl.fromTo(mundo, { scale: 1, x: 0, y: BAJA, svgOrigin: "545 470" }, { scale: 3.7, x: 0, y: 260, duration: 0.7, ease: "power3.inOut" }, t - 0.25);
         tl.fromTo($(".cicatriz"), { attr: { "stroke-width": 0 } }, { attr: { "stroke-width": 7 }, duration: 0.15 }, w("marcada", 1));
         tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, w("siempre", 1) - 0.1);
       }
