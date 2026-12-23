@@ -1,12 +1,13 @@
 """Retoques de las planchas del corto 43 (Lemons). Unos segundos.
 
   P=~/herramientas-videos/fastsdcpu/env/bin/python
-  $P canales/supervivencia/cortos/43-lemons/recortes.py manos trepa nada ovillo pantalla robot rescate      # antes de ampliar: sobre la plancha cruda (la original se queda en crudas/)
+  $P canales/supervivencia/cortos/43-lemons/recortes.py manos trepa nada ovillo pantalla robot rescate casco baja campana      # antes de ampliar: sobre la plancha cruda (la original se queda en crudas/)
 
 manos: los dos guantes salieron con dedos de más (siete y seis) y uno, con un colgante. Lo que sobra se cambia por el agua de al lado.
 trepa y ovillo: los guantes, claros, pasan a negros como en las demás; y dos letras inventadas del casco, fuera.
 nada: arriba se veía la superficie, con luz de día, y los hierros, al sol. A cien metros: sin superficie, a oscuras y en frío.
-robot y rescate: arriba asomaban las olas de la superficie, que está a cien metros: a oscuras.
+robot, rescate y manos: arriba asomaban las olas de la superficie, que está a cien metros: a oscuras. En baja y campana, sin desenfocar: por arriba baja el cable.
+casco: un guante con seis dedos (se le quita el de fuera) y una ranura suelta en el suelo.
 pantalla: el buzo de la pantalla salió con tres brazos y, en el cristal, media cara. De ahí salen dos planchas: pantalla (sin brazos a la izquierda: el que se levanta va aparte, en
   pantalla_mano_frente.png, para que se mueva, escenas/pantalla.html) y pantalla_quieta (el brazo, ya caído: el minuto 25).
 """
@@ -73,7 +74,7 @@ def manos():
     im = agua(im, [(524, 738), (529, 750), (534, 765), (538, 778), (543, 793), (532, 802), (508, 814), (483, 828), (461, 833), (444, 827), (433, 810), (433, 792), (441, 773),
                    (464, 753), (490, 744), (508, 740)], (300, 1000))
     im = agua(im, [(623, 848), (635, 849), (634, 880), (629, 896), (626, 926), (608, 953), (589, 951), (578, 933), (588, 915), (604, 907), (612, 892), (619, 874)], (260, 990), cerca=50)
-    cv2.imwrite(I + 'manos.png', im)
+    cv2.imwrite(I + 'manos.png', sin_superficie(im, 260))
 
 
 def tapa(im, x0, y0, x1, y1, grano=2.4):
@@ -184,23 +185,56 @@ def pantalla():
     cv2.imwrite(I + 'pantalla.png', np.clip(quieta * (1 - al) + viva * al, 0, 255).round().astype(np.uint8))
 
 
-def sin_superficie(nombre, hasta):
-    im = cruda(nombre).astype(np.float32)
+def sin_superficie(im, hasta):
+    im = im.astype(np.float32)
     H, W = im.shape[:2]
     u = np.clip(np.arange(H, dtype=np.float32) / hasta, 0, 1)[:, None, None]
     u = u * u * (3 - 2 * u)
     liso = cv2.GaussianBlur(im, (0, 0), 28)                     # sin el dibujo de las olas, y a oscuras
     r = np.random.default_rng(43).normal(0, 2.2, (H, W, 1)).astype(np.float32)
-    out = (liso * 0.45 + r) * (1 - u) + im * u
-    cv2.imwrite(I + nombre + '.png', np.clip(out, 0, 255).round().astype(np.uint8))
+    return np.clip((liso * 0.45 + r) * (1 - u) + im * u, 0, 255).round().astype(np.uint8)
+
+
+def a_oscuras(im, hasta, queda=0.16):
+    im = im.astype(np.float32)
+    u = np.clip(np.arange(im.shape[0], dtype=np.float32) / hasta, 0, 1)[:, None, None]
+    u = u * u * (3 - 2 * u)
+    luz = np.clip((im[..., 2:3] - 150) / 60, 0, 1)              # las bombillas no se apagan
+    return np.clip(im * np.maximum(queda + (1 - queda) * u, luz), 0, 255).round().astype(np.uint8)
 
 
 def robot():
-    sin_superficie('robot', 300)
+    cv2.imwrite(I + 'robot.png', sin_superficie(cruda('robot'), 300))
 
 
 def rescate():
-    sin_superficie('rescate', 330)
+    cv2.imwrite(I + 'rescate.png', sin_superficie(cruda('rescate'), 330))
+
+
+def casco():
+    im = cruda('casco')
+    im = funde(im, [(329, 994), (430, 994), (430, 1021), (329, 1021)], 0, 34)
+    # el dedo: por gradientes se quedaba su sombra con forma de dedo, y el suelo copiado no casaba. Cada fila sigue el color que trae por la izquierda y se apaga al llegar al guante
+    f = im.astype(np.float32)
+    H, W = im.shape[:2]
+    s = cv2.GaussianBlur(f, (0, 0), 5)
+    izq = cv2.GaussianBlur(s[:, 96:116].mean(1, keepdims=True), (1, 0), sigmaX=0.1, sigmaY=9)
+    x = np.arange(W, dtype=np.float32)[None, :, None]
+    u = np.clip((x - 112) / 62, 0, 1)
+    grano = f - cv2.GaussianBlur(f, (0, 0), 3)                   # la textura del suelo de más abajo
+    grano = cv2.warpAffine(grano, np.float32([[1, 0, 40], [0, 1, -60]]), (W, H), borderMode=cv2.BORDER_REFLECT)
+    suelo = izq * (1 - np.float32([0.60, 0.70, 0.78]) * u * u * (3 - 2 * u)) + np.clip(grano, -14, 14) * (0.8 - 0.4 * u)
+    m = mascara(im.shape, [(118, 950), (135, 951), (150, 954), (166, 955), (172, 962), (174, 985), (173, 1010), (176, 1030), (182, 1042), (160, 1050), (132, 1036), (116, 995)], 3.0)[..., None]
+    im = np.clip(f * (1 - m) + suelo * m, 0, 255).round().astype(np.uint8)
+    cv2.imwrite(I + 'casco.png', im)
+
+
+def baja():
+    cv2.imwrite(I + 'baja.png', a_oscuras(cruda('baja'), 460))
+
+
+def campana():
+    cv2.imwrite(I + 'campana.png', a_oscuras(cruda('campana'), 300, 0.22))
 
 
 if __name__ == '__main__':
