@@ -2,12 +2,13 @@
 """
 Los retoques de las planchas de Mawson. Con el python de FastSD (lleva OpenCV) y antes de ampliar:
 
-  ~/herramientas-videos/fastsdcpu/env/bin/python canales/supervivencia/cortos/45-mawson/recortes.py ninnis ninnis_vacia hueco llaman
+  ~/herramientas-videos/fastsdcpu/env/bin/python canales/supervivencia/cortos/45-mawson/recortes.py ninnis ninnis_vacia hueco llaman uno
 
 ninnis:       la cara, dentro de la capucha, en sombra (en el canal no se ven), y la lona verde del trineo, que parecía de ahora, en caqui.
 ninnis_vacia: el mismo sitio sin él, sin los perros, sin el trineo y sin la sombra de todos: «Y Ninnis ya no está».
 hueco:        la luz naranja, más cerca de la de Ninnis: es el mismo sitio, dos segundos después.
 llaman:       dos botas de más (el de la derecha tenía tres piernas).
+uno:          las huellas de delante: por ahí todavía no ha pasado nadie.
 """
 import os
 import sys
@@ -74,6 +75,12 @@ def llaman():
     im = quita(im, [(456, 962), (466, 938), (494, 927), (526, 930), (548, 940), (556, 965), (552, 990), (545, 1008), (546, 1030), (554, 1055), (562, 1085), (578, 1108), (587, 1130), (574, 1144), (545, 1148), (522, 1138), (506, 1118), (498, 1090), (488, 1064),
                     (474, 1046), (473, 1030), (466, 1000), (461, 975)], 110, 135, [pierna_i, pierna_d])
     P.guarda('llaman', im)
+
+
+def uno():
+    huellas = [(350, 508), (366, 430), (380, 320), (394, 225), (422, 176), (408, 128), (396, 60), (412, 40), (440, 100), (448, 140), (462, 156), (440, 215), (424, 320), (412, 430), (402, 508), (388, 518), (366, 513)]
+    hombre = [(326, 700), (326, 560), (340, 524), (354, 504), (384, 504), (398, 540), (400, 600), (396, 700)]
+    P.guarda('uno', quita(P.cruda('uno'), huellas, 96, 0, ajeno=[hombre], textura=18))
 
 
 if __name__ == '__main__':
