@@ -284,6 +284,14 @@ def grupos_subtitulos(v):
                 actual = []
         if actual:
             grupos.append(actual)
+    # El que no cabe en un renglón («Queda colgado de una cuerda») se parte antes de «de»: en dos renglones tapa más imagen.
+    largo = lambda g: len(' '.join(x['texto'] for x in g))
+    for i in range(len(grupos) - 1, -1, -1):
+        g = grupos[i]
+        cortes = [k for k in range(1, len(g)) if limpia(g[k]['texto']) in st.DEBIL and limpia(g[k - 1]['texto']) not in st.DEBIL]
+        if largo(g) > 26 and cortes:
+            k = min(cortes, key=lambda k: abs(largo(g[:k]) - largo(g[k:])))
+            grupos[i:i + 1] = [g[:k], g[k:]]
     out = []
     for i, g in enumerate(grupos):
         a, b = v.voz0 + g[0]['inicio'] - 0.04, v.voz0 + g[-1]['fin'] + 0.3

@@ -186,7 +186,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   un paisaje se pide una composición natural: «full body in the middle distance… a wide empty foreground of wet cobblestones, one single scene».
   Y lo que se tapa no se nombra: «closes a small hole» dibujó el agujero en la losa.
   **Aun así pasa** (siete de 19 planchas del corto 44): se arregla sin volver a generar, con `origen='50% 100%'` y un zoom de 1,35–1,45 en `foto.html` si por abajo sobra suelo o agua, o con `sube()` de
-  `canales/supervivencia/cortos/comun/retoques.py`, que sube la escena 100–150 px y estira el primer plano. Ahí están también `borra()` (letras inventadas, cosas pequeñas), `funde()` y `a_contraluz()`.
+  `canales/supervivencia/cortos/comun/retoques.py`, que sube la escena 100–150 px y estira el primer plano. Ahí están también `borra()` (letras inventadas, cosas pequeñas), `quita()` (una pieza grande: la luz sale del borde y la textura, de al lado; lo que toca, en `ajeno`, para que no manche), `funde()` y `a_contraluz()`.
 - **La plancha de la revelación, nunca detrás de la ficha tachada**: en el corto 44 se veía el barco 38 s antes de contarlo. Ahí va el mismo sitio, vacío.
 - Mover un entorno virtual rompe sus ejecutables (las rutas van escritas dentro); usar `env/bin/python -m ...`.
 - La CPU tiene 4 núcleos: no medir tiempos mientras corre otra cosa pesada.
