@@ -134,7 +134,9 @@ def silueta():
     # la barra que cruzaba el pantalón (la tela de al lado, en espejo) y la bota que tapaba el carro (la otra pierna, en espejo)
     b = mascara(im.shape, [(288, 836), (306, 836), (306, 925), (285, 925)], 2.4)
     im = im * (1 - b) + cv2.remap(im, 614 - x, y, cv2.INTER_LINEAR) * b
-    bota = [(753 - a, b) for a, b in [(390, 896), (471, 896), (477, 920), (472, 936), (470, 960), (469, 1000), (470, 1030), (480, 1050), (481, 1064), (466, 1071), (430, 1068), (418, 1065), (416, 1036), (409, 1005), (403, 960), (398, 935), (391, 915)]]
+    resto = mascara(im.shape, [(338, 955), (358, 960), (365, 950), (365, 985), (370, 1000), (370, 1057), (326, 1057)], 1.2)          # lo que asomaba de la bota de antes
+    im = im * (1 - resto) + cv2.remap(im, x + 31, y, cv2.INTER_LINEAR) * resto
+    bota = [(753 - a, b) for a, b in [(390, 896), (471, 896), (477, 920), (472, 936), (468, 960), (465, 1000), (465, 1030), (478, 1050), (481, 1064), (466, 1071), (430, 1068), (418, 1065), (416, 1036), (409, 1005), (403, 960), (398, 935), (391, 915)]]
     b = mascara(im.shape, bota, 1.3) * np.clip((y - 898) / 24, 0, 1)[:, :, None]
     P.guarda('silueta', im * (1 - b) + cv2.remap(P.cruda('silueta').astype(np.float32), 753 - x, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * b)
 
