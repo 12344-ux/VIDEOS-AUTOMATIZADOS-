@@ -2,7 +2,7 @@
 """
 Los retoques de las planchas de Mawson. Con el python de FastSD (lleva OpenCV) y antes de ampliar:
 
-  ~/herramientas-videos/fastsdcpu/env/bin/python canales/supervivencia/cortos/45-mawson/recortes.py ninnis ninnis_vacia hueco llaman uno grasa mitones corren
+  ~/herramientas-videos/fastsdcpu/env/bin/python canales/supervivencia/cortos/45-mawson/recortes.py ninnis ninnis_vacia hueco llaman uno grasa mitones corren silueta
 
 ninnis:       la cara, dentro de la capucha, en sombra (en el canal no se ven), y la lona verde del trineo, que parecía de ahora, en caqui.
 ninnis_vacia: el mismo sitio sin él, sin los perros, sin el trineo y sin la sombra de todos: «Y Ninnis ya no está».
@@ -12,6 +12,7 @@ uno:          las huellas de delante: por ahí todavía no ha pasado nadie.
 grasa:        las vendas quedaban detrás del subtítulo: todo, 95 px más arriba.
 mitones:      una segunda cuerda y otro hoyo, que se iban al horizonte.
 corren:       el pantalón del de en medio parecía un vaquero de ahora: en lana marrón.
+silueta:      el trineo le salió con ruedas, como un carrito: fuera (el cielo y la nieve, por separado; la bota que tapaba, la otra en espejo).
 """
 import os
 import sys
@@ -103,6 +104,39 @@ def corren():
     azul = np.clip((im[:, :, :1] - im[:, :, 2:] + 14) / 16, 0, 1)                # la nieve de detrás, clara, no entra
     a = m * azul * np.clip((120 - luz) / 30, 0, 1)
     P.guarda('corren', im * (1 - a) + luz * np.float32([0.50, 0.68, 0.84]) * a)
+
+
+def silueta():
+    im = P.cruda('silueta').astype(np.float32)
+    y, x = np.mgrid[0:im.shape[0], 0:im.shape[1]].astype(np.float32)
+    carro = [(50, 1112), (64, 1080), (98, 1030), (90, 960), (116, 880), (126, 810), (152, 802), (254, 818), (274, 850), (284, 905), (330, 930), (332, 1110)]
+    piernas = [(262, 740), (490, 740), (490, 1000), (484, 1076), (268, 1076), (262, 930), (272, 900)]
+    ventana = mascara(im.shape, [(158, 860), (240, 860), (246, 880), (246, 910), (156, 910)], 3)[:, :, 0]             # por dentro del carro se ve el cielo de verdad
+    m, p = mascara(im.shape, carro, 2.5)[:, :, 0] * (1 - ventana), mascara(im.shape, piernas, 1.5)[:, :, 0]
+    m = np.where(y > 1066, cv2.GaussianBlur(m, (0, 0), 6), m)
+    # el cielo, fila a fila: del borde del carro al resplandor (el de encima, el de dentro y, más abajo, el de entre las piernas), con el grano del cielo de al lado
+    fila = np.arange(im.shape[0])
+    orilla = np.interp(fila, [790, 812, 880, 960, 1030, 1080], [116, 114, 106, 80, 86, 54])
+    izq = np.stack([im[k, int(o) - 16:int(o) - 2].mean(0) for k, o in enumerate(orilla)])
+    luz = np.stack([np.interp(fila, np.r_[700:812, 850:908, 935:1012], np.r_[im[700:812, 256:264, c].mean(1), im[850:908, 232:242, c].mean(1), im[935:1012, 377:384, c].mean(1)]) for c in range(3)], 1)
+    izq, luz = (cv2.GaussianBlur(v.astype(np.float32)[:, None], (1, 0), sigmaX=0.1, sigmaY=6) for v in (izq, luz))
+    o = orilla.astype(np.float32)[:, None]
+    u = np.clip((x - o) / (246 - o), 0, 1)[:, :, None]
+    lado = np.abs((x - o) % (2 * (o - 12)) - (o - 12))                                                                # ida y vuelta por el cielo de la izquierda
+    cielo = izq + (luz - izq) * u * u * (3 - 2 * u) + cv2.remap(im - cv2.GaussianBlur(im, (0, 0), 7), lado.astype(np.float32), y, cv2.INTER_LINEAR)
+    # la nieve: oscura, con una franja clara al fondo, a contraluz
+    horizonte = 1059 - (x - 60) * 0.107 + 2.0 * np.sin(x / 17) + 1.2 * np.sin(x / 6.1)
+    fina = (im - cv2.GaussianBlur(im, (0, 0), 14))[np.minimum(y + 84, 1279).astype(int), x.astype(int)]
+    nieve = fondo(im, np.maximum.reduce([m, p, (y < horizonte + 36).astype(np.float32)])) + fina
+    banda = np.clip((horizonte + 24 - (x - 60) * 0.04 + 3 * np.sin(x / 29) + 2 * np.sin(x / 9) - y) / 9, 0, 1)
+    nieve += (np.float32([98, 147, 167]) + 2.5 * fina - nieve) * (banda * 0.85)[:, :, None]
+    im = im * (1 - m[:, :, None]) + np.where((y < horizonte)[:, :, None], cielo, nieve) * m[:, :, None]
+    # la barra que cruzaba el pantalón (la tela de al lado, en espejo) y la bota que tapaba el carro (la otra pierna, en espejo)
+    b = mascara(im.shape, [(288, 836), (306, 836), (306, 925), (285, 925)], 2.4)
+    im = im * (1 - b) + cv2.remap(im, 614 - x, y, cv2.INTER_LINEAR) * b
+    bota = [(753 - a, b) for a, b in [(390, 896), (471, 896), (477, 920), (472, 936), (470, 960), (469, 1000), (470, 1030), (480, 1050), (481, 1064), (466, 1071), (430, 1068), (418, 1065), (416, 1036), (409, 1005), (403, 960), (398, 935), (391, 915)]]
+    b = mascara(im.shape, bota, 1.3) * np.clip((y - 898) / 24, 0, 1)[:, :, None]
+    P.guarda('silueta', im * (1 - b) + cv2.remap(P.cruda('silueta').astype(np.float32), 753 - x, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * b)
 
 
 if __name__ == '__main__':
