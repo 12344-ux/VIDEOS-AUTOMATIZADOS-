@@ -7,6 +7,7 @@ Los retoques de las planchas de Ballestero que FLUX no dejó bien a la primera. 
 abismo: el fondo del mar sin el barco, para la ficha del secreto. Con el pecio detrás se leía «su barco» en el segundo 7, antes de la pregunta. Sale de la misma plancha
   (el agua de arriba, estirada, y la arena de abajo), así que en la revelación es el mismo sitio, ya con el barco.
 nino:   las letras inventadas del casco y algo que parecía un dron, en 1977.
+espera: otras letras en el casco, y la cara de él, de perfil, en sombra.
 ola:    el velero quedaba detrás del subtítulo: la escena entera, 150 px más arriba, y el agua del primer plano, estirada.
 """
 import os
@@ -62,6 +63,19 @@ def sube(im, cuanto, suelo):
 
 def ola():
     guarda('ola', sube(cruda('ola'), 150, 990))
+
+
+def a_contraluz(im, contorno, queda=0.3, borde=1.6):
+    """Lo de dentro del contorno, casi en silueta (una cara que FLUX dibujó de perfil: en el canal no se ven)."""
+    m = np.zeros(im.shape[:2], np.float32)
+    cv2.fillPoly(m, [np.array(contorno, np.int32)], 1.0)
+    m = cv2.GaussianBlur(m, (0, 0), borde)[:, :, None]
+    return im * (1 - m * (1 - queda))
+
+
+def espera():
+    im = borra(cruda('espera'), [(315, 996, 357, 1014)])
+    guarda('espera', a_contraluz(im, [(349, 777), (366, 774), (369, 790), (367, 812), (352, 808), (346, 797)]))
 
 
 def abismo():
