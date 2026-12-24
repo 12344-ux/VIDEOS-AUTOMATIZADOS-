@@ -2,7 +2,7 @@
 """
 Los retoques de las planchas de Mawson. Con el python de FastSD (lleva OpenCV) y antes de ampliar:
 
-  ~/herramientas-videos/fastsdcpu/env/bin/python canales/supervivencia/cortos/45-mawson/recortes.py ninnis ninnis_vacia hueco llaman uno grasa mitones
+  ~/herramientas-videos/fastsdcpu/env/bin/python canales/supervivencia/cortos/45-mawson/recortes.py ninnis ninnis_vacia hueco llaman uno grasa mitones corren
 
 ninnis:       la cara, dentro de la capucha, en sombra (en el canal no se ven), y la lona verde del trineo, que parecía de ahora, en caqui.
 ninnis_vacia: el mismo sitio sin él, sin los perros, sin el trineo y sin la sombra de todos: «Y Ninnis ya no está».
@@ -11,6 +11,7 @@ llaman:       dos botas de más (el de la derecha tenía tres piernas).
 uno:          las huellas de delante: por ahí todavía no ha pasado nadie.
 grasa:        las vendas quedaban detrás del subtítulo: todo, 95 px más arriba.
 mitones:      una segunda cuerda y otro hoyo, que se iban al horizonte.
+corren:       el pantalón del de en medio parecía un vaquero de ahora: en lana marrón.
 """
 import os
 import sys
@@ -93,6 +94,15 @@ def mitones():
     cuerda = [(338, 418), (352, 392), (384, 345), (386, 262), (328, 222), (320, 158), (350, 92), (370, -5), (540, -5), (560, 130), (590, 190), (520, 232), (470, 256), (462, 292), (440, 330), (412, 362), (378, 400), (368, 422)]
     borde = [(300, 412), (420, 412), (420, 520), (300, 520)]
     P.guarda('mitones', quita(P.cruda('mitones'), cuerda, -215, 0, ajeno=[borde], textura=16, borde=5))
+
+
+def corren():
+    im = P.cruda('corren').astype(np.float32)
+    m = mascara(im.shape, [(288, 960), (300, 925), (340, 905), (412, 900), (418, 960), (410, 1030), (396, 1085), (380, 1120), (344, 1130), (326, 1165), (316, 1130), (306, 1080), (292, 1010)], 2.5)
+    luz = (im @ np.float32([0.2, 0.55, 0.25]))[:, :, None]
+    azul = np.clip((im[:, :, :1] - im[:, :, 2:] + 14) / 16, 0, 1)                # la nieve de detrás, clara, no entra
+    a = m * azul * np.clip((120 - luz) / 30, 0, 1)
+    P.guarda('corren', im * (1 - a) + luz * np.float32([0.50, 0.68, 0.84]) * a)
 
 
 if __name__ == '__main__':

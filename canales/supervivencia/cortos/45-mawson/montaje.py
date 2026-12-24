@@ -74,8 +74,8 @@ escena('s34', 'foto', w('y su barco', mas=-0.12), foto='barco', conf=dict(camara
 escena('s35', 'foto', w('Se había ido', mas=-0.12), foto='barco', conf=dict(camara=[1.5, 1.6, 0, 0], techo=True, textos=[dict(html='Unas horas<br>antes', clase='golpe', x=76, y=206, tam=140, en=['unas', 1, 0.0], modo='grande')]))
 
 # 69–77 s. CORREN, Y LA PREGUNTA.
-escena('s36', 'foto', w('Unos compañeros', mas=-0.12), foto='corren', conf=dict(camara=[1.0, 1.12, 0, 0], suave=0.9))
-escena('s37', 'foto', w('Corren', mas=-0.12), foto='corren', conf=dict(camara=[1.3, 1.5, 0, 40], suave=0.9, pulso=20))
+escena('s36', 'foto', w('Unos compañeros', mas=-0.12), foto='corren', conf=dict(camara=[1.0, 1.1, 0, 0], origen='50% 22%', suave=0.6))
+escena('s37', 'foto', w('Corren', mas=-0.12), foto='corren', conf=dict(camara=[1.2, 1.34, 0, 0], origen='50% 22%', suave=0.6, pulso=20))
 escena('s38', 'foto', w('Lo miran', mas=-0.12), foto='silueta', conf=dict(camara=[1.0, 1.2, 0, 0]))
 escena('s39', 'ficha', PREGUNTA, fondo='silueta', conf=dict(cab='AL LLEGAR, LE PREGUNTARON', linea='Una sola pregunta:', tapada='¿Cuál de los<br>tres eres?', tam=160, modo='revela', en=0.0, quita=['Cuál', 1, 0.05], fondo_ya=1.2, sube=110))
 escena('s40', 'gancho', VUELTA, foto='gancho', conf=dict(modo='vuelta', cifra='¿Tú habrías<br>dado otro<br>paso?', tam=200, interlinea=0.99, y=150, linea='', en_cifra=['Tú', 1, -0.10], en_linea=['Tú', 1, 0.0]))
