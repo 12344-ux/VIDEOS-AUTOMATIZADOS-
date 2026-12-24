@@ -48,12 +48,12 @@ escena('s14', 'regreso', w('A quinientos', mas=-0.12), hielo=MAPA['hielo'], ruta
 escena('s15', 'foto', w('Para seguir', mas=-0.12), foto='perro', conf=dict(camara=[1.0, 1.12, 0, 0], suave=0.9, filtros=[[['perros', 3, 0.0], 0.5, 'brightness(0.6) saturate(0.5) contrast(1)']]))
 escena('s16', 'foto', w('Y enferman', mas=-0.12), foto='carpa', conf=dict(camara=[1.12, 1.27, 0, 0], origen='50% 100%', techo=True, nieve=dict(n=70, vx=-900, vy=160, alfa=0.5), textos=[dict(html='¿El hígado?', clase='golpe', x=76, y=212, tam=128, en=['envenenó', 1, 0.0], modo='grande'), dict(html='demasiada<br>vitamina A', clase='diario', x=80, y=372, tam=60, en=['hígado', 1, 0.0], modo='aparece')]))
 escena('s17', 'foto', w('Veinticinco', mas=-0.12), foto='cruz', conf=dict(camara=[1.0, 1.14, 0, 0], suave=0.9, nieve=dict(n=60, vx=-700, vy=200, alfa=0.45), textos=[dict(html='25 días<br>después', clase='golpe', x=76, y=206, tam=150, en=['Veinticinco', 1, 0.05], modo='grande')]))
-escena('s18', 'foto', w('Queda uno', mas=-0.12), foto='trineo', conf=dict(camara=[1.16, 1.22, 0, 0], brillo=0.72, suave=0.9, textos=[dict(html='Queda<br>1', clase='golpe', x=76, y=206, tam=206, en=0.12, modo='grande')]))
+escena('s18', 'foto', w('Queda uno', mas=-0.12), foto='uno', conf=dict(camara=[1.34, 1.2, 0, 0], techo=True, suave=0.9, textos=[dict(html='Queda<br>1', clase='golpe', x=76, y=206, tam=206, en=0.12, modo='grande')]))
 escena('s19', 'regreso', w('Y le faltan', mas=-0.12), hielo=MAPA['hielo'], ruta=MAPA['ruta'], de=500, a=160, en='sesenta', aqui='Mawson', camara=[470, 716, 1.04, 1.32], muestra=False)
 
 # 42–52 s. LAS PLANTAS DE LOS PIES.
 escena('s20', 'foto', w('Siente', mas=-0.12), foto='camina', conf=dict(camara=[1.72, 2.05, 0, 0], origen='50% 98%', suave=0.9, pulso=8))
-escena('s21', 'foto', w('Se quita', mas=-0.12), foto='calcetin', conf=dict(camara=[1.0, 1.16, 0, 0]))
+escena('s21', 'foto', w('Se quita', mas=-0.12), foto='calcetin', conf=dict(camara=[1.37, 1.52, 0, 0], origen='50% 0%', suave=0.6))
 escena('s22', 'pie', w('y las plantas', mas=-0.12), modo='queda')
 escena('s23', 'foto', w('Se las vuelve', mas=-0.12), foto='grasa', conf=dict(camara=[1.0, 1.14, 0, 0], textos=[dict(html='Grasa', clase='golpe', x=76, y=206, tam=170, en=['grasa', 1, 0.0], modo='grande'), dict(html='y vendas', clase='golpe', x=76, y=366, tam=170, en=['vendas', 1, 0.0], modo='grande')]))
 escena('s24', 'pie', w('Y encima', mas=-0.12), modo='pares')
