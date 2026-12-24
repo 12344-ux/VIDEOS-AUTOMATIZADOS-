@@ -2547,6 +2547,7 @@ manda es FLUX: 86 planchas (12 repetidas), a unos 95–120 s cada una con la má
 - **Una pausa que hacía falta:** «no es para él» iba pegado a la frase siguiente. 0,8 s de silencio (`voz/pausas.py`) y se entiende.
 - **Render y entrega:** 4 min 23 s de render, con FLUX en pausa, y 1 min 17 s de entrega y revisión, en una máquina la mitad de rápida que la de la segunda tanda. 2.575 fotogramas, 85,84 s, 80 MB; −14,5 LUFS, LRA 1,8,
   pico −1,8 dBTP, sin avisos; el bucle, 2 de 255 de mediana. A ciegas, las 39 frases, con un parecido medio de 1,00.
+- **Vuelto a entregar el 24-dic** (02:30 UTC): la cámara del segundo 23 empezaba en 0,96 y dejaba un marco negro de 21 px durante 0,3 s. Comparado con el primero, fotograma a fotograma: solo cambian esa escena, los temblores y dos subtítulos que iban en dos renglones. 80 MB, −14,5 LUFS, sin avisos.
 
 ### 16. El corto 43: «Le quedaban cinco minutos de aire» (Chris Lemons, mar del Norte, 18 de septiembre de 2012)
 
