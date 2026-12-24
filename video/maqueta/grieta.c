@@ -8,6 +8,7 @@
     X(trepa, 0)      /* 0-1: trepa (los brazos se alternan) en vez de colgar; 2: cae, con los brazos y las piernas abiertos */ \
     X(brazada, 0)    /* cuántas brazadas lleva */ \
     X(hombre, 1) X(cuerda, 1) \
+    X(largo, 6)      /* los metros de cuerda, de la vara del trineo a su arnés: lo que sobra al trepar cuelga en una vuelta */ \
     X(agujero, 0.55) /* el radio del agujero de la tapa */ \
     X(trozos, -1)    /* segundos desde que se rompe la tapa: los pedazos de nieve que caen */ \
     X(fuerza, 1)     /* cuántos pedazos */ \
@@ -29,8 +30,9 @@ static float pared(V p) {   // positivo en el aire de la grieta
     return w - 0.62f * (g - 0.45f) - 0.17f * c * c + 0.05f * (fbm(p.y * 4.2f, p.z * 3.1f + l, l, 2) - 0.5f);
 }
 static inline float nieve(float x, float y) { return 0.10f * (fbm(x * 0.9f + 4, y * 0.5f, 2, 3) - 0.5f) + 0.035f * sinf(x * 5.5f + 2.5f * fbm(x, y * 0.6f, 1, 2)); }
-static inline float tapa(V p) {   // el puente de nieve, con su agujero de borde roto
-    float r = hypotf(p.x - GANCHO.x, p.y), a = atan2f(p.y, p.x - GANCHO.x), b = RA * (1 + 0.22f * sinf(a * 3 + 1.2f) + 0.12f * sinf(a * 7 + 0.5f) + 0.07f * sinf(a * 13)), gr = 0.30f + 0.10f * paso(0, 2, r) + 0.12f * (fbm(p.x * 2.2f, p.y * 2.2f, 6, 3) - 0.5f);
+static inline float labio(float a) { return RA * (1 + 0.22f * sinf(a * 3 + 1.2f) + 0.12f * sinf(a * 7 + 0.5f) + 0.07f * sinf(a * 13)); }   // el borde del agujero, roto
+static inline float tapa(V p) {   // el puente de nieve, con su agujero
+    float r = hypotf(p.x - GANCHO.x, p.y), b = labio(atan2f(p.y, p.x - GANCHO.x)), gr = 0.30f + 0.10f * paso(0, 2, r) + 0.12f * (fbm(p.x * 2.2f, p.y * 2.2f, 6, 3) - 0.5f);
     float s = p.z > -0.1f ? nieve(p.x, p.y) : 0, dz = fmaxf(p.z - s, -(p.z + gr)); return fmaxf(dz, (b + 0.10f * (p.z + 0.2f) - r) * 0.85f);
 }
 static float escena(V p, int *mat) {
@@ -53,22 +55,46 @@ static void cuerpo(const Cuadro *q) {
     }
     H.lado = L; H.arr = uni(mas(u, por(F, 0.25f - 0.5f * k))); H.ropa = 3; ajusta(&H);
 }
-static void trozo(V p, float r, float sem) {   // (los que pasan rozando la cámara, fuera)
-    if (lar(men(p, CAM)) < 1.3f) return;   // un pedazo de nieve: un disco irregular, claro por arriba
+static void trozo(V p, float r, float sem) {   // un pedazo de nieve dura: un bloque de cantos rectos, que gira al caer, claro por arriba (los que pasan rozando la cámara, fuera)
+    if (lar(men(p, CAM)) < 1.3f) return;
     float x, y, z; if (!pantalla(p, &x, &y, &z)) return; float R = fmaxf(r / z / TH / 2 * ANCHO, 1.0f * ANCHO / 1080.0f); if (R > ANCHO) return;
-    float l = lim(expf(p.z / 7.0f), 0.05f, 1);
-    for (int j = (int)(y - 1.4f * R - 1); j <= (int)(y + 1.4f * R + 1); j++) for (int i = (int)(x - 1.4f * R - 1); i <= (int)(x + 1.4f * R + 1); i++) {
-        if (i < 0 || j < 0 || i >= ANCHO || j >= ALTO) continue; float dx = (i + 0.5f - x) / R, dy = (j + 0.5f - y) / R, a = atan2f(dy, dx), b = 1 + 0.09f * sinf(3 * a + sem) + 0.07f * sinf(5 * a + sem * 2.7f) + 0.05f * sinf(9 * a + sem * 1.3f), e = hypotf(dx, dy) / b, k = lim((1 - e) * R + 0.5f, 0, 1); if (k <= 0) continue;
-        float g = l * (0.62f - 0.42f * dy / b + 0.10f * (ruido3(dx * 3 + sem, dy * 3, sem) - 0.5f)); Trazo *t = LIN + (long)j * ANCHO + i; if (t->a > 0 && t->z < z) continue; t->c = v3(g * 0.86f, g * 0.95f, g); t->a = k; t->z = z - 0.1f;
+    const int n = 5 + (int)(sem * 7.3f) % 3; const float l = lim(expf(p.z / 7.0f), 0.05f, 1), th = 6.2831853f / n, ph = sem * 3.1f + (azar((int)(sem * 10), 3, 4) - 0.5f) * 7 * Q_->t, co = cosf(ph), se = sinf(ph), alto = 0.62f + 0.35f * azar((int)(sem * 10), 5, 4);
+    float vx[8], vy[8], luz[8]; for (int k = 0; k < n; k++) { float R_ = 0.82f + 0.34f * azar((int)(sem * 10) + k, 7, 4); vx[k] = R_ * cosf(k * th); vy[k] = R_ * sinf(k * th); } vx[n] = vx[0]; vy[n] = vy[0];
+    for (int k = 0; k < n; k++) { float ex = vx[k + 1] - vx[k], ey = vy[k + 1] - vy[k], q = 1 / sqrtf(ex * ex + ey * ey + 1e-6f), nx = ey * q, ny = -ex * q; luz[k] = 0.5f - 0.5f * (0.25f * (co * nx - se * ny) + 0.97f * (se * nx + co * ny)); }   // cada canto, según mire arriba o abajo
+    for (int j = (int)(y - 1.3f * R - 1); j <= (int)(y + 1.3f * R + 1); j++) for (int i = (int)(x - 1.3f * R - 1); i <= (int)(x + 1.3f * R + 1); i++) {
+        if (i < 0 || j < 0 || i >= ANCHO || j >= ALTO) continue; float px = (i + 0.5f - x) / R, py = (j + 0.5f - y) / R, dx = co * px + se * py, dy = (-se * px + co * py) / alto, a = atan2f(dy, dx); if (a < 0) a += 6.2831853f; int k = (int)(a / th); if (k >= n) k = n - 1;
+        float ex = vx[k + 1] - vx[k], ey = vy[k + 1] - vy[k], d = hypotf(dx, dy) + 1e-5f, b = (vx[k] * ey - vy[k] * ex) / ((dx * ey - dy * ex) / d) * (1 + 0.22f * (ruido3(cosf(a) * 2.6f + sem, sinf(a) * 2.6f, sem) - 0.5f)), e = d / b, al = lim((1 - e) * R * alto + 0.5f, 0, 1); if (al <= 0) continue;
+        float gr = 0.16f * (ruido3(dx * 3.5f + sem, dy * 3.5f, sem) - 0.5f), e2 = hypotf(dx - 0.24f * cosf(sem * 5), dy - 0.24f * sinf(sem * 5)) / b, g = l * (gr + mezcla(0.86f, 0.42f + 0.46f * luz[k], paso(0.42f, 0.66f, e2 + 1.4f * gr)));   // la cara de delante, descentrada
+        Trazo *t = LIN + (long)j * ANCHO + i; if (t->a > 0 && t->z < z) continue; t->c = v3(g * 0.84f, g * 0.94f, g); t->a = al; t->z = z - 0.1f;
     }
+}
+// La cuerda: trenzada, y con un nudo cada dos pies, como la de Mawson (subió de uno en uno). s0: los metros de cuerda que van antes de a, para que los nudos no se muevan de sitio.
+static float soga(V a, V b, float s0) {
+    const float R0 = 0.012f, CADA = 0.61f; const float L = lar(men(b, a)); float za = pe(men(a, CAM), F_), zb = pe(men(b, CAM), F_); const float ZN = 0.25f; V A = a, B = b; float w0 = 0, w1 = 1; if (za < ZN && zb < ZN) return s0 + L;
+    if (za < ZN) { w0 = (ZN - za) / (zb - za); a = mix3(A, B, w0); } else if (zb < ZN) { w1 = 1 - (ZN - zb) / (za - zb); b = mix3(A, B, w1); }
+    float ax, ay, az, bx, by, bz; if (!pantalla(a, &ax, &ay, &az) || !pantalla(b, &bx, &by, &bz)) return s0 + L;
+    const float K = ANCHO / (2 * TH), dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy + 1e-6f, il = 1 / sqrtf(l2), M = 1.0f * ANCHO / 1080.0f; float R = 2.6f * fmaxf(R0 * K / fminf(az, bz), M) + 1.5f;
+    int i0 = (int)lim(fminf(ax, bx) - R, 0, ANCHO), i1 = (int)lim(fmaxf(ax, bx) + R, -1, ANCHO - 1), j0 = (int)lim(fminf(ay, by) - R, 0, ALTO), j1 = (int)lim(fmaxf(ay, by) + R, -1, ALTO - 1);
+    for (int j = j0; j <= j1; j++) for (int i = i0; i <= i1; i++) {
+        float px = i + 0.5f - ax, py = j + 0.5f - ay, h = lim((px * dx + py * dy) / l2, 0, 1), iz = (1 - h) / az + h / bz, w = w0 + (w1 - w0) * (h / bz) / iz, s = s0 + w * L;   // los metros de cuerda, con su perspectiva
+        float u = (s / CADA - floorf(s / CADA + 0.5f)) * CADA, nudo = expf(-u * u / (0.026f * 0.026f)), r = fmaxf(R0 * (1 + 1.15f * nudo) * K * iz, M), ex = px - h * dx, ey = py - h * dy, e = sqrtf(ex * ex + ey * ey), lado = (ex * dy - ey * dx) * il / (r + 1e-3f);
+        float al = lim(r + 0.5f - e, 0, 1); if (al <= 0) continue; float hebra = fabsf(sinf(3.14159265f * (s / 0.030f * (1 - 0.35f * nudo) + (0.75f - 1.6f * nudo) * lado))), nit = paso(1.6f, 4.0f, r);   // de lejos, sin hebras: parpadearían
+        toca(i, j, al, 1 / iz, por(v3(0.50f, 0.40f, 0.27f), (1.08f - 0.62f * lado * lado) * mezcla(0.80f, 0.42f + 0.62f * sqrtf(hebra), nit)));
+    }
+    return s0 + L;
 }
 static void prepara(Cuadro *q) {
     RA = q->agujero; GANCHO = v3(eje(0, 0) + 0.06f, 0, -0.02f); SOLX = GANCHO.x; H.r = 0;
     if (q->hombre > 0) { cuerpo(q); punto("hombre", H.cab); punto("manos", H.mi); punto("pies", H.pd); }
     Q_ = q; previo(libre, 0.02f, 60); punto("borde", GANCHO); punto("abismo", v3(eje(0, -30), 0, -30));
     if (q->cuerda > 0) {   // sube hasta el borde del agujero, donde está el trineo, y por debajo del arnés le cuelga un cabo
-        V a = v3(GANCHO.x + 0.10f, -RA * 0.2f, 0.10f), b = q->hombre > 0 ? H.mi : v3(GANCHO.x, 0, q->z); V c = v3(0.52f, 0.42f, 0.29f); linea(a, b, 0.024f, 2.0f, c);
-        if (q->hombre > 0) { linea(b, H.md, 0.024f, 2.0f, c); V n = mas(H.pec, por(FRENTE, 0.19f)); linea(H.md, n, 0.024f, 2.0f, c); linea(n, mas(H.pel, mas(por(FRENTE, 0.27f), v3(0, 0, -0.55f))), 0.024f, 2.0f, c); }
+        V a = v3(GANCHO.x + 0.05f, -labio(-1.5207f) - 0.15f, 0.08f), n = mas(H.pec, por(FRENTE, 0.17f)); float cae = paso(0, 1, q->trepa - 1);
+        V b = q->hombre > 0 ? mix3(H.mi, mix3(a, n, 0.72f), cae) : v3(GANCHO.x, 0, q->z), z = mix3(H.md, mix3(a, n, 0.86f), cae); float l = soga(a, b, 0);   // al caer se le va de las manos y tira del arnés
+        if (q->hombre > 0) {   // lo que ya subió cuelga en una vuelta, de la mano de abajo al arnés
+            l = soga(b, z, l); float baja = (0.5f - 0.35f * cae) * fmaxf(0, fminf(q->largo - l, 3.4f) - lar(men(n, z))); V r = z; for (int i = 1; i <= 16; i++) {
+                float t = i / 16.0f, u = 4 * t * (1 - t); V p = mas(mix3(z, n, t), mas(por(FRENTE, 0.16f * u), v3(0.05f * u * sinf(q->t * 1.7f), 0, -baja * u))); l = soga(r, p, l); r = p;
+            }
+        }
     }
     if (q->trozos >= 0) for (int i = 0; i < (int)(46 * q->fuerza); i++) {   // los pedazos de la tapa: caen con la gravedad, cada uno con su adelanto
         float t = q->trozos - 0.22f * azar(i, 3, 1); if (t < 0) continue; float a = 6.2831853f * azar(i, 1, 1), r = RA * sqrtf(azar(i, 2, 1)), v = 0.35f * azar(i, 5, 1), ta = 0.03f + 0.15f * powf(azar(i, 4, 1), 3); V p = v3(GANCHO.x + (r + v * t) * cosf(a), (r + v * t) * sinf(a), -0.15f - 0.3f * azar(i, 6, 1) - 0.5f * t - 4.4f * t * t); if (p.z > -60) trozo(p, ta, i * 1.7f);
@@ -106,6 +132,7 @@ static V color(const Cuadro *q, V o, V d, float pix, float *prof) {
     { float dd = DI(p); n = uni(v3(DI(mas(p, v3(e, 0, 0))) - dd, DI(mas(p, v3(0, e, 0))) - dd, DI(mas(p, v3(0, 0, e))) - dd)); }
     float h = fmaxf(0, -p.z), ao = lim(0.35f + 0.65f * DI(mas(p, por(n, 0.35f))) / 0.35f, 0.18f, 1); V lu = uni(men(v3(GANCHO.x, 0, 0.05f), p)); float nl = fmaxf(0, pe(n, lu)), E = 3.4f * claridad(p) * (0.25f + 0.75f * nl) * q->luz;
     if (da) {
+        if (mh == CHAQUETA && fminf(lar(men(p, H.mi)), lar(men(p, H.md))) < 0.13f) mh = GUANTE;   // el puño, por dentro de la manopla
         V b = COL[mh]; float ar = 0.85f + 0.4f * (ruido3(p.x * 60, p.y * 60, p.z * 60) - 0.5f), am = expf(-h / 9.0f), fr = powf(1 - fmaxf(0, -pe(n, d)), 3); if (mh == CHAQUETA || mh == PANTALON) b = mix3(b, v3(0.62f, 0.64f, 0.66f), 0.35f * paso(0.25f, 0.9f, n.z + 0.5f * (ruido3(p.x * 14, p.y * 14, p.z * 14) - 0.5f)));   // la nieve pegada en los hombros
         c = por(mul(b, mas(por(v3(1.0f, 0.98f, 0.95f), 2.2f * E), por(v3(0.34f, 0.60f, 0.88f), 0.85f * am * (0.45f + 0.55f * fmaxf(0, n.z)) * q->luz))), ar * ao); c = mas(c, por(v3(0.42f, 0.70f, 0.95f), 0.22f * fr * am * q->luz));
         return mas(c, bruma);
