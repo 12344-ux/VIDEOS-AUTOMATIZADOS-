@@ -70,8 +70,8 @@ clip('s31', w('Y vuelve', mas=-0.12), 'otra', suave=0.9)
 # 63–69 s. LA BASE… Y EL BARCO QUE SE VA.
 escena('s32', 'foto', w('Un mes', mas=-0.12), foto='camina', conf=dict(camara=[1.14, 1.22, 0, 0], origen='50% 0%', suave=0.9, textos=[dict(html='1 mes', clase='grande', x=70, y=176, tam=280, en=['mes', 1, 0.0], modo='grande'), dict(html='solo', clase='sello', x=76, y=430, tam=140, en=['solo', 1, 0.0], modo='sello')]))
 escena('s33', 'foto', w('Y por fin', mas=-0.12), foto='base', conf=dict(camara=[1.04, 1.24, 0, 0], origen='50% 100%', suave=0.7))
-escena('s34', 'foto', w('y su barco', mas=-0.12), foto='barco', conf=dict(camara=[1.0, 1.1, 0, 0]))
-escena('s35', 'foto', w('Se había ido', mas=-0.12), foto='barco', conf=dict(camara=[1.5, 1.6, 0, 0], techo=True, textos=[dict(html='Unas horas<br>antes', clase='golpe', x=76, y=206, tam=140, en=['unas', 1, 0.0], modo='grande')]))
+escena('s34', 'foto', w('y su barco', mas=-0.12), foto='barco', conf=dict(camara=[1.32, 1.17, 0, 0], origen='50% 100%', suave=0.7))
+escena('s35', 'foto', w('Se había ido', mas=-0.12), foto='barco', conf=dict(camara=[1.11, 1.02, 0, 0], origen='50% 100%', suave=0.7, techo=True, textos=[dict(html='Unas horas<br>antes', clase='golpe', x=76, y=206, tam=140, en=['unas', 1, 0.0], modo='grande')]))
 
 # 69–77 s. CORREN, Y LA PREGUNTA.
 escena('s36', 'foto', w('Unos compañeros', mas=-0.12), foto='corren', conf=dict(camara=[1.0, 1.1, 0, 0], origen='50% 22%', suave=0.6))
