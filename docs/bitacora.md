@@ -2564,6 +2564,25 @@ manda es FLUX: 86 planchas (12 repetidas), a unos 95–120 s cada una con la má
 - **Render y entrega:** 2.621 fotogramas en 3 min 45 s y 1 min más de entrega y comprobación. `lemons.mp4`, 87,38 s, 61 MB, −14,7 LUFS (LRA 2,1), pico −1,7 dBTP; 47 frases, parecido medio 0,99 en la transcripción a
   ciegas («Se tensa…» se oyó «setenza», y «Dave», «davie»). Sin avisos; los tramos muy oscuros (33–37 s, sin cable; 51 s, sin aire) son a propósito.
 
+### 17. El corto 44: «Le cancelaron el vuelo» (Juan Manuel Ballestero, de Porto Santo a Mar del Plata, 2020)
+
+- 79 s, 36 escenas, voz M2. Datos de The New York Times (en The Irish Times), su entrevista en Noticias (Perfil), Explorersweb, Cadena 3 y National Catholic Register; lo que cambia, en su `PUBLICACION.md`.
+- **El hilo:** «en el fondo de esa ruta había algo de su papá», tachado en el segundo 7 y contestado al 58 %, antes que en los otros: el pesquero en el que su papá casi muere en 1977. Lo que viene después le da la vuelta:
+  aquella vez volvió el papá a casa del hijo; esta vez vuelve el hijo. Y se ve: el niño de espaldas en el muelle y, en el corte siguiente, el hombre de espaldas en el velero.
+- **El más tierno de los doce:** el peligro es la soledad (siete días sin viento) y la recompensa, un abrazo. Es la prueba de si el arranque sirve también para una historia tierna.
+- **Encima, los kilómetros que faltan** (`bajada.html`): de 9.000 a cero, en línea recta y calculados con las coordenadas de cada sitio. En la calma y en la pregunta por el fondo se esconde: ahí no pasa nada, y se nota.
+- **El 3D:** el velero en corte sobre el océano, la bajada hasta el fondo y el Atlántico entero desde el espacio con su ruta.
+- **Lo que solo cuenta él** (que pasó dos veces por encima del naufragio), en la descripción se atribuye a su entrevista.
+- **Lo que encontró la revisión, plancha a plancha** (`recortes.py`):
+  - El pecio que pintó FLUX ganaba al del 3D: la bajada llega a oscuras y ahí se enciende él. Y estaba también detrás de la ficha tachada: se leía «su barco» 38 s antes de la respuesta. Ahora hay solo fondo vacío (`abismo()`).
+  - **Siete planchas tenían el sujeto justo detrás del subtítulo** (la salida, el fuego, el bote, la ola, el puerto, la espera y el abrazo). Dos maneras de subirlo: `origen='50% 100%'` con un zoom de 1,35–1,45 si por abajo
+    sobra suelo o agua, y `sube()` si no se puede cerrar el plano (la escena entera sube 100–150 px y el primer plano se estira, sin escalón).
+  - La patrulla salió con los dos barcos en tierra: repetida diciendo dónde está cada casco («both boats float on the open sea…»).
+  - Letras inventadas en dos cascos y un dron sobre un muelle de 1977: `borra()`. Un timón que eran dos trozos de madera sueltos: plano corto, sin manos.
+  - «Murieron 1000» se leía como un año: «mil» a secas se queda en letra (`kit/subtitulos.py`, vale para todos los cortos).
+- **Entregado:** render, 4 min 20 s (2.379 fotogramas); entrega y revisión, 80 s. 79,3 s, 70 MB, −14,4 LUFS, LRA 1,9, pico −1,9 dBTP, sin huecos; transcripción a ciegas, 1,00. Sin avisos.
+- **Los retoques comunes, en un archivo** (`cortos/comun/retoques.py`): `borra()`, `sube()`, `funde()`, `a_contraluz()` y la copia de la plancha cruda. Hasta ahora cada corto llevaba los suyos.
+
 ## Siguiente paso
 
 - **La prueba «A este hombre…»** (supervivencia, cortos 32 a 39 y 42 a 45, 23-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien»): Marcos Rodríguez
