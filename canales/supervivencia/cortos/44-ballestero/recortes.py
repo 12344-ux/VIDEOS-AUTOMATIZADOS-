@@ -8,7 +8,7 @@ abismo: el fondo del mar sin el barco, para la ficha del secreto. Con el pecio d
   (el agua de arriba, estirada, y la arena de abajo), así que en la revelación es el mismo sitio, ya con el barco.
 nino:   las letras inventadas del casco y algo que parecía un dron, en 1977.
 espera: otras letras en el casco, y la cara de él, de perfil, en sombra.
-ola:    el velero quedaba detrás del subtítulo: la escena entera, 150 px más arriba, y el agua del primer plano, estirada.
+ola y abrazo: el velero y las manos quedaban detrás del subtítulo: la escena entera, 150 y 105 px más arriba, y el primer plano, estirado.
 """
 import os
 import shutil
@@ -63,6 +63,10 @@ def sube(im, cuanto, suelo):
 
 def ola():
     guarda('ola', sube(cruda('ola'), 150, 990))
+
+
+def abrazo():
+    guarda('abrazo', sube(cruda('abrazo'), 105, 1000))
 
 
 def a_contraluz(im, contorno, queda=0.3, borde=1.6):
