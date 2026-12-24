@@ -42,14 +42,14 @@ clip('s11', w('Con los', mas=-0.12), 'traga', techo=True, textos=[dict(html='Los
      dict(html='La comida', clase='golpe', x=76, y=494, tam=140, en=['comida', 1, -0.05], tacha=['comida', 1, 0.3])])
 
 # 25–42 s. QUEDAN DOS. QUEDA UNO.
-escena('s12', 'foto', w('Lo llaman', mas=-0.12), foto='llaman', conf=dict(camara=[1.0, 1.1, 0, 0], suave=0.9, textos=[dict(html='3 horas', clase='golpe', x=76, y=206, tam=190, en=['horas', 1, 0.0], modo='grande')], filtros=[[['Nadie', 1, 0.0], 0.6, 'brightness(0.72) saturate(0.55) contrast(1)']]))
+escena('s12', 'foto', w('Lo llaman', mas=-0.12), foto='llaman', conf=dict(camara=[1.0, 1.1, 0, 0], techo=True, suave=0.9, textos=[dict(html='3 horas', clase='golpe', x=76, y=206, tam=190, en=['horas', 1, 0.0], modo='grande')], filtros=[[['Nadie', 1, 0.0], 0.6, 'brightness(0.72) saturate(0.55) contrast(1)']]))
 escena('s13', 'foto', w('Quedan dos', mas=-0.12), foto='llaman', conf=dict(camara=[1.55, 1.62, 0, 0], brillo=0.72, suave=0.9, textos=[dict(html='Quedan<br>2', clase='golpe', x=76, y=206, tam=206, en=0.12, modo='grande')]))
 escena('s14', 'regreso', w('A quinientos', mas=-0.12), hielo=MAPA['hielo'], ruta=MAPA['ruta'], de=0, a=500, en='quinientos', aqui='Aquí', camara=[526, 690, 1.0, 1.06], muestra=True)
 escena('s15', 'foto', w('Para seguir', mas=-0.12), foto='perro', conf=dict(camara=[1.0, 1.12, 0, 0], suave=0.9, filtros=[[['perros', 3, 0.0], 0.5, 'brightness(0.6) saturate(0.5) contrast(1)']]))
-escena('s16', 'foto', w('Y enferman', mas=-0.12), foto='carpa', conf=dict(camara=[1.0, 1.14, 0, 0], techo=True, nieve=dict(n=70, vx=-900, vy=160, alfa=0.5), textos=[dict(html='¿El hígado?', clase='golpe', x=76, y=212, tam=128, en=['envenenó', 1, 0.0], modo='grande'), dict(html='demasiada<br>vitamina A', clase='diario', x=80, y=372, tam=60, en=['hígado', 1, 0.0], modo='aparece')]))
+escena('s16', 'foto', w('Y enferman', mas=-0.12), foto='carpa', conf=dict(camara=[1.12, 1.27, 0, 0], origen='50% 100%', techo=True, nieve=dict(n=70, vx=-900, vy=160, alfa=0.5), textos=[dict(html='¿El hígado?', clase='golpe', x=76, y=212, tam=128, en=['envenenó', 1, 0.0], modo='grande'), dict(html='demasiada<br>vitamina A', clase='diario', x=80, y=372, tam=60, en=['hígado', 1, 0.0], modo='aparece')]))
 escena('s17', 'foto', w('Veinticinco', mas=-0.12), foto='cruz', conf=dict(camara=[1.0, 1.14, 0, 0], suave=0.9, nieve=dict(n=60, vx=-700, vy=200, alfa=0.45), textos=[dict(html='25 días<br>después', clase='golpe', x=76, y=206, tam=150, en=['Veinticinco', 1, 0.05], modo='grande')]))
 escena('s18', 'foto', w('Queda uno', mas=-0.12), foto='trineo', conf=dict(camara=[1.16, 1.22, 0, 0], brillo=0.72, suave=0.9, textos=[dict(html='Queda<br>1', clase='golpe', x=76, y=206, tam=206, en=0.12, modo='grande')]))
-escena('s19', 'regreso', w('Y le faltan', mas=-0.12), hielo=MAPA['hielo'], ruta=MAPA['ruta'], de=500, a=160, en='sesenta', aqui='Mawson', camara=[470, 670, 1.04, 1.32], muestra=False)
+escena('s19', 'regreso', w('Y le faltan', mas=-0.12), hielo=MAPA['hielo'], ruta=MAPA['ruta'], de=500, a=160, en='sesenta', aqui='Mawson', camara=[470, 716, 1.04, 1.32], muestra=False)
 
 # 42–52 s. LAS PLANTAS DE LOS PIES.
 escena('s20', 'foto', w('Siente', mas=-0.12), foto='camina', conf=dict(camara=[1.72, 2.05, 0, 0], origen='50% 98%', suave=0.9, pulso=8))
