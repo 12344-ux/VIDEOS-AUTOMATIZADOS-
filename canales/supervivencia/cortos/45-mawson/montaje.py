@@ -20,7 +20,7 @@ def clip(id, desde, nombre, **conf):
 
 # --- Los tres, encima: quién queda. Mawson, en medio.
 EQUIPO, PUENTE, PREGUNTA, VUELTA = w('Dáglas', mas=-0.12), w('Cruza', mas=-0.12), w('Cuál', mas=-0.12), w('¿Tú', mas=-0.12)
-encima('tres', 'tres', EQUIPO, VUELTA, sitios=[[EQUIPO, 540, 610, 1.75, 180], [PUENTE, 880, 330, 0.72, 92], [w('Lo miran', mas=-0.12), 880, 330, 0.72, 92], [PREGUNTA, 540, 1420, 2.0, 165]],
+encima('tres', 'tres', EQUIPO, VUELTA, sitios=[[EQUIPO, 540, 540, 1.7, 180], [PUENTE, 880, 330, 0.72, 92], [w('Lo miran', mas=-0.12), 880, 330, 0.72, 92], [PREGUNTA, 540, 1420, 2.0, 165]],
        nombres=[EQUIPO, PUENTE], enciende=[w('dos', 1), w('Dáglas', 1), w('compañeros', 1)], apaga=[w('ya no está'), None, w('muere')], vuelven=PREGUNTA,
        turno=[[w('Cuál'), 0], [w('los tres'), 1], [w('tres', 1), 2], [w('eres'), 9], [w('eres', fin=True, mas=0.2), 0], [w('eres', fin=True, mas=0.4), 1], [w('eres', fin=True, mas=0.6), 2], [w('eres', fin=True, mas=0.8), 9]],
        calla=[[w('y las plantas', mas=-0.12), w('Se las vuelve', mas=-0.12)], [w('Y encima', mas=-0.12), w('Un mes', mas=-0.12)]])
@@ -33,11 +33,11 @@ escena('s04', 'ficha', w('Y cuando', mas=-0.12), fondo='silueta', conf=dict(cab=
 
 # 10,6–25 s. TRES HOMBRES. LA GRIETA.
 escena('s05', 'foto', w('Antártida', mas=-0.12), foto='equipo', conf=dict(camara=[1.0, 1.08, 0, 0], techo=True, suave=0.9, textos=[dict(html='1912', clase='grande', x=70, y=196, tam=320, en=0.1, modo='grande'), dict(html='Antártida', clase='sello', x=76, y=478, tam=130, en=0.05, modo='sello')]))
-escena('s06', 'foto', EQUIPO, foto='equipo', conf=dict(camara=[1.34, 1.5, 0, 30], suave=0.9, techo=True))
+escena('s06', 'foto', EQUIPO, foto='equipo', conf=dict(camara=[1.26, 1.38, 0, 0], origen='50% 20%', suave=0.9, techo=True))
 clip('s07', PUENTE, 'puente', textos=[dict(html='La nieve<br>la tapa', clase='golpe', x=76, y=206, tam=130, en=['Cruza', 1, 0.05])], suave=0.9)
-escena('s08', 'foto', w('Mira', mas=-0.12), foto='ninnis', conf=dict(camara=[1.12, 1.3, 0, 0], suave=0.9))
-escena('s09', 'foto', w('ya no está', mas=-0.03), foto='ninnis_vacia', conf=dict(camara=[1.3, 1.36, 0, 0], suave=0.9))
-escena('s10', 'foto', w('Se lo tragó', mas=-0.12), foto='hueco', conf=dict(camara=[1.0, 1.5, 0, 0], suave=0.9))
+escena('s08', 'foto', w('Mira', mas=-0.12), foto='ninnis', conf=dict(camara=[1.24, 1.42, 0, 0], origen='50% 100%', suave=0.9))
+escena('s09', 'foto', w('ya no está', mas=-0.03), foto='ninnis_vacia', conf=dict(camara=[1.42, 1.48, 0, 0], origen='50% 100%', suave=0.35))
+escena('s10', 'foto', w('Se lo tragó', mas=-0.12), foto='hueco', conf=dict(camara=[1.1, 1.46, 0, 0], origen='50% 100%', suave=0.7))
 clip('s11', w('Con los', mas=-0.12), 'traga', techo=True, textos=[dict(html='Los perros', clase='golpe', x=76, y=206, tam=140, en=['perros', 2, 0.0], tacha=['perros', 2, 0.35]), dict(html='La tienda', clase='golpe', x=76, y=350, tam=140, en=['tienda', 1, 0.0], tacha=['tienda', 1, 0.3]),
      dict(html='La comida', clase='golpe', x=76, y=494, tam=140, en=['comida', 1, -0.05], tacha=['comida', 1, 0.3])])
 
@@ -52,7 +52,7 @@ escena('s18', 'foto', w('Queda uno', mas=-0.12), foto='trineo', conf=dict(camara
 escena('s19', 'regreso', w('Y le faltan', mas=-0.12), hielo=MAPA['hielo'], ruta=MAPA['ruta'], de=500, a=160, en='sesenta', aqui='Mawson', camara=[470, 670, 1.04, 1.32], muestra=False)
 
 # 42–52 s. LAS PLANTAS DE LOS PIES.
-escena('s20', 'foto', w('Siente', mas=-0.12), foto='camina', conf=dict(camara=[1.7, 2.0, 0, -260], suave=0.9, pulso=8))
+escena('s20', 'foto', w('Siente', mas=-0.12), foto='camina', conf=dict(camara=[1.72, 2.05, 0, 0], origen='50% 98%', suave=0.9, pulso=8))
 escena('s21', 'foto', w('Se quita', mas=-0.12), foto='calcetin', conf=dict(camara=[1.0, 1.16, 0, 0]))
 escena('s22', 'pie', w('y las plantas', mas=-0.12), modo='queda')
 escena('s23', 'foto', w('Se las vuelve', mas=-0.12), foto='grasa', conf=dict(camara=[1.0, 1.14, 0, 0], textos=[dict(html='Grasa', clase='golpe', x=76, y=206, tam=170, en=['grasa', 1, 0.0], modo='grande'), dict(html='y vendas', clase='golpe', x=76, y=366, tam=170, en=['vendas', 1, 0.0], modo='grande')]))
@@ -68,7 +68,7 @@ clip('s30', w('Ya no le', mas=-0.12), 'vencido', suave=0.7)
 clip('s31', w('Y vuelve', mas=-0.12), 'otra', suave=0.9)
 
 # 63–69 s. LA BASE… Y EL BARCO QUE SE VA.
-escena('s32', 'foto', w('Un mes', mas=-0.12), foto='camina', conf=dict(camara=[1.0, 1.08, 0, 0], suave=0.9, textos=[dict(html='1 mes', clase='grande', x=70, y=196, tam=290, en=['mes', 1, 0.0], modo='grande'), dict(html='solo', clase='sello', x=76, y=460, tam=140, en=['solo', 1, 0.0], modo='sello')]))
+escena('s32', 'foto', w('Un mes', mas=-0.12), foto='camina', conf=dict(camara=[1.14, 1.22, 0, 0], origen='50% 0%', suave=0.9, textos=[dict(html='1 mes', clase='grande', x=70, y=176, tam=280, en=['mes', 1, 0.0], modo='grande'), dict(html='solo', clase='sello', x=76, y=430, tam=140, en=['solo', 1, 0.0], modo='sello')]))
 escena('s33', 'foto', w('Y por fin', mas=-0.12), foto='base', conf=dict(camara=[1.0, 1.2, 0, 0]))
 escena('s34', 'foto', w('y su barco', mas=-0.12), foto='barco', conf=dict(camara=[1.0, 1.1, 0, 0]))
 escena('s35', 'foto', w('Se había ido', mas=-0.12), foto='barco', conf=dict(camara=[1.5, 1.6, 0, 0], techo=True, textos=[dict(html='Unas horas<br>antes', clase='golpe', x=76, y=206, tam=140, en=['unas', 1, 0.0], modo='grande')]))
