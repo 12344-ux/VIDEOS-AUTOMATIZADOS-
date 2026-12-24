@@ -52,7 +52,7 @@ escena('s21', 'foto', w('y le pide', mas=-0.10), foto='casa', conf=dict(camara=[
 escena('s22', 'manometro', w('Respira lo', mas=-0.12), foto='botella')
 
 # 51–58 s. EL ROBOT.
-escena('s23', 'foto', w('Minuto veintidós', mas=-0.12), foto='robot', conf=dict(camara=[0.98, 1.22, 0, 0]))   # el minuto lo canta el contador de encima()
+escena('s23', 'foto', w('Minuto veintidós', mas=-0.12), foto='robot', conf=dict(camara=[1.0, 1.22, 0, 0]))   # el minuto lo canta el contador de encima()
 escena('s24', 'pantalla', w('Todavía', mas=-0.12), foto='pantalla', mano=1, cam=[1.18, 1.46])
 escena('s25', 'pantalla', w('Minuto veinticinco', mas=-0.12), foto='pantalla_quieta', mano=0, cam=[1.62, 1.70])
 

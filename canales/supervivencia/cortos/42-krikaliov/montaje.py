@@ -56,7 +56,7 @@ escena('s10', 'globo', SEVAN, clip='sevan', puntos=PTS('sevan', ('Estonia', 'Let
        van=[[n, n, round(APAGA[n] - SEVAN, 2), dx, dy] for n, dx, dy in (('Estonia', -40, -72), ('Letonia', -40, -16), ('Ucrania', -100, -44), ('Bielorrusia', -70, -36), ('Moldavia', -190, -14))])
 
 # 24–38 s. LA NAVE QUE VENÍA POR ÉL.
-escena('s11', 'foto', w('En octubre', mas=-0.12), foto='soyuz', conf=dict(camara=[0.96, 1.24, 0, 0], textos=[dict(html='Octubre', clase='golpe', x=76, y=206, tam=150, en=['octubre', 1, 0.0], modo='grande')]))
+escena('s11', 'foto', w('En octubre', mas=-0.12), foto='soyuz', conf=dict(camara=[1.0, 1.24, 0, 0], textos=[dict(html='Octubre', clase='golpe', x=76, y=206, tam=150, en=['octubre', 1, 0.0], modo='grande')]))
 escena('s12', 'asientos', w('Pero adentro', mas=-0.12), foto='asientos', modo='suben', sitio=[[265, 830], [549, 830], [828, 830]], hueco=[264, 610], brillo=0.72, no=0)
 escena('s13', 'globo', w('Y un kazajo', mas=-0.12), clip='base', puntos=PTS('base', ('Kazajistan', 'Baikonur')), van=[])
 escena('s14', 'asientos', w('De vuelta', mas=-0.12), foto='asientos', modo='bajan', sitio=[[265, 830], [549, 830], [828, 830]], hueco=[264, 610], brillo=0.6, no=1)

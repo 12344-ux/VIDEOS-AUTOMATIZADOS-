@@ -18,7 +18,7 @@ cd canales/businessformen/videos/<vídeo>/proyecto && ../../../../../video/hf.sh
   explica la API.
 - `videos/<vídeo>/escenas/*.html`: una plantilla por escena. Dentro, `{{ID}}`, `{{DUR}}`, `/*MARCA*/` (el CSS común,
   `marca.css`) y `/*AYUDA*/` (el JS común, `ayuda.js`): `w()`, `f()` y `serie()` dan los tiempos de las palabras en el
-  tiempo de la escena; `sube()`, `entra()`, `aparece()`, `cuenta()`, `traza()`, `trocea()`, `cortina()` y `alBuscar()`
+  tiempo de la escena; `sube()`, `entra()`, `aparece()`, `cuenta()`, `traza()`, `trocea()`, `cortina()`, `tiembla()` (la escena se sacude sin enseñar el fondo por los bordes) y `alBuscar()`
   son las animaciones de la marca. Si un `w("palabra", n)` cae fuera de su escena (casi siempre, porque coge otra aparición de
   la palabra), lo avisa en la consola del navegador y el `check` lo enseña como `console_warning`: con un tiempo negativo, GSAP corre todas
   las animaciones de la escena y no se ve nada de lo que lleva encima.

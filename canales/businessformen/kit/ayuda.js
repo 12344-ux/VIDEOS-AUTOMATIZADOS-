@@ -32,6 +32,9 @@
       const entra = (sel, t, d = 0.45, dy = 26) => tl.fromTo(sel, { autoAlpha: 0, y: dy }, { autoAlpha: 1, y: 0, duration: d, ease: "expo.out" }, t);
       const aparece = (sel, t, d = 0.3, max = 1) => tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: max, duration: d, ease: "power2.out" }, t);
       const sale = (sel, t, d = 0.2) => tl.to(sel, { autoAlpha: 0, duration: d, ease: "power2.in" }, t);
+      // La escena entera tiembla ([[x, y]…] px) y crece lo justo mientras se mueve: sin eso, el fondo negro asoma por los bordes.
+      const tiembla = (t, pasos) => { const scale = 1 + 1.1 * Math.max(...pasos.map(([x, y]) => Math.max(Math.abs(x) / 540, Math.abs(y) / 960)));
+        tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: [...pasos.map(([x, y]) => ({ x, y, scale, duration: 0.05 })), { x: 0, y: 0, scale: 1, duration: 0.08 }], immediateRender: false }, t); };
       // Contador: el texto del elemento va de «desde» a «hasta» entre t y t + d.
       const cuenta = (el, desde, hasta, t, d, o = {}) => {
         el = typeof el === "string" ? $(el) : el;

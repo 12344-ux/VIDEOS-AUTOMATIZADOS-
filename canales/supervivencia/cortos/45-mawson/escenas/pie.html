@@ -48,7 +48,7 @@
       const VENDAS = ["M880 800L812 1010", "M776 760L690 1000", "M686 690L560 990", "M610 600L410 1010", "M590 690L230 850", "M590 560L270 700", "M570 440L280 560"], V = VENDAS.map((d) => { const g = nodo("g", {}, $(".vendas")); return [nodo("path", { class: "venda1", d, pathLength: 100, "stroke-dasharray": "100 100" }, g), nodo("path", { class: "venda2", d, pathLength: 100, "stroke-dasharray": "100 100" }, g)]; });
       const pl = $(".planta"), pi = $(".pie"), fu = $(".fuera"), mu = $(".mundo"), LARGO = "M296 400C304 500 308 580 292 640C272 720 214 776 214 876C214 972 292 1006 374 1006C462 1006 512 970 596 970C664 970 694 1006 784 1006C888 1006 968 976 968 912C968 856 924 838 874 826C826 814 768 782 716 736C648 676 584 636 572 570C564 520 564 460 566 400Z";
       gsap.set(mu, { svgOrigin: "590 780" }); fu.style.display = "none"; tl.fromTo(mu, { scale: 1.0 }, { scale: 1.05, duration: DUR, ease: "none" }, 0);
-      const golpe = (t, k = 1) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -10 * k, y: 7 * k, duration: 0.05 }, { x: 7 * k, y: -5 * k, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }], immediateRender: false }, t);
+      const golpe = (t, k = 1) => tiembla(t, [[-10 * k, 7 * k], [7 * k, -5 * k]]);
       if (MODO === "vuelve") {
         const a = w("volvió"), b = w("poner"), c = w("amarró");
         tl.fromTo(pl, { y: 150, x: 26, rotation: 5, svgOrigin: "590 960" }, { y: 112, x: 0, rotation: 2, duration: Math.max(0.2, a), ease: "sine.inOut" }, 0); tl.to(pl, { y: 0, rotation: 0, duration: Math.max(0.25, b + 0.12 - a), ease: "power3.in" }, a); golpe(b + 0.12);

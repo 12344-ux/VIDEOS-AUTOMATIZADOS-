@@ -2583,6 +2583,30 @@ manda es FLUX: 86 planchas (12 repetidas), a unos 95–120 s cada una con la má
 - **Entregado:** render, 4 min 20 s (2.379 fotogramas); entrega y revisión, 80 s. 79,3 s, 70 MB, −14,4 LUFS, LRA 1,9, pico −1,9 dBTP, sin huecos; transcripción a ciegas, 1,00. Sin avisos.
 - **Los retoques comunes, en un archivo** (`cortos/comun/retoques.py`): `borra()`, `sube()`, `funde()`, `a_contraluz()` y la copia de la plancha cruda. Hasta ahora cada corto llevaba los suyos.
 
+### 18. El corto 45: «Se le cayeron las plantas de los pies» (Douglas Mawson, Antártida, 1912–1913)
+
+- 80 s, 40 escenas, voz M2. Datos de su libro («The Home of the Blizzard», Gutenberg), la National Portrait Gallery de Australia, Smithsonian, la Australian Antarctic Division y Wikipedia; lo que cambia, en su `PUBLICACION.md`.
+- **El hilo:** «una pregunta que lo dice todo», tachada en el segundo 9 y contestada al 95 %: «¿Cuál de los tres eres?».
+- **Tres siluetas encima todo el vídeo** (`tres.html`): se apagan una a una y, con la pregunta, vuelven las tres en grande.
+- **La grieta, en 3D y en azul:** el puente de nieve, la cuerda, el borde que se rompe y otra vez abajo. El color no es adorno: el hielo se come el rojo primero.
+- **Los pies, dibujados a tinta** como en un cuaderno de campo (`pie.html`): se entiende qué pasó sin una gota de sangre. A Ninnis no se le ve caer (nadie lo vio) y de Mertz solo se ve la cruz.
+- **«Quizá» los envenenó el hígado:** es la explicación más aceptada, no la única. La teoría de que se comió a Mertz queda fuera: no hay pruebas.
+- **Lo que encontró la revisión, y se arregló antes de entregar:**
+  - La cuerda en 3D parecía un palo liso que acababa en el aire: ahora va trenzada, con un nudo cada dos pies (como la suya), sale del borde del hueco y tira del arnés, no de las manos. Y los trozos de nieve parecían palomitas: son bloques que giran al caer (`grieta.c`).
+  - FLUX dibujó siete hombres en vez de tres («exactly three people in the whole image: one man on the left, one in the center and one on the right», y salieron), un trineo que era dos postes, una grasa de lana hecha bolas de lana («smooth shiny pale yellow ointment like soft butter») y unas manoplas que parecían botas: esas cuatro y la del trineo bajo sus pies se repitieron.
+  - «Y Ninnis ya no está» corta a la misma plancha sin él, sin los perros y sin su sombra (`ninnis_vacia`): el hueco se nota porque el sitio no cambia.
+  - Dos botas de más, unas huellas por delante de quien va solo y una cuerda que se iba al horizonte, borradas con `quita()` (nueva, en `comun/retoques.py`): la luz del relleno sale del borde y la textura, de la nieve de al lado, y lo que toca (la pierna) no lo mancha.
+  - El barco que «se aleja» venía de frente (en la voz ya se ha ido): otra vez, visto por la popa y con su estela. Unos pantalones vaqueros en 1913, teñidos de lana marrón. Y un pie apoyado en una estufa encendida, fuera de cuadro con el zoom.
+  - La silueta que recibe la pregunta tenía al lado un carrito con ruedas de aluminio: borrado (`silueta()`, en su `recortes.py`). El cielo se rehace fila a fila entre el borde y el resplandor, y la bota que tapaba es la otra, en espejo.
+  - La sombra redonda del subtítulo, sobre el papel y sobre el mapa blanco, parecía una mancha: el dibujo va ahora en una hoja de cuaderno sobre una mesa, y el hielo del mapa se oscurece hacia el interior.
+  - **El fondo negro asomaba por los bordes** en los golpes y los temblores (de 4 a 11 px, 0,1 s), y pasaba en los once cortos de antes (32 a 44, medidos): la escena se movía sin margen. Ahora crece lo justo mientras tiembla (`tiembla()`, en `kit/ayuda.js`), la cámara
+    en la mano no se pasa del borde de la plancha, `montar.py` avisa de una cámara que empieza por debajo de 1 y `revisar_entrega.py` lo busca en cada fotograma del MP4. Costó un segundo render del 45, y otro del 42: allí una cámara empezaba en 0,96 y dejaba un marco negro de 21 px durante 0,3 s (segundo 23).
+  - «Queda colgado de una cuerda» no cabía en un renglón y tapaba al hombre: desde hoy, `montar.py` parte los subtítulos de más de 26 letras antes de la preposición.
+- **Entregado:** render, 3 min 30 s (2.410 fotogramas); entrega y revisión, 66 s. 80,3 s, 76 MB, −14,6 LUFS, LRA 2,0, pico −1,8 dBTP, sin huecos; transcripción a ciegas, 0,99. Sin avisos. Los ocho planos de la grieta, 492 fotogramas en 11 min.
+
+**Tiempos de la tercera tanda:** 6 h 34 min desde el pedido (19:44 UTC del 23) hasta el último MP4: el 42 a las 22:04, el 43 a las 23:20, el 44 a las 00:29 y el 45 a las 02:18, cada uno enviado en cuanto pasó la revisión; el 42, corregido, otra vez
+al final. FLUX volvió a ser lo más lento (145–250 s por plancha, la máquina iba a medio gas) y los planos 3D, lo segundo. Lo que más ahorra es no repetir: una plancha con el sujeto en su sitio y lo que sobra borrado en 1 s con `retoques.py`.
+
 ## Siguiente paso
 
 - **La prueba «A este hombre…»** (supervivencia, cortos 32 a 39 y 42 a 45, 23-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien»): Marcos Rodríguez

@@ -287,6 +287,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   una mesa, un pasillo o una pizza en su caja deja una franja borrosa. Mirarlo a tamaño real en el MP4, no en la hoja.
 - En vertical, las mayúsculas de Inter Tight 800 ocupan unos 0,6 em por letra: calcular el ancho de cada línea
   (cabe en unos 880 px) o el titular parte en un renglón más y pisa lo de debajo.
+- **El fondo negro asoma por los bordes** (de 4 a 21 px, unas décimas: ni el `check` ni la hoja lo enseñan) si una escena tiembla sin margen, si la cámara de `foto.html` empieza por debajo de 1 (`camara=[0.96, …]`) o si lleva `pulso` con el origen en un
+  borde. Para temblar, `tiembla(t, [[x, y]…])` de `ayuda.js`, que crece lo justo; `montar.py` avisa de la cámara y `video/revisar_entrega.py` lo mide en el MP4, fotograma a fotograma (desde el 24-dic: los cortos 32 a 39, 43 y 44 aún lo llevan, unos píxeles).
 - En las plantillas de escena, el `w()` de JavaScript solo acepta **una palabra** (`w("Por")`, no `w("Por eso")`): con dos
   da un error y la escena entera se queda sin animar (invisible). El de `montaje.py` sí acepta varias.
 - Dentro de una escena, los tiempos de `w()` son desde que empieza la escena: si la escena entra después de la palabra,

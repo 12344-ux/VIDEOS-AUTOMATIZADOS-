@@ -57,7 +57,7 @@
         });
         cae(r, A(m.en) + 0.1);
       }
-      (C.temblores || []).forEach((a) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 9, duration: 0.05 }, { x: 11, y: -7, duration: 0.05 }, { x: -6, y: 4, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }] }, A(a)));
+      (C.temblores || []).forEach((a) => tiembla(A(a), [[-14, 9], [11, -7], [-6, 4]]));
       if (C.negro) tl.fromTo($(".negro"), { autoAlpha: 0 }, { autoAlpha: 1, duration: C.negro[1], ease: "power2.in" }, A(C.negro[0]));
       fin();
     })();
