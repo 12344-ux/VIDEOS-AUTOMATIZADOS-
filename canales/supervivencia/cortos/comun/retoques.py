@@ -69,11 +69,21 @@ def borra(im, zonas, fuerza=3.0, radio=5):
 
 def funde(im, contorno, dx, dy):
     """Tapa un contorno con lo que hay a (dx, dy), fundido por gradientes (Poisson): para cielos, niebla o nieve en degradado."""
+    im = np.clip(im, 0, 255).round().astype(np.uint8)   # seamlessClone solo entiende 8 bits, y quita() devuelve decimales
     m = np.zeros(im.shape[:2], np.uint8)
     cv2.fillPoly(m, [np.round(np.array(contorno)).astype(np.int32)], 255)
     otro = cv2.warpAffine(im, np.float32([[1, 0, -dx], [0, 1, -dy]]), (im.shape[1], im.shape[0]), borderMode=cv2.BORDER_REPLICATE)
     x, y, w, h = cv2.boundingRect(m)
     return cv2.seamlessClone(otro, im, m, (x + w // 2, y + h // 2), cv2.NORMAL_CLONE)
+
+
+def copia(im, contorno, dx, dy, borde=1.6):
+    """Tapa un contorno con lo que hay a (dx, dy), tal cual y con el borde suave: donde lo de detrás se repite (un marco de ventana, un cristal, una valla) y un
+    objeto oscuro toca el contorno, que en funde() mancharía."""
+    im = im.astype(np.float32)
+    m = mascara(im.shape, contorno, borde)
+    otro = cv2.warpAffine(im, np.float32([[1, 0, -dx], [0, 1, -dy]]), (im.shape[1], im.shape[0]), borderMode=cv2.BORDER_REPLICATE)
+    return im * (1 - m) + otro * m
 
 
 def fondo(im, tapado, k=8):

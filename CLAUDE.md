@@ -48,7 +48,7 @@ osos (corto 30) y, de los que volvieron, Philippe Petit entre las Torres Gemelas
 en guerra 29 años (corto 31); reglas y candidatas, en su `CANAL.md`.
 **En prueba, el arranque «A este hombre…»** (23-dic, el usuario vio que se recibe mejor): cortos 32 a 39, con su plantilla y lo medido en `CANAL.md`; los
 cuatro primeros le gustaron («quedaron muy bien») y pidió otros cuatro (36 a 39) y cuatro más (42 a 45). Y, para confirmarlo, el 40 («A este hombre…», Louis Slotin y el núcleo del demonio) y el 41 («A esta gente…», el vuelo 243 de Aloha); después,
-otra pareja: el 46 («A esta gente…», el lago Peigneur, contado desde la mina) y el 47 («A este hombre…», el mago Joe Burrus), que también le gustó («Que buenas historias»), y la tercera, 48 y 49. Al publicarlos, compararlos con los
+otra pareja: el 46 («A esta gente…», el lago Peigneur, contado desde la mina) y el 47 («A este hombre…», el mago Joe Burrus), que también le gustó («Que buenas historias»), y la tercera, con fecha: el 48 («A esta gente…», la tregua de Navidad de 1914, para el 24 de diciembre) y el 49 («A este hombre…», Alcides Moreno, que cayó del piso 47, para el 25). Al publicarlos, compararlos con los
 24–31, y «hombre» con «gente», antes de seguir por ahí. **Con dos sesiones a la vez, antes de numerar un corto se mira la otra rama** (`git fetch origin`) y se vuelve a mirar antes de generar nada: los 40 y 41 se
 empezaron como 36 y 37, y los 46 y 47, como 42 y 43 (la otra sesión reservó del 42 al 45 once minutos después de mirar). La que tenga permiso para subir, que reserve los suyos con un commit en `CANAL.md`, como hizo ella.
 
@@ -196,6 +196,11 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   Y lo que se tapa no se nombra: «closes a small hole» dibujó el agujero en la losa.
   **Aun así pasa** (siete de 19 planchas del corto 44): se arregla sin volver a generar, con `origen='50% 100%'` y un zoom de 1,35–1,45 en `foto.html` si por abajo sobra suelo o agua, o con `sube()` de
   `canales/supervivencia/cortos/comun/retoques.py`, que sube la escena 100–150 px y estira el primer plano. Ahí están también `borra()` (letras inventadas, cosas pequeñas), `quita()` (una pieza grande: la luz sale del borde y la textura, de al lado; lo que toca, en `ajeno`, para que no manche), `funde()` y `a_contraluz()`.
+- **Más de FLUX, de los cortos 48 y 49:** quien lleva la gorra «en la mano» sale con ella y con otra puesta; sobre una mesa de 1914 puso un teléfono de teclas y un bolígrafo; un balón «alto en el aire» salió ovalado y, pedido
+  «perfectly round like a globe», del tamaño de un coche: se recorta, se pinta el cielo de detrás y vuela de verdad (`balon()` y `escenas/balon.html`, corto 48). El humo o el fuego de un disparo ya están en la plancha antes de que suene:
+  se pinta el «antes» a partir de la misma imagen en 1 s (`canones()`, a la luz de la luna) y se corta a la buena con el golpe. «Exactly one person» en un andamio dio dos: se dice qué hay en el resto («the rest of the platform is an
+  empty clean metal floor»). Una cama con «a high white blanket», una sábana en pie, como un fantasma: el que duerme en el hospital se cuenta con el gotero delante de la ventana. «A white plaster on his hand», una escayola deforme: «a plain
+  white paper hospital band around his bare wrist». Y lo que explica la escena siguiente (que ella se pasa la mano de él por la cara) se comprueba en la plancha: la primera era muy bonita y no se veía.
 - **La plancha de la revelación, nunca detrás de la ficha tachada**: en el corto 44 se veía el barco 38 s antes de contarlo. Ahí va el mismo sitio, vacío.
 - Mover un entorno virtual rompe sus ejecutables (las rutas van escritas dentro); usar `env/bin/python -m ...`.
 - La CPU tiene 4 núcleos: no medir tiempos mientras corre otra cosa pesada.
@@ -332,7 +337,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   `svgOrigin` cuenta en el espacio del **padre** del elemento: un grupo colocado con `x`/`y` y escalado desde `"0 0"` entra
   volando desde la esquina del lienzo (el punto de Violet, corto 19); se le da su posición (`svgOrigin: "654 459"`).
 - En las escenas dibujadas, nada de clases que ya use la marca del canal: `.prota` es de los mapas de `marca.css` de
-  supervivencia (`stroke-width: 3`) y dejó al capitán del corto 20, dibujado con trazos de 46 px, como un palito.
+  supervivencia (`stroke-width: 3`) y dejó al capitán del corto 20, dibujado con trazos de 46 px, como un palito. Y `.fuente`, de sus créditos: el rótulo «Según la familia» del corto 49 salía gris y apagado (ahora es `.segun`, en `comun/papel.html`).
 - En SVG, el CSS de la plantilla pisa los atributos `fill` y `stroke`: `setAttribute('fill', …)` o un tween de `attr: { stroke }`
   no cambian nada si una regla CSS ya los fija (la barra de CO₂ del corto 12 seguía verde). Usar `el.style.fill` o tweens de
   `fill`/`stroke` como propiedades CSS.
@@ -367,11 +372,14 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   «revelado», en el JSON de la maqueta, aclara solo la luminancia. Y en el plano que cierra el bucle, la última clave de la cámara va antes del final de
   **la escena**, no del clip (se quedó a 36 px del primer encuadre; ahora lo mide `video/revisar_entrega.py`).
   Quien sale en ella va vestido como en las planchas, y con detalle: el que caía en el 38 iba de azul en vez de cuero y, teñido de un solo marrón, parecía desnudo (`ropa` 3 de `base.h`: arrugas, correas, cuello y casco).
+- **Lo fino y claro (las barandas blancas de un andamio) sale dentado a escala 0,6 con una muestra**: a 0,8 con dos, limpio, y tarda 2,4 veces más (812 fotogramas: de 3 min y medio a 8 y medio, sin FLUX en marcha, corto 49). Y **una postura no salta de un
+  número a otro**: de pie a agachado en un fotograma se nota; se mezclan las dos (`ante_los_mandos()`, `torre.c`). Lo encuentran `video/parpadeos.py` y mirar los planos fotograma a fotograma, no la hoja.
 - **Un borrador de maqueta, a escala 0,4 como mínimo si hay algo fino o metido en otra cosa**: a 0,25, el hombre de dentro de la caja transparente del corto 47 desaparecía (la tolerancia del rayo crece con el tamaño del píxel), y a 0,6 estaba.
   Y lo que se sostiene con la mano necesita su forma: unas palas hechas con un palo y un óvalo parecían bastoncillos de algodón (`hoja_pala()` de `fosa.c`: la hoja curva, con su filo).
 - **Una sombra negra y con el borde duro parece un agujero** (la del mago en la pared de la fosa, corto 47): más suave cuanto más lejos está quien la hace (`sombra()` de `fosa.c`). Y sobre el cemento claro, igual: tapaba lo que había que ver.
 - **Una plancha que se mueve** (cortos 46 y 47): `cortos/comun/corriente.py` hace correr el agua, el barro o el humo de una imagen de FLUX (unas líneas de `recursos/corrientes.json`: por dónde baja, con qué ancho y a qué velocidad), y
-  `cortos/comun/tierra.py` le echa paladas de tierra encima, o hace saltar el suelo con golpes desde debajo. En el montaje, `clip="x"` en `foto` o `gancho`. Unos quince segundos de cálculo por clip y parece un vídeo: gasta mejor el tiempo que otra plancha.
+  `cortos/comun/tierra.py` le echa paladas de tierra encima, o hace saltar el suelo con golpes desde debajo. En el mismo JSON, «vapor» (`vapor.py`: el humo que sube de un balde; el que ya pintó FLUX no se arrastra, porque se llevaría
+  los edificios de detrás: ondula en su sitio y por encima suben volutas nuevas de su color) y «nieva» (`nieva.py`: la nieve detrás de una ventana y las luces del árbol; antes quita los copos congelados con una mediana), del corto 49. En el montaje, `clip="x"` en `foto` o `gancho`. Unos quince segundos de cálculo por clip y parece un vídeo: gasta mejor el tiempo que otra plancha.
   Lo que no corre (la orilla, el metal de una canaleta) va en «quietos», y su «con», más corto que el ancho de la corriente: con 110 px en una canaleta de 90 copió la otra orilla dentro del cemento.
 - **Una cámara sobre una imagen de satélite no puede enseñar más de lo que hay**: al alejarse, arriba asomaba el mapa dibujado de debajo, como una franja roja. Se calcula con los kilómetros de la ventana (`canal.html`, corto 46).
 - **Un lugar real en 3D** (`video/maqueta/paisaje.c`; El Capitán, Sentinel del Norte, la costa de Katmai y la isla de Lubang, cortos 28 a 31): el relieve, del láser del USGS (1 m por punto, solo EE. UU.) o de Copernicus
@@ -385,10 +393,18 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
 - **La Tierra entera, el mar en corte y una grieta en el hielo** (`orbita.c`, `mar.c` y `grieta.c`, cortos 42 a 45). Un polígono que cruza los 180° (Rusia) se dibuja tres veces, a −360, 0 y +360. `powf` de un negativo da NaN: rayas negras
   (`fmaxf(0, …)`). La luz del agua o de la niebla, calculada con el rayo entero: con la posición del último paso salen anillos. En un `Cuerpo` no se toca `fre` después de `ajusta()` (el torso se retuerce). Una escena que se mira a lo largo
   (una grieta, un fondo) va un 30 % más rápida con `previo()` y `salida()` de `base.h`. Un plano nuevo se prueba con cuatro o cinco fotogramas a escala 0,3: varias cámaras nacían metidas en la pared.
+- **Derecha e izquierda, vistas desde fuera:** el cable «izquierdo» de una fachada era el derecho de la pantalla; `"espejo": true` en el JSON de la maqueta le da la vuelta a la imagen y a los puntos (corto 49). Un parapeto o una
+  tabla finos se los salta un paso del rayo de más de 0,13 m, la escarcha con dibujo pequeño parece ropa de camuflaje de lejos, y las velas que la voz aún no ha nombrado, apagadas (`trinchera.c`, corto 48).
+- **Un gentío que cruza treinta metros en tres fotogramas parece un parpadeo** (los soldados que salían, corto 48): los que quedan fuera del primer encuadre ya están, y la cámara los descubre; los de dentro andan solo los últimos pasos.
+  Eso, y todo lo que aparece y desaparece en 1 a 6 fotogramas, lo busca `python3 video/parpadeos.py entrega.mp4` en 20 s: la hoja de fotogramas no lo enseña. Y lo que se escribe a mano sobre una tela o un papel se mide contra sus
+  palos y sus bordes: «CHRISTMAS» se salía de la sábana.
 - **Si la voz dice un número, contarlo en el fotograma**: con «tres soldados» se veían dos (el otro, detrás de un rótulo), y «unos treinta vecinos» iba sobre cientos de sombreros (corto 31). Más aún si son muertes.
 - **El sonido de la entrega, en AAC a 320 kb/s** (`video/entregar.sh`, desde el 23-dic): a 192, el codificador de ffmpeg se inventó un pico de +0,5 dBTP en un solo canal, con la mezcla a −2 clavado.
 - **Un silencio dentro de una frase** (antes de una revelación, o para que se oiga un efecto): `python3 voz/pausas.py recursos/voz.json …/voz.wav "el fusil"+0.5` alarga la pausa que la
   voz ya hace detrás de esas palabras, en 1 s y sin volver a generarla, y lo deja escrito en el guion (`"respiro"`). La pausa de un punto dura unos 0,3 s y la de unos puntos suspensivos, 0,45.
+- **Una revelación, en tres tiempos:** la pausa (`voz/pausas.py «Se llamaba»+0.3`), el golpe con lo que se destapa 0,36 s después de la última palabra, y luego la voz. Antes de esos 0,36 s el golpe todavía cuenta como «con voz» y hay que bajarlo a la mitad (cortos 48 y 49).
+- **La música, a la medida** (`canales/supervivencia/cortos/comun/sintesis.py`, cortos 48 y 49): sin MusicGen, con 0 % de graves y una nota en cada cosa que pasa. Una canción que se cuenta (un villancico) se busca antes: cuál se
+  cantó, de quién es (dominio público) y sus notas; si no se pueden comprobar las notas, otra. Unos disparos sin eco dejan huecos de silencio absoluto entre uno y otro: el eco, en el propio efecto (`sonidos.py` del 48).
 - **El lecho de música, 2 s más largo que el corto** (`lecho.duracion` en `musica.json`): si acaba a la vez, se apaga en el último segundo y el bucle da un bajón (cortos 30 y 31).
 - **La voz se transcribe a ciegas antes de generar las imágenes** (`voz/oir.py`): «Caza. Lee.» se oía «casa» y «ley» (corto 25). Dos palabras
   sueltas que en Colombia suenan igual, en una frase con contexto.

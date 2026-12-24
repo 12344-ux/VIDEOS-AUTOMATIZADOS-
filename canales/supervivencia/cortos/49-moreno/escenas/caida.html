@@ -1,0 +1,54 @@
+<template>
+  <!-- La caída, en tiempo real (el plano «caida» de recursos/torre.json): los segundos que cuenta la voz, el piso por el que va y su sitio en la torre.
+       «n»: los segundos del montaje en que la voz dice uno, dos, tres, cuatro y cinco. La fórmula es la de torre.py: 144 m con el aire que la frena. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .maqueta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(9, 12, 18, 0.66) 0%, rgba(9, 12, 18, 0.46) 20%, rgba(9, 12, 18, 0) 38%); }
+    #{{ID}} .cifra { position: absolute; left: 70px; top: 96px; font: 800 520px/0.86 "Barlow Condensed", sans-serif; text-shadow: 0 6px 50px rgba(0, 0, 0, 0.8); visibility: hidden; transform-origin: 40% 55%; }
+    #{{ID}} .piso { position: absolute; right: 70px; top: 128px; text-align: right; font: 800 190px/0.86 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); }
+    #{{ID}} .piso small { display: block; font-size: 74px; line-height: 1; text-transform: uppercase; color: #ff5e1a; }
+    #{{ID}} .torre { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .cuerpo { fill: rgba(10, 13, 18, 0.80); stroke: rgba(255, 255, 255, 0.75); stroke-width: 3; }
+    #{{ID}} .planta { stroke: rgba(255, 255, 255, 0.30); stroke-width: 3; }
+    #{{ID}} .estela { fill: rgba(255, 94, 26, 0.42); }
+    #{{ID}} .va { fill: #ff5e1a; }
+    #{{ID}} .suelo { stroke: #ffffff; stroke-width: 7; stroke-linecap: round; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <video id="{{ID}}-maqueta" class="maqueta clip" muted playsinline src="assets/video/caida.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0"></video>
+      <div class="capa techo"></div>
+      <svg class="torre" viewBox="0 0 1080 1920">
+        <g class="edificio"></g>
+        <rect class="estela" x="942" y="386" width="64" height="0"></rect>
+        <rect class="va" x="926" y="378" width="96" height="17" rx="4"></rect>
+        <path class="suelo" d="M900 1106H1048"></path>
+      </svg>
+      <div class="piso"><small>Piso</small><span class="cual">47</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const N = {{p:n}}.map((x) => x - T0), VT = 50, GR = 9.81, H = 144, Y0 = 386, Y1 = 1102, svg = "http://www.w3.org/2000/svg";
+      const baja = (t) => Math.min(H, VT * VT / GR * Math.log(Math.cosh(GR * Math.max(0, t) / VT)));   // los metros que lleva
+      const g = $(".edificio"), pinta = (n, a) => { const e = document.createElementNS(svg, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); g.appendChild(e); return e; };
+      pinta("rect", { class: "cuerpo", x: 942, y: Y0, width: 64, height: Y1 - Y0 });
+      for (let i = 1; i < 24; i++) { const y = Y0 + (Y1 - Y0) * i / 23.5; pinta("path", { class: "planta", d: `M948 ${y}H1000` }); }
+      N.forEach((t, i) => {   // los segundos: cada uno golpea con la voz
+        const e = document.createElement("div"); e.className = "cifra"; e.textContent = String(i + 1); RAIZ.appendChild(e);
+        tl.fromTo(e, { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1, duration: 0.16, ease: "power4.in" }, t - 0.10);
+        if (i < N.length - 1) tl.to(e, { autoAlpha: 0, duration: 0.08 }, N[i + 1] - 0.16);
+      });
+      const va = $(".va"), es = $(".estela"), cu = $(".cual"), vi = $(".maqueta");
+      alBuscar((t) => {
+        const h = baja(t), y = Y0 + (Y1 - Y0) * h / H, k = Math.min(1, h / H) ** 0.6, a = 7 * k;
+        va.setAttribute("y", y - 8); es.setAttribute("height", Math.max(0, y - Y0)); cu.textContent = String(Math.max(1, Math.ceil(47 * (1 - h / H))));
+        vi.style.transform = `translate(${(a * Math.sin(t * 61)).toFixed(1)}px, ${(a * Math.sin(t * 47 + 1)).toFixed(1)}px) scale(${1 + 0.018 * k})`;   // el temblor, que crece con la velocidad
+      });
+      fin();
+    })();
+  </script>
+</template>

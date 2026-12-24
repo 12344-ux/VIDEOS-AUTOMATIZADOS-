@@ -1,0 +1,33 @@
+<template>
+  <!-- «Noche de paz»: la dice la voz y, en la pausa, cada sílaba se enciende con su nota (notas: el segundo del vídeo en que suena cada una, de musica.py). -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .foto { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(6, 8, 16, 0.72) 0%, rgba(6, 8, 16, 0.5) 22%, rgba(6, 8, 16, 0) 42%); }
+    #{{ID}} .suave { background: radial-gradient(ellipse 640px 165px at 50% 1244px, rgba(8, 9, 12, 0.6) 0%, rgba(8, 9, 12, 0.46) 40%, rgba(8, 9, 12, 0.13) 75%, rgba(8, 9, 12, 0) 100%); }
+    #{{ID}} .cancion { position: absolute; left: 76px; top: 150px; font: 800 {{p:tam}}px/0.86 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: -0.005em; white-space: nowrap; color: #f2ede4; text-shadow: 0 5px 40px rgba(0, 0, 0, 0.85); visibility: hidden; transform-origin: 0 50%; }
+    #{{ID}} .cancion b { display: inline-block; font-weight: 800; transform-origin: 50% 70%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+      <div class="capa techo"></div>
+      <div class="capa suave"></div>
+      <div class="cancion"><b>No</b><b>che</b><br /><b>de</b> <b>paz</b></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const N = {{p:notas}}, S = $$(".cancion b");
+      tl.fromTo($(".foto"), { scale: 1.0, x: 0, y: 0 }, { scale: 1.07, x: 0, y: 0, duration: DUR, ease: "none" }, 0);
+      entra($(".cancion"), w("Noche", 2) - 0.04, 0.3, 24);   // la primera es «la noche del veinticuatro»
+      N.forEach((seg, i) => {   // blanca hasta su nota; con ella, naranja y un latido
+        const t = seg - T0;
+        tl.fromTo(S[i], { color: "#f2ede4", scale: 1 }, { keyframes: [{ color: "#ff7a3a", scale: 1.09, duration: 0.09 }, { color: "#ff7a3a", scale: 1, duration: 0.3 }], immediateRender: false }, t);
+      });
+      fin();
+    })();
+  </script>
+</template>

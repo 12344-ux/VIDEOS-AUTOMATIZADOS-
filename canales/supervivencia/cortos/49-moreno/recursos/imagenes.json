@@ -1,0 +1,158 @@
+{
+ "_nota": "Planchas de FLUX.3 (imagen/generar.py). La torre, los cables, la caída y los pisos son 3D: ver torre.py. De Alcides, de su hermano y de su mujer, nunca la cara; del rescate, nunca el cuerpo.",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 4901,
+   "prompt": "Dizzying view along the top of a black glass skyscraper on a clear cold winter morning: a long narrow white aluminium window washing platform with railings has lost its left cable and hangs steeply tilted from one single steel cable, one man in a dark blue work jacket and a red wool beanie seen from behind clings with both arms to the upper end of the platform, very far below him the rooftops and streets of New York with tiny yellow cabs, strong perspective, exactly one person in the whole image, the man and the platform large in the middle of the frame, pale sky at the top, one single scene, vertical composition"
+  },
+  {
+   "nombre": "gancho_b",
+   "semilla": 4917,
+   "prompt": "Dizzying view from the roof of a skyscraper straight down along its wall of black glass on a cold winter morning: one long narrow white aluminium window washing platform with railings hangs crooked from one single steel cable, on it lies one single man all alone in a dark blue work jacket and one red wool beanie, seen from above and behind, both his arms wrapped around the railing, the rest of the platform is an empty clean metal floor, far below him a deep narrow street with tiny yellow cabs, strong perspective, exactly one person in the whole image, the man large in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "navidad",
+   "semilla": 4903,
+   "prompt": "Hospital room at night in winter: a small Christmas tree with many warm little lights stands on the wide window sill of a big window, outside the window falling snow and the blurred lights of New York skyscrapers, in the foreground the white blanket of a hospital bed, blue shadow and warm golden glow, nobody in the image, the small tree large in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "ciudad",
+   "semilla": 4904,
+   "prompt": "Wide view of Manhattan across the grey river on a freezing clear winter morning: a dense wall of tall buildings with the Empire State Building in the middle, white steam rises from many roofs, low golden sun and cold blue haze, a pale empty sky in the upper third, calm water in the lower part, nobody in the image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "hermanos",
+   "semilla": 4905,
+   "prompt": "Two window washers stand side by side on a long white aluminium platform with railings that hangs outside a high wall of blue glass far above New York, both seen from behind, the man on the left in a dark blue work jacket and a red wool beanie, the man on the right in a grey work jacket and a dark grey wool beanie, each one pulls a rubber squeegee across the wet soapy glass, golden morning light, city far below, no faces visible, exactly two people in the whole image, full bodies in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "azotea",
+   "semilla": 4906,
+   "prompt": "Freezing clear sunrise on the wide flat roof of a very tall skyscraper: two men seen from behind walk side by side toward the edge of the roof, the man on the left in a dark blue work jacket and a red wool beanie carries one blue plastic bucket with white steam, the man on the right in a grey work jacket and a dark grey wool beanie, their breath as white steam, frost on the grey concrete, far behind the edge the towers of New York in golden haze, no faces visible, exactly two people in the whole image, full bodies in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "balde",
+   "semilla": 4907,
+   "prompt": "On the flat concrete roof of a very tall skyscraper on a freezing clear morning: one single blue plastic bucket full of hot soapy water stands close to the low edge of the roof, thick white steam rises from the water into the cold air, white soap foam, behind the edge the rooftops and towers of New York far below in golden haze, frost on the concrete, nobody in the image, the steaming bucket large in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "motor",
+   "semilla": 4908,
+   "prompt": "Close-up of an old grey electric hoist motor bolted to a white aluminium railing, a thin steel cable runs up through it, oil stains and scratches, one big blank cream paper tag hangs from the motor on a short string, completely empty with no writing, straight and frontal, the blank tag large in the upper half of the frame, behind it out of focus a wall of black glass, cold morning light, nobody in the image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "mandos",
+   "semilla": 4910,
+   "prompt": "Close-up over the shoulder from behind of one man in a dark blue work jacket and a red wool beanie: his two hands in thick brown leather work gloves grip one yellow metal control box with one big red button that is fixed to a white aluminium railing, behind it far below a deep street of New York out of focus, wind, cold morning light, no face visible, only two hands in the whole image, the yellow box and the gloves large in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "flores",
+   "semilla": 4911,
+   "prompt": "Quiet narrow street in winter at dusk: one small bunch of white flowers and one lit candle in a red glass stand on the pavement against an old dark brick wall, beside them lies one folded dark grey wool beanie, soft warm candle light, cold blue shadow around, nobody in the image, the flowers and the candle in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "hierros",
+   "semilla": 4912,
+   "prompt": "Narrow alley between two very tall buildings on a cold morning: a high heap of bent and twisted white aluminium rails and tubes after a crash, thick grey dust hangs in the air, one strong shaft of sunlight falls from above, two firefighters seen from behind in black coats with yellow reflective stripes and black helmets stand in front of the heap, no faces visible, exactly two people in the whole image, full bodies in the middle distance, one single scene, vertical composition"
+  },
+  {
+   "nombre": "guante",
+   "semilla": 4913,
+   "prompt": "Close-up in a dusty shaft of sunlight: one single hand in a worn brown leather work glove and the end of a dark blue sleeve hold on tightly to one bent white aluminium rail, twisted metal tubes around it, grey dust in the air, dark background, only one hand in the whole image, the glove large in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "urgencias",
+   "semilla": 4914,
+   "prompt": "Hospital emergency room at work: six doctors and nurses in blue scrubs, blue caps and masks stand close together shoulder to shoulder around one stretcher, all of them seen from behind so that their backs hide the patient completely, one big round surgical lamp shines down from above, monitors with green lines glow in the dark on both sides, cold blue and white light, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "dormido",
+   "semilla": 4941,
+   "prompt": "Close view in a dark hospital room at night: one single clear plastic drip bag full of water hangs from a thin steel pole in the upper half of the frame, a thin clear tube goes down from it, right behind it a big window with falling snow and the blurred glowing lights of the skyscrapers of New York, cold blue night light with one small warm lamp reflection on the bag, nobody in the room, one single scene, vertical composition"
+  },
+  {
+   "nombre": "mano",
+   "semilla": 4952,
+   "prompt": "Close-up in a dim hospital room: two adult hands simply hold each other on top of a flat smooth white blanket, the woman's hand comes from the left out of a dark red knitted sleeve and lies on top, the man's hand comes from the right with a plain white paper hospital band around his bare wrist, clean natural skin, relaxed fingers, warm lamp light from the left, dark soft background, no faces, only two hands in the whole image, large in the upper half of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "mejilla",
+   "semilla": 4919,
+   "prompt": "Hospital room at night in warm lamp light: one woman in a dark red knitted sweater with long straight black hair falling down her back seen from behind bends over a hospital bed, one man's bare arm with a white hospital wristband reaches up from the white blanket and his open hand gently touches the side of her face, her own hand in a dark red sleeve lies on top of his hand and holds it there, her face is turned away and not visible, one small yellow lamp out of focus beside a dark window with falling snow, exactly one woman in the whole image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "arbolito",
+   "semilla": 4918,
+   "prompt": "Christmas morning in a hospital room: one small fir tree with coloured lights and red glass balls stands on the wide window sill, behind the glass a soft golden sunrise over the snowy rooftops of New York, a white curtain on the left, warm light on a white wall, nobody in the image, the small tree large in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "enfermera",
+   "semilla": 4919,
+   "prompt": "Hospital room in soft morning light: one nurse in light blue scrubs with black hair in a bun seen from behind bends over a hospital bed, one man's bare arm with a white hospital wristband reaches up from the white blanket and his open hand gently touches the side of her face, her face is turned away and not visible, a small Christmas tree with lights on the window sill out of focus, exactly one nurse in the whole image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "rosario",
+   "semilla": 4920,
+   "prompt": "Hospital room in soft morning light: one woman with long black hair in a dark red sweater seen from behind stands beside a hospital bed with both hands on her hips, a white blanket on the bed, a small Christmas tree with warm lights on the window sill in front of her, golden light through the window, no face visible, exactly one person in the whole image, large in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "gira",
+   "semilla": 4921,
+   "prompt": "Close view from behind of the back of a man's head with short black hair on a big white pillow, he looks away toward a bright window with golden morning light, one small Christmas tree with lights out of focus on the window sill, his face is not visible, exactly one person in the whole image, the pillow in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "camina",
+   "semilla": 4922,
+   "prompt": "Golden evening light in the desert of Arizona: one man seen from behind walks slowly along a wide sandy path between tall green saguaro cactuses, he wears a light blue shirt and holds the hand of one single very small boy in a red T-shirt who walks on his right side, long shadows, purple mountains far away, warm sky, no faces visible, exactly two people in the whole image: one man and one very small boy, full bodies in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cielo",
+   "semilla": 4923,
+   "prompt": "Looking straight up from the bottom of a deep narrow alley: on the left side one very tall black glass skyscraper, on the right side old red brick walls with dark windows, between them a narrow strip of pale blue winter sky with bright golden sunlight at the very top, one single loose steel cable hangs down from the roof, strong perspective toward the sky, nobody in the image, one single scene, vertical composition"
+  }
+ ],
+ "cercas": [
+  {
+   "nombre": "motor_cerca",
+   "de": "motor",
+   "zoom": 1.45,
+   "ox": 0.5,
+   "oy": 0.2,
+   "nota": "la etiqueta en blanco, donde se escribe «arreglado»"
+  },
+  {
+   "nombre": "balde_cerca",
+   "de": "balde",
+   "zoom": 1.5,
+   "ox": 0.5,
+   "oy": 0.75,
+   "nota": "el vapor"
+  },
+  {
+   "nombre": "urgencias_cerca",
+   "de": "urgencias",
+   "zoom": 1.6,
+   "ox": 0.5,
+   "oy": 0.1,
+   "nota": "la lámpara y las espaldas"
+  },
+  {
+   "nombre": "enfermera_cerca",
+   "de": "enfermera",
+   "zoom": 1.7,
+   "ox": 0.5,
+   "oy": 0.3,
+   "nota": "la mano en la mejilla"
+  },
+  {
+   "nombre": "camina_cerca",
+   "de": "camina_solo",
+   "zoom": 2.0,
+   "ox": 0.42,
+   "oy": 0.68,
+   "nota": "sus pasos, todavía sin el niño (recortes.py)"
+  }
+ ]
+}

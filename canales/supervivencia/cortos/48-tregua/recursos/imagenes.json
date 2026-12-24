@@ -1,0 +1,133 @@
+{
+ "_nota": "Planchas de FLUX.3 (imagen/generar.py). La tierra de nadie, las luces que se encienden, los que salen y los dos capitanes son 3D: ver trinchera.py. Del cabo, nunca la cara.",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 4801,
+   "prompt": "Christmas Eve night on a frozen battlefield: two enemy soldiers stand face to face and shake hands, seen from the side, on the left one British soldier of 1914 in a long khaki brown wool greatcoat and a flat khaki peaked cap, on the right one German soldier of 1914 in a long field-grey wool greatcoat and a black leather spiked helmet, both wear thick wool mittens, behind them a long row of small fir trees with many lit candles glows warm gold along a wall of sandbags, white frost on the ground, barbed wire on wooden posts, bright full moon in a deep blue sky, exactly two people in the whole image, large in the middle of the frame, their faces in shadow, wide empty sky above them, one single scene, vertical composition"
+  },
+  {
+   "nombre": "gancho_dia",
+   "semilla": 4802,
+   "prompt": "Pale golden dawn on a frozen battlefield: two enemy soldiers stand face to face and shake hands, seen from the side as dark figures against bright golden mist, on the left one British soldier of 1914 in a long khaki brown wool greatcoat and a flat khaki peaked cap, on the right one German soldier of 1914 in a long field-grey wool greatcoat and a black leather spiked helmet, both wear thick wool mittens, behind them barbed wire on wooden posts and shell craters white with frost, exactly two people in the whole image, large in the middle of the frame, their faces in shadow, wide empty sky above them, one single scene, vertical composition"
+  },
+  {
+   "nombre": "mano",
+   "semilla": 4803,
+   "prompt": "Close-up at night of one handshake between two soldiers, both hands in thick knitted wool mittens, the left sleeve is khaki brown wool, the right sleeve is field-grey wool, white frost on the cloth, many small golden candle lights out of focus behind, deep blue night, the two hands large in the middle of the frame, no faces, only two arms in the whole image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cabo",
+   "semilla": 4804,
+   "prompt": "Night in winter 1914: one lone German soldier seen from behind stands in the dark broken doorway of a ruined farmhouse, long field-grey greatcoat, soft round field cap without visor, a leather message bag on a strap across his back, his arms stiff at his sides, very far in front of him a thin row of tiny golden lights on the dark horizon, no face visible, exactly one person in the whole image, his body in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cabo_solo",
+   "semilla": 4805,
+   "prompt": "Night in a dark stone cellar in winter 1914: one lone German soldier in a field-grey uniform sits at a rough wooden table with his back to the camera, his fist on the table, soft round field cap without visor, a leather message bag on a strap across his back, far behind the table other soldiers as small dark blurred figures stand around one small fir tree with candles, cold blue shadow around the lone man, no faces visible, the lone man large in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "barro",
+   "semilla": 4806,
+   "prompt": "Grey rainy day in winter 1914: inside a narrow flooded trench a line of tired British soldiers of 1914 in long khaki brown wool greatcoats and flat khaki peaked caps stand knee deep in brown muddy water, seen from behind, walls of wet sandbags and wooden planks on both sides, heavy rain, low grey sky, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "alambre",
+   "semilla": 4807,
+   "prompt": "Night close-up: coils of old barbed wire covered with thick white frost crystals shine in cold blue moonlight, behind them out of focus a dark frozen field with shell craters full of ice and a bright full moon low in the sky, nobody in the image, the frosted wire large in the upper half of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "arbol",
+   "semilla": 4808,
+   "prompt": "Christmas Eve night in 1914: one small fir tree with many lit white candles on its branches stands on top of a wall of sandbags covered with frost, warm golden light around it, behind the wall the dark silhouettes of three German soldiers of 1914 in long field-grey wool greatcoats and black leather spiked helmets seen from the back, deep blue sky with many stars, the small tree large in the upper middle of the frame, only frosted sandbags in the lower part, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cantan",
+   "semilla": 4809,
+   "prompt": "Christmas Eve night inside a trench in 1914: six German soldiers of 1914 in long field-grey wool greatcoats and black leather spiked helmets stand close together shoulder to shoulder and sing, seen from behind, their breath rises as white steam in the cold air, in front of them one small fir tree with lit candles on the wall of sandbags lights them from the front with a warm golden glow, dark blue sky with stars, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "ingleses",
+   "semilla": 4810,
+   "prompt": "Christmas Eve night inside a trench in 1914: a row of five British soldiers of 1914 in long khaki brown wool greatcoats and flat khaki peaked caps seen from behind stand and look over a wall of frosted sandbags toward a far away thin line of tiny golden lights on the other side of a dark frozen field, their breath as white steam, cold blue moonlight, a wide starry sky, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "sale",
+   "semilla": 4811,
+   "prompt": "Cold pale dawn with mist in 1914: one single British soldier of 1914 in a long khaki brown wool greatcoat and a flat khaki peaked cap seen from behind walks away from the camera into an empty frozen field, both arms held out low to his sides with open empty hands in wool mittens, no weapon and no bag, broken barbed wire on wooden posts to the left and right, far ahead a dark line of sandbags with three tiny fir trees, exactly one person in the whole image, full body in the middle distance, one single scene, vertical composition"
+  },
+  {
+   "nombre": "saludo",
+   "semilla": 4812,
+   "prompt": "Pale winter daylight on a frozen battlefield in 1914: about ten soldiers of two enemy armies stand mixed together and shake hands and talk like old friends, half of them British soldiers of 1914 in long khaki brown wool greatcoats and flat khaki peaked caps, half of them German soldiers of 1914 in long field-grey wool greatcoats and black leather spiked helmets, seen from behind and from the side, white breath in the cold air, frozen shell craters, barbed wire on posts, light mist, no weapons, faces turned away, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cosas",
+   "semilla": 4813,
+   "prompt": "Seen straight from above: on rough wooden planks white with frost lie three things one below the other: at the top one small open square tin box full of brown pipe tobacco, in the middle exactly four round brass uniform buttons in one horizontal row, below them one bar of dark chocolate in torn silver paper, all of them in the upper half of the frame, the whole lower half of the frame is only empty frosted wooden planks, nobody in the image, one single scene, vertical composition"
+  },
+  {
+   "nombre": "cruces",
+   "semilla": 4814,
+   "prompt": "Solemn grey dawn with thick mist in winter 1914: a row of five simple wooden crosses on fresh graves in a frozen field, on the left side three British soldiers of 1914 in long khaki brown wool greatcoats and flat khaki peaked caps, on the right side three German soldiers of 1914 in long field-grey wool greatcoats and black leather spiked helmets, all of them bareheaded with their caps and helmets held in their hands and their heads bowed, seen from behind, quiet, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "barbero",
+   "semilla": 4815,
+   "prompt": "Pale winter daylight on a frozen battlefield in 1914: one German soldier of 1914 in a long field-grey wool greatcoat and a black leather spiked helmet stands and cuts the hair of one British soldier who sits in front of him on a wooden box, both seen from behind, the sitting man is bareheaded with short brown hair and has a white cloth around his shoulders over a khaki brown greatcoat, the standing man holds small steel scissors at his hair, barbed wire on posts and mist behind them, exactly two people in the whole image, large in the middle of the frame, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "barberia",
+   "semilla": 4816,
+   "prompt": "Interior of an old London barbershop around 1912, warm gas light: one barber in a long white jacket stands and cuts the hair of one gentleman who sits in a leather barber chair, both seen from behind, the sitting man has short brown hair and a white cloth around his shoulders, the barber holds small steel scissors at his hair, in front of them a wooden shelf with glass bottles and a bright window with rain, a red and white striped barber pole beside the window, exactly two people in the whole image, large in the middle of the frame, no mirror, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "balon",
+   "semilla": 4838,
+   "prompt": "Frozen white field at golden sunrise: one single old brown leather soccer ball of the year 1914, perfectly round like a globe, sewn from wide leather strips, large, hangs in the air in the upper half of the frame just after a kick, below and behind it six soldiers in long wool greatcoats and caps run after it, seen from behind, full bodies in the middle distance, their breath as white steam, long shadows on the frost, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "capitan",
+   "semilla": 4818,
+   "prompt": "Cold grey morning in winter 1914: one British officer seen from behind stands on top of a wall of frosted sandbags, long khaki brown greatcoat, flat khaki peaked cap, leather belt, his right arm stretched straight up to the sky with an old revolver in his hand, a small puff of white smoke above the revolver, pale empty sky, a frozen field with barbed wire in front of him, exactly one person in the whole image, his body in the middle of the frame, no face visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "bandera",
+   "semilla": 4819,
+   "prompt": "Cold grey morning in winter 1914: one big plain white bed sheet is stretched flat between two wooden poles on top of a wall of frosted sandbags, seen from the front, completely white and empty like a blank page, below it the tops of two flat khaki caps behind the sandbags, barbed wire on posts, pale sky and mist, the white sheet very large in the upper half of the frame, no letters, one single scene, vertical composition"
+  },
+  {
+   "nombre": "gracias",
+   "semilla": 4820,
+   "prompt": "Cold grey morning in winter 1914: one big plain white bed sheet is stretched flat between two wooden poles on top of a wall of frosted sandbags, seen from the front, completely white and empty like a blank page, beside it on the right one small fir tree with burnt down candles, below it the tops of two black leather spiked helmets behind the sandbags, barbed wire on posts, pale sky and mist, the white sheet very large in the upper half of the frame, no letters, one single scene, vertical composition"
+  },
+  {
+   "nombre": "arbol_caido",
+   "semilla": 4821,
+   "prompt": "Dark stormy dusk on a battlefield in 1914: one small fir tree lies fallen on its side on frozen brown mud in front of torn sandbags, its white candles are broken and out, a thin thread of smoke rises from one candle, on the far horizon several orange flashes of explosions and columns of black smoke, nobody in the image, the fallen tree large in the middle of the frame, one single scene, vertical composition"
+  },
+  {
+   "nombre": "canones",
+   "semilla": 4822,
+   "prompt": "Winter night in 1915, light snow on the ground: a row of four old field guns with wooden wheels fire at the same time toward the dark horizon, long orange muzzle flashes light up the smoke, the gunners are only small dark silhouettes seen from behind, sparks in the air, no faces visible, one single scene, vertical composition"
+  },
+  {
+   "nombre": "orden",
+   "semilla": 4823,
+   "prompt": "Seen straight from above: one blank sheet of cream paper lies on a dark wooden desk beside an old brass field telephone, a black fountain pen and an officer cap with a red band, hard lamp light from the left, the blank sheet of paper large, straight and frontal in the upper half of the frame, completely empty with no writing, dark wood in the lower part, one single scene, vertical composition"
+  },
+  {
+   "nombre": "fusil",
+   "semilla": 4824,
+   "prompt": "First person view from the bottom of a narrow trench at night in winter 1914: one old rifle left leaning alone against the wall of frosted sandbags on the left, one short wooden ladder in the middle leads up and out of the trench, above the edge a deep blue sky full of stars and a warm golden glow of candles from the other side, nobody in the image, one single scene, vertical composition"
+  }
+ ],
+ "cercas": [
+  {"nombre": "barro_cerca", "de": "barro", "zoom": 1.9, "ox": 0.35, "oy": 0.85, "nota": "las botas en el barro"},
+  {"nombre": "sale_cerca", "de": "sale", "zoom": 2.2, "ox": 0.0, "oy": 1.0, "nota": "la mano abierta, vacía"},
+  {"nombre": "capitan_cerca", "de": "capitan", "zoom": 1.9, "ox": 0.54, "oy": 0.066, "nota": "el revólver: la boca del cañón queda en (530, 470)"},
+  {"nombre": "orden_cerca", "de": "orden", "zoom": 1.36, "ox": 0.55, "oy": 0.18, "nota": "solo el papel y la gorra: el teléfono salió de teclas"},
+  {"nombre": "cabo_cerca", "de": "cabo_solo", "zoom": 1.5, "ox": 0.45, "oy": 0.55, "nota": "el cabo, de espaldas"}
+ ]
+}

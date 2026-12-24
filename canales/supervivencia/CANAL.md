@@ -136,7 +136,7 @@ prueba diga algo, todo lo demás va igual: voz, estilo, 88 segundos, el secreto 
 | 41 | «A esta gente se le voló el techo… del avión» (el vuelo 243 de Aloha, Hawái, 1988) | lo que una pasajera vio al subir, y no dijo | hueco: 10,2 M en inglés y 3,24 M en 12 días; en español, lo más visto son 257.000; vuelven 94 de 95 |
 
 **Qué comparar, a las 48 h y a los 7 días:** «visto frente a deslizado» (YouTube) o la retención a los 3 s (TikTok, Facebook), el porcentaje medio visto y los comentarios por cada 1.000 vistas. Primero, los nuevos (del 32 en adelante)
-con los ocho de antes (24–31): si ganan los nuevos, es el arranque. Después, «hombre» con «gente»: el 40 y el 47 con el 41 y el 46. Si van igual, valen los dos y caben historias de grupo; si no, se sigue con uno solo. Con dos
+con los ocho de antes (24–31): si ganan los nuevos, es el arranque. Después, «hombre» con «gente»: el 40, el 47 y el 49 con el 41, el 46 y el 48 (los dos últimos llevan la ventaja de la Navidad: compararlos también entre sí). Si van igual, valen los dos y caben historias de grupo; si no, se sigue con uno solo. Con tres
 de cada, la palabra ya no depende de que una historia sea más fuerte que la otra.
 
 **Y la segunda pareja** (23-dic, cortos 46 y 47: «Vamos con otros 2»), otra vez uno de cada, para que la palabra no dependa de una sola historia:

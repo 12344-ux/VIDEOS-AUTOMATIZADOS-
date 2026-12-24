@@ -4,7 +4,7 @@
          foto, camara [escala0, escala1, x1, y1], origen, brillo, techo (oscurece el cielo), suave (sobre algo claro: una sombra redonda tras el subtítulo, sin la franja; con un número, su opacidad), lluvia, destellos [ancla…],
          filtros [[ancla, duración, "brightness(0.1)"]…] (la imagen se apaga, palidece, pierde el color…), niebla {en, hasta, alfa, tono [centro, borde]} (se la traga la niebla),
          fogonazos [[ancla, x, y]…] (el flash de una cámara de la foto, en ese punto de la plancha), temblores [ancla…], nieve {n, vx, vy, alfa} (ventisca.js), pulso (px: la cámara, en la mano), agua {en, hasta, y} (el agua sube hasta y), haz {en} (una linterna que entra),
-         cuenta {etiqueta, x, y, pasos [[valor, ancla]…]} y textos [{html, clase, x, y, ancho, tam, color, centro, en, modo, sale}…]
+         cuenta {etiqueta, x, y, pasos [[valor, ancla]…]} y textos [{html, clase, x, y, ancho, tam, giro, color, centro, en, modo, sale}…]
        Un ancla es un número (segundos desde que empieza la escena) o ["palabra", n, desfase] (["palabra", n, d, "fin"]:
        desde que acaba). La palabra, una sola (el w() de JavaScript no acepta dos).
        Clases de texto: diario (máquina de escribir), golpe, grande, sello (bloque naranja), etiqueta (rótulo con fondo).
@@ -117,6 +117,7 @@
         el.style.left = (s.x ?? 80) + "px"; el.style.top = (s.y ?? 236) + "px";
         if (s.ancho) el.style.width = s.ancho + "px";
         if (s.tam) el.style.fontSize = s.tam + "px";
+        if (s.giro) el.style.rotate = s.giro + "deg";   // un sello estampado, torcido
         if (s.color) { el.style.color = s.color; el.style.textShadow = "none"; }   // p. ej., negro sobre una luna llena
         if (s.centro) { el.style.textAlign = "center"; el.style.left = "0px"; el.style.width = "1080px"; }
         $(".textos").appendChild(el);

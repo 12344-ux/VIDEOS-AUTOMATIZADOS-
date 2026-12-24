@@ -2714,25 +2714,61 @@ planos, 843 cuadros con caminos de luz, al 72 % del tamaño y 16 rayos por punto
 
 **Tiempos:** las 19 planchas del 46, 63 min (con las pausas para el 3D), y las 26 del 47, 107 min con dos que se descartaron, las pausas y la ampliación (a 117 s cada una sin nada más en marcha). El 3D del 46 (doce planos), 7 min 20 s; el del 47 (ocho planos, 669 cuadros), 10 min.
 
+### 8. La tercera pareja: el 48 («A esta gente…») y el 49 («A este hombre…»), con fecha
+
+- **Pedido del usuario** (24-dic, 5:31 UTC): «Que buenas historias, vamos con otros 2». Las dos, de Navidad: la tregua de 1914, para publicar el 24 de diciembre, y el hombre que cayó del piso 47 y volvió a hablar el día de Navidad, para el 25.
+  Lo medido, en `CANAL.md`: la tregua, demanda de temporada (21,4 M en inglés; 2,4 M en español), y Alcides Moreno, hueco (278.000 en inglés; en español, 10.500 como mucho) y ecuatoriano.
+- **Los números, reservados antes de generar nada** (`375a863`), con las dos ramas ya juntas.
+
+**Lo nuevo en el kit:**
+
+- **La música, compuesta aquí** (`cortos/comun/sintesis.py`): una caja de música (parciales que se apagan, con su golpe de púa), cuerdas frotadas y un coro de hombres que tararea, en numpy, unos 40 s por pieza. Va cronometrada con la voz, con silencios de verdad en los
+  golpes, y sin graves (0 % bajo 150 Hz). En el 48, «Noche de paz» y «Adeste fideles», que es la que cantaron los dos bandos a la vez según quien estuvo allí; en el 49, «Jingle Bells» cuando llega la Navidad. Las tres, de dominio público.
+- **Dos motores de maquetas:** `trinchera.c` (las dos trincheras a escala, con su tierra de nadie, las velas que se encienden una a una y los soldados que salen) y `torre.c` (la torre, el andamio y los cables; la caída, **en tiempo real**: los
+  5,9 s que tardaría con el aire, y la voz cuenta los segundos). Y `"espejo"` en `maqueta.py`: la voz dice «el izquierdo» y en pantalla caía el de la derecha.
+- **Planchas que se mueven, dos más:** `vapor.py` (el humo del balde, el polvo del callejón) y `nieva.py` (la nieve detrás de la ventana del hospital y las luces del árbol), con sus líneas en `recursos/corrientes.json`, como el agua.
+- **`copia()` en `comun/retoques.py`**, para lo que no se puede fundir (el marco de una ventana), y `funde()` convierte sola a 8 bits. En `papel.html`, `segun`: de quién es el dato («según la familia»).
+
+### 9. El corto 48: «La mandaron a matarse. Y en Nochebuena…» (la tregua de Navidad, Flandes, 1914)
+
+- 94 s, 39 escenas, voz M2. **El hilo es quién sintió vergüenza**, tachado en el segundo 7 y leído al 94 %: Adolf Hitler, cabo de veinticinco años. La pregunta: «¿Tú habrías salido sin el fusil?».
+- **La canción se oye:** la voz calla y empieza «Noche de paz»; los ingleses contestan con el «Adeste fideles» y acaban los dos a la vez. Los tres disparos del capitán, la bandera, el «Gracias» y los dos del alemán vienen de quien estuvo allí.
+  El fútbol, con «cuentan que»: los historiadores no se ponen de acuerdo.
+- **Lo que encontró la revisión:** el `check`, que «Noche de paz» entraba 6 s antes (la primera «Noche» era «la noche del 24»), que el tercer disparo se veía 0,24 s y que «en todo el frente» no daba tiempo a leerse; el primer MP4, «CHRISTMAS» escrito
+  por fuera de la sábana, los rótulos encima del revólver y del pelo del barbero, y unos soldados que cruzaban el primer plano en tres fotogramas (de ahí, `video/parpadeos.py`). Corregido y renderizado otra vez.
+- **Render y entrega:** 4 min 31 s de render y 5 min 54 s con la entrega; 94,02 s, 98 MB, −14,7 LUFS, −1,9 dBTP, el bucle a 2,1 de 255, sin avisos. Transcrito a ciegas: 46 frases, acuerdo medio 1,00 y el peor 0,91.
+
+### 10. El corto 49: «Se le cayó el andamio en el piso 47» (Alcides Moreno, Nueva York, 7 de diciembre de 2007)
+
+- 96 s, 41 escenas, voz M2. **El hilo es lo primero que dijo**, tachado en el segundo 7 y leído al 89 %: «¿Y yo qué hice?». La pregunta: «¿Suerte o milagro?».
+- **La caída va en tiempo real**, con los segundos, los pisos y su sitio en la torre. De su hermano se ven el hueco en el andamio y unas flores; de él, nunca la cara.
+- **Lo que encontró la revisión:** el `check`, que «Él, del 47» tapaba la punta de la torre y el letrero del piso 47 (la cámara mira ahora 30 m más arriba y cabe entera) y que «el doble de la que tenemos» duraba 0,6 s (la pausa de después, 0,4 s más
+  larga con `voz/pausas.py`, y la música, corrida lo mismo). En los fotogramas, «arreglado» escrito por fuera de la etiqueta. Y fotograma a fotograma, en el primer MP4, que Alcides pasaba de pie a agachado en uno solo: ahora se agachan los
+  dos, en un cuarto de segundo. Corregido y renderizado otra vez.
+- **Render y entrega:** 4 min 37 s de render y 5 min 56 s con la entrega; 96,11 s, 81 MB, −14,8 LUFS, −1,9 dBTP, el bucle a 2,8 de 255, sin avisos. Transcrito a ciegas: 52 frases, acuerdo medio 1,00 y el peor 0,93.
+
+**Tiempos:** FLUX, de 117 a 203 s por plancha (las 22 del 49, con sus candidatas en medio, en 1 h 38 min); ampliarlas, 6 min 16 s; la torre en 3D, 8 min 28 s; cada música, unos 45 s; los clips de vapor y de nieve, un minuto entre todos.
+
 ## Siguiente paso
 
-- **La prueba «A este hombre…» / «A esta gente…»** (supervivencia, cortos 32 a 47, 23 y 24-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien») y los dos últimos también
+- **La prueba «A este hombre…» / «A esta gente…»** (supervivencia, cortos 32 a 49, 23 y 24-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien») y el 46 y el 47 también
   («Que buenas historias»): Marcos Rodríguez Pantoja (`salidas/supervivencia/cortos/32-pantoja/entrega/pantoja.mp4`), Leonid Rógozov (`33-rogozov/entrega/rogozov.mp4`), Ludger Sylbaris (`34-sylbaris/entrega/sylbaris.mp4`) y el
   padre Adelir de Carli (`35-carli/entrega/carli.mp4`); los cuatro siguientes: Michael Packard (`36-packard/entrega/packard.mp4`), Wenceslao Moguel (`37-moguel/entrega/moguel.mp4`), Nicholas Alkemade
   (`38-alkemade/entrega/alkemade.mp4`) y Bobby Leach (`39-leach/entrega/leach.mp4`); los de la tercera tanda: Serguéi Krikaliov (`42-krikaliov/entrega/krikaliov.mp4`, para publicar el 25 de diciembre), Chris Lemons
   (`43-lemons/entrega/lemons.mp4`), Juan Manuel Ballestero (`44-ballestero/entrega/ballestero.mp4`) y Douglas Mawson (`45-mawson/entrega/mawson.mp4`); y, para confirmarlo, dos parejas: Louis Slotin
   (`40-slotin/entrega/slotin.mp4`, «A este hombre…») con el vuelo 243 de Aloha (`41-aloha/entrega/aloha.mp4`, «A esta gente…»), y el lago Peigneur (`46-peigneur/entrega/peigneur.mp4`, «A esta gente…») con Joe Burrus
-  (`47-burrus/entrega/burrus.mp4`, «A este hombre…»). El usuario ve en sus estadísticas que se reciben mejor y quiere confirmarlo: que los publique y dé las cifras a las 48 h y a los 7 días de todos ellos, de los 24–31 y, entre
-  sí, de «hombre» (40 y 47) y «gente» (41 y 46): qué mirar, en `CANAL.md`. En reserva, los de `CANAL.md`. **La clave de YouTube depende del entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): la sesión
-  de los 40, 41, 46 y 47 la tenía, y la de los 32 a 39 y 42 a 45, no.
+  (`47-burrus/entrega/burrus.mp4`, «A este hombre…»); y la tercera, con fecha: la tregua de Navidad (`48-tregua/entrega/tregua.mp4`, «A esta gente…», **para el 24 de diciembre**) y Alcides Moreno
+  (`49-moreno/entrega/moreno.mp4`, «A este hombre…», **para el 25**; el 42 también lleva esa fecha: separarlos unas horas). El usuario ve en sus estadísticas que se reciben mejor y quiere confirmarlo: que los publique y dé las cifras a las 48 h y a los 7 días de todos ellos, de los 24–31 y, entre
+  sí, de «hombre» (40, 47 y 49) y «gente» (41, 46 y 48): qué mirar, en `CANAL.md`. En reserva, los de `CANAL.md`. **La clave de YouTube depende del entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): la sesión
+  de los 40, 41 y 46 a 49 la tenía, y la de los 32 a 39 y 42 a 45, no.
 - **El repositorio sigue público** (23-dic): el usuario quiere ponerlo en privado; desde la sesión no se puede (403) y lo hace él, en Settings → General → Danger Zone → Change visibility.
 - **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24 a 29 (George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex
   Honnold y John Allen Chau) le gustaron («Buen trabajo», «Exelente trabajo»); el 30, Timothy Treadwell (`salidas/supervivencia/cortos/30-treadwell/entrega/treadwell.mp4`), y el 31, Hiroo
   Onoda (`salidas/supervivencia/cortos/31-onoda/entrega/onoda.mp4`), entregados el 23-dic, cada uno con su `PUBLICACION.md`: que el usuario los vea, los publique y compare los comentarios
   por cada 1.000 vistas de los ocho con los de los de siempre, y los de los que no vuelven (24, 25, 26, 29 y 30) con los de los que vuelven (27, 28 y 31). De las medidas quedan Anatoli
   Bugorski (muchas vistas, pocos comentarios) y, con hueco, Dave Shaw; Louis Slotin ya es el corto 40. Se alternan con las de supervivencia: Ewa Wiśnierska, también medida.
-- **Dos Claudes con lo mismo** (23-dic): los cortos 30, 31, 40, 41, 46 y 47 los hizo la sesión de la rama `claude/serene-dirac-35vd10`; los 32 a 39 y los 42 a 45, la de `claude/epic-ramanujan-up1ow1`. Se separaron después del 35
-  (`e2340b8`), se juntaron la tarde del 23, volvieron a ir cada una por su lado y **el 24-dic, a las 5:40 UTC, se juntaron otra vez en `claude/serene-dirac-35vd10`: es la que lo lleva todo**, hasta el corto 47. Chocaron los
+- **Dos Claudes con lo mismo** (23-dic): los cortos 30, 31, 40, 41 y 46 a 49 los hizo la sesión de la rama `claude/serene-dirac-35vd10`; los 32 a 39 y los 42 a 45, la de `claude/epic-ramanujan-up1ow1`. Se separaron después del 35
+  (`e2340b8`), se juntaron la tarde del 23, volvieron a ir cada una por su lado y **el 24-dic, a las 5:40 UTC, se juntaron otra vez en `claude/serene-dirac-35vd10`: es la que lo lleva todo**, hasta el corto 49. Chocaron los
   textos, dos líneas de `comun/foto.html` y un nombre: `tiembla()` es ahora de `ayuda.js`, y once plantillas que tenían la suya la llaman `sacude()`. `main` se quedó en el 29 de octubre, sin ningún canal.
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
@@ -2745,10 +2781,10 @@ planos, 843 cuadros con caminos de luz, al 72 % del tamaño y 16 rayos por punto
    Alexander Selkirk, los Andes, Yossi Ghinsberg, Poon Lim, Shackleton, Violet Jessop, el vuelo 5390, la familia Belón, Jan
    Baalsrud, Tsutomu Yamaguchi, George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex Honnold,
    John Allen Chau, Timothy Treadwell, Hiroo Onoda, Marcos Rodríguez Pantoja, Leonid Rógozov, Ludger Sylbaris, Adelir de Carli,
-   Louis Slotin, el vuelo 243 de Aloha, el lago Peigneur, Joe Burrus, Michael Packard, Wenceslao Moguel, Nicholas Alkemade, Bobby
+   Louis Slotin, el vuelo 243 de Aloha, el lago Peigneur, Joe Burrus, la tregua de Navidad, Alcides Moreno, Michael Packard, Wenceslao Moguel, Nicholas Alkemade, Bobby
    Leach, Serguéi Krikaliov, Chris Lemons, Juan Manuel Ballestero y Douglas Mawson en supervivencia),
    elija los nombres y cree los dos canales de YouTube y las dos páginas de Facebook. Supervivencia: los dos colombianos no
-   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–47 (historias conocidas en todo el mundo, una con hueco
+   funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–49 (historias conocidas en todo el mundo, una con hueco
    y otra con demanda probada en español, medidas en inglés y en español). **Antes de medir, la clave de YouTube en el
    entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): en las sesiones 12 a 14 no
    estaba y en la 16 ya responde; el 17 y el 18 salieron de las candidatas ya medidas, y del 19 al 22, del dataset de

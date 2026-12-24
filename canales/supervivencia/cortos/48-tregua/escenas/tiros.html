@@ -1,0 +1,40 @@
+<template>
+  <!-- Los tres disparos al aire del capitán inglés: el fogonazo en la boca del revólver (boca [x, y], en la plancha de 1080 x 1920), el humo que sube y el número,
+       a la vez. tiros: el segundo del vídeo de cada uno. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .plano { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .foto { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #{{ID}} .techo { background: linear-gradient(180deg, rgba(8, 10, 16, 0.5) 0%, rgba(8, 10, 16, 0.3) 20%, rgba(8, 10, 16, 0) 36%); }
+    #{{ID}} .suave { background: radial-gradient(ellipse 640px 165px at 50% 1244px, rgba(8, 9, 12, 0.58) 0%, rgba(8, 9, 12, 0.44) 40%, rgba(8, 9, 12, 0.13) 75%, rgba(8, 9, 12, 0) 100%); }
+    #{{ID}} .fuego { position: absolute; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 250, 225, 1) 0%, rgba(255, 214, 120, 0.95) 14%, rgba(255, 140, 50, 0.55) 32%, rgba(255, 110, 40, 0) 68%); visibility: hidden; }
+    #{{ID}} .humo { position: absolute; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; background: radial-gradient(circle, rgba(236, 236, 236, 0.62) 0%, rgba(214, 216, 220, 0.4) 45%, rgba(200, 204, 210, 0) 72%); visibility: hidden; }
+    #{{ID}} .num { position: absolute; left: 76px; top: 150px; font: 800 460px/0.84 "Barlow Condensed", sans-serif; color: #f2ede4; text-shadow: 0 6px 46px rgba(0, 0, 0, 0.8); visibility: hidden; transform-origin: 30% 55%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <div class="plano"><img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /></div>
+      <div class="capa suave"></div>
+      <div class="capa techo"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const T = {{p:tiros}}, B = {{p:boca}}, P = $(".plano"), pon = (c, h, donde) => { const e = document.createElement("div"); e.className = c; e.innerHTML = h || ""; (donde || P).appendChild(e); return e; };
+      tl.fromTo(P, { scale: 1.0, x: 0, y: 0 }, { scale: 1.05, x: 0, y: 0, duration: DUR, ease: "none" }, 0);
+      tl.to($(".suave"), { autoAlpha: 0, duration: 0.15 }, T[0] - T0 - 0.22);   // en la pausa no hay subtítulo
+      T.forEach((seg, i) => {
+        const t = seg - T0, h = pon("humo"), e = pon("fuego"), n = pon("num", String(i + 1), RAIZ);
+        [h, e].forEach((x) => { x.style.left = B[0] + "px"; x.style.top = B[1] + "px"; });
+        tl.fromTo(e, { autoAlpha: 0, scale: 0.4 }, { keyframes: [{ autoAlpha: 1, scale: 1, duration: 0.034 }, { autoAlpha: 0.9, scale: 1.05, duration: 0.034 }, { autoAlpha: 0, scale: 0.7, duration: 0.12 }] }, t);
+        tl.fromTo(h, { autoAlpha: 0, scale: 0.35, x: 0, y: 0 }, { keyframes: [{ autoAlpha: 0.9, scale: 0.7, y: -30, duration: 0.10 }, { autoAlpha: 0, scale: 2.1, x: 90 + 30 * i, y: -230, duration: 1.1 }], ease: "power1.out" }, t + 0.03);
+        tl.fromTo(n, { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 0.09, ease: "power3.out" }, t);
+        if (i < T.length - 1) tl.set(n, { autoAlpha: 0 }, T[i + 1] - T0);
+        tiembla(t, [[-10, 7], [7, -5], [-3, 2]]);
+      });
+      fin();
+    })();
+  </script>
+</template>

@@ -3,7 +3,8 @@
        mayúsculas), la frase de un libro (a lápiz) o una carta. conf: camara y origen como en foto.html; tinta; mezcla ("screen": tiza en una pizarra); giro (grados) del renglón;
        renglones [{x, y, tam, palabras [[texto, segundo del vídeo]…]}] (x, y: el margen izquierdo y el alto del renglón);
        velo (opcional): hasta qué segundo del vídeo hay subtítulo, y con él la franja que lo hace legible;
-       suave (opcional): en vez de la franja, una sombra redonda solo detrás del subtítulo, si cae sobre algo blanco (una camisa). -->
+       suave (opcional): en vez de la franja, una sombra redonda solo detrás del subtítulo, si cae sobre algo blanco (una camisa);
+       segun (opcional): {html, x, y, tam, en (segundo del vídeo)}, un rótulo que dice de quién es el dato («según la familia»). -->
   <style>
 /*MARCA*/
 /*CORTO*/
@@ -13,6 +14,8 @@
     #{{ID}} .suave { display: none; background: radial-gradient(ellipse 560px 150px at 50% 1212px, rgba(11, 10, 9, 0.62) 0%, rgba(11, 10, 9, 0.5) 42%, rgba(11, 10, 9, 0.16) 76%, rgba(11, 10, 9, 0) 100%); }
     #{{ID}} .renglon { position: absolute; white-space: nowrap; font-family: "Caveat", cursive; font-weight: 700; line-height: 1; transform-origin: 0 50%;
       mix-blend-mode: multiply; }
+    #{{ID}} .segun { position: absolute; visibility: hidden; font: 800 72px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; }
+    #{{ID}} .segun span { display: inline-block; background: rgba(11, 10, 9, 0.88); padding: 0.1em 0.3em 0.04em; border-left: 6px solid #ff5e1a; }
     #{{ID}} .renglon span { display: inline-block; padding: 0.1em 0.06em 0.16em 0.03em; margin-right: 0.17em; }
   </style>
   <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
@@ -43,6 +46,11 @@
           tl.fromTo(s, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -10% -20% 0%)", duration: Math.min(0.42, 0.09 + 0.045 * txt.length), ease: "none" }, seg - T0);
         });
       });
+      if (C.segun) {
+        const q = C.segun, e = document.createElement("div"); e.className = "segun"; e.innerHTML = `<span>${q.html}</span>`;
+        e.style.left = (q.x ?? 80) + "px"; e.style.top = (q.y ?? 236) + "px"; if (q.tam) e.style.fontSize = q.tam + "px";
+        plano.parentNode.appendChild(e); aparece(e, q.en - T0, 0.2);
+      }
       fin();
     })();
   </script>

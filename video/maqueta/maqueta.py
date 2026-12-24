@@ -1,5 +1,5 @@
 """
-Maquetas en 3D dibujadas en la CPU con un trazador de rayos propio (cueva.c, torres.c, paisaje.c, globos.c, avion.c, nucleo.c, lago.c, mina.c y fosa.c): un MP4 por plano y, para cada cuadro, dónde
+Maquetas en 3D dibujadas en la CPU con un trazador de rayos propio (cueva.c, torres.c, paisaje.c, globos.c, avion.c, nucleo.c, lago.c, mina.c, fosa.c, orbita.c, mar.c, grieta.c, trinchera.c y torre.c): un MP4 por plano y, para cada cuadro, dónde
 cae en pantalla cada punto con nombre (así los rótulos de la composición siguen a la maqueta).
 
   python3 video/maqueta/maqueta.py planos.json --foto baja 0 1.4 --escala 0.35 -o pruebas/       (PNG sueltos)
@@ -18,6 +18,7 @@ tono): lo oscuro sube, el negro se queda. Un plano lejano de noche no se lee en 
 "filtro": uno de ffmpeg antes de ampliar; el de los caminos de luz (nucleo.c), atadenoise, que promedia cada punto en el tiempo si cambia poco: el grano deja de hervir.
 Con un destello mezcla los cuadros de antes con los de después (manchas de color): "corta": [segundo…], en el plano, y el filtro empieza otra vez ahí. Un tramo de menos de 9 cuadros va sin filtro: así,
 con dos cortes seguidos, lo que cruza deprisa no deja rastro.
+"espejo": true, junto a «planos»: cambia la izquierda por la derecha en la imagen y en los puntos (si la voz dice «el izquierdo» y en pantalla cae el otro). Ojo: también en lo escrito.
 """
 import argparse
 import json
@@ -158,7 +159,8 @@ def main():
         for ln in open(ruta):
             c, n, x, y, z = ln.split()
             mov.setdefault(n, [[-9999, -9999]] * len(idx))[int(c)] = proyecta(K[idx[int(c)]], [float(x), float(y), float(z)], W1, H1)
-        return {**fijo, **mov}
+        t = {**fijo, **mov}
+        return {n: [[round(W1 - p[0], 1), p[1]] for p in v] for n, v in t.items()} if J.get('espejo') else t
 
     if a.foto:
         from PIL import Image
@@ -169,7 +171,8 @@ def main():
             pts = puntos(K, idx, f.name)
         for k, i in enumerate(idx):
             n = os.path.join(a.salida, f'{a.foto[0]}_{i:04d}.png')
-            Image.frombytes('RGB', (W, H), r[k * W * H * 3:(k + 1) * W * H * 3]).save(n)
+            im = Image.frombytes('RGB', (W, H), r[k * W * H * 3:(k + 1) * W * H * 3])
+            (im.transpose(Image.FLIP_LEFT_RIGHT) if J.get('espejo') else im).save(n)
             print(n, {q: v[k] for q, v in pts.items()})
         print(f'{(time.time() - t0) / len(idx):.2f} s por cuadro')
     for n in a.mueve or []:   # los puntos que mueve el motor (los que no están en «puntos») se quedan como estaban
@@ -188,7 +191,7 @@ def main():
             dib = subprocess.Popen([exe, str(W), str(H), str(a.muestras), f.name], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
             cod = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(a.fps), '-i', '-', '-c:v', 'libx264',
                                     '-preset', 'fast', '-crf', '12', '-g', '15', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-                                    '-vf', por_tramos(J.get('filtro'), [round(t * a.fps) for t in J['planos'][n].get('corta', [])], len(idx)) + f'scale={W1}:{H1}:flags=lanczos:out_color_matrix=bt709:out_range=tv' + revelado(J['planos'][n].get('revelado', J.get('revelado'))), '-movflags', '+faststart', '-f', 'mp4', medio], stdin=dib.stdout)
+                                    '-vf', por_tramos(J.get('filtro'), [round(t * a.fps) for t in J['planos'][n].get('corta', [])], len(idx)) + ('hflip,' if J.get('espejo') else '') + f'scale={W1}:{H1}:flags=lanczos:out_color_matrix=bt709:out_range=tv' + revelado(J['planos'][n].get('revelado', J.get('revelado'))), '-movflags', '+faststart', '-f', 'mp4', medio], stdin=dib.stdout)
             dib.stdout.close()
             dib.stdin.write(txt.encode())
             dib.stdin.close()

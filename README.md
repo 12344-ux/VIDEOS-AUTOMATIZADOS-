@@ -46,6 +46,8 @@ paracaídas» (Nicholas Alkemade, 1944, 88 s: dura lo mismo que su caída) y «N
 «A este hombre…» y otro con «A esta gente…» (cortos 40 y 41): «Se le resbaló un destornillador» (Louis Slotin y el «núcleo del demonio», Los Álamos, 1946, 88 s) y «Se le voló el techo»
 (el vuelo 243 de Aloha, Hawái, 1988, 88 s). Con ellos, la segunda pareja (46 y 47): «Se le vació un lago encima» (el lago Peigneur, Luisiana, 1980, 90 s), contada desde la mina,
 y «Lo enterraron vivo… y lo pidió él» (el mago Joe Burrus, Fresno, 1990, 89 s).
+Y la tercera, con fecha (48 y 49): «La mandaron a matarse. Y en Nochebuena…» (la tregua de Navidad de 1914, 94 s, para el 24 de diciembre) y «Se le cayó el andamio en el piso 47» (Alcides Moreno, Nueva York,
+2007, 96 s, para el 25), las dos con la música compuesta aquí a la medida de la voz (`cortos/comun/sintesis.py`).
 Y cuatro más (42 a 45): «Le desapareció su país» (Serguéi Krikaliov, en órbita mientras se acababa la Unión Soviética, 1991, 85 s), «Cinco minutos de aire» (Chris Lemons, mar del Norte, 2012, 87 s), «Cruzó el Atlántico para
 llegar donde su papá» (Juan Manuel Ballestero, 2020, 79 s) y «Se le cayeron las plantas de los pies» (Douglas Mawson, Antártida, 1913, 80 s), con tres maquetas nuevas: la Tierra entera, el mar en corte y una grieta en el hielo.
 
@@ -206,6 +208,7 @@ video/hf.sh                 HyperFrames con la configuración del entorno (WebGL
 video/chrome-llvmpipe.sh    Chrome para HyperFrames: WebGL en llvmpipe y la página en la CPU
 video/entregar.sh           versión de entrega: −15 LUFS y archivo más ligero
 video/revisar_entrega.py    comprueba el MP4 entregado (volumen, pico, silencios, bucle) y saca una hoja de fotogramas
+video/parpadeos.py          busca en el MP4 lo que aparece y desaparece en 1 a 6 fotogramas, que en la hoja no se ve
 video/renderizar_canvas.mjs escena HTML animada → MP4
 video/plantilla_titulo.html plantilla de título animado
 video/relieve/              vuelos en 3D sobre el relieve real de cualquier sitio (Copernicus DEM), dibujados en la CPU
@@ -213,13 +216,16 @@ video/maqueta/              maquetas en 3D a escala, dibujadas en la CPU: una cu
                             su volcán en erupción (paisaje.c), un hombre en el cielo, con mil globos o cayendo de un avión en llamas (globos.c), un Boeing 737 con su cabina (avion.c),
                             un experimento de mesa con la luz de una foto: caminos de luz, metales y enfoque (nucleo.c), un lago que se vacía por un remolino (lago.c), la mina de sal de debajo,
                             con su barro, su ascensor y sus apagones (mina.c), una fosa por dentro, sus capas de tierra y
-                            cemento y cuánto pesan (fosa.c), la Tierra entera con sus países y una ruta (orbita.c), el mar en corte, del barco al fondo (mar.c), y una grieta en el hielo (grieta.c)
+                            cemento y cuánto pesan (fosa.c), la Tierra entera con sus países y una ruta (orbita.c), el mar en corte, del barco al fondo (mar.c), una grieta en el hielo (grieta.c),
+                            dos trincheras con su tierra de nadie, de noche y con velas (trinchera.c), y un rascacielos con su andamio colgado, sus cables y la caída, en tiempo real (torre.c)
 estilos/                    las tres pruebas de estilo en HyperFrames y su preparar.sh
 videos/anticitera/          el primer vídeo: guion, prompts, preparar-apertura.sh y la apertura en HyperFrames
 canales/businessformen/     el primer canal: marca, kit de montaje (montar.py, también para los demás canales), vídeos y cortos
 canales/geografia/          canal de prueba de geografía: marca, kit de mapas (geo.py) y cortos
 canales/supervivencia/      canal de prueba de historias reales de supervivencia: marca, reglas de sonido y cortos
-                            (con sus plantillas comunes en cortos/comun/, donde también están corriente.py, que mueve el agua de una plancha, y tierra.py, que le echa paladas encima o hace saltar el suelo)
+                            (con sus plantillas comunes en cortos/comun/, donde también están corriente.py, que mueve el agua de una plancha, y tierra.py, que le echa paladas encima o hace saltar el suelo,
+                            vapor.py, el vapor o el polvo que sube, nieva.py, la nieve detrás de una ventana y las luces de un árbol, sintesis.py, que compone y sintetiza la
+                            música: una caja de música, cuerdas y un coro que tararea, y retoques.py, que arregla lo que FLUX dibuja mal)
 canales/RETENCION.md        cómo se escribe y se monta un corto para que se vea entero
 canales/preparar-corto.sh   fuentes, texturas, voz, música e imágenes de un corto de cualquier canal
 canales/revisar-corto.py    mientras se monta: escenas y anclas, ancho de los rótulos, hoja de fotogramas (con imágenes provisionales), check al final de cada escena y cortes

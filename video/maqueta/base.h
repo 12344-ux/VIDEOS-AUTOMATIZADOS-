@@ -109,6 +109,10 @@ static float persona_(V p, const Cuerpo *c, int *mat) {
         float me = 0.012f * (ruido3(la * 34, de * 34, ar * 16) - 0.5f) + 0.006f * (ruido3(la * 90, de * 90, ar * 40) - 0.5f);
         m[CASCO] = smin(fmaxf(elip(p, mas(c->cab, mas(por(A, 0.018f), por(U, -0.014f))), A, U, W, 0.130f, 0.116f, 0.104f), -(ar - 0.55f * de + 0.045f)), cap(p, mas(c->cab, mas(por(A, 0.0f), por(U, -0.040f))), mas(c->cab, mas(por(A, -0.105f), por(U, -0.030f))), 0.090f, 0.066f), 0.03f) + me;
     }
+    else if (c->ropa == 4) {   // un gorro de lana, con su vuelta; por la nuca, algo de pelo
+        const float pu = 0.0035f * sinf(atan2f(la, de) * 34), so = ar - 0.42f * de;
+        m[CASCO] = smin(fmaxf(elip(p, mas(c->cab, mas(por(A, 0.026f), por(U, -0.010f))), A, U, W, 0.128f, 0.116f, 0.102f), -(so + 0.008f)), fmaxf(elip(p, mas(c->cab, mas(por(A, 0.018f), por(U, -0.010f))), A, U, W, 0.128f, 0.126f, 0.112f), fabsf(so - 0.018f) - 0.028f), 0.008f) + pu;
+    }
     else {
         float ca = fmaxf(elip(p, mas(c->cab, por(A, 0.022f)), A, U, W, 0.128f, 0.142f, 0.122f), 0.018f - ar), al = fmaxf(sqrtf(de * de / 1.25f + la * la) - 0.150f, fabsf(ar - 0.022f) - 0.008f);
         V f = men(q, mas(por(A, 0.062f), por(U, 0.138f))); float ma = fmaxf(fabsf(pe(f, A)) - 0.026f, fmaxf(fabsf(pe(f, U)) - 0.022f, fabsf(pe(f, W)) - 0.034f));

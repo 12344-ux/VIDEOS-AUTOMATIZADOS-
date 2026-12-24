@@ -1,0 +1,47 @@
+<template>
+  <!-- Las veinticuatro bolsas de sangre, contadas: entran de una en una mientras la voz dice el número, y debajo, cuánto es eso. «en»: los segundos del montaje. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .fondo { position: absolute; left: -40px; top: -40px; width: 1160px; height: 2000px; object-fit: cover; filter: brightness(0.46) saturate(0.85) blur(9px); }
+    #{{ID}} .grande { position: absolute; left: 76px; top: 150px; font: 800 250px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    #{{ID}} .grande small { font-size: 0.56em; margin-left: 0.12em; }
+    #{{ID}} .bolsas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #{{ID}} .plastico { fill: #8f1118; stroke: rgba(255, 236, 226, 0.55); stroke-width: 3; }
+    #{{ID}} .sombra { fill: rgba(40, 0, 4, 0.45); }
+    #{{ID}} .brillo { fill: rgba(255, 190, 180, 0.34); }
+    #{{ID}} .rotulito { fill: #efe9dd; }
+    #{{ID}} .gota { fill: #b3161c; }
+    #{{ID}} .tubo { fill: none; stroke: #b0262b; stroke-width: 6; stroke-linecap: round; }
+    #{{ID}} .sello { position: absolute; left: 76px; top: 1010px; font: 800 86px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.09em 0.22em 0.03em; visibility: hidden; transform-origin: 0 50%; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <img class="fondo" src="assets/img/{{p:foto}}.jpg" alt="">
+      <svg class="bolsas" viewBox="0 0 1080 1920"></svg>
+      <div class="grande"><span class="n">0</span><small>bolsas</small></div>
+      <div class="sello">el doble de la que tenemos</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const EN = {{p:en}}, A = (k) => EN[k] - T0, NS = "http://www.w3.org/2000/svg", svg = $(".bolsas"), t0 = A("cuenta"), d = 0.7;
+      const haz = (p, n, a) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); p.appendChild(e); return e; };
+      for (let i = 0; i < 24; i++) {   // ocho por fila, tres filas
+        const x = 76 + (i % 8) * 118, y = 420 + Math.floor(i / 8) * 190, q = haz(svg, "g", {}), t = t0 + d * i / 24;
+        haz(q, "path", { class: "tubo", d: `M${x + 36} ${y + 132}v22M${x + 64} ${y + 132}v14` });
+        haz(q, "path", { class: "plastico", d: `M${x + 14} ${y}h72q12 0 13 14l4 96q0 24 -24 26h-58q-24 -2 -24 -26l4 -96q1 -14 13 -14z` });
+        haz(q, "path", { class: "sombra", d: `M${x + 80} ${y + 4}q10 2 11 12l4 92q0 18 -14 22z` });
+        haz(q, "path", { class: "brillo", d: `M${x + 13} ${y + 14}q1 -7 8 -8l-3 104q-8 -2 -8 -12z` });
+        haz(q, "rect", { class: "rotulito", x: x + 25, y: y + 34, width: 50, height: 58, rx: 4 });
+        haz(q, "path", { class: "gota", d: `M${x + 50} ${y + 43}q15 20 15 28a15 15 0 0 1 -30 0q0 -8 15 -28z` });
+        tl.fromTo(q, { autoAlpha: 0, scale: 1.7, svgOrigin: `${x + 50} ${y + 70}` }, { autoAlpha: 1, scale: 1, duration: 0.14, ease: "power3.in" }, t - 0.10);
+      }
+      const n = $(".n"); alBuscar((x) => { n.textContent = String(Math.max(0, Math.min(24, Math.floor((x - t0) / d * 24) + 1))); });
+      tl.fromTo($(".sello"), { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, A("doble") - 0.12);
+      tl.fromTo($(".fondo"), { scale: 1 }, { scale: 1.05, duration: DUR, ease: "none" }, 0);
+      fin();
+    })();
+  </script>
+</template>

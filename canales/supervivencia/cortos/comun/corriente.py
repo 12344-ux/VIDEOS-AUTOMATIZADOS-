@@ -12,7 +12,7 @@ Lee recursos/corrientes.json del corto:
       "primero": "gancho_0", "flota": 5, "funde": [1200, 1420]}}                                           cuánto cabecean los que flotan (píxeles); de qué alto a cuál se apaga
 Las medidas, en la plancha a 1080 × 1920. El agua se arrastra corriente abajo en tres copias desfasadas que se turnan: cada una nace quieta, se estira y se
 apaga antes de que se note. (Con el desfase cambiando a lo ancho, el agua hacía eses, como un mármol.) Con «t0» negativo, el clip acaba justo en el primer
-fotograma del que empieza en 0: para el bucle.
+fotograma del que empieza en 0: para el bucle. Con «vapor» en vez de «zonas», sube humo o vapor (vapor.py), y con «nieva», cae la nieve detrás de una ventana (nieva.py).
 """
 import json
 import os
@@ -23,6 +23,10 @@ import cv2
 import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+from nieva import nieva  # noqa: E402
+from vapor import humea  # noqa: E402
+
 REPO = os.path.abspath(os.path.join(AQUI, '../../../..'))
 W, H, FPS = 1080, 1920, 30
 
@@ -113,7 +117,7 @@ def main():
         f = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast',
                               '-crf', '15', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
                               '-vf', 'scale=out_color_matrix=bt709:out_range=tv', os.path.join(sal, 'video', n + '.mp4')], stdin=subprocess.PIPE)
-        for k, q in enumerate(anima(img, c)):
+        for k, q in enumerate((humea if c.get('vapor') else nieva if c.get('nieva') else anima)(img, c)):
             f.stdin.write(q.tobytes())
             if k == 0 and c.get('primero'):   # el primer fotograma, para cerrar el bucle con él
                 cv2.imwrite(os.path.join(sal, 'img', c['primero'] + '.jpg'), q, [cv2.IMWRITE_JPEG_QUALITY, 95])
