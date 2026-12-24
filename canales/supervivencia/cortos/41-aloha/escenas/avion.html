@@ -30,7 +30,7 @@
 /*INCLUYE:maqueta.js*/
       const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);   // golpea en su palabra
       const G = (h, y, tam) => pon(`<div class="grande num" style="top:${y}px;font-size:${tam}px">${h}</div>`), S = (h, y, tam) => pon(`<div class="sello num" style="top:${y}px;font-size:${tam}px">${h}</div>`);
-      const tiembla = (t, k = 1, n = 3) => { const q = []; for (let i = 0; i < n * 2; i++) q.push({ x: (i % 2 ? 1 : -1) * 13 * k * (1 - i / (n * 2)), y: (i % 3 ? -1 : 1) * 9 * k * (1 - i / (n * 2)), scale: 1 + 0.027 * k * (1 - i / (n * 2)), duration: 0.05 }); q.push({ x: 0, y: 0, scale: 1, duration: 0.06 }); tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: q, immediateRender: false }, t); };
+      const sacude = (t, k = 1, n = 3) => { const q = []; for (let i = 0; i < n * 2; i++) q.push({ x: (i % 2 ? 1 : -1) * 13 * k * (1 - i / (n * 2)), y: (i % 3 ? -1 : 1) * 9 * k * (1 - i / (n * 2)), scale: 1 + 0.027 * k * (1 - i / (n * 2)), duration: 0.05 }); q.push({ x: 0, y: 0, scale: 1, duration: 0.06 }); tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: q, immediateRender: false }, t); };
 
       if (["arranca", "aterriza"].includes(MODO)) $(".suave").style.display = "none";
       if (["arranca"].includes(MODO)) $(".techo").style.display = "none";
@@ -41,18 +41,18 @@
         const a = G("19 años", 204, 270), n = G("0", 204, 270), s = S("despegues", 446, 160), t = w("noventa", 2) - 0.4; cae(a, w("diecinueve", 1), 1.2); sale(a, t - 0.1, 0.1);
         aparece(n, t, 0.06); alBuscar((x) => { n.textContent = fmt(89680 * paso(x, t, 0.85, "power1.inOut")); }); cae(s, w("veces", 1));
       } else if (MODO === "arranca") {
-        const t = {{p:golpe}}; tl.fromTo($(".blanco"), { opacity: 0 }, { keyframes: [{ opacity: 0.85, duration: 0.05, ease: "none" }, { opacity: 0.25, duration: 0.16, ease: "power2.out" }, { opacity: 0, duration: 0.5, ease: "power1.out" }], immediateRender: false }, t); tiembla(t, 1.9, 7);
+        const t = {{p:golpe}}; tl.fromTo($(".blanco"), { opacity: 0 }, { keyframes: [{ opacity: 0.85, duration: 0.05, ease: "none" }, { opacity: 0.25, duration: 0.16, ease: "power2.out" }, { opacity: 0, duration: 0.5, ease: "power1.out" }], immediateRender: false }, t); sacude(t, 1.9, 7);
       } else if (MODO === "hueco") {
         const c = [dibuja("path", "cota"), dibuja("path", "cota"), dibuja("path", "cota")], t0 = w("Cinco", 2) - 0.1, r = pon('<div class="rotulo num" style="font-size:150px">5,5<i>m</i></div>'); c.forEach((e) => { e.style.visibility = "visible"; });
         alBuscar((t) => { const a = donde("desde", t), b = donde("hasta", t), u = paso(t, t0, 0.45, "power3.out"), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], p = (q, k) => m[q] + ((k ? b : a)[q] - m[q]) * u - q * 205, d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (-(b[1] - a[1]) / d) * 30, ny = ((b[0] - a[0]) / d) * 30;
           c[0].setAttribute("d", `M${p(0, 0)},${p(1, 0)}L${p(0, 1)},${p(1, 1)}`); [0, 1].forEach((k) => c[k + 1].setAttribute("d", `M${p(0, k) - nx},${p(1, k) - ny}L${p(0, k) + nx},${p(1, k) + ny}`)); c.forEach((e) => { e.style.opacity = u > 0.02 ? 1 : 0; }); r.style.left = m[0] - r.offsetWidth / 2 + "px"; r.style.top = m[1] - 440 + "px"; });
         entra(r, t0 + 0.12, 0.25); cae(S("arrancados", 214, 170), w("arrancados", 1));
       } else if (MODO === "dobla") {
-        const a = S("piso partido", 220, 124); cae(a, w("partido", 1)); sale(a, w("dobla", 1) - 0.55, 0.1); cae(G("Se dobla", 214, 250), w("dobla", 1)); tiembla(w("dobla", 1), 0.7, 5);
+        const a = S("piso partido", 220, 124); cae(a, w("partido", 1)); sale(a, w("dobla", 1) - 0.55, 0.1); cae(G("Se dobla", 214, 250), w("dobla", 1)); sacude(w("dobla", 1), 0.7, 5);
       } else if (MODO === "gente") {
         cae(G("¿Por qué", 206, 190), w("qué", 1), 1.2); cae(S("nadie más?", 384, 160), w("nadie", 1));
       } else if (MODO === "aterriza") {
-        tiembla({{p:golpe}}, 1.5, 6); cae(G("Toca tierra", 206, 186), w("tierra", 1));
+        sacude({{p:golpe}}, 1.5, 6); cae(G("Toca tierra", 206, 186), w("tierra", 1));
       }
       fin();
     })();

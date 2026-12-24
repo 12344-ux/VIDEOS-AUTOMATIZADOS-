@@ -1,0 +1,101 @@
+{
+ "_nota": "FLUX.3 Image Klein, 720 × 1280, ampliadas a 1080 × 1920. Chris Lemons y Dave Yuasa, siempre con el casco puesto, de espaldas o de lejos (son personas reales). El corte del mar (el barco, la campana, el cable), el reloj del aire y la explicación del frío se dibujan a escala en SVG.",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 4301,
+   "prompt": "at the bottom of a black sea, a deep-sea diver in a bulky dark orange suit and a round shiny yellow metal diving helmet with one small lamp on it, a black gas cylinder on his back lies curled up on his side like a sleeping child on top of a dark steel structure of thick pipes and beams on the sea floor, one weak cold beam of light falls on him from above, tiny particles float in the black water, only one person in the whole image, no other people, no face visible, the diver large in the middle of the lower half of the frame, the upper half of the frame is only black water"
+  },
+  {
+   "nombre": "barco",
+   "semilla": 4302,
+   "prompt": "night in the stormy North Sea, a big white and dark blue offshore work ship with a helicopter platform on its bow, a tall crane and many bright deck lights, high dark waves with white foam, rain, seen from the side at a distance, nobody in the image, the ship in the middle of the frame"
+  },
+  {
+   "nombre": "campana",
+   "semilla": 4303,
+   "prompt": "deep underwater, a round white steel diving bell the size of a van hangs from thick steel cables in dark blue-green water, strong white lamps on its frame shine down, an open round hatch at its bottom, long thick yellow hoses hang from it, nobody in the image, the bell large in the middle of the frame"
+  },
+  {
+   "nombre": "trabajo",
+   "semilla": 4304,
+   "prompt": "at the bottom of a dark sea, a deep-sea diver in a bulky dark orange suit and a round shiny yellow metal diving helmet with one small lamp on it, a black gas cylinder on his back, seen from behind, kneels and works with a big wrench on a thick yellow pipe of a dark steel structure of thick pipes and beams on the sea floor, one thick yellow hose goes from his back up into the darkness, strong cold light from above, particles, only one person in the whole image, no other people, no face visible, the diver large in the middle of the frame"
+  },
+  {
+   "nombre": "puente",
+   "semilla": 4305,
+   "prompt": "the dark control bridge of a modern ship at night in a storm, a long desk full of computer screens that all glow plain red, rain on the big black windows, two men in dark jackets seen from behind hold on to the desk, no faces visible, the red screens in the middle of the frame"
+  },
+  {
+   "nombre": "manos",
+   "semilla": 4306,
+   "prompt": "deep underwater in black water, two thick black diving gloves reach toward each other from the left and from the right but do not touch, a wide empty gap between the fingertips, cold light, small bubbles, no faces visible, exactly two hands in the whole image, the gap in the middle of the frame"
+  },
+  {
+   "nombre": "cable",
+   "semilla": 4307,
+   "prompt": "extreme close-up deep underwater, one thick twisted hose made of yellow, red and blue cords is stretched very tight over the sharp rusty edge of a steel beam, some of its outer cords are already broken and frayed, black water behind, cold side light, small bubbles, nobody in the image, the hose crosses the middle of the frame"
+  },
+  {
+   "nombre": "botella",
+   "semilla": 4308,
+   "prompt": "extreme close-up deep underwater in the dark, one small black gas cylinder with a brass valve strapped to the back of a dark orange diving suit, a thin stream of silver bubbles rises, almost black water, weak cold light, no face visible, the cylinder large in the middle of the frame"
+  },
+  {
+   "nombre": "trepa",
+   "semilla": 4309,
+   "prompt": "deep underwater, seen from below, a deep-sea diver in a bulky dark orange suit and a round shiny yellow metal diving helmet with one small lamp on it, a black gas cylinder on his back climbs up a dark steel structure of thick pipes and beams on the sea floor with both hands on a steel beam, black water all around, one very weak light only on his helmet and his gloves, only one person in the whole image, no other people, no face visible, the diver in the middle of the frame"
+  },
+  {
+   "nombre": "nada",
+   "semilla": 4310,
+   "prompt": "seen from the top of a dark steel structure of thick pipes and beams on the sea floor, in front only endless empty black water with a few tiny floating particles, one short broken end of a yellow hose hangs over the edge of a beam, very dark, lonely, nobody in the image, wide empty composition"
+  },
+  {
+   "nombre": "ovillo",
+   "semilla": 4311,
+   "prompt": "seen straight from above, deep underwater, a deep-sea diver in a bulky dark orange suit and a round shiny yellow metal diving helmet with one small lamp on it, a black gas cylinder on his back lies curled up on his side with his knees against his chest on a dark steel grating, black water all around, weak cold light only on him, tiny particles, only one person in the whole image, no other people, no face visible, the diver in the middle of the frame"
+  },
+  {
+   "nombre": "casa",
+   "semilla": 4312,
+   "prompt": "evening on the west coast of Scotland, one woman with long dark hair and a thick wool sweater seen from behind stands in the lit doorway of a small stone house that is still being built, with wooden scaffolding, and looks at the grey sea, warm light from the house, only one person in the whole image, no other people, no face visible, the woman in the middle of the frame, full body"
+  },
+  {
+   "nombre": "robot",
+   "semilla": 4313,
+   "prompt": "deep underwater in black water, a yellow box-shaped underwater robot with a metal frame, two very bright round white lamps and one camera in the middle comes straight toward the viewer, its light beams full of floating particles, nobody in the image, the robot large in the middle of the frame"
+  },
+  {
+   "nombre": "pantalla",
+   "semilla": 4314,
+   "prompt": "a dark control room on a ship, one big old monitor shows a grainy grey-green underwater picture of a diver with a round helmet who lies on a steel structure, two men seen from behind in the foreground look at the screen, dark silhouettes, no faces visible, the glowing monitor large in the middle of the frame"
+  },
+  {
+   "nombre": "rescate",
+   "semilla": 4315,
+   "prompt": "deep underwater, a deep-sea diver in a bulky dark orange suit and a round shiny yellow metal diving helmet with one small lamp on it, a black gas cylinder on his back seen from behind swims and drags another motionless diver in the same orange suit and yellow helmet by his harness toward the bright white lamps of a round diving bell in the distance, bubbles, dark blue water, exactly two divers in the whole image, no faces visible, the two divers in the middle of the frame"
+  },
+  {
+   "nombre": "casco",
+   "semilla": 4316,
+   "prompt": "inside a small round steel chamber with wet walls and warm orange light, one round shiny yellow metal diving helmet lies empty on its side on the wet steel floor next to a pair of black diving gloves, water drops, thick hoses on the wall, nobody in the image, the helmet large in the middle of the frame"
+  },
+  {
+   "nombre": "hielo",
+   "semilla": 4317,
+   "prompt": "extreme close-up of the round glass window of a yellow diving helmet covered with delicate white ice crystals that grow from the edges to the center, dark blue inside, no face visible, cold blue light, the round glass large in the middle of the frame"
+  },
+  {
+   "nombre": "baja",
+   "semilla": 4318,
+   "prompt": "deep underwater, a deep-sea diver in a bulky dark orange suit and a round shiny yellow metal diving helmet with one small lamp on it, a black gas cylinder on his back seen from behind sinks feet first toward a dark steel structure of thick pipes and beams on the sea floor far below, one thick yellow hose wrapped with a line of small bright lights goes from his back up to the light, blue-green water, only one person in the whole image, no other people, no face visible, the diver in the middle of the frame"
+  },
+  {
+   "nombre": "boda",
+   "semilla": 4319,
+   "prompt": "a windy beach on the west coast of Scotland on a clear day, a man in a dark suit and a woman with long dark hair in a simple long white wedding dress walk away from the viewer hand in hand, seen from behind, calm sea and green hills, no faces visible, exactly two people in the whole image, the couple in the middle of the frame"
+  }
+ ]
+}

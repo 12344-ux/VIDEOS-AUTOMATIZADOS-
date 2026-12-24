@@ -1,0 +1,101 @@
+{
+ "_nota": "FLUX.3 Image Klein, 720 × 1280, ampliadas a 1080 × 1920. Juan Manuel Ballestero y su padre Carlos, siempre de espaldas o de lejos (son personas reales). El mar que se mueve es una maqueta en 3D (video/maqueta/mar.c); la ruta, un mapa con las distancias de verdad.",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 4401,
+   "prompt": "seen from behind and slightly above, one man with short dark hair and a faded blue jacket sits alone at the wooden tiller of a small white sailboat and looks ahead at an enormous dark ocean with long high waves, sunrise low on the horizon, dramatic clouds, wind, only one person in the whole image, no other people, no face visible, the man large in the middle of the lower half of the frame, the upper half of the frame is only sky and sea"
+  },
+  {
+   "nombre": "padre",
+   "semilla": 4402,
+   "prompt": "an old man with thin white hair and a brown wool sweater seen from behind sits at a wooden workbench in front of a window with a view of a fishing harbor and builds a wooden model of an old sailing ship with two masts, warm afternoon light, tools and small boats on shelves, only one person in the whole image, no other people, no face visible, the old man in the middle of the frame"
+  },
+  {
+   "nombre": "velero",
+   "semilla": 4403,
+   "prompt": "one small old white sailboat with a single mast and a blue stripe on its hull, about nine meters long, is tied to the stone pier of a tiny quiet harbor on a dry Atlantic island with brown hills, seen from the side, its whole length visible, morning light, calm clear water, nobody in the image, the sailboat large in the middle of the frame"
+  },
+  {
+   "nombre": "cierra",
+   "semilla": 4404,
+   "prompt": "a very big modern airport hall completely empty, rows of empty seats, all the lights half off, closed counters, one single small suitcase left alone in the middle of the shiny floor, evening light through tall windows, nobody in the image, the suitcase in the middle of the frame"
+  },
+  {
+   "nombre": "salida",
+   "semilla": 4405,
+   "prompt": "seen from the end of a stone pier, one small old white sailboat with a single mast with its white sail up leaves a small island harbor and heads for the open ocean, one man with short dark hair and a faded blue jacket at the tiller seen from behind small on the boat, brown hills on the left, low golden sun, long wake on the water, only one person in the whole image, no other people, no face visible, the sailboat in the middle of the frame"
+  },
+  {
+   "nombre": "patrulla",
+   "semilla": 4426,
+   "prompt": "night scene out on the open sea, seen from the water, a grey police patrol boat with a flashing blue light and a strong white searchlight floats across the way of one small old white sailboat with a single mast and its white sail up, both boats float far from land on deep black rippled sea water, small waves around both hulls, long blue and white reflections of the lights on the water, the whole lower half of the image is only dark sea water with waves, far behind the black silhouette of a mountainous volcanic island with a few small yellow lights, nobody in the image, both boats in the middle of the frame"
+  },
+  {
+   "nombre": "luz",
+   "semilla": 4407,
+   "prompt": "a black night on the open ocean, seen from the stern of a small sailboat, in the foreground the dark wooden tiller and the metal rail, behind the boat the wake disappears into black water, far away on the black horizon nothing else, a few stars, nobody in the image, wide empty composition"
+  },
+  {
+   "nombre": "calma",
+   "semilla": 4408,
+   "prompt": "one small old white sailboat with a single mast with a limp hanging sail lies motionless on a completely flat ocean like a mirror, hot white haze, no horizon line, the boat and its perfect reflection, seen from the side at a distance, nobody in the image, the boat in the middle of the frame"
+  },
+  {
+   "nombre": "radio",
+   "semilla": 4409,
+   "prompt": "night inside the tiny wooden cabin of a small sailboat, one old portable radio with a long antenna and a glowing amber dial stands on a small table next to an open can of tuna and a tin cup, one small oil lamp, dark porthole, nobody in the image, the radio large in the middle of the frame"
+  },
+  {
+   "nombre": "pasto",
+   "semilla": 4410,
+   "prompt": "a small low white house on a quiet street of an Argentine seaside town, closed shutters, very tall wild dry grass has grown over the garden, the path and the door, grey evening, nobody in the image, lonely, the house in the middle of the frame"
+  },
+  {
+   "nombre": "pecio",
+   "semilla": 4412,
+   "prompt": "deep on a dark ocean floor, the wreck of an old steel fishing ship lies upright on grey sand, rusty and broken, one short mast and a wheelhouse with empty windows, covered with white corals, very weak blue light, floating particles, nobody in the image, the wreck large in the middle of the frame, the upper third is only black water"
+  },
+  {
+   "nombre": "incendio",
+   "semilla": 4413,
+   "prompt": "1977, an old steel fishing ship burns in the middle of the ocean at dusk, high orange flames and one enormous column of black smoke that rises straight into the sky, dark calm sea with orange reflections, seen from a distance from the water, nobody in the image, the burning ship in the middle of the frame"
+  },
+  {
+   "nombre": "bote",
+   "semilla": 4414,
+   "prompt": "1977, one long open wooden lifeboat with a small patched sail and many oars, full of about twenty tired fishermen in shirts and wool caps seen from behind and from far away, floats alone in the middle of the grey ocean, a thin column of black smoke on the horizon, no faces visible, the lifeboat in the middle of the frame"
+  },
+  {
+   "nombre": "nino",
+   "semilla": 4415,
+   "prompt": "1977, one small four-year-old boy with dark hair in short trousers and a wool sweater seen from behind stands alone at the end of a wooden pier and looks at an old fishing boat that comes into the harbor, low warm sun, gulls, only one person in the whole image, no other people, no face visible, the little boy large in the middle of the frame, full body"
+  },
+  {
+   "nombre": "timon",
+   "semilla": 4416,
+   "prompt": "one man with short dark hair and a faded blue jacket seen from behind stands alone at the stern of a small sailboat with one hand on the wooden tiller and looks at the open ocean, low warm sun, only one person in the whole image, no other people, no face visible, the man large in the middle of the frame, full body"
+  },
+  {
+   "nombre": "ola",
+   "semilla": 4417,
+   "prompt": "stormy ocean, one gigantic dark green wave with a white foaming crest rises like a wall above one small old white sailboat with a single mast that is tilted hard to one side, spray everywhere, dark clouds, seen from a distance, nobody in the image, the wave and the small boat in the middle of the frame"
+  },
+  {
+   "nombre": "puerto",
+   "semilla": 4418,
+   "prompt": "rainy grey evening, one small old white sailboat with a single mast enters a big fishing harbor between two long stone breakwaters, on the breakwater in the foreground a few people in raincoats seen from behind wave with raised arms, red fishing boats behind, no faces visible, the sailboat in the middle of the frame"
+  },
+  {
+   "nombre": "espera",
+   "semilla": 4419,
+   "prompt": "early morning, one small old white sailboat with a single mast is tied to a wooden dock in a fishing harbor, one man with short dark hair and a faded blue jacket sits alone on its deck seen from behind, on the dock some meters away one old man with white hair and a dark coat stands and waits, seen from behind, a wide gap of water between them, exactly two people in the whole image, no faces visible, the boat in the middle of the frame"
+  },
+  {
+   "nombre": "abrazo",
+   "semilla": 4420,
+   "prompt": "on a wooden dock in a fishing harbor, one old man with white hair and a dark coat seen from behind is hugged tightly by a younger man in a faded blue jacket, the face of the younger man is hidden in the shoulder of the old man, both arms around his back, warm low sun, exactly two people in the whole image, no faces visible, the hug large in the middle of the frame"
+  }
+ ]
+}

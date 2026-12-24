@@ -1,7 +1,7 @@
 <template>
   <!-- La mina San José en corte, dibujada. La profundidad va a escala (1,057 px por metro: la superficie en y 360, el
        refugio a 688 m en y 1087); la rampa y el bloque, a ojo. Modos:
-       derrumbe  la rampa en zigzag hasta el refugio; «derrumba»: el bloque cae y tiembla todo; «bloquea»: ÚNICA SALIDA,
+       derrumbe  la rampa en zigzag hasta el refugio; «derrumba»: el bloque cae y sacude todo; «bloquea»: ÚNICA SALIDA,
                  BLOQUEADA; «chimenea»: la chimenea de ventilación; «escalera»: el tramo sin escalera; «refugio»: los 33
        sondas    las sondas bajan desde la superficie y se desvían; «oyen»: el sonido llega al refugio; los días cuentan
                  hasta el 14; «llega»: una pasa junto al refugio; «nadie»: NO ENCUENTRA A NADIE
@@ -130,7 +130,7 @@
       };
       const et = (sel, html, x, y, t) => { const e = $(sel); e.querySelector("span").innerHTML = html; gsap.set(e, { left: x, top: y }); tl.fromTo(e, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "expo.out" }, t - 0.08); };
       const sello = (sel, txt, x, y, t) => { const e = $(sel); e.querySelector("span").textContent = txt; gsap.set(e, { left: x, top: y }); tl.fromTo(e, { autoAlpha: 0, scale: 1.3, transformOrigin: "left center" }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: "power4.in" }, t - 0.1); };
-      const tiembla = (t, k = 1) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -14 * k, y: 8 * k, duration: 0.05 }, { x: 11 * k, y: -7 * k, duration: 0.05 }, { x: -7 * k, y: 5 * k, duration: 0.05 }, { x: 4 * k, y: -2 * k, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }] }, t);
+      const sacude = (t, k = 1) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -14 * k, y: 8 * k, duration: 0.05 }, { x: 11 * k, y: -7 * k, duration: 0.05 }, { x: -7 * k, y: 5 * k, duration: 0.05 }, { x: 4 * k, y: -2 * k, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }] }, t);
       const cruz = (x, y, t) => { gsap.set($(".cruz-g"), { x, y }); tl.set($(".cruz-g"), { visibility: "visible" }, t); tl.fromTo($(".cruz-g"), { scale: 1.6, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.in" }, t); };
       const dia = (t, desde, hasta, d) => { $(".dia small").textContent = "DÍA"; gsap.set($(".dia"), { left: 80, top: 176 }); aparece($(".dia"), t, 0.25); cuenta($(".dia .n"), desde, hasta, t, d, { ease: "none", crudo: true }); };
       const ondas = (x, y, t, n = 3, paso = 0.45, max = 90) => {
@@ -147,7 +147,7 @@
         traza($(".rampa"), 0.0, 0.9, "power2.inOut"); traza($(".rampa-b"), 0.0, 0.9, "power2.inOut");
         const tb = w("derrumba") - 0.1;
         tl.fromTo($(".bloque-g"), { y: -260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.in" }, tb - 0.3);
-        tiembla(tb + 0.15, 1.2);
+        sacude(tb + 0.15, 1.2);
         cruz(560, 600, w("bloquea") - 0.05);
         et(".e1", "Única salida: bloqueada", 80, 216, w("bloquea"));
         tl.to($(".e1"), { autoAlpha: 0, duration: 0.2 }, w("chimenea") - 0.2);
@@ -188,7 +188,7 @@
           const o = $$(".onda")[i]; o.setAttribute("cx", 515); o.setAttribute("cy", 1062);
           tl.fromTo(o, { attr: { r: 8 }, opacity: 1 }, { attr: { r: 70 }, opacity: 0, duration: 0.5, ease: "power2.out" }, tg + d);
         });
-        tiembla(tg, 0.25); tiembla(tg + 0.45, 0.25); tiembla(tg + 0.9, 0.25);
+        sacude(tg, 0.25); sacude(tg + 0.45, 0.25); sacude(tg + 0.9, 0.25);
         // El papel aparece en la punta y sube con la sonda hasta la superficie.
         const pap = $(".papel");
         gsap.set(pap, { x: 515, y: 1062 });

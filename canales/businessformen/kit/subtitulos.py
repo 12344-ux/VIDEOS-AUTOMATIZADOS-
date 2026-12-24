@@ -70,7 +70,7 @@ def cifras(tokens):
         grupo = tokens[i:j]
         nums = [limpia(t['texto']) for t in grupo if limpia(t['texto']) != 'y']
         v = valor(nums)
-        if v <= 10 and 'mil' not in nums:
+        if (v <= 10 and 'mil' not in nums) or nums == ['mil']:   # «mil» a secas, en letra: «1000» se lee como un año
             out.extend(grupo); i = j
             continue
         sigue = limpia(tokens[j]['texto']) if j < len(tokens) else ''

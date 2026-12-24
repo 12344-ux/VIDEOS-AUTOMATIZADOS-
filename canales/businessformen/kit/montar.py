@@ -292,6 +292,14 @@ def grupos_subtitulos(v):
                 actual = []
         if actual:
             grupos.append(actual)
+    # El que no cabe en un renglón («Queda colgado de una cuerda») se parte antes de «de»: en dos renglones tapa más imagen.
+    largo = lambda g: len(' '.join(x['texto'] for x in g))
+    for i in range(len(grupos) - 1, -1, -1):
+        g = grupos[i]
+        cortes = [k for k in range(1, len(g)) if limpia(g[k]['texto']) in st.DEBIL and limpia(g[k - 1]['texto']) not in st.DEBIL]
+        if largo(g) > 26 and cortes:
+            k = min(cortes, key=lambda k: abs(largo(g[:k]) - largo(g[k:])))
+            grupos[i:i + 1] = [g[:k], g[k:]]
     out = []
     for i, g in enumerate(grupos):
         a, b = v.voz0 + g[0]['inicio'] - 0.04, v.voz0 + g[-1]['fin'] + 0.3
@@ -525,6 +533,8 @@ def escribir(v):
         avisos.append('faltan imágenes o vídeos (saldrían en negro): ' + ', '.join(f.split('/')[1] for f in faltan))
     # Un vídeo que acaba antes que su escena la deja sin imagen los últimos fotogramas, y el check tampoco lo dice.
     for e in v.escenas:
+        if e['plantilla'] == 'foto' and sin_margen(e['p'].get('conf') or {}, v.ancho, v.alto) > 0.5:
+            avisos.append(f'{e["id"]}: la cámara se sale de la plancha y asoma el fondo negro, hasta {sin_margen(e["p"]["conf"], v.ancho, v.alto):.0f} px (camara={e["p"]["conf"]["camara"]})')
         html = open(os.path.join(p, 'compositions', e['id'] + '.html')).read()
         for f in sorted(set(re.findall(r'src="assets/video/([\w.-]+\.mp4)"', html))):
             ruta, escena = os.path.join(a, 'video', f), e['hasta'] - e['desde']
@@ -537,6 +547,19 @@ def escribir(v):
                     clip = float(clip)
                     avisos.append(f'{e["id"]}: el vídeo {f} dura {clip:.2f} s y la escena, {escena:.2f}: el final saldría en negro')
     return avisos
+
+
+def sin_margen(conf, ancho, alto):
+    """Cuántos píxeles de fondo deja ver la cámara de foto.html, [escala inicial, final, x, y] desde su origen: con 0,96, un marco negro alrededor."""
+    cam, origen = conf.get('camara'), (conf.get('origen') or '50% 50%').split()
+    if not cam or not all(o.endswith('%') for o in origen):
+        return 0
+    peor = 0
+    for k in (0, .25, .5, .75, 1):
+        z = cam[0] + (cam[1] - cam[0]) * k - 1
+        for d, largo, o in ((cam[2] * k, ancho, float(origen[0][:-1]) / 100), (cam[3] * k, alto, float(origen[1][:-1]) / 100)):
+            peor = max(peor, d - z * largo * o, -d - z * largo * (1 - o))
+    return peor
 
 
 def propio(nombre):

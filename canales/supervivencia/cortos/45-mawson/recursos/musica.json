@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md).",
+ "semilla": 421,
+ "candidatas": [
+  "documentary music, solo piano and high strings, white antarctic emptiness, one man walking alone, desolate but determined, slow steady steps, steady and continuous, no drums, 66 bpm",
+  "documentary music, solo piano and high strings, icy wind, fragile and stubborn, repeating sparse high piano pattern, long cold strings, steady and continuous, no drums, 72 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_2",
+  "duracion": 81.8,
+  "entrada": 0,
+  "recorte": 4.57,
+  "comprimir": 3,
+  "umbral": -30,
+  "inicio": 0,
+  "_por_que": "0 % bajo 150 Hz (la 1, el 52 %). Baja 5 dB al final: comprimida. Pulso de 1,66 s, 13,5 por vuelta (22,4 s)."
+ }
+}

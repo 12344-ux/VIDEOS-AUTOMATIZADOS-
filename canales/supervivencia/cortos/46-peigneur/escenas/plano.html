@@ -30,7 +30,7 @@
 /*INCLUYE:maqueta.js*/
       const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);   // golpea en su palabra
       const G = (h, y, tam) => pon(`<div class="grande num" style="top:${y}px;font-size:${tam}px">${h}</div>`), S = (h, y, tam) => pon(`<div class="sello num" style="top:${y}px;font-size:${tam}px">${h}</div>`);
-      const tiembla = (t, k = 1, n = 3) => { const q = []; for (let i = 0; i < n * 2; i++) q.push({ x: (i % 2 ? 1 : -1) * 13 * k * (1 - i / (n * 2)), y: (i % 3 ? -1 : 1) * 9 * k * (1 - i / (n * 2)), scale: 1 + 0.027 * k * (1 - i / (n * 2)), duration: 0.05 }); q.push({ x: 0, y: 0, scale: 1, duration: 0.06 }); tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: q, immediateRender: false }, t); };
+      const sacude = (t, k = 1, n = 3) => { const q = []; for (let i = 0; i < n * 2; i++) q.push({ x: (i % 2 ? 1 : -1) * 13 * k * (1 - i / (n * 2)), y: (i % 3 ? -1 : 1) * 9 * k * (1 - i / (n * 2)), scale: 1 + 0.027 * k * (1 - i / (n * 2)), duration: 0.05 }); q.push({ x: 0, y: 0, scale: 1, duration: 0.06 }); tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: q, immediateRender: false }, t); };
       const pega = (h, n, dx, dy) => { const e = pon(`<div class="rotulo num">${h}</div>`); alBuscar((t) => { const q = donde(n, t); e.style.left = q[0] + dx + "px"; e.style.top = q[1] + dy + "px"; }); return e; };   // un rótulo que va con su punto
       const cota = (a, b, lejos, t0, d) => {   // una cota de a a b, a «lejos» píxeles a su derecha, que se estira desde a; devuelve su punto medio en cada segundo
         const l = [0, 1, 2].map(() => dibuja("path", "cota")), n = (t) => { const p = donde(a, t), q = donde(b, t), L_ = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, u = [(q[0] - p[0]) / L_, (q[1] - p[1]) / L_], m = Math.sign(-u[1]) || 1, v = [-u[1] * m, u[0] * m]; return { p: [p[0] + v[0] * lejos, p[1] + v[1] * lejos], q: [q[0] + v[0] * lejos, q[1] + v[1] * lejos], v }; };
@@ -56,12 +56,12 @@
       } else if (MODO === "siete") {
         const t = w("siete", 1); cuantos(7, t - 0.05, 0.1); cae(G("7 hombres", 204, 220), t + 0.35, 1.15); cae(S("buscan petróleo", 402, 128), w("petróleo", 1));
       } else if (MODO === "broca") {
-        cae(S("Atascada", 906, 200), w("atasca", 1)); tiembla(w("atasca", 1), 0.8, 4); entra(pega("a 374<i>m</i>", "broca", 90, -70), 0.05, 0.2);
+        cae(S("Atascada", 906, 200), w("atasca", 1)); sacude(w("atasca", 1), 0.8, 4); entra(pega("a 374<i>m</i>", "broca", 90, -70), 0.05, 0.2);
       } else if (MODO === "ladea") {
         cae(G("7:25", 204, 300), 0.12, 1.15); cae(S("de la mañana", 482, 128), 0.42, 1.15);
       } else if (MODO === "hunde") {
         const m = cota("pie", "cima", 96, w("cuarenta", 1) - 0.1, 0.5), r = pon('<div class="rotulo num" style="font-size:140px">45<i>m</i></div>'), t = w("desaparece", 1); alBuscar((x) => { const q = m(x); r.style.left = Math.min(q[0] + 26, 772) + "px"; r.style.top = q[1] - 80 + "px"; }); aparece(r, w("cuarenta", 1) + 0.1, 0.15); sale(r, t - 0.25, 0.12); tl.to(svg, { autoAlpha: 0, duration: 0.12 }, t - 0.25);
-        const g = G("Desaparece", 204, 206); cae(g, t, 1.2); cae(S("en 3 metros", 392, 160), w("tres", 2)); tiembla(t + 1.35, 1.1, 6);
+        const g = G("Desaparece", 204, 206); cae(g, t, 1.2); cae(S("en 3 metros", 392, 160), w("tres", 2)); sacude(t + 1.35, 1.1, 6);
       } else if (MODO === "luces") {
         const O = {{p:apaga}}; O.forEach((t, i) => { const e = pon(`<div class="vez num">${i + 1}</div>`); alBuscar((x) => { e.style.opacity = x >= t + 0.03 && x < (O[i + 1] || t + 0.46) ? 1 : 0; }); });   // cada número, hasta el apagón siguiente
         cae(G("¡A salir!", 206, 250), w("salir", 1), 1.25);

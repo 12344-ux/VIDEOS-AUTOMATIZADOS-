@@ -99,7 +99,7 @@
         return { rotulos: [rotulo, hora, nombre], cota: [cota, km], dibuja: (x) => { const r = t ? Math.max(0, (x - t.explota) * v) : 0, u = Math.min(1, Math.max(0, 1.7 - r / R1));
           onda.setAttribute("r", r.toFixed(1)); eco.setAttribute("r", Math.max(0, r - 16).toFixed(1)); onda.style.opacity = r ? u.toFixed(3) : 0; eco.style.opacity = r ? (0.35 * u).toFixed(3) : 0; } };
       };
-      const tiembla = (t) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -12, y: 7, duration: 0.05 }, { x: 9, y: -6, duration: 0.05 }, { x: -6, y: 4, duration: 0.05 }, { x: 4, y: -2, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }] }, t);
+      const sacude = (t) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -12, y: 7, duration: 0.05 }, { x: 9, y: -6, duration: 0.05 }, { x: -6, y: 4, duration: 0.05 }, { x: 4, y: -2, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }] }, t);
       const LLANO = "M-60,0 L-60,-34 C120,-60 260,-44 420,-50 C640,-62 820,-40 1140,-58 L1140,0 Z";
       const VALLE = "M-60,0 L-60,-120 C20,-150 70,-96 130,-60 C200,-34 300,-40 380,-66 C470,-128 540,-140 620,-96 C700,-64 760,-54 860,-84 C960,-120 1060,-104 1140,-130 L1140,0 Z";
       const c1 = $(".c1"), c2 = $(".c2");
@@ -114,7 +114,7 @@
         [[".q1", "luz"], [".q2", "blanca"]].forEach(([s, p]) => tl.fromTo($(s), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08 }, w(p) - 0.03));
         tl.to($(".q"), { opacity: 0, filter: "blur(14px)", duration: 0.55, ease: "power2.in" }, w("ciega") - 0.02);   // se queman: lo ciega
         alBuscar(h.dibuja);
-        tiembla(t1);
+        sacude(t1);
       } else {
         const E = 0.74, Y1 = 500, Y2 = 994, dentro = (y) => ({ x: 540 * (1 - E), y, scale: E });
         gsap.set([c1, c2], { svgOrigin: "0 0" });

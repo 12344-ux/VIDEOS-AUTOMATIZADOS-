@@ -2514,6 +2514,100 @@ cuanto pasó la revisión. Lo que más pesa es FLUX: 77 planchas buenas y 14 rep
 **Tiempos de la segunda tanda:** 4 h 59 min desde el pedido (11:48 UTC) hasta el último MP4: el 36 a las 13:26, el 37 a las 14:28, el 38 a las 15:20 y el 39 a las 16:47, cada uno enviado en cuanto pasó la revisión. Lo que
 manda es FLUX: 86 planchas (12 repetidas), a unos 95–120 s cada una con la máquina libre y al doble si se cruza con otra cosa pesada. Lo demás: EDSR, 8 s por plancha; un render, 3 min 15–31 s; entrega y revisión, 49–56 s.
 
+### 13. La tercera tanda: cortos 42 a 45
+
+- **Pedido del usuario:** «vamos con otros 4 como esos». Mismo arranque «A este hombre…», misma receta. (El 40 y el 41 son de la otra sesión.)
+- **Cómo se eligieron:** el tema, medido en el dataset de TikTok (español; la media de vídeos que pasan de 100.000 vistas es el 3,92 %): la Antártida, ×3,4 (Mawson); el buzo sin aire, «último aliento», ×2,8 (Lemons);
+  «por su padre», ×2,4, y la pandemia, ×2,2 (Ballestero); la Unión Soviética, ×2,0 (Krikaliov, con fecha: el 25 de diciembre hace 35 años que se arrió la bandera). Los cuatro vuelven, y cada uno trae un secreto tachado que
+  le da la vuelta a lo que uno cree: podía bajar, lo salvó lo que lo mataba, debajo estaba el barco de su papá, «¿cuál de los tres eres?».
+- **Lo nuevo en la forma: algo que cuenta encima todo el vídeo** (`encima()`): los días en órbita y el país que encoge (42), los 33 minutos en casillas, cinco de aire (43), los kilómetros que faltan hasta su papá (44) y las
+  tres siluetas que se apagan (45).
+- **En reserva,** en `CANAL.md`: Vasili Arjípov, Gonzalo Guerrero, Alcides Moreno, Shavarsh Karapetian, Hugh Glass, William Rankin, Anatoli Bugorski, Rodney Fox y John Colter.
+
+### 14. Tres motores 3D nuevos, y uno más rápido
+
+- **La Tierra entera** (`video/maqueta/orbita.c`): la NASA (Blue Marble), con el relieve de AWS Terrain Tiles y los países de Natural Earth, que se encienden y se apagan uno a uno, la estela de la estación y una ruta por mar.
+  `cortos/42-krikaliov/tierra.py` prepara los datos (sirven para cualquier corto). 0,17–0,25 s por fotograma a 810 × 1440.
+- **El mar en corte** (`video/maqueta/mar.c`): la superficie con olas y tormenta, un barco de 107 m o un velero de nueve, el fondo a 91 m, la campana, los cables, los buzos y un pesquero hundido. Vale para casi cualquier
+  historia de mar.
+- **Una grieta en el hielo** (`video/maqueta/grieta.c`): dos paredes azules, el puente de nieve que la tapa y que se rompe, y un hombre colgado de una cuerda que cae y trepa.
+- **Lo que encontró la revisión en grande:** la mar gruesa se comía trozos de la vela (el punto donde la vista toca una ola se sacaba con cuatro iteraciones de Newton, que con olas altas y la cámara a ras no convergen;
+  ahora el rayo avanza lo que deja la pendiente de la ola y, al cruzarla, parte el tramo en dos: `sobre_el_mar()`), y al final de la grieta asomaba una astilla blanca (el cielo, visto a lo largo: ahora es hielo que se pierde
+  de vista). Las miniaturas a 0,06 no lo enseñaban: cada plano se mira a 0,35–0,75 antes de renderizarlo.
+- **`previo()` y `salida()`** (`video/maqueta/base.h`): un rayo por cada 8 × 8 píxeles mira antes hasta dónde está libre el camino, y los demás empiezan ahí. En la grieta, un 30 % menos por fotograma.
+- **`cortos/comun/clip.html`:** cualquier plano de una maqueta con sus rótulos, sitios, anillos, cotas y tachones, todo desde `montaje.py` (antes, una plantilla por corto).
+
+### 15. El corto 42: «Le desapareció su país» (Serguéi Krikaliov, estación Mir, 1991–1992)
+
+- 86 s, voz M2. Datos de Russian Space Web, Inverse, HistoryNet, The New European y Wikipedia; lo que cambia, en su `PUBLICACION.md`. Para publicar el 25 de diciembre: 35 años de la noche en que se arrió la bandera.
+- **El hilo:** un secreto tachado a los 7 segundos («podía bajar cuando quisiera») y contestado al 74 %. Casi todos los vídeos lo cuentan como un «abandonado»; siempre tuvo una nave acoplada para volver. Lo que no había era relevo.
+- **Las quince repúblicas,** encendidas sobre la Tierra de la NASA y apagadas una a una en su fecha, mientras en el rincón suben los días y el país encoge (`encima()`).
+- **Lo que encontró la revisión:** una marca del auricular que parecía media esvástica y las letras inventadas de tres planchas (borradas, `recortes.py`); la silueta de la ventana, con un hueco en el hombro (a mano); la
+  bandera, tan pequeña que no se entendía qué bajaba, y el titular del periódico, que la cuerda no tapaba.
+- **Una pausa que hacía falta:** «no es para él» iba pegado a la frase siguiente. 0,8 s de silencio (`voz/pausas.py`) y se entiende.
+- **Render y entrega:** 4 min 23 s de render, con FLUX en pausa, y 1 min 17 s de entrega y revisión, en una máquina la mitad de rápida que la de la segunda tanda. 2.575 fotogramas, 85,84 s, 80 MB; −14,5 LUFS, LRA 1,8,
+  pico −1,8 dBTP, sin avisos; el bucle, 2 de 255 de mediana. A ciegas, las 39 frases, con un parecido medio de 1,00.
+- **Vuelto a entregar el 24-dic** (02:30 UTC): la cámara del segundo 23 empezaba en 0,96 y dejaba un marco negro de 21 px durante 0,3 s. Comparado con el primero, fotograma a fotograma: solo cambian esa escena, los temblores y dos subtítulos que iban en dos renglones. 80 MB, −14,5 LUFS, sin avisos.
+
+### 16. El corto 43: «Le quedaban cinco minutos de aire» (Chris Lemons, mar del Norte, 18 de septiembre de 2012)
+
+- 87 s, 35 escenas, voz M2. Datos de BBC Future, el estudio médico de 2022 sobre su caso (PMC8956028), CBC y Undercurrent; lo que cambia, en su `PUBLICACION.md`.
+- **El hilo:** «lo salvó justo lo que lo estaba matando», tachado en el segundo 5 y contestado al 83 %: el frío. El agua a tres grados lo mataba, y esa misma agua le bajó tanto el gasto que el aire le duró.
+- **El mar, a escala y en 3D:** del barco en la tormenta al fondo, con una regla cada diez metros. El cable por el que le llega todo se ve en todos los planos hasta que revienta: ahí la imagen se va a negro, y el sonido.
+- **33 minutos en casillas** (`encima()`): cinco azules, de aire, y 28 rojas, sin nada. Es la cuenta que el espectador lleva mientras espera a que vuelva el barco. En los minutos 22 y 25 lo canta ella: el rótulo grande que lo repetía sobraba.
+- **Sin agonía:** el buzo, siempre con el casco puesto y el cristal a oscuras; los dos soplos, un dibujo de los pulmones que se encienden.
+- **«Todavía mueve la mano» se ve** (`escenas/pantalla.html`): FLUX le puso tres brazos al buzo de la pantalla del robot, uno levantado. Se recorta ese, gira por el codo como una mano que saluda, y en el minuto 25 ya
+  no está: el brazo, caído, y la imagen sin color y congelada. Un defecto de la plancha acabó siendo el mejor plano del corto.
+- **«No respira» y «casi no gastaba oxígeno»,** y no «aguantó 28 minutos sin respirar»: el estudio calcula que el gas de emergencia pudo durarle casi hasta el final.
+- **Lo que encontró la revisión.** El `check`: dos escenas sin animar (`temblores`, en `foto.html`, es una lista de anclas y nada más: `[['Cruje', 1]]`; con una fuerza detrás se cae la escena entera) y tres rótulos que
+  duraban menos de lo que se tarda en leerlos. Y las planchas a tamaño real, ocho retoques de 1 s (`recortes.py`): guantes con siete y con seis dedos, guantes marrones donde los demás son negros, letras inventadas en
+  el casco, media cara tras el cristal y **la superficie del mar, con olas y luz de día, en tres planchas que pasan a cien metros** (se borra el dibujo de las olas con un desenfoque muy ancho y se apaga: `sin_superficie()`).
+- **Render y entrega:** 2.621 fotogramas en 3 min 45 s y 1 min más de entrega y comprobación. `lemons.mp4`, 87,38 s, 61 MB, −14,7 LUFS (LRA 2,1), pico −1,7 dBTP; 47 frases, parecido medio 0,99 en la transcripción a
+  ciegas («Se tensa…» se oyó «setenza», y «Dave», «davie»). Sin avisos; los tramos muy oscuros (33–37 s, sin cable; 51 s, sin aire) son a propósito.
+
+### 17. El corto 44: «Le cancelaron el vuelo» (Juan Manuel Ballestero, de Porto Santo a Mar del Plata, 2020)
+
+- 79 s, 36 escenas, voz M2. Datos de The New York Times (en The Irish Times), su entrevista en Noticias (Perfil), Explorersweb, Cadena 3 y National Catholic Register; lo que cambia, en su `PUBLICACION.md`.
+- **El hilo:** «en el fondo de esa ruta había algo de su papá», tachado en el segundo 7 y contestado al 58 %, antes que en los otros: el pesquero en el que su papá casi muere en 1977. Lo que viene después le da la vuelta:
+  aquella vez volvió el papá a casa del hijo; esta vez vuelve el hijo. Y se ve: el niño de espaldas en el muelle y, en el corte siguiente, el hombre de espaldas en el velero.
+- **El más tierno de los doce:** el peligro es la soledad (siete días sin viento) y la recompensa, un abrazo. Es la prueba de si el arranque sirve también para una historia tierna.
+- **Encima, los kilómetros que faltan** (`bajada.html`): de 9.000 a cero, en línea recta y calculados con las coordenadas de cada sitio. En la calma y en la pregunta por el fondo se esconde: ahí no pasa nada, y se nota.
+- **El 3D:** el velero en corte sobre el océano, la bajada hasta el fondo y el Atlántico entero desde el espacio con su ruta.
+- **Lo que solo cuenta él** (que pasó dos veces por encima del naufragio), en la descripción se atribuye a su entrevista.
+- **Lo que encontró la revisión, plancha a plancha** (`recortes.py`):
+  - El pecio que pintó FLUX ganaba al del 3D: la bajada llega a oscuras y ahí se enciende él. Y estaba también detrás de la ficha tachada: se leía «su barco» 38 s antes de la respuesta. Ahora hay solo fondo vacío (`abismo()`).
+  - **Siete planchas tenían el sujeto justo detrás del subtítulo** (la salida, el fuego, el bote, la ola, el puerto, la espera y el abrazo). Dos maneras de subirlo: `origen='50% 100%'` con un zoom de 1,35–1,45 si por abajo
+    sobra suelo o agua, y `sube()` si no se puede cerrar el plano (la escena entera sube 100–150 px y el primer plano se estira, sin escalón).
+  - La patrulla salió con los dos barcos en tierra: repetida diciendo dónde está cada casco («both boats float on the open sea…»).
+  - Letras inventadas en dos cascos y un dron sobre un muelle de 1977: `borra()`. Un timón que eran dos trozos de madera sueltos: plano corto, sin manos.
+  - «Murieron 1000» se leía como un año: «mil» a secas se queda en letra (`kit/subtitulos.py`, vale para todos los cortos).
+- **Entregado:** render, 4 min 20 s (2.379 fotogramas); entrega y revisión, 80 s. 79,3 s, 70 MB, −14,4 LUFS, LRA 1,9, pico −1,9 dBTP, sin huecos; transcripción a ciegas, 1,00. Sin avisos.
+- **Los retoques comunes, en un archivo** (`cortos/comun/retoques.py`): `borra()`, `sube()`, `funde()`, `a_contraluz()` y la copia de la plancha cruda. Hasta ahora cada corto llevaba los suyos.
+
+### 18. El corto 45: «Se le cayeron las plantas de los pies» (Douglas Mawson, Antártida, 1912–1913)
+
+- 80 s, 40 escenas, voz M2. Datos de su libro («The Home of the Blizzard», Gutenberg), la National Portrait Gallery de Australia, Smithsonian, la Australian Antarctic Division y Wikipedia; lo que cambia, en su `PUBLICACION.md`.
+- **El hilo:** «una pregunta que lo dice todo», tachada en el segundo 9 y contestada al 95 %: «¿Cuál de los tres eres?».
+- **Tres siluetas encima todo el vídeo** (`tres.html`): se apagan una a una y, con la pregunta, vuelven las tres en grande.
+- **La grieta, en 3D y en azul:** el puente de nieve, la cuerda, el borde que se rompe y otra vez abajo. El color no es adorno: el hielo se come el rojo primero.
+- **Los pies, dibujados a tinta** como en un cuaderno de campo (`pie.html`): se entiende qué pasó sin una gota de sangre. A Ninnis no se le ve caer (nadie lo vio) y de Mertz solo se ve la cruz.
+- **«Quizá» los envenenó el hígado:** es la explicación más aceptada, no la única. La teoría de que se comió a Mertz queda fuera: no hay pruebas.
+- **Lo que encontró la revisión, y se arregló antes de entregar:**
+  - La cuerda en 3D parecía un palo liso que acababa en el aire: ahora va trenzada, con un nudo cada dos pies (como la suya), sale del borde del hueco y tira del arnés, no de las manos. Y los trozos de nieve parecían palomitas: son bloques que giran al caer (`grieta.c`).
+  - FLUX dibujó siete hombres en vez de tres («exactly three people in the whole image: one man on the left, one in the center and one on the right», y salieron), un trineo que era dos postes, una grasa de lana hecha bolas de lana («smooth shiny pale yellow ointment like soft butter») y unas manoplas que parecían botas: esas cuatro y la del trineo bajo sus pies se repitieron.
+  - «Y Ninnis ya no está» corta a la misma plancha sin él, sin los perros y sin su sombra (`ninnis_vacia`): el hueco se nota porque el sitio no cambia.
+  - Dos botas de más, unas huellas por delante de quien va solo y una cuerda que se iba al horizonte, borradas con `quita()` (nueva, en `comun/retoques.py`): la luz del relleno sale del borde y la textura, de la nieve de al lado, y lo que toca (la pierna) no lo mancha.
+  - El barco que «se aleja» venía de frente (en la voz ya se ha ido): otra vez, visto por la popa y con su estela. Unos pantalones vaqueros en 1913, teñidos de lana marrón. Y un pie apoyado en una estufa encendida, fuera de cuadro con el zoom.
+  - La silueta que recibe la pregunta tenía al lado un carrito con ruedas de aluminio: borrado (`silueta()`, en su `recortes.py`). El cielo se rehace fila a fila entre el borde y el resplandor, y la bota que tapaba es la otra, en espejo.
+  - La sombra redonda del subtítulo, sobre el papel y sobre el mapa blanco, parecía una mancha: el dibujo va ahora en una hoja de cuaderno sobre una mesa, y el hielo del mapa se oscurece hacia el interior.
+  - **El fondo negro asomaba por los bordes** en los golpes y los temblores (de 4 a 11 px, 0,1 s), y pasaba en los once cortos de antes (32 a 44, medidos): la escena se movía sin margen. Ahora crece lo justo mientras tiembla (`tiembla()`, en `kit/ayuda.js`), la cámara
+    en la mano no se pasa del borde de la plancha, `montar.py` avisa de una cámara que empieza por debajo de 1 y `revisar_entrega.py` lo busca en cada fotograma del MP4. Costó un segundo render del 45, y otro del 42: allí una cámara empezaba en 0,96 y dejaba un marco negro de 21 px durante 0,3 s (segundo 23).
+  - «Queda colgado de una cuerda» no cabía en un renglón y tapaba al hombre: desde hoy, `montar.py` parte los subtítulos de más de 26 letras antes de la preposición.
+- **Entregado:** render, 3 min 30 s (2.410 fotogramas); entrega y revisión, 66 s. 80,3 s, 76 MB, −14,6 LUFS, LRA 2,0, pico −1,8 dBTP, sin huecos; transcripción a ciegas, 0,99. Sin avisos. Los ocho planos de la grieta, 492 fotogramas en 11 min.
+
+**Tiempos de la tercera tanda:** 6 h 34 min desde el pedido (19:44 UTC del 23) hasta el último MP4: el 42 a las 22:04, el 43 a las 23:20, el 44 a las 00:29 y el 45 a las 02:18, cada uno enviado en cuanto pasó la revisión; el 42, corregido, otra vez
+al final. FLUX volvió a ser lo más lento (145–250 s por plancha, la máquina iba a medio gas) y los planos 3D, lo segundo. Lo que más ahorra es no repetir: una plancha con el sujeto en su sitio y lo que sobra borrado en 1 s con `retoques.py`.
+
 ## Sesión 16 (sigue) — 23 de diciembre de 2026, tarde
 
 Dos cortos más para supervivencia, para confirmar el arranque: el 40, «A este hombre…», y el 41, «A esta gente…». Se partió de los cortos 32 a 35 del otro Claude, que ya están en esta rama. Se empezaron como 36 y 37; a mitad de
@@ -2622,14 +2716,15 @@ planos, 843 cuadros con caminos de luz, al 72 % del tamaño y 16 rayos por punto
 
 ## Siguiente paso
 
-- **La prueba «A este hombre…» / «A esta gente…»** (supervivencia, cortos 32 a 41, 46 y 47, 23-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien»): Marcos Rodríguez
-  Pantoja (`salidas/supervivencia/cortos/32-pantoja/entrega/pantoja.mp4`), Leonid Rógozov (`33-rogozov/entrega/rogozov.mp4`), Ludger Sylbaris (`34-sylbaris/entrega/sylbaris.mp4`) y el padre Adelir de Carli
-  (`35-carli/entrega/carli.mp4`); los cuatro siguientes: Michael Packard (`36-packard/entrega/packard.mp4`), Wenceslao Moguel (`37-moguel/entrega/moguel.mp4`), Nicholas Alkemade (`38-alkemade/entrega/alkemade.mp4`) y
-  Bobby Leach (`39-leach/entrega/leach.mp4`); y, para confirmarlo, dos parejas: Louis Slotin (`40-slotin/entrega/slotin.mp4`, «A este hombre…») con el vuelo 243 de Aloha (`41-aloha/entrega/aloha.mp4`, «A esta gente…»), y
-  el lago Peigneur (`46-peigneur/entrega/peigneur.mp4`, «A esta gente…») con Joe Burrus (`47-burrus/entrega/burrus.mp4`, «A este hombre…»). El usuario ve en sus estadísticas que se reciben mejor y quiere confirmarlo: que los
-  publique y dé las cifras a las 48 h y a los 7 días de todos ellos, de los 24–31 y, entre sí, de «hombre» (40 y 47) y «gente» (41 y 46): qué mirar, en `CANAL.md`. La siguiente, ya medida: Anatoli Bugorski («A este
-  hombre…», la demanda); en reserva, los de `CANAL.md`. **La clave de YouTube depende del entorno** (secretos
-  de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): la sesión de los 40 y 41 la tenía y la de los 32 a 39, no.
+- **La prueba «A este hombre…» / «A esta gente…»** (supervivencia, cortos 32 a 47, 23 y 24-dic), entregados, cada uno con su `PUBLICACION.md`. Los cuatro primeros le gustaron («los vídeos quedaron muy bien») y los dos últimos también
+  («Que buenas historias»): Marcos Rodríguez Pantoja (`salidas/supervivencia/cortos/32-pantoja/entrega/pantoja.mp4`), Leonid Rógozov (`33-rogozov/entrega/rogozov.mp4`), Ludger Sylbaris (`34-sylbaris/entrega/sylbaris.mp4`) y el
+  padre Adelir de Carli (`35-carli/entrega/carli.mp4`); los cuatro siguientes: Michael Packard (`36-packard/entrega/packard.mp4`), Wenceslao Moguel (`37-moguel/entrega/moguel.mp4`), Nicholas Alkemade
+  (`38-alkemade/entrega/alkemade.mp4`) y Bobby Leach (`39-leach/entrega/leach.mp4`); los de la tercera tanda: Serguéi Krikaliov (`42-krikaliov/entrega/krikaliov.mp4`, para publicar el 25 de diciembre), Chris Lemons
+  (`43-lemons/entrega/lemons.mp4`), Juan Manuel Ballestero (`44-ballestero/entrega/ballestero.mp4`) y Douglas Mawson (`45-mawson/entrega/mawson.mp4`); y, para confirmarlo, dos parejas: Louis Slotin
+  (`40-slotin/entrega/slotin.mp4`, «A este hombre…») con el vuelo 243 de Aloha (`41-aloha/entrega/aloha.mp4`, «A esta gente…»), y el lago Peigneur (`46-peigneur/entrega/peigneur.mp4`, «A esta gente…») con Joe Burrus
+  (`47-burrus/entrega/burrus.mp4`, «A este hombre…»). El usuario ve en sus estadísticas que se reciben mejor y quiere confirmarlo: que los publique y dé las cifras a las 48 h y a los 7 días de todos ellos, de los 24–31 y, entre
+  sí, de «hombre» (40 y 47) y «gente» (41 y 46): qué mirar, en `CANAL.md`. En reserva, los de `CANAL.md`. **La clave de YouTube depende del entorno** (secretos de red, `www.googleapis.com`, cabecera `X-Goog-Api-Key`): la sesión
+  de los 40, 41, 46 y 47 la tenía, y la de los 32 a 39 y 42 a 45, no.
 - **El repositorio sigue público** (23-dic): el usuario quiere ponerlo en privado; desde la sesión no se puede (403) y lo hace él, en Settings → General → Danger Zone → Change visibility.
 - **Supervivencia, la línea nueva** (los que se arriesgaron y los que no volvieron): los cortos 24 a 29 (George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex
   Honnold y John Allen Chau) le gustaron («Buen trabajo», «Exelente trabajo»); el 30, Timothy Treadwell (`salidas/supervivencia/cortos/30-treadwell/entrega/treadwell.mp4`), y el 31, Hiroo
@@ -2637,9 +2732,8 @@ planos, 843 cuadros con caminos de luz, al 72 % del tamaño y 16 rayos por punto
   por cada 1.000 vistas de los ocho con los de los de siempre, y los de los que no vuelven (24, 25, 26, 29 y 30) con los de los que vuelven (27, 28 y 31). De las medidas quedan Anatoli
   Bugorski (muchas vistas, pocos comentarios) y, con hueco, Dave Shaw; Louis Slotin ya es el corto 40. Se alternan con las de supervivencia: Ewa Wiśnierska, también medida.
 - **Dos Claudes con lo mismo** (23-dic): los cortos 30, 31, 40, 41, 46 y 47 los hizo la sesión de la rama `claude/serene-dirac-35vd10`; los 32 a 39 y los 42 a 45, la de `claude/epic-ramanujan-up1ow1`. Se separaron después del 35
-  (`e2340b8`), se juntaron esa tarde en `claude/serene-dirac-35vd10` y siguieron cada una por su lado: esta tiene además el 46 y el 47, y la otra, los
-  42 a 45 (a las 23:20 había entregado el 42 y el 43 y seguía con el 44 y el 45). **Ninguna de las dos lo lleva todo: al acabar la otra, juntarlas** (`git merge origin/claude/epic-ramanujan-up1ow1` desde esta, o al revés). Ensayado en
-  seco (`git merge-tree`): solo chocan CLAUDE.md, README.md, `CANAL.md` y esta bitácora. El siguiente corto libre es el 48. `main` se quedó en el 29 de octubre, sin ningún canal.
+  (`e2340b8`), se juntaron la tarde del 23, volvieron a ir cada una por su lado y **el 24-dic, a las 5:40 UTC, se juntaron otra vez en `claude/serene-dirac-35vd10`: es la que lo lleva todo**, hasta el corto 47. Chocaron los
+  textos, dos líneas de `comun/foto.html` y un nombre: `tiembla()` es ahora de `ayuda.js`, y once plantillas que tenían la suya la llaman `sacude()`. `main` se quedó en el 29 de octubre, sin ningún canal.
 - **Anuncio de producto** (fuera del repositorio, `salidas/anuncios/`): la versión final de 34 s está entregada. Siguen las
   versiones de 15 y 6 s, tres ganchos para probar y el 4:5; y, si el usuario las pasa, las fotos reales del contenido del pack.
 0. **Incidentes:** que el usuario vea «No es un avión» (`salidas/incidentes/cortos/01-valentich/entrega/valentich.mp4`),
@@ -2651,7 +2745,8 @@ planos, 843 cuadros con caminos de luz, al 72 % del tamaño y 16 rayos por punto
    Alexander Selkirk, los Andes, Yossi Ghinsberg, Poon Lim, Shackleton, Violet Jessop, el vuelo 5390, la familia Belón, Jan
    Baalsrud, Tsutomu Yamaguchi, George Mallory, Chris McCandless, John Jones, Philippe Petit, Alex Honnold,
    John Allen Chau, Timothy Treadwell, Hiroo Onoda, Marcos Rodríguez Pantoja, Leonid Rógozov, Ludger Sylbaris, Adelir de Carli,
-   Louis Slotin, el vuelo 243 de Aloha, el lago Peigneur y Joe Burrus en supervivencia),
+   Louis Slotin, el vuelo 243 de Aloha, el lago Peigneur, Joe Burrus, Michael Packard, Wenceslao Moguel, Nicholas Alkemade, Bobby
+   Leach, Serguéi Krikaliov, Chris Lemons, Juan Manuel Ballestero y Douglas Mawson en supervivencia),
    elija los nombres y cree los dos canales de YouTube y las dos páginas de Facebook. Supervivencia: los dos colombianos no
    funcionaron (2-nov); seguir con la fórmula de los cortos 1–8 y 11–47 (historias conocidas en todo el mundo, una con hueco
    y otra con demanda probada en español, medidas en inglés y en español). **Antes de medir, la clave de YouTube en el

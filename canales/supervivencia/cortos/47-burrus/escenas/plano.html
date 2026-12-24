@@ -30,7 +30,7 @@
 /*INCLUYE:maqueta.js*/
       const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);   // golpea en su palabra
       const G = (h, y, tam) => pon(`<div class="grande num" style="top:${y}px;font-size:${tam}px">${h}</div>`), S = (h, y, tam) => pon(`<div class="sello num" style="top:${y}px;font-size:${tam}px">${h}</div>`);
-      const tiembla = (t, k = 1, n = 3) => { const q = []; for (let i = 0; i < n * 2; i++) q.push({ x: (i % 2 ? 1 : -1) * 13 * k * (1 - i / (n * 2)), y: (i % 3 ? -1 : 1) * 9 * k * (1 - i / (n * 2)), scale: 1 + 0.027 * k * (1 - i / (n * 2)), duration: 0.05 }); q.push({ x: 0, y: 0, scale: 1, duration: 0.06 }); tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: q, immediateRender: false }, t); };
+      const sacude = (t, k = 1, n = 3) => { const q = []; for (let i = 0; i < n * 2; i++) q.push({ x: (i % 2 ? 1 : -1) * 13 * k * (1 - i / (n * 2)), y: (i % 3 ? -1 : 1) * 9 * k * (1 - i / (n * 2)), scale: 1 + 0.027 * k * (1 - i / (n * 2)), duration: 0.05 }); q.push({ x: 0, y: 0, scale: 1, duration: 0.06 }); tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: q, immediateRender: false }, t); };
       const cota = (a, b, x, h, t0, d, k, ya = 0) => {   // una cota vertical en x, del punto a al b, con su letrero a la derecha (k: a qué altura, de b a a; «ya»: donde va a estar en ese segundo)
         const l = [0, 1, 2].map(() => dibuja("path", "cota")), r = pon(`<div class="rotulo num">${h}</div>`); l.forEach((e) => { e.style.visibility = "visible"; });
         alBuscar((t) => { const p = donde(a, t)[1], q = donde(b, t)[1], u = paso(t, t0, d, "power2.inOut"), y = p + (q - p) * u; l[0].setAttribute("d", `M${x},${p}L${x},${y}`); l[1].setAttribute("d", `M${x - 24},${p}L${x + 24},${p}`); l[2].setAttribute("d", `M${x - 24},${y}L${x + 24},${y}`); l.forEach((e) => { e.style.opacity = u > 0.01 ? 1 : 0; }); r.style.left = x + 40 + "px"; const P = donde(a, Math.max(t, ya))[1], Q = donde(b, Math.max(t, ya))[1]; r.style.top = Q + (P - Q) * k - 54 + "px"; });
@@ -46,12 +46,12 @@
       } else if (MODO === "capas") {
         cota("fondo", "tierra0", 128, "1<i>m</i> de tierra", 0.35, 0.7, 0.22, 1.25); cota("tierra0", "cemento0", 128, "1<i>m</i> de cemento", w("cemento", 2) - 0.75, 0.9, 0.5);
       } else if (MODO === "cae") {
-        $(".noche").style.visibility = "visible"; tiembla({{p:golpe}}, 1.7, 7);   // sin rótulo: taparía a los que se echan atrás
+        $(".noche").style.visibility = "visible"; sacude({{p:golpe}}, 1.7, 7);   // sin rótulo: taparía a los que se echan atrás
       } else if (MODO === "salta") {
-        cae(G("Se<br>subió", 230, 200), w("subió", 1), 1.2); cae(S("y saltó", 610, 150), w("saltó", 1)); tiembla({{p:golpe}}, 1.0, 4);   // los rótulos, a la izquierda: él está a la derecha
+        cae(G("Se<br>subió", 230, 200), w("subió", 1), 1.2); cae(S("y saltó", 610, 150), w("saltó", 1)); sacude({{p:golpe}}, 1.0, 4);   // los rótulos, a la izquierda: él está a la derecha
       } else if (MODO === "ochenta") {
         const dos = (h, u) => { const e = G(`${h}<br><i>${u}</i>`, 206, 330); e.style.lineHeight = "0.8"; e.querySelector("i").style.cssText = "font-size:0.4em;margin:0;text-transform:uppercase"; return e; }, a = dos("1", "hombre"), n = dos("10", "hombres"), t0 = 1.40, d = 1.55; cae(a, w("un", 6), 1.2); sale(a, t0 + 0.02, 0.05); aparece(n, t0 + 0.12, 0.05);
-        alBuscar((x) => { n.firstChild.data = String(10 * Math.max(1, Math.min(8, Math.ceil(8 * Math.min(1, Math.max(0, (x - t0) / d)) - 0.35)))); });  tiembla(t0 + d, 0.9, 5);
+        alBuscar((x) => { n.firstChild.data = String(10 * Math.max(1, Math.min(8, Math.ceil(8 * Math.min(1, Math.max(0, (x - t0) / d)) - 0.35)))); });  sacude(t0 + d, 0.9, 5);
       }
       fin();
     })();

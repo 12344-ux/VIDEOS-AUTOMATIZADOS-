@@ -1,0 +1,91 @@
+{
+ "_nota": "FLUX.3 Image Klein, 720 × 1280, ampliadas a 1080 × 1920. Douglas Mawson, Belgrave Ninnis y Xavier Mertz, siempre de espaldas, de lejos o en silueta (son personas reales). De los que murieron, ni el cuerpo ni la caída: el hueco, la cruz y las siluetas que se apagan. La grieta es una maqueta en 3D (video/maqueta/grieta.c).",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 4501,
+   "prompt": "extreme low angle close to the snow from behind, the two feet of a walking man wrapped in many layers of dirty white bandages and thick grey wool socks tied with leather straps, very large in the foreground in the lower half of the frame, one step in deep snow, beyond them an endless flat white Antarctic plain and a pale low sun, no face visible, the upper half of the frame is only pale grey sky"
+  },
+  {
+   "nombre": "camina",
+   "semilla": 4522,
+   "prompt": "Antarctica, 1912, one exhausted man alone in a worn brown wool and canvas polar suit with a hood seen from behind walks away from the camera over an endless white plain and leans forward, his boots sink in the deep snow, one long taut rope runs from the harness on his back down to a very short loaded wooden sledge that slides on the snow several meters behind him in the foreground close to the camera, the snow ahead of him is smooth and untouched, low pale sun, blowing snow, only one person in the whole image, no other people, no face visible, the man in the middle of the frame, full body"
+  },
+  {
+   "nombre": "equipo",
+   "semilla": 4523,
+   "prompt": "Antarctica, 1912, seen from behind, exactly three people in the whole image: one man on the left, one man in the center and one man on the right, all three in brown wool and canvas polar suits with hoods, walk side by side in one single horizontal row with wide gaps between them away from the camera, in front of them one long loaded wooden sledge and a team of husky dogs that run away from the camera, nobody else ahead of them, only endless empty white plateau up to the horizon, clear cold light, long shadows, no faces visible, the three men in the middle of the frame, a wide empty foreground of flat snow, one single scene"
+  },
+  {
+   "nombre": "ninnis",
+   "semilla": 4504,
+   "prompt": "Antarctica, 1912, seen from the front at a distance, one single man in a worn brown wool and canvas polar suit with a hood walks beside a long loaded wooden sledge pulled by six husky dogs on flat white snow, his face hidden in the shadow of the hood, clear cold light, only one person in the whole image, no other people, no face visible, the man, the dogs and the sledge small in the middle of the frame, flat white snow all around"
+  },
+  {
+   "nombre": "hueco",
+   "semilla": 4505,
+   "prompt": "Antarctica, 1912, flat white snow seen from standing height, two straight sledge tracks and many dog footprints lead from the horizon to one big jagged round hole in the snow and end at its edge, inside the hole only deep dark blue, clear cold light, nobody in the image, the dark hole in the middle of the frame"
+  },
+  {
+   "nombre": "llaman",
+   "semilla": 4506,
+   "prompt": "Antarctica, 1912, two men in brown wool and canvas polar suits with hoods lie on their stomachs on the snow at the jagged edge of a deep dark blue crevasse and look down into it, seen from behind, long evening shadows, no faces visible, exactly two people in the whole image, the two men in the middle of the frame"
+  },
+  {
+   "nombre": "carpa",
+   "semilla": 4507,
+   "prompt": "Antarctica, 1912, twilight, one tiny low patched tent made of old canvas and two wooden skis glows weakly from inside in the middle of an endless white plain, a strong blizzard blows snow across, nobody in the image, the tent small in the middle of the frame"
+  },
+  {
+   "nombre": "perro",
+   "semilla": 4508,
+   "prompt": "Antarctica, 1912, one thin grey and white husky dog seen from behind lies in the snow next to an empty leather harness and looks at the empty horizon, low pale sun, wind, nobody in the image, the dog in the middle of the frame"
+  },
+  {
+   "nombre": "cruz",
+   "semilla": 4509,
+   "prompt": "Antarctica, 1912, a low mound of cut snow blocks with a simple cross made of two broken pieces of wooden sledge on top, twilight, blowing snow, endless white plain, nobody in the image, the mound and the cross in the middle of the frame"
+  },
+  {
+   "nombre": "uno",
+   "semilla": 4524,
+   "prompt": "Antarctica, 1913, seen from high above and from very far away, one single small man in a dark brown polar suit with a hood walks alone across an immense completely empty white plain and pulls one short wooden sledge on a rope behind him, one long thin line of footprints crosses the whole plain behind him, his long blue shadow on the snow, pale cold evening light, only one person in the whole image, nobody else, no mountains, the man about one eighth of the picture height, in the middle of the frame, one single continuous scene"
+  },
+  {
+   "nombre": "calcetin",
+   "semilla": 4511,
+   "prompt": "inside a small dim canvas tent in Antarctica in 1913, close view of the two hands of a man in dirty wool mittens without fingertips slowly pull a thick wet grey wool sock off his own foot, the foot still covered by the sock, warm weak light of a small stove, no face visible, the sock in the middle of the frame"
+  },
+  {
+   "nombre": "grasa",
+   "semilla": 4512,
+   "prompt": "close-up on a brown reindeer fur in a small tent in 1913, one open round tin full of smooth shiny pale yellow ointment like soft butter with one finger mark across it, two rolls of white cotton bandage and one single pair of thick grey wool socks laid side by side, warm weak lamp light, nobody in the image, seen straight from above, the tin and the bandages in the middle of the frame"
+  },
+  {
+   "nombre": "mitones",
+   "semilla": 4525,
+   "prompt": "Antarctica, 1912, low angle close to the snow, two arms in brown wool sleeves with thick grey wool mittens reach up out of a deep dark blue round hole in the flat snow and cling to its broken edge, one taut knotted rope runs from the hole over the snow toward the camera, snow crumbles at the edge, only two hands, the head hidden down in the hole, no face visible, nobody else in the image, the two hands and the edge of the hole in the middle of the frame, a wide empty foreground of snow, low pale sun behind, one single scene"
+  },
+  {
+   "nombre": "base",
+   "semilla": 4515,
+   "prompt": "Antarctica, 1912, seen from the top of a steep white ice slope, far below on a rocky shore one small dark wooden hut with a pointed roof half buried in snow, two thin tall masts, behind it a wide dark blue bay, clear cold light, nobody in the image, the hut in the middle of the frame"
+  },
+  {
+   "nombre": "barco",
+   "semilla": 4526,
+   "prompt": "Antarctica, 1913, seen from the top of a white ice slope over a wide dark blue sea with a few icebergs, one old wooden steam ship with three bare masts seen exactly from behind, its round stern toward the viewer, already far out at sea and close to the horizon line, sails away from the viewer, one long straight white wake runs on the water from the ship back toward the viewer, a thin trail of black smoke, nobody in the image, the ship about one eighth of the picture width, in the middle of the frame, low cold evening sun, one single scene"
+  },
+  {
+   "nombre": "corren",
+   "semilla": 4517,
+   "prompt": "Antarctica, 1912, three men in dark wool sweaters and wool caps seen from behind run up a steep white snow slope, far above them at the top of the slope the tiny dark figure of one single man next to a small sledge against the pale sky, no faces visible, the running men large in the lower middle of the frame"
+  },
+  {
+   "nombre": "silueta",
+   "semilla": 4518,
+   "prompt": "Antarctica, 1912, backlit by a pale low sun, the dark silhouette of one very thin man in a ragged polar suit with a hood stands still on top of a white snow slope next to a very short sledge, his face completely black in the shadow, wind blows snow, only one person in the whole image, no other people, no face visible, the silhouette large in the middle of the frame, full body, seen from the front"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "_nota": "FLUX.3 Image Klein, 720 × 1280, ampliadas a 1080 × 1920. Serguéi Krikaliov, siempre de espaldas, de lejos o en silueta (es una persona real). La Tierra, el país que se apaga, la bandera, los rótulos y los parches se dibujan aparte (video/maqueta/orbita.c y las plantillas).",
+ "sufijo": "cinematic semi-realistic digital painting, dramatic lighting, muted colors with warm highlights, film grain, no text, no watermark",
+ "planchas": [
+  {
+   "nombre": "gancho",
+   "semilla": 4201,
+   "prompt": "inside the dark narrow module of an old Soviet space station, walls full of panels, cables and switches, one cosmonaut in a dark blue jumpsuit seen from behind from the waist up floats in front of one very big round window with a thick metal rim, the glass of the window is one plain flat pure white light with nothing outside, the head and the shoulders of the man are a dark silhouette in front of the white glass, only one person in the whole image, no other people, no face visible, the round window very large in the middle of the frame, the man in the lower half"
+  },
+  {
+   "nombre": "mir",
+   "semilla": 4202,
+   "prompt": "an old Soviet space station made of five white and grey metal cylinders joined to one round node, with several long dark blue solar panels, floats high above the blue curved Earth with white clouds, black space above, seen from outside from a distance, sunlight from the left, nobody in the image, the station large in the middle of the frame"
+  },
+  {
+   "nombre": "pasillo",
+   "semilla": 4203,
+   "prompt": "inside a long dark tunnel of an old Soviet space station, round hatch at the far end with weak blue light, cables, bags and panels on all the walls, one cosmonaut in a dark blue jumpsuit seen from behind floats alone in the middle of the tunnel, only one person in the whole image, no other people, no face visible, the man in the middle of the frame"
+  },
+  {
+   "nombre": "despegue",
+   "semilla": 4204,
+   "prompt": "a tall slim grey-green Soviet Soyuz rocket with four conical boosters lifts off from a launch pad in a flat empty steppe, huge orange fire and clouds of dust, warm evening light of May 1991, the four arms of the launch tower open, seen from a distance, nobody in the image, the rocket in the middle of the frame"
+  },
+  {
+   "nombre": "tanques",
+   "semilla": 4205,
+   "prompt": "Moscow, August 1991, a grey rainy morning, a long column of dark green Soviet tanks drives along a very wide wet avenue, in the foreground a crowd of ordinary people with umbrellas and raincoats seen from behind, far away a tall red brick tower with a pointed roof, no faces visible, the tanks in the middle of the frame"
+  },
+  {
+   "nombre": "soyuz",
+   "semilla": 4206,
+   "prompt": "a small old Soyuz spacecraft made of three joined parts, a round grey-green ball in front, a bell-shaped middle and a white cylinder behind, with two thin dark blue solar panels like wings, seen from the front and slightly above, comes closer to the viewer above the blue curved Earth with white clouds, black space behind, small lights, nobody in the image, the spacecraft large in the middle of the frame"
+  },
+  {
+   "nombre": "asientos",
+   "semilla": 4207,
+   "prompt": "inside a very small round space capsule seen straight from above, exactly three empty grey reclined seats side by side in one horizontal row fill the capsule, narrow dark walls with switches around them, soft lamp light on the seats, nobody in the image, the three seats large in the middle of the frame"
+  },
+  {
+   "nombre": "radio",
+   "semilla": 4208,
+   "prompt": "close-up in a dark space station module, one old grey headset with a thin microphone floats weightless in the air in front of a panel of old Soviet switches and one round green screen, its curled cable floats too, weak amber light, nobody in the image, the headset large in the middle of the frame"
+  },
+  {
+   "nombre": "ciudad",
+   "semilla": 4209,
+   "prompt": "winter road outside Leningrad, snow on both sides, grey morning, on the right side of the road one big blank plain white rectangular road sign on two metal posts, far away on the horizon the skyline of an old city with one tall thin golden spire and one big golden dome, nobody in the image, the blank white sign very large in the middle of the frame, seen from the front"
+  },
+  {
+   "nombre": "bandera",
+   "semilla": 4210,
+   "prompt": "night in Moscow in December, snow falls, a big green dome of a yellow palace lit from below behind a dark red brick wall, on top of the dome one tall thin empty flagpole against the dark blue sky, nobody in the image, the empty flagpole in the middle of the frame, the dome in the lower half"
+  },
+  {
+   "nombre": "afuera",
+   "semilla": 4211,
+   "prompt": "outside of a dark old space station in the shadow of the Earth, close view of a white metal hull with bolts and cables, in the middle one small round window glows with warm yellow light and inside it the small dark silhouette of the head and shoulders of one man, black space full of stars around, only one person in the whole image, no other people, no face visible, the round lit window in the middle of the frame"
+  },
+  {
+   "nombre": "periodicos",
+   "semilla": 4212,
+   "prompt": "a pile of old folded newspapers of 1991 tied with a string on a wet stone pavement at a newsstand at dawn, blurred grey print that cannot be read, the top newspaper with one large plain empty grey photo area, nobody in the image, the pile large in the middle of the frame"
+  },
+  {
+   "nombre": "nave",
+   "semilla": 4213,
+   "prompt": "view through one round window from inside a dark space station, thick dark metal rim, outside very close a small old Soyuz spacecraft made of three joined parts, a round grey-green ball in front, a bell-shaped middle and a white cylinder behind, with two thin dark blue solar panels like wings is attached to the station, lit by the sun, the blue Earth far below, nobody in the image, the window large in the middle of the frame"
+  },
+  {
+   "nombre": "vacia",
+   "semilla": 4214,
+   "prompt": "inside the dark empty module of an old Soviet space station with all the lights off, a pen, a notebook and one empty blue sleeping bag float in the air, weak blue light from one small round window, cables on the walls, nobody in the image, wide empty composition"
+  },
+  {
+   "nombre": "capsula",
+   "semilla": 4215,
+   "prompt": "winter steppe covered with snow, a small bell-shaped space capsule, scorched dark brown and black lies tilted on its side in the snow with a big orange and white parachute spread on the ground behind it, a helicopter far away in the pale sky, cold morning light, nobody in the image, the capsule in the middle of the frame"
+  },
+  {
+   "nombre": "cargado",
+   "semilla": 4216,
+   "prompt": "winter steppe covered with snow, a cosmonaut in a white space suit sits in a simple chair with a fur blanket over his legs, seen from behind, two men in long dark coats and fur hats seen from behind stand at his two sides and hold his arms, in front of them far away a helicopter, no faces visible, exactly three people in one horizontal row, the group in the middle of the frame"
+  },
+  {
+   "nombre": "parche",
+   "semilla": 4217,
+   "prompt": "extreme close-up of the shoulder and upper arm of a white padded space suit, on the arm one big blank plain light grey rectangular cloth patch with sewn edges and nothing on it, soft light, no face visible, the blank patch very large in the middle of the frame, seen from the front"
+  },
+  {
+   "nombre": "shuttle",
+   "semilla": 4218,
+   "prompt": "the American space shuttle, a white winged orbiter on a big orange tank with two white boosters, lifts off from Florida in the early morning in an enormous cloud of white smoke and bright yellow fire, palm trees and calm water in the foreground, nobody in the image, the shuttle in the middle of the frame"
+  }
+ ]
+}

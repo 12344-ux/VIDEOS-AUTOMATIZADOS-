@@ -1,0 +1,33 @@
+<template>
+  <!-- 33 minutos, uno por casilla: aire para 5 y 28 sin nada. foto: el fondo. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .foto { filter: brightness(0.42); }
+    #{{ID}} .n { position: absolute; left: 70px; top: 190px; font: 800 430px/0.84 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; text-shadow: 0 6px 50px rgba(0, 0, 0, 0.8); transform-origin: 0 60%; }
+    #{{ID}} .m { position: absolute; left: 80px; top: 566px; font: 800 118px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; white-space: nowrap; background: #ff5e1a; color: #0b0a09; padding: 0.05em 0.14em 0; transform-origin: 0 50%; }
+    #{{ID}} .c { position: absolute; width: 74px; height: 88px; border: 4px solid rgba(242, 237, 228, 0.5); background: rgba(11, 10, 9, 0.5); }
+    #{{ID}} .c i { position: absolute; inset: 0; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" /><div class="capa velo"></div>
+      <div class="n">5</div><div class="m">minutos en llegar</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      tl.fromTo($(".foto"), { scale: 1.12 }, { scale: 1.2, duration: DUR, ease: "none" }, 0);
+      const t0 = w("treinta", 1) - 0.12, t1 = f("tres", 1) - 0.05, n = $(".n"), C = [];
+      for (let i = 0; i < 33; i++) { const c = document.createElement("div"); c.className = "c"; c.style.left = 76 + (i % 11) * 85 + "px"; c.style.top = 740 + Math.floor(i / 11) * 102 + "px"; c.innerHTML = `<i style="background:${i < 5 ? "#57b6ff" : "#e02a1c"}"></i>`; RAIZ.appendChild(c); C.push(c.firstChild); }
+      alBuscar((t) => {
+        const k = t < t0 ? 5 : 5 + 28 * Math.min(1, (t - t0) / (t1 - t0)); n.textContent = Math.round(k); n.style.color = t < t0 ? "#57b6ff" : "#f2ede4";
+        C.forEach((c, i) => { c.style.opacity = i < 5 ? 1 : i < Math.round(k) ? 1 : 0; });
+      });
+      tl.fromTo(n, { scale: 1 }, { keyframes: [{ scale: 1.1, duration: 0.09 }, { scale: 1, duration: 0.2 }], immediateRender: false }, t1);
+      tl.fromTo($(".m"), { autoAlpha: 0, scale: 1.2 }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "power4.in" }, w("treinta", 1) - 0.05);
+      fin();
+    })();
+  </script>
+</template>

@@ -41,7 +41,7 @@
 /*INCLUYE:maqueta.js*/
       const cae = (el, t, k = 1.35) => tl.fromTo(el, { autoAlpha: 0, scale: k }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);   // golpea en su palabra
       const G = (h, y, tam) => pon(`<div class="grande" style="top:${y}px;font-size:${tam}px">${h}</div>`), S = (h, y, tam) => pon(`<div class="sello" style="top:${y}px;font-size:${tam}px">${h}</div>`);
-      const tiembla = (t, k = 1) => tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: [{ x: -14 * k, y: 8 * k, scale: 1 + 0.03 * k, duration: 0.04 }, { x: 11 * k, y: -7 * k, scale: 1 + 0.024 * k, duration: 0.05 }, { x: -6 * k, y: 4 * k, scale: 1 + 0.014 * k, duration: 0.05 }, { x: 3 * k, y: -2 * k, scale: 1 + 0.008 * k, duration: 0.05 }, { x: 0, y: 0, scale: 1, duration: 0.07 }], immediateRender: false }, t);
+      const sacude = (t, k = 1) => tl.fromTo(RAIZ, { x: 0, y: 0, scale: 1 }, { keyframes: [{ x: -14 * k, y: 8 * k, scale: 1 + 0.03 * k, duration: 0.04 }, { x: 11 * k, y: -7 * k, scale: 1 + 0.024 * k, duration: 0.05 }, { x: -6 * k, y: 4 * k, scale: 1 + 0.014 * k, duration: 0.05 }, { x: 3 * k, y: -2 * k, scale: 1 + 0.008 * k, duration: 0.05 }, { x: 0, y: 0, scale: 1, duration: 0.07 }], immediateRender: false }, t);
       // El destello azul, en toda la pantalla: un golpe de luz y la caída lenta (golpe: el segundo de la escena en que se cierra la tapa).
       const destello = (t, a = 0.92) => tl.fromTo($(".azul"), { opacity: 0 }, { keyframes: [{ opacity: a, duration: 0.05, ease: "none" }, { opacity: a * 0.8, duration: 0.07, ease: "none" }, { opacity: 0.16, duration: 0.32, ease: "power2.out" }, { opacity: 0, duration: 0.5, ease: "power1.in" }], immediateRender: false }, t);
       const GOLPE = {{p:golpe}}, TITULO = {{p:titulo}};
@@ -49,7 +49,7 @@
       if (["cierra", "resbala", "gira", "quieta"].includes(MODO)) $(".suave").style.display = "none";
       if (["gira", "resbala"].includes(MODO)) $(".techo").style.display = "none";
       if (MODO === "cierra") {   // el mismo título, en el mismo sitio, que la plancha del gancho (comun/gancho.html)
-        letrero(TITULO.y, "<small>A este hombre</small><br>se le resbaló", TITULO.tam, "un destornillador").querySelector(".linea").style.fontSize = TITULO.tam_linea + "px"; destello(GOLPE); tiembla(GOLPE, 1.2);
+        letrero(TITULO.y, "<small>A este hombre</small><br>se le resbaló", TITULO.tam, "un destornillador").querySelector(".linea").style.fontSize = TITULO.tam_linea + "px"; destello(GOLPE); sacude(GOLPE, 1.2);
       } else if (MODO === "bola") {
         cae(G("Ahora,", 214, 190), 0.06, 1.2); cae(S("otro corazón", 390, 150), w("otro", 1));
       } else if (MODO === "naranja") {
@@ -66,7 +66,7 @@
       } else if (MODO === "destor") {
         cae(G("Pone un", 214, 180), w("pone", 1), 1.2); cae(S("destornillador", 384, 140), w("destornillador", 2));
       } else if (MODO === "resbala") {
-        destello(GOLPE, 1); tiembla(GOLPE, 1.6);
+        destello(GOLPE, 1); sacude(GOLPE, 1.6);
       } else if (MODO === "tira") {
         cae(G("La tira", 214, 200), w("tira", 1)); cae(S("con la mano", 392, 170), w("suelo", 1), 1.2);   // el rótulo, un poco antes que la voz: si no, no da tiempo a leerlo
       } else if (MODO === "quieta") {

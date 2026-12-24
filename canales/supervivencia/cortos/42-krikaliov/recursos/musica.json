@@ -1,0 +1,18 @@
+{
+ "_nota": "MusicGen estéreo small (CC BY-NC: solo uso no comercial). «solo piano and high strings», lo que sale limpio de graves; se mide con audio/graves.py. Irá unos 16–20 LU bajo la voz (CANAL.md).",
+ "semilla": 421,
+ "candidatas": [
+  "documentary music, solo piano and high strings, floating in orbit above the sleeping earth, weightless, nostalgic and lonely, slow arpeggios, steady and continuous, no drums, 70 bpm",
+  "documentary music, solo piano and high strings, quiet farewell to a country that no longer exists, melancholic and dignified, repeating gentle pattern, steady and continuous, no drums, 76 bpm"
+ ],
+ "lecho": {
+  "pieza": "pieza_1",
+  "duracion": 87.6,
+  "entrada": 0,
+  "recorte": 4.65,
+  "comprimir": 3,
+  "umbral": -30,
+  "inicio": 0,
+  "_por_que": "2 % bajo 150 Hz y muy pareja (−18 dB). La 2 tiene valles de 8 dB. Pulso de 0,86 s, 26 por vuelta (22,3 s)."
+ }
+}

@@ -8,6 +8,8 @@ Avisa de lo que se sale: el pico por encima de −1 dBTP, más de 1 LU del volum
 bucle cuenta la mediana de la diferencia entre fotogramas: si solo cambia el texto (una pregunta al final y el gancho al principio), no se mueve.
 Si se mueve, dice cuántos píxeles se ha corrido el encuadre: con 0, la cámara empalma y lo que cambia es la escena (una lámpara que se enciende).
 
+Y si asoma el fondo negro por un borde (una escena que tiembla o una cámara sin margen): unos píxeles, durante décimas, que ni el check ni la hoja enseñan.
+
 También dice los tramos muy oscuros (menos de 32 de 255 de media y nada que destaque): en el monitor se ven y en un móvil a medio brillo, no.
 """
 import argparse
@@ -56,6 +58,28 @@ def oscuros(mp4):
     return tramos
 
 
+def bordes(mp4, n=40):
+    """Los tramos en que asoma el fondo liso y negro por un borde, como [desde, hasta, píxeles, lado], mirando todos los fotogramas."""
+    tira = ('[0]crop={n}:ih:0:0,scale={n}:48:flags=area[a];[1]crop={n}:ih:iw-{n}:0,hflip,scale={n}:48:flags=area[b];'
+            '[2]crop=iw:{n}:0:0,scale=48:{n}:flags=area,transpose=0[c];[3]crop=iw:{n}:0:ih-{n},vflip,scale=48:{n}:flags=area,transpose=0[d]').format(n=n)
+    b = ffmpeg('-i', mp4, '-an', '-filter_complex', '[0:v]format=gray,split=4[0][1][2][3];' + tira + ';[a][b][c][d]hstack=4', '-f', 'rawvideo', '-pix_fmt', 'gray', '-', bruto=True)
+    q = np.frombuffer(b, np.uint8).reshape(-1, 48, 4, n).astype(np.float32)
+    media, liso, tramos = q.mean(1), q.std(1), []
+    for i in range(len(q)):
+        for j, lado in enumerate(('izquierda', 'derecha', 'arriba', 'abajo')):
+            m = media[i, j]
+            fuera = (m >= 15) | (liso[i, j] >= 3)
+            px = int(fuera.argmax()) if fuera.any() else n
+            # El salto, a lo largo de casi todo el borde: un dibujo suelto sobre un fondo oscuro (una regla junto al filo) no cuenta.
+            if 3 <= px < n - 8 and m[px + 4:px + 9].mean() > m[:px].mean() + 14 and (q[i, :, j, px + 4:px + 9].mean(1) > m[:px].mean() + 7).mean() > 0.75:
+                t = next((t for t in tramos[::-1] if t[3] == lado and i / 30 - t[1] < 0.2), None)
+                if t:
+                    t[1], t[2], t[4] = i / 30, max(t[2], px), t[4] + 1
+                else:
+                    tramos.append([i / 30, i / 30, px, lado, 1])
+    return [t for t in tramos if t[4] > 1]
+
+
 def main():
     p = argparse.ArgumentParser(description='Comprueba el MP4 entregado de un corto.')
     p.add_argument('mp4')
@@ -77,7 +101,7 @@ def main():
         return foto('-ss', f'{t:.3f}', '-i', a.mp4, '-frames:v', '1')
 
     with ThreadPoolExecutor(4) as ex:
-        negro = ex.submit(oscuros, a.mp4)
+        negro, asoma = ex.submit(oscuros, a.mp4), ex.submit(bordes, a.mp4)
         ebu = ex.submit(ffmpeg, '-i', a.mp4, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-')
         mudo = ex.submit(ffmpeg, '-i', a.mp4, '-vn', '-af', 'silencedetect=noise=-50dB:d=0.25', '-f', 'null', '-')
         primero, ultimo = ex.submit(en, 0.0), ex.submit(foto, '-sseof', '-0.2', '-i', a.mp4)
@@ -108,6 +132,8 @@ def main():
             avisos.append(f'el último fotograma no es el primero: el bucle salta (el encuadre se corre unos {px:.0f} px)')
     if fin > ini + 1:
         avisos.append(f'el final suena {fin - ini:.1f} dB por encima del principio (entregar con BUCLE=1)')
+    if asoma.result():
+        avisos.append('asoma el fondo negro por un borde: ' + ', '.join(f'{d:.2f}–{h:.2f} s ({px} px, {lado})' for d, h, px, lado, _ in asoma.result()))
     if negro.result():
         print('Muy oscuro (mirarlo en pequeño y ver que sea a propósito): ' + ', '.join(f'{d:.1f}–{h:.1f} s ({m:.0f})' for d, h, m in negro.result()))
     if cuadros:

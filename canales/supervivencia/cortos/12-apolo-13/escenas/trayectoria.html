@@ -96,7 +96,7 @@
       };
       const dist = $(".dist"); gsap.set(dist, { left: 80, top: 176 });
       const et = (sel, html, x, y, t) => { const e = $(sel); e.querySelector("span").innerHTML = html; gsap.set(e, { left: x, top: y }); tl.fromTo(e, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "expo.out" }, t - 0.08); };
-      const tiembla = (t, k = 1) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -14 * k, y: 8 * k, duration: 0.05 }, { x: 11 * k, y: -7 * k, duration: 0.05 }, { x: -7 * k, y: 5 * k, duration: 0.05 }, { x: 4 * k, y: -2 * k, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }] }, t);
+      const sacude = (t, k = 1) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -14 * k, y: 8 * k, duration: 0.05 }, { x: 11 * k, y: -7 * k, duration: 0.05 }, { x: -7 * k, y: 5 * k, duration: 0.05 }, { x: 4 * k, y: -2 * k, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }] }, t);
       if (modo === "explota") {
         // Todo a la vista desde el primer fotograma (la cifra y los nombres): la nave ya va de camino.
         gsap.set(dist, { autoAlpha: 1 });
@@ -107,7 +107,7 @@
         const pe = punto(U_EXP), est = $(".estallido");
         est.setAttribute("cx", pe.x); est.setAttribute("cy", pe.y);
         tl.fromTo($(".flash"), { opacity: 0 }, { keyframes: [{ opacity: 0.7, duration: 0.05 }, { opacity: 0.12, duration: 0.1 }, { opacity: 0.4, duration: 0.05 }, { opacity: 0, duration: 0.45 }] }, te);
-        tiembla(te + 0.02, 1.3);
+        sacude(te + 0.02, 1.3);
         tl.fromTo(est, { attr: { r: 8 }, opacity: 1 }, { attr: { r: 120 }, opacity: 0, duration: 0.8, ease: "power2.out", immediateRender: false }, te);
         for (let i = 0; i < 12; i++) {
           const g = svg("circle", { class: "gas", cx: pe.x, cy: pe.y, r: 6 + (i % 4) * 3 }, $(".gases"));

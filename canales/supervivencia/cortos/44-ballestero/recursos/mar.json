@@ -1,0 +1,219 @@
+{
+ "_nota": "El velero de nueve metros en 3D (video/maqueta/mar.c), a escala. solo: él, y todo el océano debajo; nueve: el velero, con su regla; fondo: del casco al barco de su papá; tumba: la ola frente a Brasil.",
+ "motor": "mar",
+ "puntos": {
+  "proa": [
+   4.45,
+   -1.6,
+   0.4
+  ],
+  "popa": [
+   -4.45,
+   -1.6,
+   0.4
+  ],
+  "tope": [
+   0.7,
+   0,
+   11.6
+  ]
+ },
+ "revelado": {
+  "gamma": 0.85,
+  "negros": 0.05,
+  "color": 1.1
+ },
+ "planos": {
+  "solo": {
+   "dur": 1.0,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      0,
+      0,
+      2.5
+     ],
+     "d": 26,
+     "fov": 36,
+     "zoom": true
+    },
+    {
+     "t": 1.0,
+     "c": [
+      0,
+      0,
+      -150
+     ],
+     "d": 620,
+     "fov": 36
+    }
+   ],
+   "pistas": {
+    "nave": 2,
+    "camp": 0,
+    "estr": 0,
+    "chris": 0,
+    "dave": 0,
+    "obra": 0,
+    "lluvia": 0,
+    "dia": 1,
+    "ola": 1.6,
+    "fondo": 3000,
+    "motas": 0
+   }
+  },
+  "nueve": {
+   "dur": 2.3,
+   "t0": 5,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      0.3,
+      0,
+      -0.4
+     ],
+     "d": 27,
+     "az": -10,
+     "fov": 36
+    },
+    {
+     "t": 2.3,
+     "c": [
+      0.3,
+      0,
+      0.1
+     ],
+     "d": 23.5,
+     "az": -2,
+     "fov": 36
+    }
+   ],
+   "pistas": {
+    "nave": 2,
+    "camp": 0,
+    "estr": 0,
+    "chris": 0,
+    "dave": 0,
+    "obra": 0,
+    "lluvia": 0,
+    "dia": 1,
+    "ola": 0.7,
+    "fondo": 3000
+   }
+  },
+  "fondo": {
+   "dur": 2.9,
+   "t0": 9,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      0,
+      0,
+      -0.5
+     ],
+     "d": 24,
+     "fov": 36
+    },
+    {
+     "t": 0.35,
+     "c": [
+      0,
+      0,
+      -6
+     ],
+     "d": 26,
+     "fov": 36
+    },
+    {
+     "t": 1.75,
+     "c": [
+      1.5,
+      4,
+      -289
+     ],
+     "d": 78,
+     "az": 16,
+     "el": 11,
+     "fov": 36
+    },
+    {
+     "t": 2.9,
+     "c": [
+      1.5,
+      4,
+      -292.5
+     ],
+     "d": 60,
+     "az": 9,
+     "el": 9,
+     "fov": 36
+    }
+   ],
+   "pistas": {
+    "nave": 2,
+    "camp": 0,
+    "estr": 0,
+    "chris": 0,
+    "dave": 0,
+    "obra": 0,
+    "lluvia": 0,
+    "dia": 1,
+    "ola": 0.8,
+    "fondo": 298,
+    "pecio": 1,
+    "foco": [
+     [
+      1.0,
+      0
+     ],
+     [
+      1.7,
+      1,
+      "sale"
+     ]
+    ]
+   }
+  },
+  "tumba": {
+   "dur": 2.4,
+   "t0": 2.2,
+   "camara": [
+    {
+     "t": 0,
+     "c": [
+      0,
+      0,
+      3
+     ],
+     "d": 44,
+     "fov": 36
+    },
+    {
+     "t": 2.4,
+     "c": [
+      0,
+      0,
+      3.5
+     ],
+     "d": 36,
+     "fov": 36
+    }
+   ],
+   "pistas": {
+    "nave": 2,
+    "camp": 0,
+    "estr": 0,
+    "chris": 0,
+    "dave": 0,
+    "obra": 0,
+    "lluvia": 0.7,
+    "dia": 0.25,
+    "ola": 7.5,
+    "fondo": 3000
+   }
+  }
+ }
+}

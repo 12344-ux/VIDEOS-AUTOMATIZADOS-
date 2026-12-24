@@ -47,8 +47,8 @@ McCandless (corto 25, la demanda probada), John Jones en la cueva Nutty Putty (c
 osos (corto 30) y, de los que volvieron, Philippe Petit entre las Torres Gemelas (corto 27), Alex Honnold en El Capitán (corto 28) y Hiroo Onoda, el soldado que siguió
 en guerra 29 años (corto 31); reglas y candidatas, en su `CANAL.md`.
 **En prueba, el arranque «A este hombre…»** (23-dic, el usuario vio que se recibe mejor): cortos 32 a 39, con su plantilla y lo medido en `CANAL.md`; los
-cuatro primeros le gustaron («quedaron muy bien») y pidió otros cuatro. Y, para confirmarlo, el 40 («A este hombre…», Louis Slotin y el núcleo del demonio) y el 41 («A esta gente…», el vuelo 243 de Aloha); después,
-otra pareja: el 46 («A esta gente…», el lago Peigneur, contado desde la mina) y el 47 («A este hombre…», el mago Joe Burrus). Al publicarlos, compararlos con los
+cuatro primeros le gustaron («quedaron muy bien») y pidió otros cuatro (36 a 39) y cuatro más (42 a 45). Y, para confirmarlo, el 40 («A este hombre…», Louis Slotin y el núcleo del demonio) y el 41 («A esta gente…», el vuelo 243 de Aloha); después,
+otra pareja: el 46 («A esta gente…», el lago Peigneur, contado desde la mina) y el 47 («A este hombre…», el mago Joe Burrus), que también le gustó («Que buenas historias»), y la tercera, 48 y 49. Al publicarlos, compararlos con los
 24–31, y «hombre» con «gente», antes de seguir por ahí. **Con dos sesiones a la vez, antes de numerar un corto se mira la otra rama** (`git fetch origin`) y se vuelve a mirar antes de generar nada: los 40 y 41 se
 empezaron como 36 y 37, y los 46 y 47, como 42 y 43 (la otra sesión reservó del 42 al 45 once minutos después de mirar). La que tenga permiso para subir, que reserve los suyos con un commit en `CANAL.md`, como hizo ella.
 
@@ -170,7 +170,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   Duplica a quien acompaña (el padre salió con dos hijos delante y el pastor, con dos niños): «exactly two people in the whole image: one old man and one single small boy», y el sitio de cada uno. El animal
   que tira de un carro que se aleja sale mirando a la cámara (que tire una persona), y un circo de 1903 llevaba altavoces, focos y un hombre con polo: «lit only by many hanging oil lanterns» y la silueta a contraluz.
   Una comparación también la dibuja: «lie flat on the water like wet leaves» llenó el mar de hojas de otoño. Y unos globos «on the water» salieron volando: «shrunken wrinkled deflated… half submerged».
-  Las manos, a tamaño real: una palma abierta con monedas salió con un dedo partido en dos y una mano alzada, con tres (mejor las monedas en la mesa). A contraluz también viste: el que aullaba a la luna llevaba camiseta,
+  Las manos, a tamaño real: una palma abierta con monedas salió con un dedo partido en dos y una mano alzada, con tres (mejor las monedas en la mesa); dos guantes que se buscan bajo el agua, con siete y seis dedos (lo que sobra, por el agua de al lado: `agua()`, `recortes.py` del corto 43). A contraluz también viste: el que aullaba a la luna llevaba camiseta,
   vaqueros y zapatillas («descalzo», decía la voz), y se dejó en silueta negra (`silueta()`, `recortes.py` del corto 32). Y si tiene cara, se la inventa: «his head thrown back» giró hacia la cámara a quien iba de espaldas.
   Una caja transparente que «stands on green grass» salió de pie, como una ducha: «lies flat on short green grass… only knee high». Y un puño visto por un hueco de la tierra, como una mano cortada: los golpes desde dentro se cuentan
   desde fuera (los de arriba, quietos con las palas, y la tierra que salta).
@@ -179,6 +179,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   («first person view of a man who sits on deep snow and looks down at his own stretched out legs»), bien. Una argolla, un mosquetón: «one single plain thick shiny steel ring, a perfect circle».
   También salió un buzo con tres piernas, el mismo hombre con mangas en una plancha y sin ellas en la siguiente, y una plancha con dos franjas negras, como una película: los tres se arreglan en 1 s (`recortes.py`
   del corto 36), sin volver a generar.
+  Bajo el agua asoma la superficie, con olas y luz de día, aunque la escena esté a cien metros (cinco de 19 planchas del corto 43): se apaga en 1 s (`sin_superficie()`, y `a_oscuras()` si por arriba baja un
+  cable, `recortes.py` de ese corto). Y antes de borrar un brazo de más, mirar si sirve: el tercero del buzo de la pantalla se recortó y se mueve justo cuando la voz dice que mueve la mano (`escenas/pantalla.html`).
   Las letras que inventa en un aparato (la marca, la fecha) se borran en 1 s con `borra_letras()` (`recortes.py` del corto 35), y la pantalla en blanco se rellena en la plantilla.
   Un objeto a medio abrir lo rompe: «a metal ball made of two halves that do not touch» salió con boquetes en cuatro de seis; mejor «cut exactly in two equal halves by one straight clean horizontal cut, like an open clam», y lo
   que falte se rehace en segundos (`rellena()` de `cortos/comun/retoque.py`: el hueco, con los colores de su borde; ver `gancho()` y `manos()`, `recortes.py` del corto 40). Un avión sin techo, visto desde dentro, sacó un mástil y su propia cola al final del pasillo, y otra vez, el techo puesto: el cielo se pinta después (`techo()` y
@@ -192,6 +194,9 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   partidas en dos escenas (la familia arriba y otro amanecer debajo; una mujer con la banda de abajo en otro tono; una losa con montañas al pie). Con
   un paisaje se pide una composición natural: «full body in the middle distance… a wide empty foreground of wet cobblestones, one single scene».
   Y lo que se tapa no se nombra: «closes a small hole» dibujó el agujero en la losa.
+  **Aun así pasa** (siete de 19 planchas del corto 44): se arregla sin volver a generar, con `origen='50% 100%'` y un zoom de 1,35–1,45 en `foto.html` si por abajo sobra suelo o agua, o con `sube()` de
+  `canales/supervivencia/cortos/comun/retoques.py`, que sube la escena 100–150 px y estira el primer plano. Ahí están también `borra()` (letras inventadas, cosas pequeñas), `quita()` (una pieza grande: la luz sale del borde y la textura, de al lado; lo que toca, en `ajeno`, para que no manche), `funde()` y `a_contraluz()`.
+- **La plancha de la revelación, nunca detrás de la ficha tachada**: en el corto 44 se veía el barco 38 s antes de contarlo. Ahí va el mismo sitio, vacío.
 - Mover un entorno virtual rompe sus ejecutables (las rutas van escritas dentro); usar `env/bin/python -m ...`.
 - La CPU tiene 4 núcleos: no medir tiempos mientras corre otra cosa pesada.
 - Cada comando va en su grupo de planificación (`sched_autogroup`): `nice` no le quita prioridad frente a otro comando, y una prueba
@@ -201,6 +206,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   con EDSR de fondo, cada plancha pasó de 115 a 165 s (sus hilos van clavados uno por núcleo y se esperan entre sí). A veces la máquina va así de lenta sin nada más en marcha.
   Para parar FLUX un rato sin perder el lote: `imagen/en-pausa.sh <comando>` (lo para, ejecuta el comando y lo reanuda; el lote espera hasta una hora).
   No lanzar otro lote mientras está parado: `generar.py` cree que no hay servidor, intenta arrancar otro y acaba en segundos sin una sola imagen.
+  Al cortar un lote (las 2 h de plazo), el servidor acaba y guarda la plancha que tenía a medias: esperar a su PNG antes de relanzarlo, o se hace dos veces.
 - Para esperar a procesos largos, usar tareas en segundo plano y Monitor, no `sleep`. Una tarea en segundo plano sin
   plazo se corta a los 30 min (cortó un lote de FLUX en la sesión 11): para lotes y renders largos, plazo de 2 h.
 - No cargar otro modelo (BiRefNet, MusicGen, dos pasadas seguidas de EDSR) con el servidor de imágenes encendido: se acaba
@@ -247,7 +253,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   su escena: «Años después» cogía «29 años» y se montaba encima de otro rótulo. De los `w()` escritos dentro de una plantilla no
   avisaba nadie: con una palabra repetida, la escena entera sale a destiempo (`tres_km.html`, corto 23). Y si cae **antes** de la escena, el tiempo es
   negativo y GSAP corre todas las animaciones ya puestas: no se ve ninguna (el «6» del corto 26). Desde el 22-dic, `ayuda.js` lo avisa y el
-  `check` lo enseña (`console_warning`). Al rehacer la voz con otra frase, las apariciones cambian de número: la ballena del corto 36 se veía dos
+  `check` lo enseña (`console_warning`), pero solo el primero de todo el vídeo: arreglado uno, se pasa otra vez (en el 45 había tres). Al rehacer la voz con otra frase, las apariciones cambian de número: la ballena del corto 36 se veía dos
   segundos antes de «boca», y lo cazó el `check` con las planchas provisionales, antes de renderizar. Las etiquetas en versalitas
   ocupan unos 46 px por letra: junto a un dibujo, de 16 letras como mucho.
 - HyperFrames toma cada HTML con `data-composition-id` de la raíz de un proyecto por otra composición
@@ -290,6 +296,8 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   una mesa, un pasillo o una pizza en su caja deja una franja borrosa. Mirarlo a tamaño real en el MP4, no en la hoja.
 - En vertical, las mayúsculas de Inter Tight 800 ocupan unos 0,6 em por letra: calcular el ancho de cada línea
   (cabe en unos 880 px) o el titular parte en un renglón más y pisa lo de debajo.
+- **El fondo negro asoma por los bordes** (de 4 a 21 px, unas décimas: ni el `check` ni la hoja lo enseñan) si una escena tiembla sin margen, si la cámara de `foto.html` empieza por debajo de 1 (`camara=[0.96, …]`) o si lleva `pulso` con el origen en un
+  borde. Para temblar, `tiembla(t, [[x, y]…])` de `ayuda.js`, que crece lo justo; `montar.py` avisa de la cámara y `video/revisar_entrega.py` lo mide en el MP4, fotograma a fotograma (desde el 24-dic: los cortos 32 a 39, 43 y 44 aún lo llevan, unos píxeles).
 - En las plantillas de escena, el `w()` de JavaScript solo acepta **una palabra** (`w("Por")`, no `w("Por eso")`): con dos
   da un error y la escena entera se queda sin animar (invisible). El de `montaje.py` sí acepta varias.
 - Dentro de una escena, los tiempos de `w()` son desde que empieza la escena: si la escena entra después de la palabra,
@@ -311,6 +319,7 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   `entra`, `sale`, `sube`, `cuenta`, `paso`, `fin`… (todo lo que declara `ayuda.js`: mirarlo antes de nombrar una función).
 - Un temblor que mueve la escena entera enseña una franja negra en el borde durante uno o dos cuadros (en el golpe del techo, corto 41): la raíz se mueve **y se acerca a la vez** (`scale` 1 + 2 × píxeles / 1.080 y algo más), y vuelve a 1.
 - En una plantilla, un comentario `//` en medio de una línea larga apaga todo lo que sigue en ella, sin ningún error: el temblor del salto del corto 47 llevaba así tres montajes.
+- En los parámetros de una plantilla, una lista `[texto, número]` la toma `revisar-corto.py` por un ancla (`["palabra", n]`) y dice que la palabra no está: `[número, texto]`.
 - Los parámetros de `escena()` no pueden llamarse como los suyos: un camino del mapa llamado `entrada` se tomó por la
   transición de entrada (`KeyError` en `montar.py`), y `desde` es el segundo en que entra.
 - `fondo_ya` de `cortos/comun/ficha.html` es un número (la escala con la que acabó la imagen de la escena de antes): con `True`, el fondo sale negro. Si la escena de antes es la misma ficha, `fondo_fijo: 1.0`.
@@ -373,6 +382,9 @@ Mismas reglas de retención y de sonido; las hipótesis se cuentan como pregunta
   `maqueta.py --mueve` cambia un punto de sitio sin volver a dibujar el plano.
 - **Un objeto de metal, de cerca, pide caminos de luz** (`video/maqueta/nucleo.c`, corto 40) y algo que reflejar: sin nada alrededor parece plástico gris; con una plancha de FLUX desenfocada detrás (`fondo.py`), una foto. El grano que queda
   «hierve» de un cuadro a otro: lo quita `"filtro"` (`atadenoise`) en el JSON; con un destello, `"corta"` en ese segundo, o mezcla el antes con el después y salen manchas de color. Lo que cae se mira a tamaño real donde se queda quieto (el destornillador se hundía en la mesa). Y un fondo lejano se pinta mejor que se modela: la montaña de detrás de la pista, hecha con ruido, parecía una cortina; con una plancha en el horizonte (`horizonte.py`, corto 41), Hawái.
+- **La Tierra entera, el mar en corte y una grieta en el hielo** (`orbita.c`, `mar.c` y `grieta.c`, cortos 42 a 45). Un polígono que cruza los 180° (Rusia) se dibuja tres veces, a −360, 0 y +360. `powf` de un negativo da NaN: rayas negras
+  (`fmaxf(0, …)`). La luz del agua o de la niebla, calculada con el rayo entero: con la posición del último paso salen anillos. En un `Cuerpo` no se toca `fre` después de `ajusta()` (el torso se retuerce). Una escena que se mira a lo largo
+  (una grieta, un fondo) va un 30 % más rápida con `previo()` y `salida()` de `base.h`. Un plano nuevo se prueba con cuatro o cinco fotogramas a escala 0,3: varias cámaras nacían metidas en la pared.
 - **Si la voz dice un número, contarlo en el fotograma**: con «tres soldados» se veían dos (el otro, detrás de un rótulo), y «unos treinta vecinos» iba sobre cientos de sombreros (corto 31). Más aún si son muertes.
 - **El sonido de la entrega, en AAC a 320 kb/s** (`video/entregar.sh`, desde el 23-dic): a 192, el codificador de ffmpeg se inventó un pico de +0,5 dBTP en un solo canal, con la mezcla a −2 clavado.
 - **Un silencio dentro de una frase** (antes de una revelación, o para que se oiga un efecto): `python3 voz/pausas.py recursos/voz.json …/voz.wav "el fusil"+0.5` alarga la pausa que la

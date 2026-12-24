@@ -1,0 +1,39 @@
+<template>
+  <!-- La aguja de la botella llega a cero y todo se apaga. foto: el fondo, muy oscuro. -->
+  <style>
+/*MARCA*/
+/*CORTO*/
+    #{{ID}} .foto { filter: brightness(0.3) saturate(0.7); }
+    #{{ID}} svg { position: absolute; left: 0; top: 0; }
+    #{{ID}} .esfera { fill: #e9e4d6; stroke: #1b1f22; stroke-width: 26; }
+    #{{ID}} .num { font: 800 92px "Barlow Condensed", sans-serif; fill: #14110f; text-anchor: middle; }
+    #{{ID}} .txt { font: 400 40px "Special Elite", monospace; fill: #14110f; text-anchor: middle; }
+    #{{ID}} .ag { stroke: #c8210f; stroke-width: 15; stroke-linecap: round; }
+    #{{ID}} .negro { position: absolute; inset: 0; background: #020304; visibility: hidden; }
+  </style>
+  <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
+    <div id="{{ID}}" class="esc">
+      <img class="foto" src="assets/img/{{p:foto}}.jpg" alt="" />
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g class="g"><circle class="esfera" cx="0" cy="0" r="352" /></g></svg>
+      <div class="negro"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+/*AYUDA*/
+      const g = $(".g"), NS = "http://www.w3.org/2000/svg", crea = (n, a, txt) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); if (txt != null) e.textContent = txt; g.appendChild(e); return e; };
+      const ang = (m) => (-215 + 50 * m) * Math.PI / 180, en = (m, r) => [r * Math.cos(ang(m)), r * Math.sin(ang(m))];   // 0 abajo a la izquierda, 5 abajo a la derecha
+      const arco = (a, b, r) => { const [x, y] = en(a, r), [u, v] = en(b, r); return `M${x} ${y}A${r} ${r} 0 ${b - a > 3.6 ? 1 : 0} 1 ${u} ${v}`; };
+      crea("path", { d: arco(0, 1, 300), fill: "none", stroke: "#e02a1c", "stroke-width": 30 }); crea("path", { d: arco(1, 5, 300), fill: "none", stroke: "#2f7fb8", "stroke-width": 30 });
+      for (let i = 0; i <= 25; i++) { const [x, y] = en(i / 5, 282), [u, v] = en(i / 5, i % 5 ? 262 : 244); crea("line", { x1: x, y1: y, x2: u, y2: v, stroke: "#14110f", "stroke-width": i % 5 ? 5 : 10 }); if (i % 5 === 0) { const [p, q] = en(i / 5, 190); crea("text", { class: "num", x: p, y: q + 32 }, i / 5); } }
+      crea("text", { class: "txt", x: 0, y: 150 }, "minutos"); crea("text", { class: "txt", x: 0, y: 196 }, "de aire");
+      const a = crea("line", { class: "ag" }); crea("circle", { cx: 0, cy: 0, r: 30, fill: "#1b1f22" });
+      const t1 = f("queda", 2), t0 = 0;
+      alBuscar((t) => { const k = Math.min(1, Math.max(0, (t - t0) / (t1 - t0))), m = 0.9 * (1 - k) * (1 + 0.10 * Math.sin(t * 21) * (1 - k)), [x, y] = en(Math.max(0, m), 268), [u, v] = en(Math.max(0, m), -70); Object.entries({ x1: u, y1: v, x2: x, y2: y }).forEach(([q, z]) => a.setAttribute(q, z)); });
+      tl.fromTo(g, { x: 540, y: 660, scale: 0.94, svgOrigin: "0 0" }, { x: 540, y: 660, scale: 1.1, duration: DUR, ease: "none" }, 0);
+      tl.fromTo($(".foto"), { scale: 1.1 }, { scale: 1.2, duration: DUR, ease: "none" }, 0);
+      tl.fromTo($(".negro"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "power2.in" }, t1 + 0.1);
+      fin();
+    })();
+  </script>
+</template>
