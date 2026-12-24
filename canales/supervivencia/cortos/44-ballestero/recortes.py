@@ -6,14 +6,47 @@ Los retoques de las planchas de Ballestero que FLUX no dejó bien a la primera. 
 
 abismo: el fondo del mar sin el barco, para la ficha del secreto. Con el pecio detrás se leía «su barco» en el segundo 7, antes de la pregunta. Sale de la misma plancha
   (el agua de arriba, estirada, y la arena de abajo), así que en la revelación es el mismo sitio, ya con el barco.
+nino:   las letras inventadas del casco y algo que parecía un dron, en 1977.
 """
 import os
+import shutil
 import sys
 
 import cv2
 import numpy as np
 
 I = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../salidas/supervivencia/cortos/44-ballestero/img/')
+
+
+def cruda(n):
+    """La plancha tal como salió de FLUX (se guarda la primera vez, para poder repetir el retoque)."""
+    os.makedirs(I + 'crudas', exist_ok=True)
+    if not os.path.exists(I + f'crudas/{n}.png'):
+        shutil.copy2(I + f'{n}.png', I + f'crudas/{n}.png')
+    return cv2.imread(I + f'crudas/{n}.png')
+
+
+def guarda(n, im):
+    cv2.imwrite(I + f'{n}.png', np.clip(im, 0, 255).round().astype(np.uint8))
+    for s in ('_1920.png', '.jpg'):   # la ampliación vieja, si la hay
+        if os.path.exists(I + n + s):
+            os.remove(I + n + s)
+
+
+def borra(im, zonas, grano=3.0, radio=5):
+    """Lo que hay dentro de cada rectángulo, por lo que lo rodea, con el grano de la foto."""
+    m = np.zeros(im.shape[:2], np.uint8)
+    for x0, y0, x1, y1 in zonas:
+        cv2.rectangle(m, (x0, y0), (x1, y1), 255, -1)
+    base = cv2.GaussianBlur(im, (0, 0), 1.6)                       # sin el grano, para que el relleno no lo estire en rayas
+    lim = cv2.inpaint(np.where(m[:, :, None] > 0, im, base), m, radio, cv2.INPAINT_TELEA).astype(np.float32)
+    r = cv2.GaussianBlur(np.random.default_rng(44).normal(0, 1, im.shape[:2]).astype(np.float32), (0, 0), 0.8)[:, :, None]   # gris, como el de la foto
+    a = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 0.8)[:, :, None]
+    return im * (1 - a) + (lim + r / r.std() * grano) * a
+
+
+def nino():
+    guarda('nino', borra(cruda('nino'), [(157, 528, 209, 551), (283, 544, 296, 557), (436, 263, 486, 281)]))
 
 
 def abismo():
