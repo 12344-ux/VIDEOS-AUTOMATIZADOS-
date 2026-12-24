@@ -6,9 +6,11 @@
   <style>
 /*MARCA*/
 /*CORTO*/
-    #{{ID}} .papel { background: radial-gradient(ellipse 900px 1300px at 50% 40%, #efe7d5 0%, #ddd1b6 70%, #b9aa8a 100%); }
+    #{{ID}} .mesa { background: repeating-linear-gradient(91deg, rgba(0, 0, 0, 0.16) 0 3px, rgba(0, 0, 0, 0) 3px 61px, rgba(255, 220, 170, 0.035) 61px 64px, rgba(0, 0, 0, 0) 64px 143px), radial-gradient(ellipse 1000px 760px at 46% 1240px, #604a33 0%, #372819 52%, #150f0a 100%); }
+    #{{ID}} .sombra { filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.65)); }
+    #{{ID}} .papel { background: radial-gradient(ellipse 900px 1300px at 50% 40%, #efe7d5 0%, #ddd1b6 70%, #b9aa8a 100%); clip-path: polygon(0 0, 100% 0, 100% 1088px, 71% 1097px, 44% 1101px, 0 1116px); }   /* la hoja del cuaderno, sobre la mesa: el subtítulo va en la mesa */
     #{{ID}} .grano { background: url("assets/img/grano.png"); opacity: 0.2; mix-blend-mode: multiply; }
-    #{{ID}} .suave { background: radial-gradient(ellipse 640px 175px at 50% 1240px, rgba(11, 10, 9, 0.84) 0%, rgba(11, 10, 9, 0.7) 45%, rgba(11, 10, 9, 0.2) 78%, rgba(11, 10, 9, 0) 100%); }
+    #{{ID}} .suave { background: radial-gradient(ellipse 760px 190px at 50% 1250px, rgba(10, 7, 5, 0.55) 0%, rgba(10, 7, 5, 0.4) 50%, rgba(10, 7, 5, 0) 100%); }
     #{{ID}} .raya { stroke: #8d7f63; stroke-width: 3; opacity: 0.35; }
     #{{ID}} .carne { fill: #e3cfae; stroke: #1b1713; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
     #{{ID}} .tinta { fill: none; stroke: #1b1713; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
@@ -24,7 +26,7 @@
     #{{ID}} .txt.d { font: 400 62px/1.2 "Special Elite", monospace; }
   </style>
   <div data-composition-id="{{ID}}" data-width="{{ANCHO}}" data-height="{{ALTO}}">
-    <div id="{{ID}}" class="esc"><div class="capa papel"></div>
+    <div id="{{ID}}" class="esc"><div class="capa mesa"></div><div class="capa sombra"><div class="capa papel"></div></div>
       <svg class="mapa" viewBox="0 0 1080 1920">
         <defs>
           <path id="pie-{{ID}}" d="M322 250C326 400 336 520 316 640C300 730 246 780 246 872C246 936 300 962 376 962C456 962 506 930 596 928C668 926 700 962 782 964C866 966 928 948 934 912C938 884 908 866 866 858C812 846 752 812 694 762C622 700 556 652 544 576C532 500 536 380 540 250Z" />
@@ -42,20 +44,20 @@
 /*AYUDA*/
       const MODO = "{{p:modo}}", NS = "http://www.w3.org/2000/svg", nodo = (tag, at, p) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); p.appendChild(e); return e; };
       const rot = (cls, html, css = "") => { const e = document.createElement("div"); e.className = "txt " + cls; e.style.cssText = css; e.innerHTML = html; $(".txts").appendChild(e); return e; }, cae = (e, t) => tl.fromTo(e, { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in" }, t - 0.12);
-      for (let y = 300; y < 1900; y += 96) nodo("path", { class: "raya", d: `M0 ${y}H1080` }, $(".rayas"));
+      for (let y = 300; y < 1080; y += 96) nodo("path", { class: "raya", d: `M0 ${y}H1080` }, $(".rayas"));
       const VENDAS = ["M880 800L812 1010", "M776 760L690 1000", "M686 690L560 990", "M610 600L410 1010", "M590 690L230 850", "M590 560L270 700", "M570 440L280 560"], V = VENDAS.map((d) => { const g = nodo("g", {}, $(".vendas")); return [nodo("path", { class: "venda1", d, pathLength: 100, "stroke-dasharray": "100 100" }, g), nodo("path", { class: "venda2", d, pathLength: 100, "stroke-dasharray": "100 100" }, g)]; });
       const pl = $(".planta"), pi = $(".pie"), fu = $(".fuera"), mu = $(".mundo"), LARGO = "M296 400C304 500 308 580 292 640C272 720 214 776 214 876C214 972 292 1006 374 1006C462 1006 512 970 596 970C664 970 694 1006 784 1006C888 1006 968 976 968 912C968 856 924 838 874 826C826 814 768 782 716 736C648 676 584 636 572 570C564 520 564 460 566 400Z";
       gsap.set(mu, { svgOrigin: "590 780" }); fu.style.display = "none"; tl.fromTo(mu, { scale: 1.0 }, { scale: 1.05, duration: DUR, ease: "none" }, 0);
       const golpe = (t, k = 1) => tl.fromTo(RAIZ, { x: 0, y: 0 }, { keyframes: [{ x: -10 * k, y: 7 * k, duration: 0.05 }, { x: 7 * k, y: -5 * k, duration: 0.05 }, { x: 0, y: 0, duration: 0.08 }], immediateRender: false }, t);
       if (MODO === "vuelve") {
         const a = w("volvió"), b = w("poner"), c = w("amarró");
-        tl.fromTo(pl, { y: 190, x: 26, rotation: 5, svgOrigin: "590 960" }, { y: 150, x: 0, rotation: 2, duration: Math.max(0.2, a), ease: "sine.inOut" }, 0); tl.to(pl, { y: 0, rotation: 0, duration: Math.max(0.25, b + 0.12 - a), ease: "power3.in" }, a); golpe(b + 0.12);
+        tl.fromTo(pl, { y: 150, x: 26, rotation: 5, svgOrigin: "590 960" }, { y: 112, x: 0, rotation: 2, duration: Math.max(0.2, a), ease: "sine.inOut" }, 0); tl.to(pl, { y: 0, rotation: 0, duration: Math.max(0.25, b + 0.12 - a), ease: "power3.in" }, a); golpe(b + 0.12);
         V.forEach((v, i) => { const t = c - 0.18 + i * 0.075; v.forEach((e) => traza(e, t, 0.13, "power1.out")); });
       } else if (MODO === "queda") {
         const q = w("quedan", 2), d = w("adentro"); V.forEach((v) => v.forEach((e) => { e.style.visibility = "hidden"; }));
         fu.style.display = ""; fu.setAttribute("d", LARGO); fu.style.fill = "#c9bfa9";
         tl.fromTo(pi, { y: 0, x: 0, rotation: 0, svgOrigin: "430 900" }, { y: -330, x: -30, rotation: -7, duration: Math.max(0.5, q - 0.15), ease: "power2.inOut" }, 0.12);
-        tl.to(pl, { keyframes: [{ fill: "#ffb38a", duration: 0.12 }, { fill: "#ff5e1a", duration: 0.25 }] }, q); cae(rot("p", "<b>Se quedan</b><br>adentro", "left:558px;font-size:104px;text-align:right;transform-origin:100% 50%"), d);
+        tl.to(pl, { keyframes: [{ fill: "#ffb38a", duration: 0.12 }, { fill: "#ff5e1a", duration: 0.25 }] }, q); cae(rot("p", "<b>Se quedan</b><br>adentro", "left:584px;top:142px;font-size:104px;text-align:right;transform-origin:100% 50%"), q + 0.05);
         [[640, 880, 640, 940]].forEach(([x0, y0, x1, y1]) => { const e = nodo("path", { class: "tinta flecha", d: `M${x0} ${y0 - 130}V${y1 - 14}M${x1 - 26} ${y1 - 44}L${x1} ${y1 - 12}L${x1 + 26} ${y1 - 44}`, "stroke-width": 12 }, mu); e.style.strokeWidth = "13"; aparece(e, q + 0.05, 0.2); });
       } else {
         gsap.set(mu, { x: -30 }); const s = w("seis"), e = f("calcetines", 2), n = rot("g", "1", "left:720px;top:150px;font-size:320px"), p = rot("d", "pares de<br>calcetines", "left:720px;top:424px;font-size:54px"), col = ["#8b8579", "#a69e8e", "#77716a", "#9b9384", "#857e72", "#b0a797"], M = []; V.forEach((v) => v.forEach((x) => { x.removeAttribute("stroke-dasharray"); }));
