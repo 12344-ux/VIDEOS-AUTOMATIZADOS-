@@ -7,6 +7,7 @@ Los retoques de las planchas de Ballestero que FLUX no dejó bien a la primera. 
 abismo: el fondo del mar sin el barco, para la ficha del secreto. Con el pecio detrás se leía «su barco» en el segundo 7, antes de la pregunta. Sale de la misma plancha
   (el agua de arriba, estirada, y la arena de abajo), así que en la revelación es el mismo sitio, ya con el barco.
 nino:   las letras inventadas del casco y algo que parecía un dron, en 1977.
+ola:    el velero quedaba detrás del subtítulo: la escena entera, 150 px más arriba, y el agua del primer plano, estirada.
 """
 import os
 import shutil
@@ -47,6 +48,20 @@ def borra(im, zonas, grano=3.0, radio=5):
 
 def nino():
     guarda('nino', borra(cruda('nino'), [(157, 528, 209, 551), (283, 544, 296, 557), (436, 263, 486, 281)]))
+
+
+def sube(im, cuanto, suelo):
+    """La escena, cuanto px más arriba; por debajo de la fila suelo (de la plancha), el primer plano se estira hasta el borde."""
+    H, W = im.shape[:2]
+    y = np.arange(H, dtype=np.float32)
+    y1 = suelo - cuanto
+    v = np.where(y < y1, y + cuanto, suelo + (y - y1) * (H - 1 - suelo) / (H - 1 - y1))
+    v = cv2.GaussianBlur(np.pad(v, 40, mode='reflect', reflect_type='odd')[:, None].astype(np.float32), (1, 0), sigmaX=0.1, sigmaY=14)[40:-40, 0]   # sin escalón donde empieza a estirarse
+    return cv2.remap(im, np.tile(np.arange(W, dtype=np.float32), (H, 1)), np.tile(v[:, None], (1, W)), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
+def ola():
+    guarda('ola', sube(cruda('ola'), 150, 990))
 
 
 def abismo():

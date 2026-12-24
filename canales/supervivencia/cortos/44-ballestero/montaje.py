@@ -66,12 +66,12 @@ escena('s22b', 'foto', w('El barco', mas=-0.10), foto='pecio', conf=dict(camara=
 escena('s23', 'foto', w('En mil', mas=-0.12), foto='incendio', conf=dict(camara=[1.34, 1.46, 0, 0], origen='50% 100%', pulso=5, textos=[dict(html='1977', clase='grande', x=70, y=196, tam=340, en=['novecientos', 1, 0.0], modo='grande')]))
 clip('s24', w('ahí', mas=-0.12), 'ahi', ('Pecio', 'CaboVerde'), sitios=[dict(punto='CaboVerde', html='Cabo Verde', dx=-430, dy=-40, en=['Cabo', 2, 0.0]), dict(punto='Pecio', html='ahí', clase='caja', tam=110, dx=90, dy=-60, en=['ahí', 1, 0.0])], anillos=[dict(punto='Pecio', r=60, en=['ahí', 1, 0.0])])
 escena('s25', 'foto', w('Él y veinte', mas=-0.12), foto='bote', conf=dict(camara=[1.42, 1.54, 0, 0], origen='50% 100%', techo=True, suave=0.9, pulso=6, textos=[dict(html='2 días', clase='golpe', x=76, y=206, tam=200, en=['dos', 2, 0.0], modo='grande'), dict(html='en un bote', clase='sello', x=76, y=410, tam=130, en=['dos', 2, 0.26], modo='sello')]))
-escena('s26', 'foto', w('Y volvió', mas=-0.12), foto='nino', conf=dict(camara=[1.0, 1.12, 0, 0], suave=0.9, textos=[dict(html='4 años', clase='golpe', x=76, y=206, tam=180, en=['cuatro', 1, 0.0], modo='grande')]))
+escena('s26', 'foto', w('Y volvió', mas=-0.12), foto='nino', conf=dict(camara=[1.0, 1.12, 0, 0], techo=True, suave=0.9, textos=[dict(html='4 años', clase='golpe', x=76, y=206, tam=180, en=['cuatro', 1, 0.0], modo='grande')]))
 
 # 59–76 s. VUELVE POR ÉL.
-escena('s27', 'foto', w('Cuarenta', mas=-0.12), foto='timon', conf=dict(camara=[1.12, 1.0, 0, 0], suave=0.9, textos=[dict(html='43 años', clase='golpe', x=76, y=206, tam=170, en=['Cuarenta', 1, 0.0], modo='grande'), dict(html='después', clase='sello', x=76, y=380, tam=130, en=['después', 2, 0.0], modo='sello')]))
+escena('s27', 'foto', w('Cuarenta', mas=-0.12), foto='timon', conf=dict(camara=[1.68, 1.56, 0, 0], origen='50% 0%', techo=True, suave=0.9, textos=[dict(html='43 años', clase='golpe', x=76, y=206, tam=170, en=['Cuarenta', 1, 0.0], modo='grande'), dict(html='después', clase='sello', x=76, y=380, tam=130, en=['después', 2, 0.0], modo='sello')]))
 clip('s28', w('Una ola', mas=-0.12), 'tumba', temblores=[['rompe', 1, 0.05]])
-escena('s29', 'foto', w('frente', mas=-0.12), foto='ola', conf=dict(camara=[1.0, 1.14, 0, 0], pulso=14, textos=[dict(html='Brasil', clase='sello', x=76, y=214, tam=130, en=['Brasil', 1, 0.0], modo='sello')]))
+escena('s29', 'foto', w('frente', mas=-0.12), foto='ola', conf=dict(camara=[1.12, 1.24, 0, 0], origen='50% 98%', suave=0.6, pulso=14, textos=[dict(html='Brasil', clase='sello', x=76, y=214, tam=130, en=['Brasil', 1, 0.0], modo='sello')]))
 escena('s30', 'foto', w('Lo arregla', mas=-0.12), foto='gancho', conf=dict(camara=[1.3, 1.16, 0, 0], pulso=8))
 clip('s31', w('Ochenta', mas=-0.12), 'llega', textos=[dict(html='85', clase='grande', x=70, y=196, tam=380, en=['Ochenta', 1, 0.05]), dict(html='días', clase='sello', x=76, y=530, tam=150, en=['días', 3, 0.0])])
 escena('s32', 'foto', LLEGA, foto='puerto', conf=dict(camara=[1.0, 1.14, 0, 0], textos=[dict(html='Mar del Plata', clase='golpe', x=76, y=206, tam=118, en=['puerto', 1, 0.0], modo='grande')]))
