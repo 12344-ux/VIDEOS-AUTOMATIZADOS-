@@ -20,12 +20,12 @@ Volvió a caminar y años después tuvo su cuarto hijo. «Por él será que sigo
 
 Fuentes: BBC, The New York Times, Associated Press (NBC News), Weill Cornell Medicine, Fox News, Gulf News, The Spokesman-Review y LADbible.
 
-La voz de este vídeo está generada con inteligencia artificial. Las imágenes son ilustraciones generadas con IA, no fotografías reales, y la torre y la caída son una reconstrucción en 3D. Música: «Jingle Bells» (J. Pierpont, 1857), arreglo propio. Efectos de sonido: BigSoundBank (CC0).
+La voz de este vídeo está generada con inteligencia artificial. Las imágenes son ilustraciones generadas con IA, no fotografías reales, y la torre y la caída son una reconstrucción en 3D; los segundos de la caída son un cálculo nuestro. Música: «Jingle Bells» (J. Pierpont, 1857), arreglo propio. Efectos de sonido: BigSoundBank (CC0).
 
 #historiareal #supervivencia #navidad #milagro #nuevayork #ecuador #shorts
 ```
 
-**Comentario fijado:** «¿Suerte o milagro? Los segundos que cuenta la voz son los que tardó en caer. Te leo.»
+**Comentario fijado:** «¿Suerte o milagro? Los segundos que cuenta la voz son los que calculamos que duró la caída. Te leo.»
 
 ## Al publicar
 
