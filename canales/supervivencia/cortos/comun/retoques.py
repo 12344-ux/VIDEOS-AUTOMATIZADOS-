@@ -76,6 +76,29 @@ def funde(im, contorno, dx, dy):
     return cv2.seamlessClone(otro, im, m, (x + w // 2, y + h // 2), cv2.NORMAL_CLONE)
 
 
+def fondo(im, tapado, k=8):
+    """La luz del fondo por detrás de lo tapado (máscara de 0 a 1): lo que lo rodea, hacia dentro (Laplace, en pequeño y con los lados de la plancha libres)."""
+    H, W = im.shape[:2]
+    chica = cv2.resize(cv2.GaussianBlur(im, (0, 0), k * 0.9), (W // k, H // k), interpolation=cv2.INTER_AREA)
+    fuera = cv2.resize(cv2.dilate(tapado.astype(np.float32), np.ones((k + 1, k + 1))), (W // k, H // k), interpolation=cv2.INTER_AREA) < 0.02
+    base = np.where(fuera[:, :, None], chica, chica[fuera].mean(0))
+    for _ in range(6000):
+        b = cv2.copyMakeBorder(base, 1, 1, 1, 1, cv2.BORDER_REPLICATE)
+        base = np.where(fuera[:, :, None], chica, (b[:-2, 1:-1] + b[2:, 1:-1] + b[1:-1, :-2] + b[1:-1, 2:]) / 4)
+    return cv2.resize(base, (W, H), interpolation=cv2.INTER_CUBIC)
+
+
+def quita(im, contorno, dx, dy, ajeno=(), textura=14, borde=1.2):
+    """Una pieza grande que sobra (una bota de más sobre la nieve): la luz sale de fondo() y la textura, de (dx, dy) más allá. Lo que toca y no es fondo (la pierna
+    de al lado) va en ajeno, una lista de contornos: así no mancha el relleno, que es lo que hace funde()."""
+    im = im.astype(np.float32)
+    m = mascara(im.shape, contorno, borde)
+    tapado = np.maximum.reduce([mascara(im.shape, c, 1.5)[:, :, 0] for c in (contorno, *ajeno)])
+    fina = im - cv2.GaussianBlur(im, (0, 0), textura)
+    fina = cv2.warpAffine(fina, np.float32([[1, 0, -dx], [0, 1, -dy]]), (im.shape[1], im.shape[0]), borderMode=cv2.BORDER_REFLECT_101)
+    return im * (1 - m) + (fondo(im, tapado) + fina) * m
+
+
 def sube(im, cuanto, suelo):
     """El sujeto, por encima del subtítulo: la escena, cuanto px más arriba; por debajo de la fila suelo (de la plancha cruda), el primer plano se estira hasta
     el borde, sin escalón. Con 100–150 px no se nota en agua, madera o tela oscura."""

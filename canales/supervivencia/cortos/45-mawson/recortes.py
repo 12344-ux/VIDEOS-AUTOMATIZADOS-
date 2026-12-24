@@ -2,11 +2,12 @@
 """
 Los retoques de las planchas de Mawson. Con el python de FastSD (lleva OpenCV) y antes de ampliar:
 
-  ~/herramientas-videos/fastsdcpu/env/bin/python canales/supervivencia/cortos/45-mawson/recortes.py ninnis ninnis_vacia hueco
+  ~/herramientas-videos/fastsdcpu/env/bin/python canales/supervivencia/cortos/45-mawson/recortes.py ninnis ninnis_vacia hueco llaman
 
 ninnis:       la cara, dentro de la capucha, en sombra (en el canal no se ven), y la lona verde del trineo, que parecía de ahora, en caqui.
 ninnis_vacia: el mismo sitio sin él, sin los perros, sin el trineo y sin la sombra de todos: «Y Ninnis ya no está».
 hueco:        la luz naranja, más cerca de la de Ninnis: es el mismo sitio, dos segundos después.
+llaman:       dos botas de más (el de la derecha tenía tres piernas).
 """
 import os
 import sys
@@ -15,7 +16,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'comun'))
-from retoques import Planchas, grano, mascara   # noqa: E402
+from retoques import Planchas, fondo, grano, mascara, quita   # noqa: E402
 
 P = Planchas(__file__)
 
@@ -37,15 +38,7 @@ def ninnis_vacia():
     todo = [(-40, 742), (140, 722), (222, 706), (218, 640), (236, 575), (262, 480), (350, 476), (372, 520), (392, 500), (556, 498), (592, 540), (612, 680), (660, 676), (660, 800), (650, 860), (590, 884), (572, 950), (450, 1000),
             (120, 1004), (-40, 985)]
     m = mascara(im.shape, todo, 0.6)[:, :, 0]
-    # La luz de fondo: el borde del hueco, hacia dentro (Laplace, en pequeño y con los lados de la plancha libres)
-    k = 8
-    chica = cv2.resize(cv2.GaussianBlur(im, (0, 0), 7), (W // k, H // k), interpolation=cv2.INTER_AREA)
-    fuera = cv2.resize(cv2.dilate(m, np.ones((9, 9))), (W // k, H // k), interpolation=cv2.INTER_AREA) < 0.02
-    base = np.where(fuera[:, :, None], chica, chica[fuera].mean(0))
-    for _ in range(6000):
-        b = cv2.copyMakeBorder(base, 1, 1, 1, 1, cv2.BORDER_REPLICATE)
-        base = np.where(fuera[:, :, None], chica, (b[:-2, 1:-1] + b[2:, 1:-1] + b[1:-1, :-2] + b[1:-1, 2:]) / 4)
-    base = cv2.resize(base, (W, H), interpolation=cv2.INTER_CUBIC)
+    base = fondo(im, m)
     # Y encima, la textura de la nieve de al lado: lejos, la de la izquierda; en medio y cerca, la del primer plano (sin las patas: por debajo de la fila 1000)
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     toma = lambda t, sx, sy: cv2.remap(t, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)   # noqa: E731
@@ -71,6 +64,16 @@ def tono(im, modelo, cuanto):
 
 def hueco():
     P.guarda('hueco', tono(P.cruda('hueco'), cv2.imread(P.dir + 'ninnis_vacia.png'), 0.6))
+
+
+def llaman():
+    pierna_i = [(345, 850), (482, 850), (476, 930), (461, 955), (467, 1000), (474, 1030), (460, 1056), (460, 1168), (383, 1168), (383, 1062), (371, 1032), (353, 960)]
+    pierna_d = [(480, 850), (640, 850), (658, 940), (704, 985), (698, 1064), (664, 1064), (640, 1034), (588, 1018), (566, 996), (549, 940), (510, 890)]
+    im = quita(P.cruda('llaman'), [(258, 1012), (264, 984), (290, 972), (330, 970), (354, 976), (366, 1000), (371, 1032), (362, 1050), (361, 1100), (348, 1126), (330, 1137), (310, 1128), (292, 1116), (290, 1078), (276, 1070), (258, 1048)],
+               -10, 140, [pierna_i])
+    im = quita(im, [(456, 962), (466, 938), (494, 927), (526, 930), (548, 940), (556, 965), (552, 990), (545, 1008), (546, 1030), (554, 1055), (562, 1085), (578, 1108), (587, 1130), (574, 1144), (545, 1148), (522, 1138), (506, 1118), (498, 1090), (488, 1064),
+                    (474, 1046), (473, 1030), (466, 1000), (461, 975)], 110, 135, [pierna_i, pierna_d])
+    P.guarda('llaman', im)
 
 
 if __name__ == '__main__':
