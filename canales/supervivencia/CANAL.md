@@ -146,10 +146,19 @@ de cada, la palabra ya no depende de que una historia sea más fuerte que la otr
 | 46 | «A esta gente se le vació un lago encima» (el lago Peigneur, Luisiana, 1980) | cuánto medía el agujero: como una pizza | el hueco más grande: 19,2 M en inglés (y 8,81 M en 16 días); en español, 43.000, y todos la cuentan desde el lago. Aquí, desde la mina; salieron todos |
 | 47 | «A este hombre lo enterraron vivo. Y lo pidió él» (Joe Burrus, Fresno, 1990) | cómo probó la caja: se subió encima y saltó | demanda, y de los que se arriesgaron sin necesidad: 13,2 M en inglés (3.372 comentarios) y 1,78 M en español en un vídeo de 7 s; no vuelve |
 
-En reserva, medidas en YouTube el 23-dic: **Anatoli Bugorski**
+**La tercera pareja** (24-dic, cortos 48 y 49: «Que buenas historias, vamos con otros 2»), las dos con fecha: el 48, para el 24 de diciembre, y el 49, para el 25.
+
+| Corto | Primera frase | Lo que se tapa | Por qué esta |
+| --- | --- | --- | --- |
+| 48 | «A esta gente la mandaron a matarse. Y en Nochebuena…» (la tregua de Navidad, Flandes, 1914) | el nombre del soldado al que le pareció una vergüenza | demanda, y de temporada: 21,4 M, 20,4 M y 9,9 M en inglés (y 360.000 en 2 días); 2,4 M en español |
+| 49 | «A este hombre se le cayó el andamio en el piso cuarenta y siete» (Alcides Moreno, Nueva York, 2007) | lo primero que dijo, el día de Navidad | hueco: en español, 10.500 como mucho; en inglés, 278.000 en un vídeo de 6 s. Ecuatoriano; vuelve |
+
+En reserva, medidas en YouTube el 24-dic: **Shavarsh Karapetian** (el nadador que sacó a veinte personas de un trolebús hundido, 1976; el cojín que no lo dejaba dormir: 2,8 M y 2,3 M en español), **Vasili Arjípov** (el submarinista que dijo que
+no, 1962: 727.800, y 337.800 en 57 días en un canal de 1.500 suscriptores), Rodney Fox (el tiburón blanco: 129.500 en un vídeo de 6 s), la ola de melaza de Boston (1919: 29.900 como mucho; el tanque goteaba y lo pintaron de marrón) y el
+Hindenburg (se salvaron 62 de 97, y había una sala para fumar: 24.900). El 23-dic: **Anatoli Bugorski**
 (la cabeza en un acelerador: 9,2 M en español en 68 días, y 3,94 M en 41 días en un canal de 28.000 suscriptores), William Rankin (el piloto que cayó por dentro de una tormenta: 1,47 M en inglés en 9 días y nada en español), la
-familia Lykov, los abandonados de la isla Tromelin y la erupción de Whakaari. Contrastados y sin medir: Rodney Fox (el tiburón blanco), John Colter (la carrera, desnudo, delante de los pies negros, 1809), Gonzalo Guerrero (el
-náufrago español que se hizo maya), Vasili Arjípov (el submarinista que dijo que no, 1962), Alcides Moreno (cayó 47 pisos y vivió, 2007), Shavarsh Karapetian (el nadador del trolebús, 1976) y Hugh Glass, como leyenda. Flojos: Phineas
+familia Lykov, los abandonados de la isla Tromelin y la erupción de Whakaari. Contrastados y sin medir: John Colter (la carrera, desnudo, delante de los pies negros, 1809), Gonzalo Guerrero (el
+náufrago español que se hizo maya) y Hugh Glass, como leyenda. Flojos: Phineas
 Gage, John «Babbacombe» Lee (el hombre al que no pudieron ahorcar, 1885), los perros de Nome, Marius Els (al que mató su hipopótamo: 16.000 en español) y Michael Malloy (el que no se moría, 1933: 20.400). Sin medir, el mago Chung Ling
 Soo (la bala que tenía que atrapar, 1918). Descartados: Roy Sullivan, el de los siete rayos, que se suicidó; Garry Hoy, por ser una persona privada, y Vladímir Komarov (Soyuz 1): lo que más llama la atención de su historia, que
 maldijera al caer, es un mito.
