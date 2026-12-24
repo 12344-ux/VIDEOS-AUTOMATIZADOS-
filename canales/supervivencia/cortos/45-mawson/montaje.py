@@ -55,7 +55,7 @@ escena('s19', 'regreso', w('Y le faltan', mas=-0.12), hielo=MAPA['hielo'], ruta=
 escena('s20', 'foto', w('Siente', mas=-0.12), foto='camina', conf=dict(camara=[1.72, 2.05, 0, 0], origen='50% 98%', suave=0.9, pulso=8))
 escena('s21', 'foto', w('Se quita', mas=-0.12), foto='calcetin', conf=dict(camara=[1.37, 1.52, 0, 0], origen='50% 0%', suave=0.6))
 escena('s22', 'pie', w('y las plantas', mas=-0.12), modo='queda')
-escena('s23', 'foto', w('Se las vuelve', mas=-0.12), foto='grasa', conf=dict(camara=[1.0, 1.14, 0, 0], textos=[dict(html='Grasa', clase='golpe', x=76, y=206, tam=170, en=['grasa', 1, 0.0], modo='grande'), dict(html='y vendas', clase='golpe', x=76, y=366, tam=170, en=['vendas', 1, 0.0], modo='grande')]))
+escena('s23', 'foto', w('Se las vuelve', mas=-0.12), foto='grasa', conf=dict(camara=[1.0, 1.1, 0, 0], textos=[dict(html='Grasa', clase='golpe', x=76, y=196, tam=156, en=['grasa', 1, 0.0], modo='grande'), dict(html='y vendas', clase='golpe', x=76, y=336, tam=156, en=['vendas', 1, 0.0], modo='grande')]))
 escena('s24', 'pie', w('Y encima', mas=-0.12), modo='pares')
 
 # 52–63 s. COLGADO SOBRE EL ABISMO.
